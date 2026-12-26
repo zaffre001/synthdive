@@ -168,3 +168,38 @@ def overdrive(seed, bpm, bars):
             events.append(dict(voice="electric_guitar", pitch=pitch, at=t+beat, duration=duration,
                                release=.32, drive=.64, gain=.8, velocity=94, pan=.12, **options))
     return dict(kind="bgm", bpm=116 if bpm is None else bpm, length=bars*4, events=events, seed=seed, room=.115)
+
+
+def pocket(seed, bpm, bars):
+    """A syncopated bass line alternating thumb, dead strokes and octave pops."""
+    rng = random.Random(seed)
+    events = []
+    for i in range(bars):
+        t = i*4
+        root, high, turn, chord = [
+            ("A1", "A2", "C2", ("G3", "C4", "E4")),
+            ("C2", "C3", "B1", ("G3", "B3", "D4")),
+            ("G1", "G2", "A1", ("F3", "B3", "D4")),
+            ("E1", "E2", "G1", ("G#3", "D4", "F#4")),
+        ][i % 4]
+        for step, pitch, length, velocity in [
+            (0, root, .42, 105), (2, None, .13, 85), (3, high, .23, 91),
+            (5, None, .15, 103), (6, root, .31, 100), (8, turn, .37, 93),
+            (10, high, .28, 95), (11, None, .12, 98), (13, root, .22, 93),
+            (14, high if i%2 else turn, .32, 87),
+        ]:
+            kind = "ghost_note" if pitch is None else "pop" if pitch == high else "slap"
+            events.append(dict(voice="finger_bass", pitch=pitch or root, articulation=kind,
+                               at=t+step/4+(.024 if step%2 else 0), duration=length, release=.032,
+                               velocity=velocity+rng.randint(-3, 3), gain=1.12 if pitch else .96))
+        for beat in (1.25, 3):
+            for j, pitch in enumerate(chord):
+                events.append(dict(voice="electric_guitar", pitch=pitch, at=t+beat+.018*j,
+                                   duration=.18, release=.04, velocity=77-j*4, gain=.36, pan=.35))
+        for piece, grid, gain in [("kick", (0, 1.5, 2.25), .98), ("snare", (1, 3), .68),
+                                  ("closed_hat", (0, .5, 1, 1.5, 2, 2.5, 3, 3.5), .36)]:
+            for beat in grid:
+                events.append(dict(voice="drums", piece=piece, at=t+beat, gain=gain,
+                                   velocity=rng.randint(68, 82), pan=-.24 if piece=="closed_hat" else 0))
+    return dict(kind="bgm", bpm=106 if bpm is None else bpm, length=bars*4,
+                events=events, seed=seed, room=.093)

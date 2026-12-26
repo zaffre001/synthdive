@@ -35,10 +35,10 @@ def string_id(event):
     return ("bass" if voice.endswith("_bass") else voice, string)
 
 
-def parse_phrase(event, unit, held):
+def parse_phrase(event, unit, held, max_key=None):
     voice = event["voice"]
     base = TUNING[voice][event["string"]-1]
-    highest = min(20, PROGRAMS[voice][1]-base)
+    highest = min(20, (max_key if max_key is not None else PROGRAMS[voice][1])-base)
 
     def note(fret):
         if type(fret) is not int or not 0 <= fret <= highest:

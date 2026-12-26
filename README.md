@@ -18,9 +18,47 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 베이스 슬랩 · 팝핑 · 고스트 노트
+
+```sh
+python3 -m synthdive sfx slap -o output/slap.wav --score-out output/slap.json
+python3 -m synthdive sfx pop -o output/pop.wav --score-out output/pop.json
+python3 -m synthdive sfx ghost_note -o output/ghost_note.wav --score-out output/ghost_note.json
+python3 -m synthdive bgm pocket --bars 4 -o output/pocket.wav --score-out output/pocket.json
+```
+
+`finger_bass`와 `pick_bass`는 세 주법의 실연 뱅크를 공유합니다. `articulation`을 생략하면 기존 핑거·피크 단음을 연주합니다. 음명 또는 줄·프렛으로 지정하며, 같은 음을 반복하면 가까운 음역의 여러 녹음을 순서대로 사용합니다.
+
+| articulation | 녹음 수 | MIDI | 연주 |
+| --- | ---: | --- | --- |
+| `slap` | 14 | 26~43 | 엄지로 때리는 저음 타격 |
+| `pop` | 21 | 33~55 | 당겼다 놓은 줄이 프렛에 부딪히는 밝은 타격 |
+| `ghost_note` | 104 | 26~55 | 손가락으로 눌러 울림을 막은 짧은 타격. 음정은 손의 위치를 고릅니다. |
+
+```json
+{
+  "kind": "bgm", "length": 2, "bpm": 106, "room": 0.06,
+  "events": [
+    {"voice":"finger_bass", "articulation":"slap", "at":0, "string":3, "fret":0, "velocity":105, "duration":0.38},
+    {"voice":"finger_bass", "articulation":"ghost_note", "at":0.5, "velocity":98, "duration":0.12},
+    {"voice":"finger_bass", "articulation":"pop", "at":0.75, "pitch":"A2", "velocity":93, "duration":0.3},
+    {"voice":"finger_bass", "articulation":"ghost_note", "at":1.25, "pitch":"A1", "velocity":72, "duration":0.13}
+  ]
+}
+```
+
+- 슬랩과 팝핑은 실제 타격 구간을 가까운 음에서 이조합니다. 음이 길면 피킹 부분을 건너뛴 Yamaha RBX 핑거 단음과 위상을 맞춰 이어 붙입니다.
+- 고스트 노트는 음높이를 바꾸지 않습니다. 강도 1~63과 64~95는 각각 Darkblack의 약한 연주와 강한 연주로, 12개 손 위치에 네 테이크씩 있습니다. 음정을 생략하면 E1 위치를 사용합니다. 강도 96~127은 음정과 무관하게 Fender의 타격 8개를 번갈아 재생합니다.
+- 세 주법은 독립 이벤트입니다. `moves`, `muted: true`, `vibrato_cents`, `bend_semitones`와 함께 사용하지 않습니다. 같은 줄의 다음 타격이 이전 릴리스를 끊습니다.
+- 렌더 결과의 `bass_takes`에서 선택된 녹음 이름을 확인할 수 있습니다. [원본과 추출 구간](synthdive/banks/bass_techniques.json)에 파일명 또는 Freesound ID와 시작·종료 시각을 기록했습니다.
+
+추가한 베이스 녹음은 모두 CC0입니다. [Karoryfer Black And Blue Basses](https://shop.karoryfer.com/pages/free-black-and-blue-basses)의 고스트 노트와 [Ken Smith](https://freesound.org/people/hkutluay/sounds/147299/), [Charvel](https://freesound.org/people/CVLTIV8R/sounds/799415/), [Fender Jazz Bass](https://freesound.org/people/GRD-music-/packs/23245/) 실연에서 분리한 타격을 사용합니다. Freesound 녹음의 개별 슬랩·팝핑·고스트 구분은 청음에 따른 분류입니다. `pocket`의 일렉기타는 별도 CC BY 4.0 자료이므로 배포할 때 [크레딧](synthdive/banks/CREDITS.txt)을 포함하세요.
+
+재빌드하려면 원본 목록의 Darkblack WAV와 Freesound HQ 미리듣기 MP3(파일명은 소리 ID.mp3)를 한 폴더에 모으고 `python3 tools/build_bass.py /path/to/takes`를 실행합니다. 렌더링에는 원본이나 FFmpeg가 필요 없습니다.
 
 ## 일렉기타 벤딩 · 팜뮤트 · 트레몰로 피킹
 

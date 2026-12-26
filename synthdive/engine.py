@@ -4,7 +4,7 @@ import re
 
 import numpy as np
 
-from . import electric
+from . import bass, electric
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
 from .foley import add_clip
@@ -80,7 +80,7 @@ def synth(voice, n, start, end, attack, rng):
     return signal
 
 
-def mix_project(project, recorded=None, harmonics=None, electric_takes=None):
+def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None):
     fields(project, "kind bpm length seed peak_db events room reverb_seconds")
     room = number(project, "room", 0, 1, 0)
     decay = number(project, "reverb_seconds", .2, 12) if "reverb_seconds" in project else None
@@ -122,7 +122,11 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None):
                 if "string" not in event or event.get("muted"):
                     raise ValueError("vibrato_cents requires an unmuted string and fret")
                 number(event, "vibrato_cents", 0, 100)
-            electric.validate(event)
+            style = event.get("articulation")
+            if isinstance(style, str) and style in bass.ARTICULATIONS:
+                bass.validate(event)
+            else:
+                electric.validate(event)
             if event.get("articulation") == "pinch_harmonic":
                 if voice not in PINCH_RANGES:
                     raise ValueError("pinch_harmonic requires electric_guitar, finger_bass or pick_bass")
@@ -156,7 +160,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None):
     takes = {}
     # Keep the original synth noise sequence for existing scores.
     if any(e["voice"] in ("drums", "pizzicato", "spiccato") or
-           electric.articulation(e) in electric.ARTICULATIONS for e in events):
+           electric.articulation(e) in electric.ARTICULATIONS or
+           e.get("articulation") in bass.ARTICULATIONS for e in events):
         schedule.sort()
     for offset, index, event in schedule:
         try:
@@ -196,7 +201,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None):
                 if type(velocity) is not int:
                     raise ValueError("velocity must be an integer")
                 style = electric.articulation(event)
-                if style in electric.ARTICULATIONS:
+                if style in bass.ARTICULATIONS:
+                    key, choices = bass.zone(event, pitch, unit, n, velocity)
+                    group = (style, choices)
+                elif style in electric.ARTICULATIONS:
                     key, delta = electric.sounding_midi(event, pitch, unit, n)
                     group = (voice, style, key, delta, event.get("string"))
                 else:
@@ -215,7 +223,12 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None):
             budget -= n + tail
             if budget < 0:
                 raise ValueError("Exceeded 1800 seconds of combined voices")
-            if acoustic and style in electric.ARTICULATIONS:
+            if acoustic and style in bass.ARTICULATIONS:
+                name = choices[take % len(choices)]
+                samples = bass.play_take(name, key, velocity, n, tail, attack)
+                if bass_takes is not None:
+                    bass_takes.add(name)
+            elif acoustic and style in electric.ARTICULATIONS:
                 samples, name = electric.play_take(style, key, delta, event.get("string"),
                                                    velocity, n, tail, attack, take)
                 if electric_takes is not None:
@@ -253,9 +266,13 @@ def render(project, path):
     recorded = set()
     harmonics = set()
     electric_takes = set()
-    mix = mix_project(project, recorded, harmonics, electric_takes)
+    bass_takes = set()
+    mix = mix_project(project, recorded, harmonics, electric_takes, bass_takes)
     peak = number(project, "peak_db", -60, 0, -1)
     report = {**export(mix, path, peak), "loop": project["kind"] == "bgm"}
+    if bass_takes:
+        report["bass_takes"] = sorted(bass_takes)
+        report["credits"] = str(BANKS/"CREDITS.txt")
     if electric_takes:
         report["electric_takes"] = sorted(electric_takes)
     if harmonics:

@@ -48,3 +48,27 @@ International https://creativecommons.org/licenses/by/4.0/
 SynthDive edits to the HQ previews include excerpting, high-pass filtering,
 level compression, resampling, crossfaded sustain loops, pitch shifting
 and optional reverb. See harmonics.json for exact source times.
+
+Bass articulations — CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Karoryfer Samples — Black And Blue Basses, Darkblack ghost notes
+https://shop.karoryfer.com/pages/free-black-and-blue-basses
+https://github.com/sfzinstruments/karoryfer.black-and-blue-basses/tree/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/ghost
+Two dynamics and four performances per position, trimmed and resampled.
+
+Freesound HQ previews, individual hits selected by SynthDive:
+hkutluay — slap_bass.wav (Ken Smith)
+https://freesound.org/people/hkutluay/sounds/147299/
+CVLTIV8R — tappy slap riff 2.wav (Charvel)
+https://freesound.org/people/CVLTIV8R/sounds/799415/
+GRD-music- — SlapBass_GrooveLo0p_C#m_1, _2 and _3 (Fender Jazz Bass)
+https://freesound.org/people/GRD-music-/sounds/413898/
+https://freesound.org/people/GRD-music-/sounds/413891/
+https://freesound.org/people/GRD-music-/sounds/413890/
+
+Individual slap, pop and dead strokes were classified by ear, not labelled
+individually by the performers. Filtered, clipped to single hits, normalized
+and resampled. For longer pitched notes the attack is crossfaded into the
+CC0 FreePats Electric Bass YR fingered sustain. See bass_techniques.json
+for the source IDs, excerpt boundaries and Darkblack filenames.

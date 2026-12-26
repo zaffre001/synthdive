@@ -443,6 +443,62 @@ Yamaha MODX는 실제 환경 녹음을 스무 개 남짓만 싣고([Data List](h
 
 모든 녹음은 [Freesound](https://freesound.org)에 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)로 공개된 것이며, 녹음별 원제와 올린 사람, 주소는 `synthdive/banks/foley.json`에 있습니다. 뱅크는 Freesound의 고음질 Ogg 미리듣기를 32 kHz 모노 16비트로 변환해 앞뒤 무음을 자르고 피크를 맞춘 것입니다. 원본 무손실 파일은 Freesound 로그인이 필요해 쓰지 않았습니다. 다시 만들려면 FFmpeg를 준비하고 `python3 tools/build_foley.py`를 실행하세요. 내려받기 전에 각 페이지의 CC0 표기를 확인하고, 표기가 바뀐 녹음이 있으면 중단합니다.
 
+## 파트 프리셋
+
+이벤트에 `voice` 대신 `part`를 쓰면 음 하나가 여러 음색으로 동시에 연주됩니다. 파트는 레이어 목록이고, 레이어마다 음색, 음역, 세기 범위, 옥타브, 음량, 좌우 위치를 가집니다. 렌더 전에 각 이벤트가 조건에 맞는 레이어 수만큼의 일반 이벤트로 펼쳐지므로 결과는 손으로 겹쳐 적은 악보와 같습니다.
+
+```json
+{
+  "kind": "bgm", "bpm": 120, "length": 8, "room": 0.3,
+  "parts": {
+    "lead": {"layers": [
+      {"voice": "strings", "pan": -0.26, "release": 0.3},
+      {"voice": "flute", "octave": 1, "gain": 0.7, "note_limit": ["C4", "C6"]},
+      {"voice": "spiccato", "gain": 0.5, "velocity_limit": [100, 127]}
+    ]}
+  },
+  "events": [
+    {"at": 0, "duration": 2, "part": "lead", "pitch": "D5", "velocity": 90, "gain": 0.66},
+    {"at": 2, "duration": 2, "part": "tutti_melody", "pitch": "F5", "velocity": 104, "gain": 0.66}
+  ]
+}
+```
+
+| 레이어 필드 | 의미 |
+| --- | --- |
+| voice | 필수입니다. 드럼 키트는 `piece`도 함께 적습니다. |
+| note_limit | `[낮은 음, 높은 음]`입니다. 이벤트에 적은 음이 이 안에 있을 때만 연주합니다. 겹치지 않게 나누면 건반 분할이 됩니다. |
+| velocity_limit | `[1~127, 1~127]`입니다. 이벤트의 velocity가 이 안에 있을 때만 연주합니다. |
+| octave, transpose | 옥타브 -3~3, 반음 -11~11만큼 옮겨 연주합니다. |
+| gain, pan | 이벤트의 gain에 곱하고 pan에 더합니다. |
+| velocity_offset | 이벤트의 velocity에 더합니다. 결과는 1~127로 제한됩니다. |
+| release, attack, articulation, muted, drive, piece | 이벤트가 같은 필드를 적지 않았을 때의 기본값입니다. |
+
+- 레이어는 악기의 실제 음역 밖에서는 연주하지 않습니다. 한 옥타브 위 플루트 겹침은 플루트 최고음을 넘으면 빠지고 나머지 레이어만 남습니다. 어떤 레이어도 연주하지 않는 음은 오류입니다.
+- 이벤트의 나머지 필드는 모든 레이어에 그대로 전달됩니다. 신스 음색 레이어에는 velocity와 release를, 드럼 레이어에는 pitch, attack, release를 전달하지 않습니다.
+- `parts`에 정의한 이름이 내장 파트와 같으면 악보의 정의를 씁니다. 이벤트 수 제한 4096개는 펼친 뒤의 개수에 적용됩니다.
+- 오류 메시지의 `events[n]`은 펼치기 전 악보의 순서입니다.
+
+내장 파트는 `python3 -m synthdive list`의 `parts`에 분류, 적는 음역(`range`), 모든 레이어가 함께 울리는 음역(`full`), 레이어별 음역과 함께 나옵니다. 적는 음은 가장 위 성부입니다. 음량 비율은 예제 곡의 스템 측정값에서 가져왔고 귀로 맞춘 값은 아닙니다. [ikusa.py](ikusa.py)가 내장 파트와 악보에 정의한 파트를 함께 씁니다.
+
+| part | 분류 | 적는 음역 | 전부 겹치는 음역 | 레이어 |
+| --- | --- | --- | --- | --- |
+| `violins_octaves` | Strings | C2–E7 | C3–E6 | strings, strings −1옥타브 |
+| `string_bass` | Strings | C2–E6 | C2–E6 | pizzicato, strings |
+| `horn_cellos` | Brass | A#1–E6 | C2–G5 | horn, strings |
+| `trumpet_violins` | Brass | C2–E6 | E3–D6 | trumpet, strings |
+| `tuba_basses` | Brass | E1–E6 | C2–D4 | tuba, strings |
+| `flute_oboe` | Woodwind | A#3–C7 | B3–G6 | oboe, flute |
+| `flute_clarinet_octaves` | Woodwind | B3–G7 | D4–C7 | flute, clarinet −1옥타브 |
+| `bassoon_cellos` | Woodwind | A#1–E6 | C2–D#5 | bassoon, strings |
+| `violins_flute` | Ensemble | C2–C7 | B3–E6 | strings, flute |
+| `violins_woodwinds` | Ensemble | C2–G6 | A#3–C6 | strings, oboe, flute +1옥타브 |
+| `tutti_melody` | Ensemble | C2–C7 | B3–D6 | strings, trumpet, flute, horn −1옥타브 |
+| `orchestral_run` | Ensemble | C2–G7 | D4–E6 | strings, flute, clarinet −1옥타브 |
+| `flute_piano` | Keys | A0–G7 | B3–C7 | flute, piano |
+| `bass_piano_split` | Keys | D1–G7 | 없음(분할) | finger_bass (D1–B2), piano (C3–G7) |
+| `timpani_accent` | Percussion | D2–A3 | D2–A3 | timpani, drums (kick, velocity 100 이상) |
+
 ## 에이전트 연동
 
 CLI 성공 시 stdout으로 JSON 한 줄을 반환합니다. path, frames, sample_rate, channels, seconds, peak_dbfs, rms_dbfs, boundary_delta, loop를 확인하세요. boundary_delta는 채널별 첫 샘플과 마지막 샘플 차이의 절댓값 중 최댓값입니다. 단독으로 클릭 발생을 판정할 수는 없습니다. 렌더링 실패 시 종료 코드 1과 stderr의 JSON 오류를 확인하세요. 명령행 인자 오류는 종료 코드 2와 사용법을 반환합니다.
@@ -483,7 +539,7 @@ print(render(score, "output/chase.wav"))
 | peak_db | 전체 믹스의 샘플 피크 목표값입니다. 기본 -1, 범위 -60~0 dBFS입니다. |
 | events | 1~4096개의 이벤트 배열입니다. 릴리스를 포함해 모든 이벤트의 길이를 합쳐 최대 1800초입니다. |
 
-각 이벤트에 voice와 duration이 필요합니다. 드럼 키트는 duration을 생략할 수 있습니다. 같은 at 값으로 여러 음을 겹쳐 화음이나 복합 효과음을 만듭니다.
+각 이벤트에 voice 또는 [part](#파트-프리셋)와 duration이 필요합니다. 드럼 키트는 duration을 생략할 수 있습니다. 같은 at 값으로 여러 음을 겹쳐 화음이나 복합 효과음을 만듭니다.
 
 | 필드 | 의미 |
 | --- | --- |

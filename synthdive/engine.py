@@ -81,6 +81,8 @@ def synth(voice, n, start, end, attack, rng):
 
 
 def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None, drum_takes=None):
+    from .parts import expand
+    project, sources = expand(project)
     fields(project, "kind bpm length seed peak_db events room reverb_seconds")
     room = number(project, "room", 0, 1, 0)
     decay = number(project, "reverb_seconds", .2, 12) if "reverb_seconds" in project else None
@@ -159,7 +161,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             if voice == "drums" and piece.endswith("_hat"):
                 hats.append(offset)
         except ValueError as exc:
-            raise ValueError(f"events[{index}]: {exc}") from exc
+            raise ValueError(f"events[{sources[index]}]: {exc}") from exc
 
     takes = {}
     # Keep the original synth noise sequence for existing scores.
@@ -262,7 +264,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 stereo = stereo[count:]
                 offset = 0
         except ValueError as exc:
-            raise ValueError(f"events[{index}]: {exc}") from exc
+            raise ValueError(f"events[{sources[index]}]: {exc}") from exc
     if room:
         add_room(mix, room, loop, decay)
     return mix
@@ -276,6 +278,8 @@ def render(project, path):
     drum_takes = set()
     mix = mix_project(project, recorded, harmonics, electric_takes, bass_takes, drum_takes)
     peak = number(project, "peak_db", -60, 0, -1)
+    from .parts import expand
+    project = expand(project)[0]
     report = {**export(mix, path, peak), "loop": project["kind"] == "bgm"}
     if drum_takes:
         report["drum_takes"] = sorted(drum_takes)

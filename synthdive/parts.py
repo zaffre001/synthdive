@@ -1,0 +1,180 @@
+"""Parts: an event names a stack of voices, each with its own range, shift, level and position."""
+import math
+
+from .engine import fields, hz, number
+from .instruments import PROGRAMS
+
+NAMES = "C C# D D# E F F# G G# A A# B".split()
+LAYER = ("voice note_limit velocity_limit octave transpose gain pan velocity_offset "
+         "release attack piece articulation muted drive")
+DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive")
+
+
+def layer(voice, gain=1, pan=0, **more):
+    return dict(voice=voice, gain=gain, pan=pan, **more)
+
+
+# name: (category, layers). The written pitch is the top line; gains are relative to the first layer.
+PARTS = {
+    "violins_octaves": ("Strings", [layer("strings", 1, -.26, release=.5),
+                                    layer("strings", .8, .14, octave=-1, release=.5)]),
+    "string_bass": ("Strings", [layer("pizzicato", 1, .34), layer("strings", .55, .34, release=.4)]),
+    "horn_cellos": ("Brass", [layer("horn", 1, -.15), layer("strings", .65, .14, release=.5)]),
+    "trumpet_violins": ("Brass", [layer("trumpet", 1, .16), layer("strings", .78, -.26, release=.3)]),
+    "tuba_basses": ("Brass", [layer("tuba", 1, .4), layer("strings", .85, .34, release=.4)]),
+    "flute_oboe": ("Woodwind", [layer("oboe", 1, .06), layer("flute", .75, -.1)]),
+    "flute_clarinet_octaves": ("Woodwind", [layer("flute", 1, -.1), layer("clarinet", 1, .02, octave=-1)]),
+    "bassoon_cellos": ("Woodwind", [layer("bassoon", 1, .12), layer("strings", 1.2, .34, release=.5)]),
+    "violins_flute": ("Ensemble", [layer("strings", 1, -.26, release=.5), layer("flute", .6, -.1)]),
+    "violins_woodwinds": ("Ensemble", [layer("strings", 1, -.26, release=.3), layer("oboe", .6, .06),
+                                       layer("flute", .7, -.1, octave=1)]),
+    "tutti_melody": ("Ensemble", [layer("strings", 1, -.26, release=.3), layer("trumpet", .85, .16),
+                                  layer("flute", .45, -.1), layer("horn", .76, -.15, octave=-1)]),
+    "orchestral_run": ("Ensemble", [layer("strings", 1, -.26, release=.12), layer("flute", .5, -.1, release=.1),
+                                    layer("clarinet", .5, .02, octave=-1, release=.1)]),
+    "flute_piano": ("Keys", [layer("flute", 1, -.2, release=.35),
+                             layer("piano", 1.2, .1, velocity_offset=-10, release=1.6)]),
+    # A split: bass below C3, piano from C3 up.
+    "bass_piano_split": ("Keys", [layer("finger_bass", 1, 0, note_limit=["D1", "B2"]),
+                                  layer("piano", .6, 0, note_limit=["C3", "G7"])]),
+    # The bass drum joins only on accents.
+    "timpani_accent": ("Percussion", [layer("timpani", 1, -.1, release=.8),
+                                      layer("drums", 1.3, 0, piece="kick", velocity_limit=[100, 127])]),
+}
+
+
+def key(pitch):
+    return round(69 + 12*math.log2(hz(pitch)/440))
+
+
+def name(midi):
+    return NAMES[midi % 12] + str(midi//12 - 1)
+
+
+def shifted(pitch, semitones):
+    if not semitones:
+        return pitch
+    midi = key(pitch) + semitones
+    # Note names cover C0 to B8; outside that a frequency reaches the engine's own range check.
+    if isinstance(pitch, str) and 12 <= midi <= 119:
+        return name(midi)
+    return hz(pitch) * 2**(semitones/12)
+
+
+def compile_part(layers):
+    if not isinstance(layers, list) or not layers:
+        raise ValueError("layers must be a non-empty list")
+    out = []
+    for i, source in enumerate(layers):
+        try:
+            fields(source, LAYER)
+            voice = source.get("voice")
+            if not isinstance(voice, str):
+                raise ValueError("voice is required")
+            shift = 12*number(source, "octave", -3, 3, 0) + number(source, "transpose", -11, 11, 0)
+            if type(shift) is not int:
+                raise ValueError("octave and transpose must be integers")
+            note = source.get("note_limit", [15, 8000])
+            velocity = source.get("velocity_limit", [1, 127])
+            for pair in (note, velocity):
+                if not isinstance(pair, list) or len(pair) != 2:
+                    raise ValueError("note_limit and velocity_limit must be [low, high]")
+            low, high = key(note[0]), key(note[1])
+            soft, loud = (number({"velocity_limit": v}, "velocity_limit", 1, 127) for v in velocity)
+            if low > high or soft > loud:
+                raise ValueError("a limit must be [low, high] with low <= high")
+            # A layer never plays outside its instrument's range.
+            if voice in PROGRAMS:
+                low, high = max(low, PROGRAMS[voice][0] - shift), min(high, PROGRAMS[voice][1] - shift)
+            offset = number(source, "velocity_offset", -126, 126, 0)
+            if type(offset) is not int:
+                raise ValueError("velocity_offset must be an integer")
+            out.append(dict(voice=voice, shift=shift, low=low, high=high, soft=soft, loud=loud, offset=offset,
+                            gain=number(source, "gain", 0, 4, 1), pan=number(source, "pan", -1, 1, 0),
+                            defaults={k: source[k] for k in DEFAULTS if k in source}))
+        except ValueError as exc:
+            raise ValueError(f"layers[{i}]: {exc}") from exc
+    return out
+
+
+def expand(project):
+    """Replace each part event by one event per sounding layer.
+
+    Returns the project to mix and, for every event in it, the index of the event it came from.
+    """
+    events = project.get("events") if isinstance(project, dict) else None
+    if not isinstance(events, list):
+        return project, []
+    custom = project.get("parts", {})
+    if "parts" not in project and not any(isinstance(e, dict) and "part" in e for e in events):
+        return project, list(range(len(events)))
+    if not isinstance(custom, dict):
+        raise ValueError("parts must be an object of part names")
+    compiled = {}
+    for part, definition in custom.items():
+        try:
+            fields(definition, "layers category")
+            compiled[part] = compile_part(definition.get("layers"))
+        except ValueError as exc:
+            raise ValueError(f"parts.{part}: {exc}") from exc
+    out, sources = [], []
+    for index, event in enumerate(events):
+        if not isinstance(event, dict) or "part" not in event:
+            out.append(event)
+            sources.append(index)
+            continue
+        try:
+            part = event["part"]
+            if "voice" in event:
+                raise ValueError("use part or voice, not both")
+            if not isinstance(part, str) or part not in compiled and part not in PARTS:
+                raise ValueError(f"part must be one of {tuple(custom) + tuple(PARTS)}")
+            if part not in compiled:
+                compiled[part] = compile_part(PARTS[part][1])
+            pitch = event.get("pitch", 440)
+            note = key(pitch)
+            velocity = number(event, "velocity", 1, 127, 80)
+            if type(velocity) is not int:
+                raise ValueError("velocity must be an integer")
+            gain = number(event, "gain", 0, 4, 1)
+            pan = number(event, "pan", -1, 1, 0)
+            count = len(out)
+            for one in compiled[part]:
+                if not (one["low"] <= note <= one["high"] and one["soft"] <= velocity <= one["loud"]):
+                    continue
+                voice = one["voice"]
+                new = {**one["defaults"], **{k: v for k, v in event.items() if k != "part"}, "voice": voice,
+                       "gain": gain*one["gain"], "pan": max(-1, min(1, pan + one["pan"])),
+                       "velocity": max(1, min(127, velocity + one["offset"]))}
+                if voice == "drums":
+                    for field in ("pitch", "end_pitch", "attack", "release"):
+                        new.pop(field, None)
+                else:
+                    new["pitch"] = shifted(pitch, one["shift"])
+                    if "end_pitch" in event:
+                        new["end_pitch"] = shifted(event["end_pitch"], one["shift"])
+                    if voice not in PROGRAMS:
+                        # Synth voices have no dynamics or release of their own.
+                        del new["velocity"]
+                        new.pop("release", None)
+                out.append(new)
+                sources.append(index)
+            if len(out) == count:
+                raise ValueError(f"no layer of part {part} plays pitch {pitch} at velocity {velocity}")
+        except ValueError as exc:
+            raise ValueError(f"events[{index}]: {exc}") from exc
+    return {**{k: v for k, v in project.items() if k != "parts"}, "events": out}, sources
+
+
+def catalog():
+    """Built-in parts for `synthdive list`: category, written ranges, and each layer with its own range."""
+    out = {}
+    for part, (category, layers) in PARTS.items():
+        ranges = [[name(one["low"]), name(one["high"])] if one["voice"] != "drums" else None
+                  for one in compile_part(layers)]
+        lows, highs = zip(*((key(r[0]), key(r[1])) for r in ranges if r))
+        # full: where every pitched layer sounds; a split has no such range.
+        out[part] = dict(category=category, range=[name(min(lows)), name(max(highs))],
+                         full=[name(max(lows)), name(min(highs))] if max(lows) <= min(highs) else None,
+                         layers=[{**one, **({"range": r} if r else {})} for one, r in zip(layers, ranges)])
+    return out

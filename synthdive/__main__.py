@@ -11,6 +11,7 @@ from .engine import VOICES
 from .frets import TUNING, TECHNIQUES
 from .harmonics import PINCH_RANGES
 from .instruments import DRUMS, PROGRAMS
+from .parts import catalog as parts
 from .presets import BGM, SFX
 
 
@@ -40,6 +41,7 @@ def main():
                               **{k: dict.fromkeys(bass.VOICES, v) for k, v in bass.ARTICULATIONS.items()}},
                           bend_start_midi_ranges=BEND_RANGES,
                           midi_ranges={k: v[:2] for k, v in PROGRAMS.items()},
+                          parts=parts(),
                           foley={k: dict(category=v["category"], seconds=v["seconds"],
                                          ambient=v["ambient"], hits=v["hits"])
                                  for k, v in catalog().items()})

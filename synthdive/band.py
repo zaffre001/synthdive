@@ -203,3 +203,37 @@ def pocket(seed, bpm, bars):
                                    velocity=rng.randint(68, 82), pan=-.24 if piece=="closed_hat" else 0))
     return dict(kind="bgm", bpm=106 if bpm is None else bpm, length=bars*4,
                 events=events, seed=seed, room=.093)
+
+
+def backbeat(seed, bpm, bars):
+    """An alternate drummer for Pocket, with a four-bar fill."""
+    score = pocket(seed, bpm, bars)
+    events = [e for e in score["events"] if e["voice"] != "drums"]
+    rng = random.Random(seed)
+
+    def hit(piece, beat, v, gain=1., **opts):
+        events.append(dict(voice="drums", piece=piece, at=t+beat, velocity=v+rng.randint(-3, 3),
+                           pan=-.23 if piece.endswith("_hat") else 0, gain=gain, **opts))
+
+    for bar in range(bars):
+        t = 4*bar
+        fill = bar%4 == 3 or bar == bars-1
+        for beat in (0, .75, 1.5, 2.25):
+            hit("kick", beat, 84 if beat != .75 else 69, 1.08)
+        hit("snare" if bar%2 == 0 else "rimshot", 1, 87, .74)
+        for beat in (.52, 1.76, 2.02):
+            hit("snare_ghost", beat, 55 if beat < 1 else 67, .94)
+        for step in range(6 if fill else 8):
+            piece = "closed_hat"
+            if step == 3:
+                piece = "loose_hat" if bar%2 == 0 else "open_close_hat"
+            if step == 7:
+                piece = "open_hat"
+            hit(piece, step/2, 81 if step%2 == 0 else 70, .44)
+        if fill:
+            hit("snare_roll", 2.5, 77, .72, duration=.97)
+            hit("flam", 3.5, 94, .75, flam_ms=41)
+        else:
+            hit("open_rimshot" if bar%2 == 0 else "flam", 3, 85, .72)
+            hit("pedal_hat", 3.82, 73, .58)
+    return dict(score, events=events)

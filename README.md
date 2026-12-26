@@ -18,8 +18,8 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
 
 ## 베이스 슬랩 · 팝핑 · 고스트 노트
@@ -223,12 +223,48 @@ render(dict(kind="bgm", bpm=96, length=2, room=.13, events=events), "output/band
 
 ### 드럼 키트
 
-`voice: "drums"`는 `piece`로 타격을 고릅니다. `duration`을 생략하면 녹음 끝까지 재생하고 지정하면 그 길이로 제한합니다. pitch, end_pitch, attack, release는 받지 않습니다. 신스 킥과 스네어는 기존 이름을 유지합니다.
+`voice: "drums"`의 `piece`로 악기와 주법을 선택합니다. `velocity`는 1~127입니다. `duration`을 생략하면 실연 길이대로 재생하고, 지정하면 그 시점까지 재생합니다. 효과음은 초, BGM은 박 단위입니다. `pitch`, `end_pitch`, `attack`, `release`는 받지 않습니다.
 
-- `kick`, `snare`, `cross_stick`, `rimshot`, `low_tom`, `high_tom`
-- `closed_hat`, `open_hat`, `pedal_hat`, `crash`, `ride`
+| piece | 주법과 녹음 |
+| --- | --- |
+| `snare`, `cross_stick`, `rimshot` | 일반 스네어, 크로스 스틱, 기본 림샷 |
+| `snare_ghost` | 약한 타격 8개. 강도 1~63과 64~127에서 각각 네 테이크를 번갈아 사용합니다. |
+| `open_rimshot`, `closed_rimshot` | Ludwig Black Beauty의 울리는 림샷과 짧게 막은 림샷 |
+| `flam` | 한 번에 녹음한 두 타격. 기본은 강도별 네 테이크입니다. `flam_ms`를 지정하면 25~62ms에서 가장 가까운 실연 간격을 우선합니다. |
+| `snare_roll` | 일정한 롤을 세 가지 강도로 녹음했습니다. 원음보다 긴 `duration`에서는 중간의 연속 타격만 겹쳐 잇습니다. |
+| `roll_build` | 연주자가 직접 세게 쳐 가는 롤입니다. 강도 1~63은 약 5.6초, 64~127은 약 3.1초입니다. 짧게 지정하면 뒷부분이 잘립니다. |
+| `closed_hat`, `loose_hat`, `open_hat` | 닫은 상태, 느슨하게 연 상태, 완전히 연 상태의 스틱 타격 |
+| `pedal_hat`, `open_close_hat` | 발로 닫는 소리, 열린 상태로 친 뒤 닫는 연속 동작 |
+| `kick`, `low_tom`, `high_tom`, `crash`, `ride` | 킥, 탐 두 종류, 크래시와 라이드 |
 
-[MODX 레퍼런스 매뉴얼 141쪽](https://data.yamaha.com/files/download/other_assets/2/1192582/modx_en_rm_c0.pdf#page=141)의 Alternate Group 방식을 참고해 다음 하이햇 타격이 이전 울림을 끊습니다. 반복 경계에도 적용됩니다. 킥은 콘서트 베이스 드럼을 낮춰 감쇠시켰고, 크래시와 라이드는 서로 다른 서스펜디드 심벌의 스틱 타격입니다. 심벌 두 종류를 제외하고 각 타격마다 두 녹음을 교대로 사용합니다.
+```sh
+python3 -m synthdive sfx snare_ghost -o output/snare_ghost.wav
+python3 -m synthdive sfx rimshot -o output/rimshot.wav
+python3 -m synthdive sfx flam -o output/flam.wav
+python3 -m synthdive sfx snare_roll -o output/snare_roll.wav
+python3 -m synthdive sfx hi_hat -o output/hi_hat.wav
+python3 -m synthdive bgm backbeat --bars 4 -o output/backbeat.wav --score-out output/backbeat.json
+```
+
+`backbeat`은 `pocket`의 베이스·기타에 새 드럼을 얹은 106 BPM 루프입니다. `flam`의 `at`은 첫 타격의 위치입니다. 두 번째 타격까지 들리려면 간격보다 긴 재생 시간을 남겨 두세요.
+
+```json
+{
+  "kind": "bgm", "bpm": 106, "length": 4,
+  "events": [
+    {"voice":"drums", "piece":"open_hat", "at":0, "velocity":81},
+    {"voice":"drums", "piece":"pedal_hat", "at":0.5, "velocity":75},
+    {"voice":"drums", "piece":"snare_ghost", "at":0.75, "velocity":52},
+    {"voice":"drums", "piece":"flam", "at":1, "velocity":96, "flam_ms":35},
+    {"voice":"drums", "piece":"snare_roll", "at":2, "duration":1.5, "velocity":80},
+    {"voice":"drums", "piece":"open_rimshot", "at":3.5, "velocity":102}
+  ]
+}
+```
+
+[MODX 레퍼런스 매뉴얼 141쪽](https://data.yamaha.com/files/download/other_assets/2/1192582/modx_en_rm_c0.pdf#page=141)의 Alternate Group 방식을 참고해 다음 하이햇 타격이 이전 울림을 끊습니다. 반복 경계에도 적용됩니다. 닫는 시점을 직접 정하려면 `open_hat` 다음에 `pedal_hat`을 놓으세요. 킥은 콘서트 베이스 드럼을 낮춰 감쇠시켰고 크래시와 라이드는 서로 다른 서스펜디드 심벌의 스틱 타격입니다.
+
+추가한 드럼 녹음 26개는 CC0입니다. [pjcohen의 고스트 노트](https://freesound.org/people/pjcohen/sounds/46567/)와 림샷, [CVLTIV8R의 브라스 스네어](https://freesound.org/people/CVLTIV8R/packs/43639/), VCSL의 약한 스네어 타격·롤·하이햇을 사용합니다. 렌더 결과의 `drum_takes`는 이번에 추가한 주법에 사용된 [녹음 구간 목록](synthdive/banks/drum_techniques.json)의 키입니다. 프레임 위치는 32 kHz 기준입니다. [원본 출처](synthdive/banks/CREDITS.txt)의 Freesound HQ MP3를 소리 ID.mp3로 준비한 뒤 `python3 tools/build_drum_techniques.py /path/to/VCSL /path/to/previews`로 재빌드합니다.
 
 ### 새 악기 원음과 재빌드
 

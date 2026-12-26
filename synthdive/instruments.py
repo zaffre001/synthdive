@@ -1,5 +1,6 @@
 """Stereo acoustic instruments. Each bank stores one array per key and dynamic."""
 from functools import lru_cache
+import json
 import math
 from pathlib import Path
 
@@ -27,6 +28,11 @@ DRUMS = {
     "rimshot": (40, 2, 2), "closed_hat": (42, 4, 2), "pedal_hat": (44, 1, 2),
     "open_hat": (46, 1, 2), "low_tom": (45, 3, 2), "high_tom": (50, 3, 2),
     "crash": (49, 3, 1), "ride": (51, 3, 1),
+    # Non-GM pieces are keyed by name in the separate articulation bank.
+    "snare_ghost": (None, 2, 4), "flam": (None, 2, 4),
+    "open_rimshot": (None, 1, 1), "closed_rimshot": (None, 1, 1),
+    "snare_roll": (None, 3, 1), "roll_build": (None, 2, 1),
+    "loose_hat": (None, 1, 2), "open_close_hat": (None, 1, 1),
 }
 BANKS = Path(__file__).with_name("banks")
 
@@ -111,16 +117,41 @@ def pluck_dynamics(sound, velocity, muted, bass):
     return sound
 
 
-def drum(piece, velocity, take, limit):
+@lru_cache(maxsize=1)
+def drum_catalog():
+    return json.loads((BANKS/"drum_techniques.json").read_text(encoding="utf8"))
+
+
+def flam_take(gap, take):
+    candidates = [(name, abs(meta["gap_ms"]-gap))
+                  for name, meta in drum_catalog().items() if meta["piece"] == "flam"]
+    best = min(delta for _, delta in candidates)
+    matches = [name for name, delta in candidates if delta == best]
+    return matches[take % len(matches)]
+
+
+def drum(piece, velocity, take, limit, *, flam_ms=None, extend=False, used=None):
     key, layers, takes = DRUMS[piece]
     layer = (velocity-1)*layers//127
-    source = sample("drums", f"{key}_{layer}_{take % takes}")
+    if key is None:
+        name = f"{piece}_{layer}_{take % takes}"
+        if piece == "flam" and flam_ms is not None:
+            name = flam_take(flam_ms, take)
+        source = sample("drum_techniques", name)
+        if used is not None:
+            used.add(name)
+    else:
+        source = sample("drums", f"{key}_{layer}_{take % takes}")
     # Tune the large concert drum lower and damp it for a shorter kick.
     step = (BANK_RATE/RATE)*(.74 if key == 36 else 1)
     sound = resample(source, step, limit)
     if key == 36:
         sound *= np.exp(-np.arange(len(sound))[:, None]/(.16*RATE))
-    fade = min(len(sound)//2, int(.009*RATE))
+    if piece == "snare_roll" and extend and len(sound) < limit:
+        # Repeat only the continuous middle, without replaying the initial hit.
+        sound = sustain(sound, limit)
+    fade_seconds = .032 if piece in ("snare_roll", "roll_build") else .009
+    fade = min(len(sound)//2, int(fade_seconds*RATE))
     if fade:
         sound[-fade:] *= np.linspace(1, 0, fade)[:, None]
     return sound*(velocity/90)**1.35

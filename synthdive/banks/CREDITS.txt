@@ -72,3 +72,27 @@ individually by the performers. Filtered, clipped to single hits, normalized
 and resampled. For longer pitched notes the attack is crossfaded into the
 CC0 FreePats Electric Bass YR fingered sustain. See bass_techniques.json
 for the source IDs, excerpt boundaries and Darkblack filenames.
+
+Drum articulations — CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+pjcohen — Ludwig Black Beauty snare, Freesound
+Ghost notes     https://freesound.org/people/pjcohen/sounds/46567/
+Open rimshot    https://freesound.org/people/pjcohen/sounds/46565/
+Closed rimshot  https://freesound.org/people/pjcohen/sounds/46564/
+
+CVLTIV8R — Snare Processed, 14 by 6.5 inch Brass Ludwig, Freesound
+Soft taps and flams  https://freesound.org/people/CVLTIV8R/sounds/809814/
+Reso flam beat       https://freesound.org/people/CVLTIV8R/sounds/809803/
+Hard flam one-shots  https://freesound.org/people/CVLTIV8R/sounds/809789/
+Roll rising velocity https://freesound.org/people/CVLTIV8R/sounds/809807/
+Harder roll build    https://freesound.org/people/CVLTIV8R/sounds/809790/
+
+Versilian Studios — VCSL, Legacy Snares (drum3_marching ppp),
+Snare Drum Modern 3 and Hi-Hat Cymbal
+https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+
+Freesound HQ previews and VCSL WAVs were excerpted, filtered, resampled,
+level adjusted and faded. The ghost-note group includes very soft strokes
+selected by ear. Every flam retains both strokes of one performance.
+See drum_techniques.json for file IDs and 32 kHz frame boundaries.

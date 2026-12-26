@@ -3,11 +3,12 @@ import random
 
 from .foley import hit
 
-from .band import legato, trail, overdrive, pocket
+from .band import legato, trail, overdrive, pocket, backbeat
 
+DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note")
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -26,6 +27,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in DRUM_DEMOS:
+            return drum_demo(name, seed)
         if name in ("slap", "pop", "ghost_note"):
             return bass_demo(name, seed)
         if name in ("bend", "palm_mute", "tremolo_picking"):
@@ -88,6 +91,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "backbeat":
+        return backbeat(seed, bpm, bars)
     if name == "pocket":
         return pocket(seed, bpm, bars)
     if name == "overdrive":
@@ -271,3 +276,38 @@ def bass_demo(name, seed):
             events.append(dict(voice="finger_bass", articulation=name, pitch=pitch,
                                at=.01+.19*step, velocity=rng.randint(88, 106), duration=length, release=.065))
     return dict(kind="sfx", seed=seed, length=2.65, room=.055, events=events)
+
+
+def drum_demo(name, seed):
+    """Short A/B demonstrations of recorded kit gestures."""
+    rng = random.Random(seed)
+    events = []
+
+    def hit(piece, at, velocity, **opts):
+        events.append(dict(voice="drums", piece=piece, at=at+.01,
+                           velocity=velocity+rng.randint(-3, 3), **opts))
+
+    if name == "snare_ghost":
+        for step, v in [(0, 55), (1, 47), (3, 68), (4, 84), (7, 51), (8, 69),
+                        (10, 55), (11, 68), (12, 90)]:
+            hit("snare" if v > 80 else "snare_ghost", .137*step, v)
+        length = 2.6
+    elif name == "rimshot":
+        for i, piece in enumerate(("rimshot", "closed_rimshot", "open_rimshot")):
+            hit(piece, i*.69, 96)
+        length = 2.7
+    elif name == "flam":
+        for i, gap in enumerate((25, 41, 52, 62)):
+            hit("flam", .65*i, 78+6*i, flam_ms=gap)
+        length = 2.9
+    elif name == "snare_roll":
+        hit("snare_roll", 0, 68, duration=1.35)
+        hit("roll_build", 1.56, 84)
+        hit("open_rimshot", 4.66, 106)
+        length = 6
+    else:
+        for i, piece in enumerate(("closed_hat", "closed_hat", "loose_hat", "closed_hat",
+                                   "open_hat", "pedal_hat", "open_close_hat", "closed_hat")):
+            hit(piece, (0, .24, .48, .83, 1.07, 1.75, 2.17, 2.82)[i], 85 if i%2 == 0 else 72)
+        length = 3.6
+    return dict(kind="sfx", seed=seed, room=.065, length=length, events=events)

@@ -80,7 +80,7 @@ def synth(voice, n, start, end, attack, rng):
     return signal
 
 
-def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None):
+def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None, drum_takes=None):
     fields(project, "kind bpm length seed peak_db events room reverb_seconds")
     room = number(project, "room", 0, 1, 0)
     decay = number(project, "reverb_seconds", .2, 12) if "reverb_seconds" in project else None
@@ -114,7 +114,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if budget < 0:
                     raise ValueError("Exceeded combined voice time")
                 continue
-            fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents bend_semitones")
+            fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents bend_semitones flam_ms")
             voice = event.get("voice")
             if voice not in VOICES:
                 raise ValueError(f"voice must be one of {VOICES}")
@@ -134,6 +134,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     raise ValueError("pinch_harmonic requires sounding pitch without string, fret, moves or muted")
             if "drive" in event and voice != "electric_guitar":
                 raise ValueError("drive requires electric_guitar")
+            if "flam_ms" in event:
+                if voice != "drums" or event.get("piece") != "flam":
+                    raise ValueError("flam_ms requires a drum flam")
+                number(event, "flam_ms", 25, 62)
             if voice == "drums":
                 piece = event.get("piece")
                 if not isinstance(piece, str) or piece not in DRUMS:
@@ -168,7 +172,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             voice = event["voice"]
             kit = voice == "drums"
             if kit and "duration" not in event:
-                n = round(3.8*RATE)
+                # Full uncut snare rolls can ring for over eight seconds.
+                n = round((9 if event["piece"] in ("snare_roll", "roll_build") else 3.8)*RATE)
                 if not loop:
                     n = min(n, frames-offset)
             else:
@@ -218,7 +223,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     following = min((t for t in hats if t > offset),
                                     default=min(hats)+frames if loop else frames)
                     n = min(n, following-offset)
-                samples = drum(piece, velocity, take, n)
+                samples = drum(piece, velocity, take, n, flam_ms=event.get("flam_ms"),
+                               extend="duration" in event, used=drum_takes)
                 n = len(samples)
             budget -= n + tail
             if budget < 0:
@@ -267,9 +273,13 @@ def render(project, path):
     harmonics = set()
     electric_takes = set()
     bass_takes = set()
-    mix = mix_project(project, recorded, harmonics, electric_takes, bass_takes)
+    drum_takes = set()
+    mix = mix_project(project, recorded, harmonics, electric_takes, bass_takes, drum_takes)
     peak = number(project, "peak_db", -60, 0, -1)
     report = {**export(mix, path, peak), "loop": project["kind"] == "bgm"}
+    if drum_takes:
+        report["drum_takes"] = sorted(drum_takes)
+        report["credits"] = str(BANKS/"CREDITS.txt")
     if bass_takes:
         report["bass_takes"] = sorted(bass_takes)
         report["credits"] = str(BANKS/"CREDITS.txt")

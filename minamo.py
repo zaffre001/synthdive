@@ -10,6 +10,9 @@ in the research document:
 - no verse and chorus: ten four-bar phrases of one tune, each changing one thing, while
   pad, harp and strings come in one at a time and leave again;
 - a long reverb, no sudden loud chord, no key change.
+Winds stay within the genre's palette: a flute joins the tune in phrase five and leads
+the middle, a clarinet holds one inner note per chord, and a soft horn doubles the
+drone at the peak. Trumpet, trombone and timpani are left out on purpose.
 The tempo is fixed: phrase endings breathe through rests, not through slowing down.
 Run from the repository root:
     python3 minamo.py output/minamo.wav output/minamo.json
@@ -36,15 +39,15 @@ def name(m):
     return NAMES[m % 12] + str(m//12 - 1)
 
 
-# chord: left hand (six eighths), sustained strings, harp shimmer, drone
+# chord: left hand (six eighths), sustained strings, harp shimmer, drone, clarinet note
 CHORDS = {
-    "C": ("C2 G2 D3 E3 G3 D3", "G3 D4 E4", "G5 D6 E6", "C3 G3"),
-    "F/C": ("C2 A2 F3 G3 A3 F3", "A3 C4 F4", "A5 C6 F6", "C3 F3"),
-    "Gsus": ("G1 D2 A2 C3 D3 A2", "G3 C4 D4", "G5 C6 D6", "G2 D3"),
-    "G": ("G1 D2 G2 B2 D3 G2", "G3 B3 D4", "G5 B5 D6", "G2 D3"),
-    "Am": ("A1 E2 B2 C3 E3 B2", "A3 C4 E4", "A5 B5 E6", "A2 E3"),
-    "F": ("F1 C2 G2 A2 C3 G2", "A3 C4 F4", "A5 C6 G6", "F2 C3"),
-    "C/E": ("E2 G2 C3 D3 G3 D3", "G3 C4 E4", "G5 C6 E6", "E2 C3"),
+    "C": ("C2 G2 D3 E3 G3 D3", "G3 D4 E4", "G5 D6 E6", "C3 G3", "D4"),
+    "F/C": ("C2 A2 F3 G3 A3 F3", "A3 C4 F4", "A5 C6 F6", "C3 F3", "C4"),
+    "Gsus": ("G1 D2 A2 C3 D3 A2", "G3 C4 D4", "G5 C6 D6", "G2 D3", "C4"),
+    "G": ("G1 D2 G2 B2 D3 G2", "G3 B3 D4", "G5 B5 D6", "G2 D3", "B3"),
+    "Am": ("A1 E2 B2 C3 E3 B2", "A3 C4 E4", "A5 B5 E6", "A2 E3", "C4"),
+    "F": ("F1 C2 G2 A2 C3 G2", "A3 C4 F4", "A5 C6 G6", "F2 C3", "C4"),
+    "C/E": ("E2 G2 C3 D3 G3 D3", "G3 C4 E4", "G5 C6 E6", "E2 C3", "C4"),
 }
 CHORDS = {k: [[midi(p) for p in part.split()] for part in v] for k, v in CHORDS.items()}
 
@@ -82,16 +85,17 @@ B2 = [
 I_IV = ["C", "C", "F/C", "F/C"]
 I_V = ["C", "C", "Gsus", "G"]
 # phrase: chords, tune, layers, melody velocity
+# layers: p pad, h harp, s strings, b low strings, o piano octave, f flute, c clarinet, n horn
 PHRASES = [
     (I_IV, None, "", 0),
     (I_IV, A1, "", 62),
     (I_V, A2, "p", 66),
     (I_IV, A1_VAR, "ph", 70),
-    (I_V, A2_VAR, "phs", 74),
-    (["Am", "Am", "F", "F"], B1, "phs", 80),
-    (["C/E", "C/E", "Gsus", "G"], B2, "phsb", 86),
-    (I_IV, A1, "phsbo", 84),
-    (I_V, A2_END, "phs", 72),
+    (I_V, A2_VAR, "phsf", 74),
+    (["Am", "Am", "F", "F"], B1, "phsfc", 80),
+    (["C/E", "C/E", "Gsus", "G"], B2, "phsbfcn", 86),
+    (I_IV, A1, "phsbofcn", 84),
+    (I_V, A2_END, "phsc", 72),
     (["C", "C", "F/C", "C"], A1_LAST, "p", 60),
 ]
 ROLES = []
@@ -115,7 +119,7 @@ def compose(seed=5):
         soft = mv or 56
         for i in range(4):
             b = (p*4 + i)*BAR
-            left, strings, shimmer, drone = CHORDS[chords[i]]
+            left, strings, shimmer, drone, (inner,) = CHORDS[chords[i]]
             second = i % 2 == 1
             # left hand: broken chord, every note held to the bar line
             order = (0, 1, 3, 4, 3, 2) if second else (0, 1, 2, 3, 4, 5)
@@ -126,7 +130,11 @@ def compose(seed=5):
                 for at, length, pitch in tune[i]:
                     m = midi(pitch)
                     hold = max(length, BAR - at - .04) if length >= 1.5 else length + .2
-                    note("melody", "piano", b + at, hold, m, mv + (4 if length >= 1.5 else 0), .95, .1, 1.6, .02)
+                    # the flute doubles the piano quietly in its first phrase, then leads
+                    lead = "f" in layers and p >= 5
+                    note("melody", "piano", b + at, hold, m, mv + (4 if length >= 1.5 else 0) - 16*lead, .95, .1, 1.6, .02)
+                    if "f" in layers:
+                        note("flute", "flute", b + at, length*.96, m, mv - (6 if lead else 16), .78 if lead else .42, -.2, .35, .03)
                     if "o" in layers:
                         note("melody octave", "piano", b + at, hold, m - 12, mv - 14, .7, .02, 1.6, .02)
             if "p" in layers and not second:
@@ -138,6 +146,10 @@ def compose(seed=5):
                     note("strings", "strings", b, 2*BAR - .1, s, loud, .26, (-.3, 0, .3)[k], .8)
                 if "b" in layers:
                     note("strings low", "strings", b, 2*BAR - .1, max(left[0] + 12, 36 - KEY), 58, .28, .32, .8)
+            if "c" in layers and not second:
+                note("clarinet", "clarinet", b, 2*BAR - .15, inner, 54, .5, .22, .4)
+            if "n" in layers and not second:
+                note("horn", "horn", b, 2*BAR - .15, drone[1], 50, .45, -.3, .5)
             if "h" in layers and second:
                 for j, s in enumerate(shimmer):
                     note("harp", "harp", b + 1.5 + j*.5, 1.5, s, 62 - 4*j, .7, -.38)

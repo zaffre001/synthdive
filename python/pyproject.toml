@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthdive"
+version = "0.1.0"
+description = "Sound Engine for AI Agents — Serum-style Wavetable, Omnisphere-style Granular/Sampler, Splice & Freesound integration, MCP Server, CLI, and Web Preview UI"
+readme = "../README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.scripts]
+synthdive = "synthdive.cli:main"
+synthdive-mcp = "synthdive.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["synthdive*"]
+
+[tool.setuptools.package-data]
+synthdive = ["web/*.html", "web/*.css", "web/*.js"]

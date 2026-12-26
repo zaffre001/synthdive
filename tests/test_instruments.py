@@ -4,11 +4,11 @@ import numpy as np
 
 from synthdive.audio import RATE
 from synthdive.engine import mix_project
-from synthdive.instruments import PROGRAMS
+from synthdive.instruments import PROGRAMS, WINDS
 
 
 def strike(voice="piano", **kwargs):
-    pitch = "C2" if voice.endswith("_bass") else "A4"
+    pitch = "C2" if voice.endswith("_bass") else "A2" if voice in ("tuba", "timpani") else "A4"
     event = dict(voice=voice, pitch=pitch, duration=.35) | kwargs
     return mix_project(dict(kind="sfx", length=1, events=[event]))
 
@@ -23,6 +23,16 @@ class InstrumentTests(unittest.TestCase):
                     # Mono DI recordings, with a prominent second harmonic.
                     np.testing.assert_allclose(mix[:, 0], mix[:, 1])
                     self.assertGreater(spectrum[64:68].max(), .1*spectrum.max())
+                elif voice == "timpani":
+                    # The principal tone sounds with its fifth and octave partials.
+                    self.assertGreater(spectrum[107:114].max(), .3*spectrum.max())
+                    self.assertFalse(np.allclose(mix[:, 0], mix[:, 1]))
+                elif voice in WINDS:
+                    # A blown note can carry more energy in an overtone than in its fundamental.
+                    ratio = np.argmax(spectrum) / (110 if voice == "tuba" else 440)
+                    self.assertGreaterEqual(round(ratio), 1)
+                    self.assertLess(abs(ratio - round(ratio)), .02)
+                    self.assertFalse(np.allclose(mix[:, 0], mix[:, 1]))
                 else:
                     self.assertLess(abs(np.argmax(spectrum) - 440), 6)
                     if voice == "electric_guitar":

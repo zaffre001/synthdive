@@ -47,8 +47,14 @@ class BandTests(unittest.TestCase):
         event = dict(voice="strings", pitch="C3", duration=10)
         x = mix_project(dict(kind="sfx", length=11, events=[event]))
         self.assertGreater(np.std(x[9*RATE:10*RATE]), .001)
-        for voice in ("spiccato", "pizzicato"):
-            notes = [dict(voice=voice, at=at, duration=.5, pitch="A4") for at in range(3)]
+        for voice in ("horn", "flute", "tuba"):
+            # Longer than any recording: winds with one or two dynamics keep sounding.
+            event = dict(voice=voice, pitch="C4", duration=10, velocity=70)
+            x = mix_project(dict(kind="sfx", length=11, events=[event]))
+            self.assertGreater(np.std(x[9*RATE:10*RATE]), .25*np.std(x[RATE:2*RATE]))
+        for voice, pitch in (("spiccato", "A4"), ("pizzicato", "A4"), ("timpani", "D3")):
+            # A release shorter than the gap keeps each strike inside its own second.
+            notes = [dict(voice=voice, at=at, duration=.5, pitch=pitch, release=.3) for at in range(3)]
             x = mix_project(dict(kind="sfx", length=3, events=notes))
             a, b, c = np.split(x, 3)
             np.testing.assert_array_equal(a, c)

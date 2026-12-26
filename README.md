@@ -245,6 +245,32 @@ render(dict(kind="bgm", bpm=96, length=2, room=.13, events=events), "output/band
 python3 tools/build_band.py /path/to/VCSL /path/to/VSCO-2-CE /path/to/spanish-classical-guitar/samples /path/to/electric-bass-YR/samples
 ```
 
+## 금관 · 목관 · 팀파니
+
+관현악 편성에 쓰는 실제 단음 녹음입니다. 악보에서 `voice`를 아래 이름으로 지정하고 음높이는 실제 들리는 음으로 적습니다(이조 악기도 실음).
+
+| voice | 음역 | 연주 방식 | 기본 release |
+| --- | --- | --- | --- |
+| horn | A#1–G5 | F 호른 지속음 | 0.22초 |
+| trumpet | E3–D6 | 트럼펫 지속음 | 0.18초 |
+| trombone | A#1–A#4 | 테너 트롬본 지속음 | 0.2초 |
+| tuba | E1–D4 | 튜바 지속음 | 0.22초 |
+| flute | B3–C7 | 플루트 비브라토 지속음 | 0.2초 |
+| oboe | A#3–G6 | 오보에 비브라토 지속음 | 0.18초 |
+| clarinet | D3–G6 | 클라리넷 지속음 | 0.2초 |
+| bassoon | A#1–D#5 | 바순 지속음 | 0.2초 |
+| timpani | D2–A3 | 팀파니 5대의 타격. 같은 음 반복 시 두 녹음을 교대합니다. | 1.6초 |
+
+- 관악기는 스트링처럼 velocity 52~102에서 약음과 강음 녹음을 섞습니다. 녹음이 한 강도뿐인 음(플루트 전체, 호른 D5·F5, 트롬본 A#1·C#2, 튜바 F1·D4, 바순 D#5 원음)은 velocity가 낮을수록 고역을 줄입니다. 원음보다 긴 음은 녹음 중간을 겹쳐 반복합니다.
+- 호른은 C4와 D5 사이에 원음이 없어 그 사이 음을 최대 7반음 이조합니다.
+- 팀파니는 velocity 84 이상에서 강타 녹음을 쓰고, 가장 낮은 드럼은 한 강도뿐입니다. 드럼의 실제 음을 가까운 평균율 음(F2, B2, D3, E3, G3)으로 맞춰 저장했습니다. 롤 녹음은 없으므로 짧은 타격을 빠르게 반복해 연주합니다. `duration`은 타격 후 손으로 막을 때까지의 시간입니다.
+
+원음은 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e)([CC0](https://creativecommons.org/publicdomain/zero/1.0/))의 Brass/F Horn/sus, Brass/Trumpet/sus, Brass/Tenor Trombone/sus, Brass/Tuba/sus, Woodwinds/Flute/susvib, Woodwinds/Oboe/Vib, Woodwinds/Clarinet/susLong, Woodwinds/Bassoon/sus, Percussion/Timpani입니다. 사용한 파일 이름은 `synthdive/banks/sources.json`에 있습니다. 다시 만들 때는 FFmpeg를 설치하고 아래처럼 실행하세요.
+
+```sh
+python3 tools/build_orchestra.py /path/to/VSCO-2-CE
+```
+
 ## 피아노 · 하프 · 마림바
 
 `nocturne`과 `grove`는 같은 8마디 선율을 두 편성으로 연주합니다. 기존 `drift`와 `pursuit`의 전자음은 유지했습니다. 악보에서 `voice`를 다음 악기로 지정하면 효과음과 BGM 모두에서 실제 스테레오 단음 녹음을 사용합니다.

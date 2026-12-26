@@ -11,11 +11,15 @@ BANK_RATE = 32000
 # MIDI key range, default release time in seconds.
 FRETTED = ("acoustic_guitar", "electric_guitar", "finger_bass", "pick_bass")
 STRINGS = ("strings", "pizzicato", "spiccato")
+WINDS = ("horn", "trumpet", "trombone", "tuba", "flute", "oboe", "clarinet", "bassoon")
 PROGRAMS = {
     "piano": (21, 103, .42), "harp": (33, 97, .85), "marimba": (41, 96, .48),
     "strings": (36, 88, .58), "pizzicato": (36, 88, .34), "spiccato": (36, 88, .29),
     "electric_guitar": (40, 84, .28),
     "acoustic_guitar": (40, 84, .32), "finger_bass": (26, 48, .14), "pick_bass": (26, 48, .12),
+    "horn": (34, 79, .22), "trumpet": (52, 86, .18), "trombone": (34, 70, .2), "tuba": (28, 62, .22),
+    "flute": (59, 96, .2), "oboe": (58, 91, .18), "clarinet": (50, 91, .2), "bassoon": (34, 75, .2),
+    "timpani": (38, 57, 1.6),
 }
 # Drum map: key, dynamics, alternating takes.
 DRUMS = {
@@ -28,9 +32,13 @@ BANKS = Path(__file__).with_name("banks")
 
 
 @lru_cache(maxsize=len(PROGRAMS))
-def roots(voice):
+def names(voice):
     with np.load(BANKS / f"{voice}.npz") as bank:
-        return sorted({int(name.split("_")[0]) for name in bank.files})
+        return frozenset(bank.files)
+
+
+def roots(voice):
+    return sorted({int(name.split("_")[0]) for name in names(voice)})
 
 
 @lru_cache(maxsize=48)
@@ -129,6 +137,13 @@ def play(voice, pitch, velocity, held, tail, attack, take=0, muted=False):
         name = f"{key}_0"
     elif voice in STRINGS:
         name = f"{key}_{int(velocity >= 78)}_{take % 2}"
+    elif voice == "timpani":
+        # The lowest drum has one dynamic.
+        name = f"{key}_{int(velocity >= 84)}_{take % 2}"
+        if name not in names(voice):
+            name = f"{key}_0_{take % 2}"
+    elif voice in WINDS:
+        name = f"{key}_0_0"
     elif voice == "harp":
         name = f"{key}_{int(velocity >= 83)}"
     else:
@@ -136,14 +151,20 @@ def play(voice, pitch, velocity, held, tail, attack, take=0, muted=False):
         if voice == "marimba" and key >= 89:
             layer = max(1, layer)
         name = f"{key}_{layer}"
-    if voice == "strings":
-        # Equal-power blend between two independently bowed performances.
+    if voice == "strings" or f"{key}_1_0" in names(voice) and voice in WINDS:
+        # Equal-power blend between two independently bowed or blown performances.
         blend = min(1, max(0, (velocity-52)/50)) * math.pi/2
         sound = np.zeros((held+tail, 2))
         for layer, level in enumerate((math.cos(blend), math.sin(blend))):
             if level > 1e-8:
                 stroke = resample(sample(voice, f"{key}_{layer}_0"), step, held+tail)
                 sound += level*sustain(stroke, held+tail)
+    elif voice in WINDS:
+        # One recorded dynamic: quieter breath loses its upper partials.
+        sound = sustain(resample(sample(voice, name), step, held+tail), held+tail)
+        smooth = np.cumsum(np.pad(sound, ((16, 0), (0, 0))), axis=0)
+        bright = (velocity/127)**1.4
+        sound = bright*sound + (1-bright)*(smooth[16:] - smooth[:-16])/16
     else:
         sound = resample(sample(voice, name), step, held+tail)
     if voice in FRETTED:

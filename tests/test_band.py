@@ -1,0 +1,63 @@
+import unittest
+
+import numpy as np
+
+from synthdive import strum
+from synthdive.audio import RATE
+from synthdive.engine import mix_project
+from synthdive.instruments import DRUMS, drum
+
+
+class BandTests(unittest.TestCase):
+    def test_all_drums_and_takes(self):
+        for piece, (_, levels, takes) in DRUMS.items():
+            for level in range(levels):
+                with self.subTest(piece=piece, level=level):
+                    velocity = int(127*(level+.5)/levels)+1
+                    a = drum(piece, velocity, 0, RATE//4)
+                    self.assertGreater(np.std(a), .0001)
+                    if takes == 2:
+                        self.assertFalse(np.array_equal(a, drum(piece, velocity, 1, RATE//4)))
+                    np.testing.assert_array_equal(a, drum(piece, velocity, takes, RATE//4))
+
+    def test_hat_choke_across_loop(self):
+        # Input order is intentionally different from performance order.
+        opened = dict(voice="drums", piece="open_hat", at=.8)
+        closed = dict(voice="drums", piece="closed_hat", at=.07, duration=.12)
+        def loop(events):
+            return mix_project(dict(kind="bgm", length=1, bpm=60, events=events))
+        mix = loop([opened, closed])
+        np.testing.assert_array_equal(mix, loop([closed, opened]))
+        self.assertGreater(np.std(mix[:RATE//16]), 0)
+        self.assertEqual(np.abs(mix[RATE//5:RATE//2]).max(), 0)
+        self.assertGreater(np.std(loop([opened])[RATE//5:RATE//2]), 0)
+
+    def test_strum_order_and_muting(self):
+        chord = ["A2", "E3", "C4"]
+        notes = strum(chord, 0, .75, up=True, spread=.125)
+        self.assertEqual([n["pitch"] for n in notes], chord[::-1])
+        self.assertEqual([n["at"] for n in notes], [0, .0625, .125])
+        self.assertTrue(all(n["at"]+n["duration"] == .75 for n in notes))
+        def tail(mute):
+            score = dict(kind="sfx", length=1, events=strum(chord, 0, .75, muted=mute))
+            return np.std(mix_project(score)[RATE//2:])
+        self.assertLess(tail(True), .05*tail(False))
+
+    def test_strings_sustain_and_alternation(self):
+        event = dict(voice="strings", pitch="C3", duration=10)
+        x = mix_project(dict(kind="sfx", length=11, events=[event]))
+        self.assertGreater(np.std(x[9*RATE:10*RATE]), .001)
+        for voice in ("spiccato", "pizzicato"):
+            notes = [dict(voice=voice, at=at, duration=.5, pitch="A4") for at in range(3)]
+            x = mix_project(dict(kind="sfx", length=3, events=notes))
+            a, b, c = np.split(x, 3)
+            np.testing.assert_array_equal(a, c)
+            self.assertFalse(np.array_equal(a, b))
+
+    def test_reject_incompatible_fields(self):
+        for event in [dict(voice="drums"), dict(voice="drums", piece="wrong"),
+                      dict(voice="drums", piece="kick", pitch=440),
+                      dict(voice="harp", muted=True, duration=.2),
+                      dict(voice="strings", piece="snare", duration=.5)]:
+            with self.assertRaisesRegex(ValueError, r"events\[0\]"):
+                mix_project(dict(kind="sfx", length=1, events=[event]))

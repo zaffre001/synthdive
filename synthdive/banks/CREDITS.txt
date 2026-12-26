@@ -1,0 +1,45 @@
+SynthDive — guitar and bass articulation recordings
+
+EG-IPT Dataset (Electric Guitar Instrumental Playing Techniques), Version 1,
+Marco Fiorini, Nicolas Brochec, Joakim Borg and Riccardo Pasini (2025).
+https://doi.org/10.5281/zenodo.15205644
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Gibson SG Standard, neck pickup DI. Selected ordinario, hammer-on, pull-off
+and slide recordings. Used for electric notes, acoustic and electric guitar
+transitions, and pitch-shifted low-string pull-offs over bass notes.
+
+Project16 — Fingered - Hammer on (bridge pickup) Rickenbacker bass
+(4001 - 1974), Freesound, 2012. Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+G1-A1.wav    https://freesound.org/people/Project16/sounds/163316/
+B1-C#1.wav   https://freesound.org/people/Project16/sounds/163318/
+E1-F#1.wav   https://freesound.org/people/Project16/sounds/163322/
+D1-E2.wav    https://freesound.org/people/Project16/sounds/163325/
+
+CVLTIV8R — Charvel electric bass, Freesound, CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+slide down from note.wav   https://freesound.org/people/CVLTIV8R/sounds/799401/
+slide up to note abrupt.wav https://freesound.org/people/CVLTIV8R/sounds/799403/
+
+Changes by SynthDive: selected individual notes and excerpts, filtered,
+trimmed, resampled and level adjusted. Playback uses pitch shifting, time
+mapping, crossfades and optional amplifier processing. The source recordings
+are not MODX or Ample Sound samples. See sources.json for per-take filenames.
+
+Pinch harmonics — Freesound
+
+davidkyoku — Electric guitar Pinch Harmonic
+https://freesound.org/people/davidkyoku/sounds/133998/
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+n_audioman — Bass Pinch harmonic D.wav
+https://freesound.org/people/n_audioman/sounds/275364/
+n_audioman — Bass Pinch Harmonic Ring.wav
+https://freesound.org/people/n_audioman/sounds/275365/
+Both bass recordings are licensed under Creative Commons Attribution 4.0
+International https://creativecommons.org/licenses/by/4.0/
+
+SynthDive edits to the HQ previews include excerpting, high-pass filtering,
+level compression, resampling, crossfaded sustain loops, pitch shifting
+and optional reverb. See harmonics.json for exact source times.

@@ -1,0 +1,221 @@
+"""Editable starting points. Each preset expands to ordinary score events."""
+import random
+
+from .foley import hit
+
+from .band import legato, trail
+
+SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf")
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow")
+
+
+def preset(name, seed=0, bpm=None, bars=8):
+    if type(seed) is not int or not 0 <= seed < 2**32:
+        raise ValueError("Expected unsigned 32-bit seed")
+    rng = random.Random(seed)
+    events = []
+
+    def add(voice, at, duration, pitch, gain, pan=0, **kwargs):
+        events.append(dict(voice=voice, at=at, duration=duration, pitch=pitch,
+                           gain=gain, pan=pan, **kwargs))
+
+    def foley(clip, at, duration, **kwargs):
+        events.append(dict(voice="foley", clip=clip, at=at, duration=duration, **kwargs))
+
+    if name in SFX:
+        if bpm is not None:
+            raise ValueError("bpm only applies to bgm")
+        if name in ("long_slide", "bass_slide", "pinch", "bass_pinch"):
+            return ringing(name, seed)
+        ratio = rng.uniform(.96, 1.04)
+        if name == "pickup":
+            for i, f in enumerate((659, 988, 1318)):
+                add("bell", i*.074, .46, f*ratio, .8, (i-1)*.25)
+        elif name == "laser":
+            add("triangle", 0, .225, 1560*ratio, .8, end_pitch=72)
+            add("noise", 0, .034, 5500, .35)
+            add("sine", .052, .25, 880*ratio, .24, .45, end_pitch=42)
+        elif name == "impact":
+            add("kick", 0, .55, 50, 1)
+            add("noise", 0, .083, 3800, .9)
+            for side in (-.7, .7):
+                add("noise", .01, .64, 240, .62, side, attack=.015)
+        elif name == "jump":
+            add("triangle", 0, .21, 220*ratio, .7, end_pitch=870)
+            add("pluck", .15, .22, 880*ratio, .45)
+        elif name == "click":
+            # Button click: a mouse tick, a switch body and a soft wooden thump.
+            foley("mouse", 0, .03, start=hit("mouse"), rate=ratio, highpass=1200, decay=.006)
+            foley("switch_on", .001, .07, rate=1.25*ratio, highpass=300, decay=.014, gain=.7)
+            foley("wood_tap", .002, .09, rate=.8*ratio, lowpass=900, decay=.022, gain=.4)
+        elif name == "toggle":
+            # Press and release, built from the two halves of a pen click.
+            foley("pen", 0, .07, start=hit("pen"), rate=ratio, highpass=500, decay=.016)
+            foley("switch_off", 0, .08, rate=.7*ratio, lowpass=1400, decay=.02, gain=.9, pan=-.2)
+            foley("pen", .11, .07, start=hit("pen", 1), rate=1.12*ratio, highpass=700,
+                  decay=.012, gain=.75, pan=.2)
+            add("sine", .11, .05, 1900*ratio, .05, end_pitch=1500)
+        elif name == "latch":
+            foley("door_creak", 0, .3, start=.5, rate=1.3*ratio, highpass=400, gain=.3,
+                  attack=.05, release=.08)
+            foley("door_latch", .3, .5, rate=ratio, release=.1)
+            foley("drawer", .3, .4, rate=.6*ratio, lowpass=500, gain=.5, release=.1)
+        elif name == "gust":
+            # Wind from noise: a resonant low-pass rides one slow swell, over real leaves.
+            roll = dict(swell=.27*ratio, swell_depth=.9, attack=.5, release=.4)
+            foley("pink_noise", 0, 3.6, start=rng.uniform(0, 3), lowpass=420, highpass=110,
+                  resonance=.55, swell_cutoff=2.2, **roll)
+            foley("white_noise", 0, 3.6, start=rng.uniform(0, 3), highpass=2600, gain=.1,
+                  pan=.3, **roll)
+            foley("leaves", 0, 3.6, gain=.35, pan=-.3, lowpass=5000, **roll)
+        elif name == "surf":
+            # Seashore in two noise layers: the body of the wave and its foam.
+            roll = dict(swell=ratio/6, attack=.8, release=.6)
+            foley("pink_noise", 0, 5.4, start=rng.uniform(0, 2), lowpass=700, swell_cutoff=2.6,
+                  swell_depth=.85, **roll)
+            foley("white_noise", .5, 4.9, start=rng.uniform(0, 2), highpass=1800, lowpass=9000,
+                  lowpass_end=3000, gain=.3, swell_depth=1, **roll)
+            foley("stream", 0, 5.4, gain=.1, lowpass=2500, attack=1, release=.6)
+        else:
+            add("pluck", 0, .13, 660*ratio, .8)
+            add("bell", .065, .26, 990*ratio, .6)
+        return dict(kind="sfx", seed=seed, events=events,
+                    length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
+    if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
+        raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "afterglow":
+        return afterglow(seed, bpm, bars)
+    if name == "electric":
+        score = legato(seed, bpm, bars)
+        for event in score["events"]:
+            if event["voice"] == "acoustic_guitar":
+                event.update(voice="electric_guitar", drive=.43)
+        return score
+    if name == "legato":
+        return legato(seed, bpm, bars)
+    if name == "trail":
+        return trail(seed, bpm, bars)
+    if name in ("nocturne", "grove"):
+        return acoustic_score(name, seed, bpm, bars)
+    fast = name == "pursuit"
+    chords = [
+        ("D2", ["F3", "A3", "C4", "E4"]),
+        ("Bb1", ["F3", "A3", "D4", "F4"]),
+        ("G1", ["G3", "Bb3", "D4", "A4"]),
+        ("A1", ["G3", "A3", "C#4", "E4"]),
+    ]
+    for bar in range(bars):
+        beat = 4*bar
+        root, notes = chords[bar % 4]
+        for i, note in enumerate(notes):
+            add("pad", beat, min(5, 4*bars), note, .24, -.6+i*.4, attack=.12)
+        for step in ([0, .75, 1.5, 2, 2.75, 3.5] if fast else [0, 2.5]):
+            add("bass", beat+step, .54 if fast else 1.9, root, .66)
+        for step in ([0, 1, 2, 3] if fast else [0, 2.5]):
+            add("kick", beat+step, .72, 50, .98 if fast else .56)
+        for step in ([1, 3] if fast else [2]):
+            add("snare", beat+step, .39, 180, .44 if fast else .22)
+        for i in range(8):
+            if fast or i%2:
+                add("hat", beat+i/2, .21, 6000, rng.uniform(.12, .27), .32)
+        motif = [0, 2, 1, 3, 2, 1, 3, rng.randrange(4)]
+        for i, degree in enumerate(motif):
+            if not fast and i in (1, 4, 6):
+                continue
+            note = notes[degree]
+            high = note[:-1] + str(int(note[-1])+1)
+            pan = -.28 if i%2 else .28
+            add("pluck" if fast else "bell", beat+i/2, .94 if fast else 1.8,
+                high, .34 if fast else .23, pan)
+            add("pluck", (beat+i/2+.75) % (bars*4), 1, high, .09, -pan)
+    return dict(kind="bgm", bpm=(132 if fast else 88) if bpm is None else bpm,
+                length=bars*4, events=events, seed=seed)
+
+
+def acoustic_score(name, seed, bpm, bars):
+    """Original eight-bar phrase, scored for solo piano or a chamber trio."""
+    trio = name == "grove"
+    tempo = bpm if bpm is not None else (102 if trio else 76)
+    rng = random.Random(seed)
+    events = []
+    # Left hand broken voicings and a separate, syncopated upper line.
+    changes = [
+        ("D2 A2 F3 C4", "A4 D5 E5 F5"),
+        ("Bb1 F2 D3 A3", "E5 C5 A4"),
+        ("F2 C3 A3 E4", "G4 A4 C5 E5"),
+        ("C2 G2 D3 E3", "D5 G4 E4"),
+        ("G2 D3 Bb3 F4", "F4 A4 Bb4 D5"),
+        ("D2 A2 F3 C4", "C5 A4 F4"),
+        ("Bb1 F2 D3 A3", "E4 F4 A4 C5"),
+        ("A1 E2 G3 C#4", "B4 G4 E4"),
+    ]
+
+    def note(voice, at, pitch, length, velocity, gain, pan):
+        events.append(dict(voice=voice, at=round(at+rng.uniform(.002, .019), 4),
+                           pitch=pitch, duration=length, velocity=velocity+rng.randint(-4, 4),
+                           gain=gain, pan=pan))
+
+    for i in range(bars):
+        start = 4*i
+        lower, upper = changes[i % len(changes)]
+        bass, fifth, third, color = lower.split()
+        note("piano", start, bass, 3.55, 67, .76, -.15)
+        for j, pitch in enumerate((fifth, third, color, third, fifth)):
+            hand = "harp" if trio else "piano"
+            note(hand, start+(.5, 1, 1.5, 2.5, 3.5)[j], pitch,
+                 (2.7, 2.15, 1.55, .95, .48)[j], (56, 60, 66, 54, 48)[j],
+                 .73, -.32 if trio else -.06)
+        if trio:
+            note("piano", start+2, color, 1.55, 63, .57, .09)
+        rhythm = [(0, 1.3), (1.5, .42), (2, .91), (3, .85)] if i%2 == 0 else [
+            (.04, .68), (.78, 1.42), (2.5, 1.32)]
+        for j, (pitch, (at, length)) in enumerate(zip(upper.split(), rhythm)):
+            note("marimba" if trio else "piano", start+at, pitch, length,
+                 (84, 72, 80, 91)[j], .97, .22 if trio else .12)
+    return dict(kind="bgm", length=4*bars, seed=seed, bpm=tempo, room=.19, events=events)
+
+
+def ringing(name, seed):
+    """One attack with room for the string and the hall to decay."""
+    rng = random.Random(seed)
+    bass = name.startswith("bass_")
+    event = dict(voice="finger_bass" if bass else "electric_guitar", at=.01,
+                 velocity=rng.randint(89, 102), duration=1.65, release=5.4)
+    if name.endswith("pinch"):
+        event.update(articulation="pinch_harmonic", pitch=(392 if bass else 988)*rng.uniform(.997, 1.003))
+    else:
+        event.update(string=4 if bass else 1, fret=10 if bass else 5,
+                     vibrato_cents=7 if bass else 28,
+                     moves=[dict(at=.26, technique="slide", fret=5 if bass else 7,
+                                 strength=1.1, slide_ms=rng.randint(185, 245))])
+        if not bass:
+            event["drive"] = .47
+    return dict(kind="sfx", length=10, room=.36 if bass else .47, reverb_seconds=7.2,
+                seed=seed, events=[event])
+
+
+def afterglow(seed, bpm, bars):
+    """Sparse instrumental loop. Let the last harmonic ring across the downbeat."""
+    rng = random.Random(seed)
+    events = []
+    harmony = [("E2", "B3 D4 G4"), ("C2", "G3 B3 E4"),
+               ("G1", "D3 A3 B3"), ("D2", "A3 D4 F#4")]
+    for i in range(bars):
+        t = i*4
+        bass, notes = harmony[i % 4]
+        events.append(dict(voice="finger_bass", pitch=bass, at=t, duration=3.35,
+                           release=.65, velocity=rng.randint(75, 83), gain=1.15))
+        for j, note in enumerate(notes.split()):
+            events.append(dict(voice="piano", pitch=note, at=t+.5*j, duration=3-.5*j,
+                               velocity=rng.randint(55, 67), gain=.85, pan=-.42+.17*j))
+        if i % 2 == 0:
+            events.append(dict(voice="electric_guitar", string=2, fret=3, at=t+.75,
+                               duration=2.5, release=3.8, gain=.58, drive=.28, pan=.25, vibrato_cents=18,
+                               moves=[dict(at=.44, technique="slide", fret=8 if i%4 == 0 else 5,
+                                           slide_ms=230)]))
+        if i % 2 or i == bars-1:
+            events.append(dict(voice="electric_guitar", articulation="pinch_harmonic",
+                               pitch="B5" if i%4 < 2 else "A5", at=t+2.75, duration=1.2,
+                               velocity=78, release=4.2, gain=.23, pan=-.24))
+    return dict(kind="bgm", bpm=82 if bpm is None else bpm, length=4*bars, seed=seed,
+                room=.24, reverb_seconds=5.6, events=events)

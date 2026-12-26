@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthdive"
+version = "0.6.0"
+description = "Offline game audio renderer for agents"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.scripts]
+synthdive = "synthdive.__main__:main"
+
+[tool.setuptools]
+packages = ["synthdive"]
+
+[tool.setuptools.package-data]
+synthdive = ["banks/*.npz", "banks/*.txt", "banks/*.json"]

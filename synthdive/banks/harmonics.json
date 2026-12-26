@@ -1,0 +1,44 @@
+{
+  "guitar-133998-2220": {
+    "freesound_id": 133998,
+    "start": 2.22,
+    "end": 4.265,
+    "hz": 955,
+    "loop_start": 36118
+  },
+  "guitar-133998-6102": {
+    "freesound_id": 133998,
+    "start": 6.102,
+    "end": 7.9,
+    "hz": 955,
+    "loop_start": 31041
+  },
+  "guitar-133998-5280": {
+    "freesound_id": 133998,
+    "start": 5.28,
+    "end": 6.075,
+    "hz": 1190,
+    "loop_start": 9396
+  },
+  "guitar-133998-14110": {
+    "freesound_id": 133998,
+    "start": 14.11,
+    "end": 15.28,
+    "hz": 1430,
+    "loop_start": 14738
+  },
+  "bass-275364-45": {
+    "freesound_id": 275364,
+    "start": 0.045,
+    "end": 2.12,
+    "hz": 294,
+    "loop_start": 36830
+  },
+  "bass-275365-95": {
+    "freesound_id": 275365,
+    "start": 0.095,
+    "end": 2.0,
+    "hz": 392,
+    "loop_start": 32565
+  }
+}

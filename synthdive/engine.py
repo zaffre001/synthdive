@@ -1,0 +1,256 @@
+"""Render time in seconds for one-shots and quarter notes for loops."""
+import math
+import re
+
+import numpy as np
+
+from .audio import RATE, export
+from .harmonics import PINCH_RANGES, pinch
+from .foley import add_clip
+from .frets import string_id, render_phrase
+from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electric_amp, play
+
+VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare", *PROGRAMS, "drums", "foley")
+TAU = 2 * np.pi
+
+
+def number(data, key, low, high, default=None):
+    value = data.get(key, default)
+    if type(value) not in (float, int) or not low <= value <= high:
+        raise ValueError(f"{key} must be a number in [{low}, {high}]")
+    return value
+
+
+def fields(obj, allowed):
+    if not isinstance(obj, dict) or obj.keys() - set(allowed.split()):
+        raise ValueError(f"Expected object with fields: {allowed}")
+
+
+def hz(value):
+    if isinstance(value, str):
+        match = re.fullmatch(r"([A-G])([#b]?)([0-8])", value)
+        if not match:
+            raise ValueError(f"Invalid note: {value}")
+        letter, accidental, octave = match.groups()
+        midi = 12 * (int(octave) + 1) + "C D EF G A B".index(letter)
+        midi += {"": 0, "#": 1, "b": -1}[accidental]
+        value = 440 * 2**((midi - 69) / 12)
+    return number({"pitch": value}, "pitch", 15, 8000)
+
+
+def synth(voice, n, start, end, attack, rng):
+    t = np.arange(n) / RATE
+    u = t * RATE / n
+    # Integrate an exponential pitch glide to keep phase continuous.
+    slope = math.log(end / start)
+    cycles = start * t if slope == 0 else start * (n / RATE) * np.expm1(slope*u) / slope
+    phase = TAU * cycles
+    if voice == "sine":
+        signal = np.sin(phase)
+    elif voice == "triangle":
+        signal = 2/np.pi * np.arcsin(np.sin(phase))
+    elif voice == "bell":
+        signal = np.sin(phase + 1.7*np.exp(-7*u)*np.sin(2.01*phase)) * np.exp(-4*u)
+    elif voice == "pluck":
+        signal = (np.sin(phase) + .45*np.sin(2*phase) + .2*np.sin(3*phase)) * np.exp(-5*u)
+    elif voice == "pad":
+        signal = (np.sin(phase) + .6*np.sin(phase*1.004) + .4*np.sin(phase*1.996)) * .5
+        signal *= np.sin(np.pi*u)**.7
+    elif voice == "bass":
+        signal = np.tanh(1.6*np.sin(phase) + .45*np.sin(phase*2)) * np.exp(-1.6*u)
+    elif voice == "kick":
+        signal = np.sin(TAU*(50*t + 3*(1-np.exp(-60*t)))) * np.exp(-5*u)
+    else:
+        noise = rng.standard_normal(n)
+        if voice == "hat":
+            signal = np.diff(noise, prepend=0) * .25 * np.exp(-7*u)
+        elif voice == "snare":
+            signal = (.45*noise + np.sin(TAU*183*t)*np.exp(-10*u)) * np.exp(-5*u)
+        else:
+            # Sliding average for low, rumbling noise at lower pitches.
+            width = min(n, round(RATE / start))
+            sums = np.cumsum(noise)
+            sums[width:] -= sums[:-width]
+            signal = sums / math.sqrt(width) * .6 * np.exp(-3*u)
+    fade = min(n//2, max(2, round(attack*RATE)))
+    signal[:fade] *= np.linspace(0, 1, fade)
+    release = min(n//2, round(.025*RATE))
+    signal[-release:] *= np.linspace(1, 0, release)
+    return signal
+
+
+def mix_project(project, recorded=None, harmonics=None):
+    fields(project, "kind bpm length seed peak_db events room reverb_seconds")
+    room = number(project, "room", 0, 1, 0)
+    decay = number(project, "reverb_seconds", .2, 12) if "reverb_seconds" in project else None
+    kind = project.get("kind")
+    if kind not in ("sfx", "bgm"):
+        raise ValueError("kind must be sfx or bgm")
+    loop = kind == "bgm"
+    if not loop and "bpm" in project:
+        raise ValueError("bpm only applies to bgm")
+    unit = 60 / number(project, "bpm", 30, 300) if loop else 1
+    seconds = number(project, "length", .01, 600) * unit
+    if not .01 <= seconds <= 120:
+        raise ValueError("Output must last 0.01 to 120 seconds")
+    seed = number(project, "seed", 0, 2**32-1, 0)
+    if type(seed) is not int:
+        raise ValueError("seed must be an integer")
+    rng = np.random.default_rng(seed)
+    events = project.get("events")
+    if not isinstance(events, list) or not 1 <= len(events) <= 4096:
+        raise ValueError("Expected 1 to 4096 events")
+    frames = round(seconds*RATE)
+    mix = np.zeros((frames, 2))
+    budget = 1800 * RATE
+    schedule = []
+    hats = []
+    strings = {}
+    for index, event in enumerate(events):
+        try:
+            if isinstance(event, dict) and event.get("voice") == "foley":
+                budget -= add_clip(mix, event, project["length"], unit, loop)
+                if budget < 0:
+                    raise ValueError("Exceeded combined voice time")
+                continue
+            fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents")
+            voice = event.get("voice")
+            if voice not in VOICES:
+                raise ValueError(f"voice must be one of {VOICES}")
+            if "vibrato_cents" in event:
+                if "string" not in event or event.get("muted"):
+                    raise ValueError("vibrato_cents requires an unmuted string and fret")
+                number(event, "vibrato_cents", 0, 100)
+            if "articulation" in event:
+                if event["articulation"] != "pinch_harmonic" or voice not in PINCH_RANGES:
+                    raise ValueError("pinch_harmonic requires electric_guitar, finger_bass or pick_bass")
+                if "pitch" not in event or {"string", "fret", "moves", "muted"} & event.keys():
+                    raise ValueError("pinch_harmonic requires sounding pitch without string, fret, moves or muted")
+            if "drive" in event and voice != "electric_guitar":
+                raise ValueError("drive requires electric_guitar")
+            if voice == "drums":
+                piece = event.get("piece")
+                if not isinstance(piece, str) or piece not in DRUMS:
+                    raise ValueError(f"piece must be one of {tuple(DRUMS)}")
+                if {"pitch", "end_pitch", "attack", "release"} & event.keys():
+                    raise ValueError("drum hits use piece and optional duration")
+            elif "piece" in event:
+                raise ValueError("piece requires drums")
+            if "muted" in event and (voice not in FRETTED or type(event["muted"]) is not bool):
+                raise ValueError("muted must be a boolean on a guitar or bass")
+            offset = round(number(event, "at", 0, project["length"], 0)*unit*RATE)
+            if {"string", "fret", "moves"} & event.keys():
+                key = string_id(event)
+                offsets = strings.setdefault(key, set())
+                if offset in offsets:
+                    raise ValueError("simultaneous attacks on the same string")
+                offsets.add(offset)
+            schedule.append((offset, index, event))
+            if voice == "drums" and piece.endswith("_hat"):
+                hats.append(offset)
+        except ValueError as exc:
+            raise ValueError(f"events[{index}]: {exc}") from exc
+
+    takes = {}
+    # Keep the original synth noise sequence for existing scores.
+    if any(e["voice"] in ("drums", "pizzicato", "spiccato") for e in events):
+        schedule.sort()
+    for offset, index, event in schedule:
+        try:
+            voice = event["voice"]
+            kit = voice == "drums"
+            if kit and "duration" not in event:
+                n = round(3.8*RATE)
+                if not loop:
+                    n = min(n, frames-offset)
+            else:
+                n = round(number(event, "duration", .001, project["length"])*unit*RATE)
+            if offset >= frames or (not loop and offset+n > frames+1):
+                raise ValueError("Event outside project")
+            acoustic = voice in PROGRAMS
+            tail = 0
+            if acoustic:
+                if "end_pitch" in event:
+                    raise ValueError("end_pitch is not available on sampled instruments")
+                tail = round(RATE * number(event, "release", 0, 12, PROGRAMS[voice][2]))
+                if not loop:
+                    tail = max(0, min(tail, frames-offset-n))
+            elif not kit and ("velocity" in event or "release" in event):
+                raise ValueError("velocity and release require a sampled instrument")
+            if "string" in event:
+                offsets = strings[string_id(event)]
+                following = min((t for t in offsets if t > offset),
+                                default=min(offsets)+frames if loop else frames)
+                if offset+n > following+1:
+                    raise ValueError("overlapping notes on the same string, use moves or shorten duration")
+                tail = min(tail, max(0, following-offset-n))
+            pitch = hz(event.get("pitch", 440))
+            gain = number(event, "gain", 0, 4, 1)
+            pan = (number(event, "pan", -1, 1, 0)+1)*math.pi/4
+            attack = number(event, "attack", 0, 10, .0004 if acoustic else .002)
+            if acoustic or kit:
+                velocity = number(event, "velocity", 1, 127, 80)
+                if type(velocity) is not int:
+                    raise ValueError("velocity must be an integer")
+                group = (voice, event.get("piece", pitch), event.get("articulation"))
+                take = takes.get(group, 0)
+                takes[group] = take+1
+            if kit:
+                piece = event["piece"]
+                if piece.endswith("_hat"):
+                    # Choke at the next hat strike, including the first of the next pass.
+                    following = min((t for t in hats if t > offset),
+                                    default=min(hats)+frames if loop else frames)
+                    n = min(n, following-offset)
+                samples = drum(piece, velocity, take, n)
+                n = len(samples)
+            budget -= n + tail
+            if budget < 0:
+                raise ValueError("Exceeded 1800 seconds of combined voices")
+            if "string" in event:
+                samples = render_phrase(event, unit, n, tail, velocity, attack, recorded)
+            elif "articulation" in event:
+                samples, name = pinch(voice, pitch, velocity, n, tail, attack, take)
+                if harmonics is not None:
+                    harmonics.add(name)
+            elif acoustic:
+                samples = play(voice, pitch, velocity, n, tail, attack, take, event.get("muted", False))
+            elif not kit:
+                end = hz(event.get("end_pitch", pitch))
+                samples = synth(voice, n, pitch, end, attack, rng)[:, None]
+            if voice == "electric_guitar":
+                samples = electric_amp(samples, number(event, "drive", 0, 1, 0))
+            stereo = samples * (gain * np.array([math.cos(pan), math.sin(pan)]))
+            # A long release can span several passes through a short loop.
+            while len(stereo):
+                count = min(len(stereo), frames-offset)
+                mix[offset:offset+count] += stereo[:count]
+                if not loop:
+                    break
+                stereo = stereo[count:]
+                offset = 0
+        except ValueError as exc:
+            raise ValueError(f"events[{index}]: {exc}") from exc
+    if room:
+        add_room(mix, room, loop, decay)
+    return mix
+
+
+def render(project, path):
+    recorded = set()
+    harmonics = set()
+    mix = mix_project(project, recorded, harmonics)
+    peak = number(project, "peak_db", -60, 0, -1)
+    report = {**export(mix, path, peak), "loop": project["kind"] == "bgm"}
+    if harmonics:
+        report["harmonic_takes"] = sorted(harmonics)
+    if recorded or harmonics or any(e["voice"] == "electric_guitar" for e in project["events"]):
+        report["credits"] = str(BANKS/"CREDITS.txt")
+        report["transition_takes"] = sorted(recorded)
+        report["adaptations"] = sorted({
+            f"{e['voice']}: {m['technique']} from electric_guitar"
+            for e in project["events"] for m in e.get("moves", [])
+            if e["voice"] == "acoustic_guitar" or
+            (e["voice"].endswith("_bass") and m["technique"] == "pull_off")
+        })
+    return report

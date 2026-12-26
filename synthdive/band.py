@@ -1,0 +1,133 @@
+"""An eight-bar arrangement. Timing is in quarter notes."""
+import random
+
+
+def strum(pitches, at, duration, velocity=78, *, up=False, spread=.075, muted=False):
+    """Expand a low-to-high guitar voicing into individually editable notes."""
+    if not 1 <= len(pitches) <= 6 or not 0 <= spread < duration:
+        raise ValueError("Use 1–6 strings and a spread shorter than the stroke")
+    if type(velocity) is not int or not 1 <= velocity <= 127:
+        raise ValueError("velocity must be an integer from 1 to 127")
+    events = []
+    for i, pitch in enumerate(reversed(pitches) if up else pitches):
+        delta = spread*i/max(1, len(pitches)-1)
+        events.append(dict(voice="acoustic_guitar", pitch=pitch, at=at+delta,
+                           duration=duration-delta, muted=muted,
+                           velocity=max(1, velocity-3*i)))
+    return events
+
+
+def trail(seed, bpm, bars):
+    rng = random.Random(seed)
+    events = []
+    # Guitar shapes from low to high, bass root / fifth, and upper strings.
+    changes = [
+        ("E2 B2 E3 G3 B3 F#4", "E1 B1", "B4 G4 F#4 E4"),
+        ("C3 E3 G3 B3 E4", "C2 G1", "G4 B4 D5"),
+        ("G2 B2 D3 G3 B3 G4", "G1 D2", "D5 B4 A4 G4"),
+        ("D3 A3 D4 F#4", "D2 A1", "F#4 A4 D5"),
+        ("A2 E3 G3 C4 E4", "A1 E2", "E5 D5 C5 B4"),
+        ("E2 B2 E3 G3 B3 E4", "E1 B1", "G4 B4 E5"),
+        ("C3 E3 G3 B3 E4", "C2 G1", "E5 D5 B4 G4"),
+        ("D3 A3 D4 F#4", "D2 A1", "A4 F#4 D4"),
+    ]
+
+    def add(voice, beat, velocity, gain, pan=0, **kwargs):
+        events.append(dict(voice=voice, at=round(beat+rng.uniform(.001, .015), 4),
+                           velocity=velocity+rng.randint(-3, 3), gain=gain, pan=pan, **kwargs))
+
+    def hit(piece, beat, velocity, gain, pan=0):
+        add("drums", beat, velocity, gain, pan, piece=piece)
+
+    for bar in range(bars):
+        b = bar*4
+        chord, bass, melody = (s.split() for s in changes[bar % 8])
+        strokes = [
+            (0, 1.1, 76, False, False), (1.5, .4, 63, True, False),
+            (2, .28, 72, False, True), (2.75, .66, 69, False, False),
+            (3.5, .39, 57, True, False),
+        ]
+        if bar%2:
+            strokes = [(0, .78, 73, False, False), (1, .23, 67, False, True),
+                       (1.5, .42, 61, True, False), (2, 1.27, 78, False, False)]
+            if bar%4 != 3:
+                strokes.append((3.5, .41, 60, True, False))
+        for at, length, vel, up, mute in strokes:
+            notes = chord[-3:] if up else chord
+            for event in strum(notes, b+at, length, vel, up=up, muted=mute,
+                               spread=rng.uniform(.04, .105)):
+                event.update(gain=.63, pan=-.32)
+                events.append(event)
+        for at, degree, duration, vel in [(0, 0, 1.28, 86), (1.5, 1, .41, 71),
+                                          (2, 0, .56, 83), (2.75, 0, .31, 59),
+                                          (3.5, 1, .37, 75)]:
+            add("finger_bass" if bar%8 < 4 else "pick_bass", b+at, vel, 1.04,
+                pitch=bass[degree], duration=duration, muted=vel < 60)
+        line = [(0, 1.39), (1.48, .56), (2, .78), (2.77, 1.14)] if bar%2 == 0 else [
+            (0, 1.42), (1.51, .92), (2.5, 1.42)]
+        for j, (pitch, (at, duration)) in enumerate(zip(melody, line)):
+            add("strings", b+at, (81, 71, 74, 78)[j], .62, .18,
+                pitch=pitch, duration=duration)
+        for at, pitch in zip((.5, 1.5, 3), chord[-4:-1]):
+            add("pizzicato" if bar%8 < 4 else "spiccato", b+at, 72, .53, .41,
+                pitch=pitch, duration=.44)
+        for at in (0, 1.5, 2.75):
+            hit("kick", b+at, 87 if at == 0 else 75, 1.36)
+        for at in (1, 3):
+            hit("cross_stick" if bar%8 < 4 else "snare", b+at, 85, .68, -.06)
+        for j in range(8):
+            opened = j == 7 and bar%2 == 1
+            hit("open_hat" if opened else "closed_hat", b+j*.5,
+                53 if j%2 else 67, .28, -.24)
+        if bar%8 == 4:
+            hit("crash", b, 83, .35, -.28)
+        if bar%4 == 3:
+            hit("high_tom", b+3.5, 70, .6, -.18)
+            hit("low_tom", b+3.75, 77, .68, .21)
+    return dict(kind="bgm", length=bars*4, bpm=100 if bpm is None else bpm,
+                events=events, seed=seed, room=.14)
+
+
+def legato(seed, bpm, bars):
+    """D minor duet. The two guitar parts are independent physical strings."""
+    rng = random.Random(seed)
+    events = []
+
+    def phrase(voice, string, at, duration, frets, changes, velocity, pan):
+        moves = []
+        for (when, technique), fret in zip(changes, frets[1:], strict=True):
+            moves.append(dict(at=when, technique=technique, fret=fret))
+        events.append(dict(voice=voice, string=string, fret=frets[0], at=at,
+                           duration=duration, moves=moves, pan=pan,
+                           velocity=velocity+rng.randint(-3, 3)))
+
+    slide, hammer, pull = "slide", "hammer_on", "pull_off"
+    guitar = "acoustic_guitar"
+    for bar in range(bars):
+        t = bar*4
+        i = bar % 4
+        bass = "finger_bass" if bar%8 < 4 else "pick_bass"
+        # D, C, Bb, A. Let the bass answer the melody between beats.
+        root = (5, 3, 1, 0)[i]
+        phrase(bass, 3, t, 1.88, [root, root+2, root], [(1.25, hammer), (1.56, pull)], 78, 0)
+        phrase(bass, 4, t+2, 1.87, [(5, 3, 1, 5)[i], (8, 6, 3, 9)[i]],
+               [(.92, slide)], 72, 0)
+        phrase(guitar, 4, t+.04, 1.92, [(0, 2, 3, 2)[i]], [], 58, -.29)
+        phrase(guitar, 3, t+.53, 1.33, [(2, 0, 3, 2)[i]], [], 56, -.24)
+        if i == 0:
+            phrase(guitar, 2, t, 1.94, [3, 5, 6, 5], [(.54, slide), (1, hammer), (1.48, pull)], 89, .19)
+            phrase(guitar, 1, t+2, 1.85, [5, 3, 1], [(.66, pull), (1.08, slide)], 83, .16)
+        elif i == 1:
+            phrase(guitar, 2, t, 2.28, [1, 3, 5], [(.45, hammer), (.86, slide)], 89, .19)
+            phrase(guitar, 1, t+2.5, 1.42, [3, 5, 3], [(.47, hammer), (.76, pull)], 82, .16)
+        elif i == 2:
+            # Two fingers travel together on adjacent strings.
+            for string, start in [(2, 3), (1, 1)]:
+                phrase(guitar, string, t, 1.87, [start, start+2, start],
+                       [(.72, slide), (1.34, slide)], 75, .1*string)
+            phrase(guitar, 2, t+2, 1.85, [6, 3, 1], [(.65, pull), (1.12, slide)], 82, .17)
+        else:
+            phrase(guitar, 2, t, 1.92, [2, 5, 2], [(.37, hammer), (1.1, pull)], 86, .19)
+            phrase(guitar, 3, t+2, 1.89, [2, 4, 6], [(.54, hammer), (.88, slide)], 83, .14)
+    return dict(kind="bgm", length=bars*4, bpm=94 if bpm is None else bpm,
+                events=events, seed=seed, room=.12)

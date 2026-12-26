@@ -1,0 +1,200 @@
+"""Stereo acoustic instruments. Each bank stores one array per key and dynamic."""
+from functools import lru_cache
+import math
+from pathlib import Path
+
+import numpy as np
+
+from .audio import RATE
+
+BANK_RATE = 32000
+# MIDI key range, default release time in seconds.
+FRETTED = ("acoustic_guitar", "electric_guitar", "finger_bass", "pick_bass")
+STRINGS = ("strings", "pizzicato", "spiccato")
+PROGRAMS = {
+    "piano": (21, 103, .42), "harp": (33, 97, .85), "marimba": (41, 96, .48),
+    "strings": (36, 88, .58), "pizzicato": (36, 88, .34), "spiccato": (36, 88, .29),
+    "electric_guitar": (40, 84, .28),
+    "acoustic_guitar": (40, 84, .32), "finger_bass": (26, 48, .14), "pick_bass": (26, 48, .12),
+}
+# Drum map: key, dynamics, alternating takes.
+DRUMS = {
+    "kick": (36, 4, 2), "cross_stick": (37, 1, 2), "snare": (38, 3, 2),
+    "rimshot": (40, 2, 2), "closed_hat": (42, 4, 2), "pedal_hat": (44, 1, 2),
+    "open_hat": (46, 1, 2), "low_tom": (45, 3, 2), "high_tom": (50, 3, 2),
+    "crash": (49, 3, 1), "ride": (51, 3, 1),
+}
+BANKS = Path(__file__).with_name("banks")
+
+
+@lru_cache(maxsize=len(PROGRAMS))
+def roots(voice):
+    with np.load(BANKS / f"{voice}.npz") as bank:
+        return sorted({int(name.split("_")[0]) for name in bank.files})
+
+
+@lru_cache(maxsize=48)
+def sample(voice, name):
+    with np.load(BANKS / f"{voice}.npz") as bank:
+        return bank[name]
+
+
+def resample(source, step, limit):
+    # Four-point cubic interpolation preserves the attack on transposed notes.
+    count = min(limit, math.floor((len(source)-1)/step)+1)
+    pos = np.arange(count) * step
+    return interpolate(source, pos)
+
+
+def interpolate(source, pos):
+    idx = pos.astype(int)
+    u = (pos-idx)[:, None]
+    x = np.pad(source, ((1, 2), (0, 0)), mode="edge").astype(float) / 32768
+    a, b, c, d = (x[idx+i] for i in range(4))
+    return b + .5*u*((c-a) + u*((2*a-5*b+4*c-d) + u*(3*(b-c)+d-a)))
+
+
+def sustain(sound, length):
+    """Overlap the interior of a held bow stroke, leaving its attack intact."""
+    if length <= len(sound):
+        return sound
+    start = len(sound)//4
+    end = len(sound)*9//10
+    overlap = len(sound)//7
+    hop = end-start-overlap
+    phase = np.linspace(0, math.pi/2, overlap)[:, None]
+    out = np.empty((length, 2))
+    out[:end] = sound[:end]
+    while end < length:
+        out[end-overlap:end] *= np.cos(phase)
+        out[end-overlap:end] += sound[start:start+overlap]*np.sin(phase)
+        n = min(hop, length-end)
+        out[end:end+n] = sound[start+overlap:start+overlap+n]
+        end += n
+    return out
+
+
+def pluck_dynamics(sound, velocity, muted, bass):
+    # A softer stroke or palm contact suppresses the high partials.
+    width = (22 if muted else 12) * (3 if bass else 1)
+    smooth = np.cumsum(np.pad(sound, ((width, 0), (0, 0))), axis=0)
+    smooth = (smooth[width:] - smooth[:-width])/width
+    bright = .22 if muted else (velocity/127)**1.4
+    sound = bright*sound + (1-bright)*smooth
+    if muted:
+        sound *= np.exp(-np.arange(len(sound))[:, None]/(.062*RATE))
+    return sound
+
+
+def drum(piece, velocity, take, limit):
+    key, layers, takes = DRUMS[piece]
+    layer = (velocity-1)*layers//127
+    source = sample("drums", f"{key}_{layer}_{take % takes}")
+    # Tune the large concert drum lower and damp it for a shorter kick.
+    step = (BANK_RATE/RATE)*(.74 if key == 36 else 1)
+    sound = resample(source, step, limit)
+    if key == 36:
+        sound *= np.exp(-np.arange(len(sound))[:, None]/(.16*RATE))
+    fade = min(len(sound)//2, int(.009*RATE))
+    if fade:
+        sound[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    return sound*(velocity/90)**1.35
+
+
+def play(voice, pitch, velocity, held, tail, attack, take=0, muted=False):
+    low, high, _ = PROGRAMS[voice]
+    midi = 69 + 12*math.log2(pitch/440)
+    if not low-.001 <= midi <= high+.001:
+        raise ValueError(f"{voice} pitch outside MIDI range {low}–{high}")
+    key = min(roots(voice), key=lambda k: abs(k-midi))
+    step = (BANK_RATE/RATE) * 2**((midi-key)/12)
+    if voice in FRETTED:
+        name = f"{key}_0"
+    elif voice in STRINGS:
+        name = f"{key}_{int(velocity >= 78)}_{take % 2}"
+    elif voice == "harp":
+        name = f"{key}_{int(velocity >= 83)}"
+    else:
+        layer = int(velocity >= 58) + int(velocity >= 98)
+        if voice == "marimba" and key >= 89:
+            layer = max(1, layer)
+        name = f"{key}_{layer}"
+    if voice == "strings":
+        # Equal-power blend between two independently bowed performances.
+        blend = min(1, max(0, (velocity-52)/50)) * math.pi/2
+        sound = np.zeros((held+tail, 2))
+        for layer, level in enumerate((math.cos(blend), math.sin(blend))):
+            if level > 1e-8:
+                stroke = resample(sample(voice, f"{key}_{layer}_0"), step, held+tail)
+                sound += level*sustain(stroke, held+tail)
+    else:
+        sound = resample(sample(voice, name), step, held+tail)
+    if voice in FRETTED:
+        sound = pluck_dynamics(sound, velocity, muted, voice.endswith("_bass"))
+    damper = None
+    if voice == "piano" and key <= 84 and len(sound) > held:
+        damper = resample(sample(voice, name+"_off"), step, len(sound)-held)
+    return envelope(sound, held, tail, velocity, attack, damper)
+
+
+def envelope(sound, held, tail, velocity, attack, damper=None):
+    fade = min(len(sound)//2, max(2, round(attack*RATE)))
+    sound[:fade] *= np.linspace(0, 1, fade)[:, None]
+    if len(sound) > held:
+        # Damp after note-off. A separate close-mic recording adds damper noise.
+        u = np.arange(len(sound)-held) / tail
+        sound[held:] *= ((1-u)**3)[:, None]
+        if damper is not None:
+            ramp = np.minimum(1, np.arange(len(damper))/(.004*RATE))
+            sound[held:held+len(damper)] += damper * (ramp*(1-u[:len(damper)])**2)[:, None]
+    n = min(len(sound)//2, round(.006*RATE))
+    sound[-n:] *= np.linspace(1, 0, n)[:, None]
+    return sound * (velocity/90)**1.55
+
+
+def add_room(mix, amount, loop, decay=None):
+    """Stereo response with optional RT60 in seconds. Circular convolution preserves loop tails."""
+    frames = len(mix)
+    rng = np.random.default_rng(231)
+    size = int(1.65*RATE) if decay is None else round((.026+1.15*decay)*RATE)
+    t = np.arange(size)/RATE
+    dry = mix.mean(axis=1)
+    length = frames if loop else frames+size-1
+    if decay is not None and not loop:
+        length = 1 << (length-1).bit_length()
+    spectrum = np.fft.rfft(dry, n=length)
+    for side in range(2):
+        ir = rng.standard_normal(size)
+        if decay is None:
+            ir *= np.exp(-4.8*t)
+        else:
+            # High frequencies die away faster than the body of the hall.
+            dark = np.convolve(ir, np.hanning(23)/11, mode="same")
+            age = np.maximum(t-.026, 0)/decay
+            ir = (dark + (ir-dark)*np.exp(-4*age)) * np.exp(-math.log(1000)*age)
+        ir[:int(.026*RATE)] = 0
+        ir = np.convolve(ir, [.12, .23, .30, .23, .12], mode="same")
+        ir /= np.linalg.norm(ir)
+        ir[int((.013+.005*side)*RATE)] += .44
+        if loop and size > frames:
+            ir = np.bincount(np.arange(size) % frames, weights=ir)
+        wet = np.fft.irfft(spectrum*np.fft.rfft(ir, n=length), n=length)
+        if not loop:
+            fade = min(frames//2, int(.05*RATE))
+            wet[frames-fade:frames] *= np.linspace(1, 0, fade)
+        mix[:, side] += amount*wet[:frames]
+
+
+def electric_amp(sound, drive):
+    """Pre-emphasis into soft clipping, followed by a small speaker rolloff."""
+    if not drive or len(sound) < 65:
+        return sound
+    kernel = np.hanning(65)
+    kernel /= kernel.sum()
+    low = np.column_stack([np.convolve(c, kernel, "same") for c in sound.T])
+    edges = sound + .95*(sound-low)
+    clipped = np.tanh(edges*(2+30*drive)) * .20
+    cabinet = np.hanning(13)
+    cabinet /= cabinet.sum()
+    wet = np.column_stack([np.convolve(c, cabinet, "same") for c in clipped.T])
+    return sound*(1-drive) + wet*drive

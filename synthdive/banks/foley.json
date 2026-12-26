@@ -1,0 +1,500 @@
+{
+ "door_latch": {
+  "seconds": 0.799,
+  "ambient": false,
+  "hits": [
+   0.005
+  ],
+  "category": "moving",
+  "title": "WoodDoorCloseLatch.wav",
+  "author": "chewiesmissus",
+  "source": "https://freesound.org/people/chewiesmissus/sounds/213404/",
+  "license": "CC0 1.0"
+ },
+ "door_open": {
+  "seconds": 2.895,
+  "ambient": false,
+  "hits": [
+   0.435,
+   1.945
+  ],
+  "category": "moving",
+  "title": "Door Open:Close, Weather Stripping.wav",
+  "author": "Barnface",
+  "source": "https://freesound.org/people/Barnface/sounds/333249/",
+  "license": "CC0 1.0"
+ },
+ "door_creak": {
+  "seconds": 2.233,
+  "ambient": false,
+  "hits": [],
+  "category": "moving",
+  "title": "Door_wood_creak_1.wav",
+  "author": "o_ciz",
+  "source": "https://freesound.org/people/o_ciz/sounds/475485/",
+  "license": "CC0 1.0"
+ },
+ "door_knock": {
+  "seconds": 0.588,
+  "ambient": false,
+  "hits": [
+   0.215,
+   0.45
+  ],
+  "category": "moving",
+  "title": "Knocking on Wood Door (1)",
+  "author": "Flem0527",
+  "source": "https://freesound.org/people/Flem0527/sounds/629987/",
+  "license": "CC0 1.0"
+ },
+ "switch_on": {
+  "seconds": 0.171,
+  "ambient": false,
+  "hits": [
+   0.005
+  ],
+  "category": "electronic",
+  "title": "Switch Light 05.wav",
+  "author": "tbrook",
+  "source": "https://freesound.org/people/tbrook/sounds/348225/",
+  "license": "CC0 1.0"
+ },
+ "switch_off": {
+  "seconds": 0.147,
+  "ambient": false,
+  "hits": [
+   0.005
+  ],
+  "category": "electronic",
+  "title": "Light Switch Turn Off Sound",
+  "author": "ChrisTutorials",
+  "source": "https://freesound.org/people/ChrisTutorials/sounds/440499/",
+  "license": "CC0 1.0"
+ },
+ "keys": {
+  "seconds": 2.055,
+  "ambient": false,
+  "hits": [
+   1.135
+  ],
+  "category": "moving",
+  "title": "KeyJingle.aif",
+  "author": "timgormly",
+  "source": "https://freesound.org/people/timgormly/sounds/145383/",
+  "license": "CC0 1.0"
+ },
+ "drawer": {
+  "seconds": 1.094,
+  "ambient": false,
+  "hits": [],
+  "category": "moving",
+  "title": "Kitchen Drawer Close 3.wav",
+  "author": "RutgerMuller",
+  "source": "https://freesound.org/people/RutgerMuller/sounds/50735/",
+  "license": "CC0 1.0"
+ },
+ "glass": {
+  "seconds": 0.281,
+  "ambient": false,
+  "hits": [],
+  "category": "moving",
+  "title": "wine-glasses-clinking",
+  "author": "BogumilaMerc",
+  "source": "https://freesound.org/people/BogumilaMerc/sounds/835833/",
+  "license": "CC0 1.0"
+ },
+ "pen": {
+  "seconds": 3.0,
+  "ambient": false,
+  "hits": [
+   0.005,
+   0.165,
+   0.825,
+   1.01,
+   2.14,
+   2.305
+  ],
+  "category": "moving",
+  "title": "Pen click.mp3",
+  "author": "Caitlin_100",
+  "source": "https://freesound.org/people/Caitlin_100/sounds/365512/",
+  "license": "CC0 1.0"
+ },
+ "paper": {
+  "seconds": 3.0,
+  "ambient": false,
+  "hits": [
+   1.01,
+   1.41,
+   2.81
+  ],
+  "category": "moving",
+  "title": "rustling paper.wav",
+  "author": "keweldog",
+  "source": "https://freesound.org/people/keweldog/sounds/181774/",
+  "license": "CC0 1.0"
+ },
+ "footstep": {
+  "seconds": 0.409,
+  "ambient": false,
+  "hits": [],
+  "category": "moving",
+  "title": "Footstep on wood",
+  "author": "SoundsAreGr8",
+  "source": "https://freesound.org/people/SoundsAreGr8/sounds/340983/",
+  "license": "CC0 1.0"
+ },
+ "wood_creak": {
+  "seconds": 0.754,
+  "ambient": false,
+  "hits": [
+   0.36,
+   0.52
+  ],
+  "category": "moving",
+  "title": "Wood Creak Single V1",
+  "author": "Rudmer_Rotteveel",
+  "source": "https://freesound.org/people/Rudmer_Rotteveel/sounds/502505/",
+  "license": "CC0 1.0"
+ },
+ "drip": {
+  "seconds": 1.226,
+  "ambient": false,
+  "hits": [],
+  "category": "nature",
+  "title": "water dripping short 48000 Hz 24 bit Stereo.wav",
+  "author": "diogorusso",
+  "source": "https://freesound.org/people/diogorusso/sounds/612596/",
+  "license": "CC0 1.0"
+ },
+ "match": {
+  "seconds": 1.394,
+  "ambient": false,
+  "hits": [
+   0.005,
+   0.155
+  ],
+  "category": "moving",
+  "title": "Match strike 03",
+  "author": "scalywhale",
+  "source": "https://freesound.org/people/scalywhale/sounds/423811/",
+  "license": "CC0 1.0"
+ },
+ "zipper": {
+  "seconds": 0.45,
+  "ambient": false,
+  "hits": [],
+  "category": "moving",
+  "title": "zipper5.wav",
+  "author": "florian_reinke",
+  "source": "https://freesound.org/people/florian_reinke/sounds/63519/",
+  "license": "CC0 1.0"
+ },
+ "coin": {
+  "seconds": 1.21,
+  "ambient": false,
+  "hits": [
+   0.005,
+   0.125,
+   0.21
+  ],
+  "category": "moving",
+  "title": "Singular Coin Dropping.wav",
+  "author": "Flem0527",
+  "source": "https://freesound.org/people/Flem0527/sounds/630018/",
+  "license": "CC0 1.0"
+ },
+ "wood_tap": {
+  "seconds": 0.376,
+  "ambient": false,
+  "hits": [
+   0.005
+  ],
+  "category": "moving",
+  "title": "Wooden Tap",
+  "author": "AidanSounds",
+  "source": "https://freesound.org/people/AidanSounds/sounds/704935/",
+  "license": "CC0 1.0"
+ },
+ "mouse": {
+  "seconds": 0.436,
+  "ambient": false,
+  "hits": [
+   0.005,
+   0.12,
+   0.195,
+   0.315
+  ],
+  "category": "electronic",
+  "title": "mouse-click-double-00.flac",
+  "author": "pbimal",
+  "source": "https://freesound.org/people/pbimal/sounds/534104/",
+  "license": "CC0 1.0"
+ },
+ "key_press": {
+  "seconds": 0.411,
+  "ambient": false,
+  "hits": [
+   0.005
+  ],
+  "category": "electronic",
+  "title": "Keyboard Key.wav",
+  "author": "esperri",
+  "source": "https://freesound.org/people/esperri/sounds/119134/",
+  "license": "CC0 1.0"
+ },
+ "pebble": {
+  "seconds": 0.309,
+  "ambient": false,
+  "hits": [],
+  "category": "nature",
+  "title": "ROCK_IMPACT_GALETS_OUTDOORS_260128 48",
+  "author": "kevinklang",
+  "source": "https://freesound.org/people/kevinklang/sounds/843547/",
+  "license": "CC0 1.0"
+ },
+ "bottle_cap": {
+  "seconds": 1.75,
+  "ambient": false,
+  "hits": [
+   0.005
+  ],
+  "category": "moving",
+  "title": "Cap flicked off bottle; Large.wav",
+  "author": "Crovic",
+  "source": "https://freesound.org/people/Crovic/sounds/661724/",
+  "license": "CC0 1.0"
+ },
+ "wind": {
+  "seconds": 6.315,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "Wind howling",
+  "author": "paf60",
+  "source": "https://freesound.org/people/paf60/sounds/767148/",
+  "license": "CC0 1.0"
+ },
+ "leaves": {
+  "seconds": 8.0,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "Ambiance_Wind_Trees_Leaves_Moderate_Loop_Stereo.wav",
+  "author": "Nox_Sound",
+  "source": "https://freesound.org/people/Nox_Sound/sounds/546759/",
+  "license": "CC0 1.0"
+ },
+ "rain": {
+  "seconds": 4.992,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "Rain on Window",
+  "author": "RadioWaffle",
+  "source": "https://freesound.org/people/RadioWaffle/sounds/877437/",
+  "license": "CC0 1.0"
+ },
+ "crickets": {
+  "seconds": 8.0,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "Crickets at night (1)",
+  "author": "cyberthilop",
+  "source": "https://freesound.org/people/cyberthilop/sounds/561326/",
+  "license": "CC0 1.0"
+ },
+ "cicada": {
+  "seconds": 8.0,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "Cicada - calm",
+  "author": "LinaManjarrez",
+  "source": "https://freesound.org/people/LinaManjarrez/sounds/562838/",
+  "license": "CC0 1.0"
+ },
+ "birds": {
+  "seconds": 7.051,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "birds-nature-outdoors-190512_0058S12 091-098 072-091.wav",
+  "author": "Gerent",
+  "source": "https://freesound.org/people/Gerent/sounds/558730/",
+  "license": "CC0 1.0"
+ },
+ "stream": {
+  "seconds": 8.0,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "Bubble, murmur of small stream in Sweden, Spring (01)",
+  "author": "dankri2",
+  "source": "https://freesound.org/people/dankri2/sounds/394304/",
+  "license": "CC0 1.0"
+ },
+ "fire": {
+  "seconds": 8.0,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "Fire Crackling.wav",
+  "author": "chloeg830",
+  "source": "https://freesound.org/people/chloeg830/sounds/565304/",
+  "license": "CC0 1.0"
+ },
+ "seashore": {
+  "seconds": 8.0,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "Ocean Waves",
+  "author": "jake.lee",
+  "source": "https://freesound.org/people/jake.lee/sounds/587127/",
+  "license": "CC0 1.0"
+ },
+ "thunder": {
+  "seconds": 6.0,
+  "ambient": false,
+  "hits": [],
+  "category": "nature",
+  "title": "Thunder Clap2",
+  "author": "roboroo",
+  "source": "https://freesound.org/people/roboroo/sounds/436794/",
+  "license": "CC0 1.0"
+ },
+ "swarm": {
+  "seconds": 6.247,
+  "ambient": true,
+  "hits": [],
+  "category": "nature",
+  "title": "Bees swarming",
+  "author": "Frederik_Sunne",
+  "source": "https://freesound.org/people/Frederik_Sunne/sounds/421726/",
+  "license": "CC0 1.0"
+ },
+ "shower": {
+  "seconds": 8.0,
+  "ambient": true,
+  "hits": [],
+  "category": "ambient",
+  "title": "Shower",
+  "author": "vmgraw",
+  "source": "https://freesound.org/people/vmgraw/sounds/235624/",
+  "license": "CC0 1.0"
+ },
+ "phone_ring": {
+  "seconds": 6.0,
+  "ambient": false,
+  "hits": [
+   0.585,
+   2.985,
+   3.565,
+   5.96
+  ],
+  "category": "electronic",
+  "title": "Phone Old Landline Ringing",
+  "author": "robotjay",
+  "source": "https://freesound.org/people/robotjay/sounds/275163/",
+  "license": "CC0 1.0"
+ },
+ "phone_tone": {
+  "seconds": 4.038,
+  "ambient": false,
+  "hits": [
+   0.0,
+   1.795,
+   2.695,
+   3.595
+  ],
+  "category": "electronic",
+  "title": "dial_tone",
+  "author": "Anonio82",
+  "source": "https://freesound.org/people/Anonio82/sounds/770125/",
+  "license": "CC0 1.0"
+ },
+ "heartbeat": {
+  "seconds": 5.13,
+  "ambient": false,
+  "hits": [],
+  "category": "nature",
+  "title": "ECG real human heartbeat",
+  "author": "unfa",
+  "source": "https://freesound.org/people/unfa/sounds/860298/",
+  "license": "CC0 1.0"
+ },
+ "helicopter": {
+  "seconds": 6.0,
+  "ambient": false,
+  "hits": [],
+  "category": "moving",
+  "title": "Helicopter Flyby",
+  "author": "Wonko_7",
+  "source": "https://freesound.org/people/Wonko_7/sounds/723158/",
+  "license": "CC0 1.0"
+ },
+ "police": {
+  "seconds": 8.0,
+  "ambient": true,
+  "hits": [],
+  "category": "moving",
+  "title": "Police Siren",
+  "author": "TitanKaempfer",
+  "source": "https://freesound.org/people/TitanKaempfer/sounds/746302/",
+  "license": "CC0 1.0"
+ },
+ "applause": {
+  "seconds": 7.424,
+  "ambient": true,
+  "hits": [],
+  "category": "ambient",
+  "title": "Applause",
+  "author": "Kubuzz",
+  "source": "https://freesound.org/people/Kubuzz/sounds/334941/",
+  "license": "CC0 1.0"
+ },
+ "gunshot": {
+  "seconds": 0.62,
+  "ambient": false,
+  "hits": [
+   0.0
+  ],
+  "category": "moving",
+  "title": "Single Pistol Gunshot 2.wav",
+  "author": "morganpurkis",
+  "source": "https://freesound.org/people/morganpurkis/sounds/371440/",
+  "license": "CC0 1.0"
+ },
+ "bomb": {
+  "seconds": 3.565,
+  "ambient": false,
+  "hits": [],
+  "category": "moving",
+  "title": "large explosion 1",
+  "author": "V-ktor",
+  "source": "https://freesound.org/people/V-ktor/sounds/482993/",
+  "license": "CC0 1.0"
+ },
+ "tape_rewind": {
+  "seconds": 2.176,
+  "ambient": false,
+  "hits": [],
+  "category": "moving",
+  "title": "Tape Rewind #1",
+  "author": "Hajisounds",
+  "source": "https://freesound.org/people/Hajisounds/sounds/679970/",
+  "license": "CC0 1.0"
+ },
+ "rainmaker": {
+  "seconds": 6.0,
+  "ambient": false,
+  "hits": [],
+  "category": "nature",
+  "title": "Rainstick_17_sec.wav",
+  "author": "Guitarrantul",
+  "source": "https://freesound.org/people/Guitarrantul/sounds/687094/",
+  "license": "CC0 1.0"
+ }
+}

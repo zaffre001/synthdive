@@ -1,0 +1,357 @@
+# SynthDive
+
+AI 에이전트가 게임용 효과음과 보컬 없는 배경음악을 설계하고 WAV로 렌더링하는 로컬 Python 엔진입니다. 에이전트가 자연어 요청을 프리셋이나 JSON 악보로 바꾸면 엔진이 음표와 합성 파라미터를 해석합니다. 실행 중 네트워크, API 키, 별도 샘플 파일은 필요 없습니다.
+
+## 빠른 시작
+
+Python 3.10 이상과 NumPy가 필요합니다. 저장소 루트에서 실행하세요. 설치하면 `python3 -m synthdive` 대신 `synthdive`도 쓸 수 있습니다.
+
+```sh
+python3 -m pip install -e .
+python3 -m synthdive list
+python3 -m synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json
+python3 -m synthdive bgm nocturne --bars 8 -o output/nocturne.wav --score-out output/nocturne.json
+python3 -m synthdive bgm grove --bars 8 -o output/grove.wav
+python3 -m synthdive sfx pickup --seed 7 -o output/item.wav --score-out output/item.json
+python3 -m synthdive bgm drift --bars 4 --bpm 88 -o output/drift.wav --score-out output/drift.json
+python3 -m synthdive render output/drift.json -o output/edit.wav
+python3 -m unittest discover -s tests -v
+```
+
+- 효과음은 long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 긴 슬라이드와 피킹 하모닉스
+
+| 프리셋 | 연주 | 출력 |
+| --- | --- | --- |
+| `long_slide` | 일렉기타 1번 줄 5→7프렛, 도착 후 비브라토 | 10초 |
+| `bass_slide` | 베이스 4번 줄 10→5프렛 | 10초 |
+| `pinch` | 일렉기타의 디스토션과 비브라토가 담긴 피킹 하모닉스 | 10초 |
+| `bass_pinch` | 베이스의 피킹 어택과 G4 배음 | 10초 |
+| `afterglow` | 피아노, 베이스, 일렉기타의 슬라이드와 피킹 하모닉스 | 82 BPM 루프 |
+
+```sh
+python3 -m synthdive sfx long_slide -o output/long_slide.wav --score-out output/long_slide.json
+python3 -m synthdive sfx pinch -o output/pinch.wav --score-out output/pinch.json
+python3 -m synthdive bgm afterglow --bars 4 -o output/afterglow.wav --score-out output/afterglow.json
+```
+
+```json
+{
+  "kind": "sfx", "length": 10, "room": 0.47, "reverb_seconds": 7.2,
+  "events": [{
+    "voice": "electric_guitar", "articulation": "pinch_harmonic",
+    "pitch": "B5", "duration": 1.65, "release": 5.4, "velocity": 96
+  }]
+}
+```
+
+- `release`는 각 샘플 악기에서 손을 뗀 뒤 감쇠하는 시간으로 0~12초입니다. 같은 줄을 다시 치면 앞 음의 릴리스는 그 시점까지입니다. 하모닉스는 녹음 중 피킹 이후의 진동을 이어 붙여 지속합니다.
+- `room`은 전체 잔향량이고 `reverb_seconds`는 잔향이 약 60 dB 감쇠하는 시간으로 0.2~12초입니다. 시간을 생략하면 기존 짧은 룸을 사용합니다. 게임 엔진에서 리버브를 따로 걸려면 `room`을 0으로 설정하세요. 효과음은 `length`까지 출력하고 BGM은 남은 울림을 루프 시작에 합산합니다.
+- `pinch_harmonic`의 `pitch`는 **들리는 배음**을 지정합니다. 일렉기타는 E5~A6, 핑거·피크 베이스는 A3~C5입니다. 베이스 두 프로그램은 하모닉스 녹음을 공유합니다. 가까운 녹음을 이조하며 같은 음에 녹음이 두 개 있으면 번갈아 사용합니다. `string`, `fret`, `moves`, `muted`와 함께 쓰지 않습니다.
+- 일반 줄·프렛 이벤트의 `vibrato_cents`는 마지막 도착음에서 비브라토의 최대 폭을 조절합니다. 0~100센트이며 기본 0입니다. 피킹 하모닉스는 녹음의 비브라토를 그대로 사용합니다.
+
+기타는 [davidkyoku의 실연](https://freesound.org/people/davidkyoku/sounds/133998/) 4구간(CC0), 베이스는 n_audioman의 [D](https://freesound.org/people/n_audioman/sounds/275364/)와 [G](https://freesound.org/people/n_audioman/sounds/275365/) 녹음(CC BY 4.0)을 사용합니다. 배포 시 [크레딧](synthdive/banks/CREDITS.txt)을 확인하세요. 렌더 결과의 `harmonic_takes`를 [구간 목록](synthdive/banks/harmonics.json)과 대조할 수 있습니다. 재빌드는 Freesound HQ 미리듣기 파일을 각각 `133998.mp3`, `275364.mp3`, `275365.mp3`로 준비하고 `python3 tools/build_harmonics.py /path/to/takes`를 실행합니다.
+
+## 일렉기타와 실연 전환음
+
+```sh
+python3 -m synthdive bgm electric --bars 4 -o output/electric.wav --score-out output/electric.json
+```
+
+`electric`은 `legato`와 같은 편곡을 Gibson SG Standard 넥 픽업으로 연주합니다. 이벤트의 `voice`를 `electric_guitar`로 두면 음명과 줄·프렛 방식 모두 사용할 수 있습니다. `drive`는 일렉기타 전용이며 0은 클린 DI, 1은 최대 포화입니다. 프리셋은 0.43을 씁니다. 기타 두 대는 서로 독립적입니다.
+
+| 파트 | 일반 단음 | 슬라이드 | 해머온 | 풀오프 |
+| --- | --- | --- | --- | --- |
+| electric_guitar | EG-IPT 넥 픽업 25음 | EG-IPT 10개 | EG-IPT 13개 | EG-IPT 14개 |
+| electric_guitar | E2–C6 | Gibson SG 넥 픽업 | 0.28초 |
+| acoustic_guitar | 나일론 기타 | 일렉기타 전환음 혼합 | 일렉기타 전환음 혼합 | 일렉기타 전환음 혼합 |
+| finger_bass / pick_bass | Yamaha RBX | Charvel 상·하행 | Rickenbacker 4001 핑거 4개 | 일렉기타 저음현의 풀오프를 낮춰 혼합 |
+
+지정한 음정과 이동 방향에 가장 가까운 실연 구간을 골라 속도와 음높이를 조정하고, 기존 단음과 겹쳐 연결합니다. 긴 슬라이드는 중간 구간에 실연이 들어갑니다. 같은 피치라도 현별 녹음을 전부 보유한 것은 아닙니다. 일렉기타의 줄별 초기 감쇠는 로컬 Ample Guitar SC 연습 렌더 720개의 단음 구간에서 측정한 초기·후기 음량 비율을 참고했습니다. 렌더 원본은 포함하지 않습니다.
+
+**배포 시 출처 표기**. 새 주법과 일렉기타에는 CC BY 자료가 포함됩니다. 해당 WAV를 게임에 넣을 때 [크레딧](synthdive/banks/CREDITS.txt)을 게임의 음원 출처에 함께 넣으세요. 렌더 결과 JSON의 `credits`는 이 파일의 경로입니다. `transition_takes`는 선택한 전환음 목록, `adaptations`는 다른 악기의 전환음을 섞은 항목입니다. [원본별 목록](synthdive/banks/sources.json)에서 사용한 파일명을 확인할 수 있습니다.
+
+- [EG-IPT v1](https://doi.org/10.5281/zenodo.15205644), Fiorini 외 3인, CC BY 4.0
+- [Project16의 베이스 해머온](https://freesound.org/people/Project16/packs/10120/), Freesound에 개별 공개된 CC BY 3.0 녹음 4개
+- CVLTIV8R의 [상행](https://freesound.org/people/CVLTIV8R/sounds/799403/)과 [하행](https://freesound.org/people/CVLTIV8R/sounds/799401/) 베이스 슬라이드, CC0
+
+재빌드할 때는 원본 목록의 EG-IPT WAV와 Freesound HQ MP3(소리 ID.mp3)를 한 폴더에 준비하고 `python3 tools/build_techniques.py /path/to/takes`를 실행합니다. 일반 렌더링은 인터넷 연결이나 FFmpeg가 필요 없습니다.
+
+## 기타와 베이스의 왼손 주법
+
+`legato`는 기타와 베이스가 함께 연주하는 94 BPM 프리셋입니다. 3마디에서 기타 두 줄이 함께 슬라이드하고, 5마디부터 피크 베이스로 바뀝니다.
+
+```sh
+python3 -m synthdive bgm legato --bars 8 -o output/legato.wav --score-out output/legato.json
+```
+
+한 줄을 한 번 튕긴 뒤 손가락만 움직이려면 `pitch` 대신 `string`, `fret`, `moves`를 지정합니다. 아래 예제는 2번 줄 3프렛에서 시작해 5프렛으로 밀고 6프렛을 두드린 뒤 5프렛으로 돌아옵니다.
+
+```json
+{
+  "kind": "sfx", "length": 2.3, "room": 0.08,
+  "events": [{
+    "voice": "acoustic_guitar", "string": 2, "fret": 3,
+    "duration": 1.9, "velocity": 88,
+    "moves": [
+      {"at": 0.34, "technique": "slide", "fret": 5, "slide_ms": 105},
+      {"at": 0.80, "technique": "hammer_on", "fret": 6, "strength": 0.9},
+      {"at": 1.18, "technique": "pull_off", "fret": 5}
+    ]
+  }]
+}
+```
+
+- 표준 튜닝에서 1번 줄이 가장 가늡니다. 기타는 1번부터 E4, B3, G3, D3, A2, E2입니다. `finger_bass`와 `pick_bass`는 G2, D2, A1, E1입니다. 프렛은 0(개방현)부터 20까지이며 악기 음역 상한도 적용됩니다.
+- 이벤트의 `at`은 곡 시작 기준입니다. 각 이동의 `at`은 첫 피킹 기준으로 초(sfx) 또는 박(bgm) 단위입니다. `duration`은 이동까지 포함합니다. 이동은 시간순으로 최대 64개이며 각 전환 전후에는 12ms 이상을 남깁니다. `strength`는 전환 강도이며 0.1~1.5, 기본 1입니다.
+- `slide`는 양쪽 모두 프렛을 누른 상태에서 위아래로 이동합니다. `slide_ms`는 15~1500ms이며 생략하면 이동 거리에 따라 정합니다. `hammer_on`은 더 높은 프렛으로, `pull_off`는 개방현을 포함해 더 낮은 프렛으로만 이동합니다.
+- 다른 줄을 함께 연주할 때는 이벤트를 나눕니다. 같은 줄에 지정한 두 이벤트는 겹칠 수 없으며 앞 음의 릴리스는 다음 타격 전에 끝납니다. 두 베이스 음색은 같은 줄을 공유합니다. 기존 `pitch` 이벤트는 줄을 점유하지 않습니다. `muted` 스트로크에는 이동을 넣을 수 없습니다.
+- [MODX M Data List의 기타 파형 목록](https://data.yamaha.com/files/download/other_assets/9/2574209/MODX-M_data_list_En_B0.pdf#page=68)을 참고했습니다. 단음의 어택과 지속 구간을 분리하고 실제 전환음을 연결합니다. MODX 파형은 포함하지 않습니다.
+
+## 스트링 · 기타 · 베이스 · 드럼
+
+`trail`은 네 파트를 모두 들을 수 있는 8마디 프리셋입니다. 전반의 핑거 베이스와 피치카토가 후반에 피크 베이스와 스피카토로 바뀝니다. `list` 명령은 음역과 드럼 타격 이름도 JSON으로 반환합니다.
+
+| voice | 음역 | 연주 방식 | 기본 release |
+| --- | --- | --- | --- |
+| strings | C2–E6 | 첼로·비올라·바이올린 섹션을 음역에 따라 선택하고 velocity 52~102에서 약음과 강음 녹음을 섞습니다. 긴 음은 활 소리 중간을 겹쳐 반복합니다. | 0.58초 |
+| pizzicato | C2–E6 | 현을 손으로 뜯습니다. 강도 2단계, 같은 음 반복 시 두 녹음을 교대합니다. | 0.34초 |
+| spiccato | C2–E6 | 활을 튕겨 짧게 켭니다. 피치카토와 같은 방식으로 강도와 반복을 처리합니다. | 0.29초 |
+| electric_guitar | E2–C6 | Gibson SG 넥 픽업 | 0.28초 |
+| acoustic_guitar | E2–C6 | 나일론 현 클래식 기타 | 0.32초 |
+| finger_bass | D1–C3 | Yamaha RBX 전기 베이스, 손가락 연주 | 0.14초 |
+| pick_bass | D1–C3 | 같은 악기의 피크 연주 | 0.12초 |
+
+기타와 베이스는 음마다 한 강도로 녹음한 소리를 사용합니다. `velocity`로 음량과 밝기를 조절하고 `muted: true`로 고역과 울림을 빨리 감쇠시킵니다. 베이스는 원음이 모노이고 높은 음역은 가장 가까운 원음을 이조합니다. 기존 `bass`는 신스 베이스입니다.
+
+`strum`은 낮은 줄부터 적은 음 1~6개를 개별 이벤트로 변환합니다. `up=True`는 높은 줄부터 치며 `spread`는 첫 줄과 마지막 줄의 시차입니다. 시간은 악보 단위로 지정합니다.
+
+```python
+from synthdive import strum, render
+
+events = strum(["D3", "A3", "D4", "F#4"], 0, 1.45, spread=.06)
+events += strum(["A3", "D4", "F#4"], 1.5, .4, up=True, muted=True)
+events += [
+    {"voice": "strings", "pitch": "A4", "duration": 1.7, "velocity": 63},
+    {"voice": "finger_bass", "pitch": "D2", "duration": 1.1},
+    {"voice": "drums", "piece": "kick"},
+    {"voice": "drums", "piece": "open_hat", "at": .5, "velocity": 58},
+    {"voice": "drums", "piece": "closed_hat", "at": 1, "velocity": 67},
+]
+render(dict(kind="bgm", bpm=96, length=2, room=.13, events=events), "output/band.wav")
+```
+
+### 드럼 키트
+
+`voice: "drums"`는 `piece`로 타격을 고릅니다. `duration`을 생략하면 녹음 끝까지 재생하고 지정하면 그 길이로 제한합니다. pitch, end_pitch, attack, release는 받지 않습니다. 신스 킥과 스네어는 기존 이름을 유지합니다.
+
+- `kick`, `snare`, `cross_stick`, `rimshot`, `low_tom`, `high_tom`
+- `closed_hat`, `open_hat`, `pedal_hat`, `crash`, `ride`
+
+[MODX 레퍼런스 매뉴얼 141쪽](https://data.yamaha.com/files/download/other_assets/2/1192582/modx_en_rm_c0.pdf#page=141)의 Alternate Group 방식을 참고해 다음 하이햇 타격이 이전 울림을 끊습니다. 반복 경계에도 적용됩니다. 킥은 콘서트 베이스 드럼을 낮춰 감쇠시켰고, 크래시와 라이드는 서로 다른 서스펜디드 심벌의 스틱 타격입니다. 심벌 두 종류를 제외하고 각 타격마다 두 녹음을 교대로 사용합니다.
+
+### 새 악기 원음과 재빌드
+
+기존 스트링·나일론 기타·베이스 단음과 드럼은 다음 CC0 라이브러리에서 선별했습니다. MODX 내장 음원은 사용하지 않았습니다.
+
+- [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e)의 Strings 아래 Cello, Viola, Violin Section
+- [FreePats Spanish Classical Guitar](https://github.com/freepats/spanish-classical-guitar/tree/6f4eb1b092acc88f5448cea1a0001bd07b971af8)의 samples
+- [FreePats Electric Bass YR](https://github.com/freepats/electric-bass-YR/tree/8dcb7ea9116f417273ef8c030d15e7b3aa654301)의 samples/finger, samples/pick
+- [VCSL](https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409)의 Bass Drum 1, Snare Drum Modern 3, Tom 1·2, Hi-Hat Cymbal, Suspended Cymbal 1·2
+
+동봉한 뱅크를 다시 만들 때는 FFmpeg를 설치하고 아래처럼 원음 폴더를 지정하세요.
+
+```sh
+python3 tools/build_band.py /path/to/VCSL /path/to/VSCO-2-CE /path/to/spanish-classical-guitar/samples /path/to/electric-bass-YR/samples
+```
+
+## 피아노 · 하프 · 마림바
+
+`nocturne`과 `grove`는 같은 8마디 선율을 두 편성으로 연주합니다. 기존 `drift`와 `pursuit`의 전자음은 유지했습니다. 악보에서 `voice`를 다음 악기로 지정하면 효과음과 BGM 모두에서 실제 스테레오 단음 녹음을 사용합니다.
+
+| voice | 지원 음역 | 타건 강도별 녹음 | 기본 release |
+| --- | --- | --- | --- |
+| piano | A0–G7 | 1–57, 58–97, 98–127 | 0.42초 |
+| harp | A1–C#7 | 1–82, 83–127 | 0.85초 |
+| marimba | F2–C7 | 1–57, 58–97, 98–127. 최고 두 샘플은 약음과 중음이 같은 녹음을 씁니다. | 0.48초 |
+
+- `velocity`는 1~127 정수이며 기본값은 80입니다. 녹음을 선택하고 상대 음량을 조절합니다. `gain`은 선택한 음색의 음량만 바꿉니다. 단음만 출력하면 전체 피크 정규화가 음량 차이를 줄입니다.
+- `duration`은 건반을 누르는 시간입니다. `release`는 손을 뗀 뒤 감쇠하는 시간으로 0~12초입니다. 피아노는 C6 이하의 원본 건반에 별도 댐퍼 녹음을 더합니다. 실제 녹음이 끝나면 소리는 멈춥니다. 피아노는 최대 6초, 하프는 5초, 마림바는 3초 분량의 원음을 사용하며 이조에 따라 길이가 달라집니다.
+- `room`은 프로젝트 전체의 공간 잔향량입니다. 0~1이며 기본값은 0입니다. BGM은 릴리스와 잔향을 다음 반복에 이어 붙입니다. 효과음은 프로젝트 끝에서 잘리므로 length에 여유를 주세요.
+- 샘플 악기는 `end_pitch`를 지원하지 않습니다. 기본 attack은 0.0004초입니다. 신스에는 `velocity`와 `release`를 지정하지 마세요.
+
+예를 들어, 다음 효과음은 부드러운 하프에 마림바를 얹습니다.
+
+```json
+{
+  "kind": "sfx", "length": 1.8, "room": 0.15,
+  "events": [
+    {"voice": "harp", "pitch": "D4", "duration": 0.7, "velocity": 66},
+    {"voice": "marimba", "at": 0.12, "pitch": "A4", "duration": 0.38, "velocity": 88}
+  ]
+}
+```
+
+### 음원 출처와 재빌드
+
+[Yamaha MODX CFX Concert 설계 설명](https://yamahasynth.com/learn/modx-series-synthesizers/performance-basics-i-mastering-modx/)에서 음역·강도별 레이어와 건반 해제 음향을 참고했습니다. MODX 음원이나 프로그램 데이터는 포함하지 않습니다.
+
+실제 단음은 Versilian Studios의 [VCSL](https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409)에서 가져왔습니다([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). Grand Piano, Steinway B의 NoSus와 Rel, Concert Harp, Marimba 녹음을 선별해 저역 잡음과 시작 여백을 다듬고 음량을 조정했습니다. 뱅크는 32 kHz 스테레오 16비트 PCM을 NumPy 압축 형식으로 저장합니다. 일반 렌더링은 동봉된 뱅크를 그대로 사용합니다. 원음을 다시 가공할 때만 FFmpeg와 위 네 폴더를 준비하고 `python3 tools/build_banks.py /path/to/VCSL`을 실행하세요.
+
+## 생활 녹음 (foley)
+
+문, 스위치, 열쇠, 바람, 벌레 소리 같은 실제 환경 녹음 44개를 `voice: "foley"`로 씁니다. 녹음을 그대로 트는 대신 일부만 잘라 속도와 음색을 바꾸고 여러 겹으로 쌓아 새 효과음을 만듭니다. 신스·악기 이벤트와 한 악보에 섞을 수 있습니다.
+
+| 필드 | 의미 |
+| --- | --- |
+| clip | 아래 표의 녹음 이름입니다. 필수입니다. |
+| start | 녹음 안에서 재생을 시작할 위치(초)입니다. 기본 0입니다. `python3 -m synthdive list`의 `foley.<clip>.hits`가 타격 시점 목록이니, 그보다 0.004초쯤 앞을 지정하면 원하는 타격만 골라낼 수 있습니다. |
+| duration | 생략하면 녹음 끝까지 재생합니다. 환경음(ambient)은 녹음보다 길게 지정하면 교차 페이드로 이어 붙여 반복합니다. 단발음은 녹음이 끝나면 멈춥니다. |
+| rate | 재생 속도 0.25~4입니다. 높이면 작고 가벼운 물체, 낮추면 크고 무거운 물체처럼 들립니다. |
+| lowpass, highpass | 20~20000 Hz 차단 주파수입니다. 한 녹음에서 날카로운 접촉음만, 또는 낮은 몸통 울림만 남길 때 씁니다. |
+| lowpass_end, highpass_end | 지정하면 차단 주파수가 이벤트 처음부터 끝까지 이 값으로 미끄러집니다. |
+| resonance | 0~1입니다. lowpass 차단 주파수 부근을 최대 24 dB 강조해 휘파람 같은 울림을 만듭니다. |
+| swell, swell_depth, swell_cutoff | swell은 물결 주기(0.02~20 Hz)입니다. 소리가 가장 작은 지점에서 시작해 밀려왔다 빠집니다. swell_depth(0~1, 기본 0.5)는 음량이 줄어드는 깊이, swell_cutoff(0~4옥타브)는 물결에 맞춰 차단 주파수가 오르내리는 폭입니다. |
+| decay | 지수 감쇠 시간(초)입니다. 0.005~0.02면 긴 소리의 머리만 남아 클릭이 됩니다. |
+| reverse | true면 재생 구간을 뒤집습니다. |
+| attack, release, gain, pan, at | 다른 음색과 같습니다. release 기본값은 0.02초입니다. pitch, velocity는 쓰지 않습니다. |
+
+`click` 프리셋은 마우스 클릭의 첫 접촉음(고역), 전등 스위치 몸통(중역), 나무 두드림(저역)을 2 ms 안에 겹칩니다. 저장한 악보에서 층을 바꿔 다른 재질의 버튼을 만들 수 있습니다.
+
+```sh
+python3 -m synthdive sfx click --seed 3 -o output/click.wav --score-out output/click.json
+python3 -m synthdive render - -o output/heavy_button.wav <<'JSON'
+{
+  "kind": "sfx", "length": 0.2,
+  "events": [
+    {"voice": "foley", "clip": "key_press", "duration": 0.04, "highpass": 1500, "decay": 0.008},
+    {"voice": "foley", "clip": "door_latch", "start": 0.2, "duration": 0.12, "rate": 1.6, "decay": 0.03, "gain": 0.6},
+    {"voice": "foley", "clip": "drawer", "duration": 0.15, "rate": 0.7, "lowpass": 400, "decay": 0.04, "gain": 0.5},
+    {"voice": "sine", "pitch": 140, "end_pitch": 70, "duration": 0.08, "gain": 0.25}
+  ]
+}
+JSON
+```
+
+| clip | 분류 | 내용 | 길이(초) | 대응하는 MODX 파형 | 원본 (Freesound, CC0) |
+| --- | --- | --- | --- | --- | --- |
+| drip | Nature | 물방울 | 1.226 |  | [diogorusso](https://freesound.org/people/diogorusso/sounds/612596/) |
+| pebble | Nature | 자갈 충돌 | 0.309 |  | [kevinklang](https://freesound.org/people/kevinklang/sounds/843547/) |
+| wind | Nature | 바람 (반복) | 6.315 |  | [paf60](https://freesound.org/people/paf60/sounds/767148/) |
+| leaves | Nature | 나뭇잎 바람 (반복) | 8.0 |  | [Nox_Sound](https://freesound.org/people/Nox_Sound/sounds/546759/) |
+| rain | Nature | 창가 빗소리 (반복) | 4.992 | RainLoop | [RadioWaffle](https://freesound.org/people/RadioWaffle/sounds/877437/) |
+| crickets | Nature | 밤 귀뚜라미 (반복) | 8.0 |  | [cyberthilop](https://freesound.org/people/cyberthilop/sounds/561326/) |
+| cicada | Nature | 매미 (반복) | 8.0 |  | [LinaManjarrez](https://freesound.org/people/LinaManjarrez/sounds/562838/) |
+| birds | Nature | 새소리 (반복) | 7.051 | Bird | [Gerent](https://freesound.org/people/Gerent/sounds/558730/) |
+| stream | Nature | 시냇물 (반복) | 8.0 | Stream | [dankri2](https://freesound.org/people/dankri2/sounds/394304/) |
+| fire | Nature | 모닥불 (반복) | 8.0 |  | [chloeg830](https://freesound.org/people/chloeg830/sounds/565304/) |
+| seashore | Nature | 파도 (반복) | 8.0 | Seashore | [jake.lee](https://freesound.org/people/jake.lee/sounds/587127/) |
+| thunder | Nature | 천둥 | 6.0 | Thunder | [roboroo](https://freesound.org/people/roboroo/sounds/436794/) |
+| swarm | Nature | 벌떼 (반복) | 6.247 | Swarm | [Frederik_Sunne](https://freesound.org/people/Frederik_Sunne/sounds/421726/) |
+| heartbeat | Nature | 심장 박동 | 5.13 | Heart Beat | [unfa](https://freesound.org/people/unfa/sounds/860298/) |
+| rainmaker | Nature | 레인스틱 | 6.0 | Rainmaker | [Guitarrantul](https://freesound.org/people/Guitarrantul/sounds/687094/) |
+| shower | Ambient | 샤워 물소리 (반복) | 8.0 | Shower | [vmgraw](https://freesound.org/people/vmgraw/sounds/235624/) |
+| applause | Ambient | 박수 (반복) | 7.424 | Applause | [Kubuzz](https://freesound.org/people/Kubuzz/sounds/334941/) |
+| door_latch | Moving | 문 닫힘·걸쇠 | 0.799 |  | [chewiesmissus](https://freesound.org/people/chewiesmissus/sounds/213404/) |
+| door_open | Moving | 문 열고 닫기 | 2.895 |  | [Barnface](https://freesound.org/people/Barnface/sounds/333249/) |
+| door_creak | Moving | 문 삐걱임 | 2.233 | Door Squeak | [o_ciz](https://freesound.org/people/o_ciz/sounds/475485/) |
+| door_knock | Moving | 문 노크 | 0.588 |  | [Flem0527](https://freesound.org/people/Flem0527/sounds/629987/) |
+| keys | Moving | 열쇠 꾸러미 | 2.055 |  | [timgormly](https://freesound.org/people/timgormly/sounds/145383/) |
+| drawer | Moving | 서랍 닫기 | 1.094 |  | [RutgerMuller](https://freesound.org/people/RutgerMuller/sounds/50735/) |
+| glass | Moving | 유리잔 부딪힘 | 0.281 | Glass | [BogumilaMerc](https://freesound.org/people/BogumilaMerc/sounds/835833/) |
+| pen | Moving | 볼펜 딸깍 | 3.0 |  | [Caitlin_100](https://freesound.org/people/Caitlin_100/sounds/365512/) |
+| paper | Moving | 종이 바스락 | 3.0 |  | [keweldog](https://freesound.org/people/keweldog/sounds/181774/) |
+| footstep | Moving | 나무 바닥 발소리 | 0.409 |  | [SoundsAreGr8](https://freesound.org/people/SoundsAreGr8/sounds/340983/) |
+| wood_creak | Moving | 마루 삐걱임 | 0.754 |  | [Rudmer_Rotteveel](https://freesound.org/people/Rudmer_Rotteveel/sounds/502505/) |
+| match | Moving | 성냥 긋기 | 1.394 |  | [scalywhale](https://freesound.org/people/scalywhale/sounds/423811/) |
+| zipper | Moving | 지퍼 | 0.45 |  | [florian_reinke](https://freesound.org/people/florian_reinke/sounds/63519/) |
+| coin | Moving | 동전 떨어짐 | 1.21 |  | [Flem0527](https://freesound.org/people/Flem0527/sounds/630018/) |
+| wood_tap | Moving | 나무 두드림 | 0.376 |  | [AidanSounds](https://freesound.org/people/AidanSounds/sounds/704935/) |
+| bottle_cap | Moving | 병뚜껑 | 1.75 |  | [Crovic](https://freesound.org/people/Crovic/sounds/661724/) |
+| helicopter | Moving | 헬리콥터 통과 | 6.0 | Helicopter | [Wonko_7](https://freesound.org/people/Wonko_7/sounds/723158/) |
+| police | Moving | 경찰 사이렌 (반복) | 8.0 | Police | [TitanKaempfer](https://freesound.org/people/TitanKaempfer/sounds/746302/) |
+| gunshot | Moving | 권총 총성 | 0.62 | Gunshot | [morganpurkis](https://freesound.org/people/morganpurkis/sounds/371440/) |
+| bomb | Moving | 폭발 | 3.565 | Bomb | [V-ktor](https://freesound.org/people/V-ktor/sounds/482993/) |
+| tape_rewind | Moving | 테이프 되감기 | 2.176 | Tape Rewind | [Hajisounds](https://freesound.org/people/Hajisounds/sounds/679970/) |
+| switch_on | Electronic | 전등 스위치 켜기 | 0.171 |  | [tbrook](https://freesound.org/people/tbrook/sounds/348225/) |
+| switch_off | Electronic | 전등 스위치 끄기 | 0.147 |  | [ChrisTutorials](https://freesound.org/people/ChrisTutorials/sounds/440499/) |
+| mouse | Electronic | 마우스 클릭 | 0.436 |  | [pbimal](https://freesound.org/people/pbimal/sounds/534104/) |
+| key_press | Electronic | 키보드 키 | 0.411 |  | [esperri](https://freesound.org/people/esperri/sounds/119134/) |
+| phone_ring | Electronic | 옛 전화벨 | 6.0 | TelRing | [robotjay](https://freesound.org/people/robotjay/sounds/275163/) |
+| phone_tone | Electronic | 전화 신호음 | 4.038 | Telephone | [Anonio82](https://freesound.org/people/Anonio82/sounds/770125/) |
+
+분류는 Yamaha MODX의 Sound FX 하위 분류(Nature, Ambient, Moving, Electronic, Sci-Fi)를 따랐고 `list` 출력의 `category`로도 확인할 수 있습니다. Sci-Fi는 녹음이 아니라 신스 음색의 영역이라 비워 두었습니다. MODX Data List의 S.EFX 파형 가운데 실제 녹음 19개에는 모두 대응하는 클립이 있습니다. "(반복)" 표시가 있는 클립은 duration을 길게 주면 이어 붙는 환경음입니다. 여기에 녹음이 아닌 합성 원료 `white_noise`와 `pink_noise`(각 8초, 반복 가능)를 clip으로 쓸 수 있습니다.
+
+### 노이즈로 바람과 파도 만들기
+
+Yamaha MODX는 실제 환경 녹음을 스무 개 남짓만 싣고([Data List](https://usa.yamaha.com/files/download/other_assets/2/1192592/modx_en_dl_d0.pdf)의 S.EFX 파형: Seashore, Stream, RainLoop, Thunder, Bird, Door Squeak 등), 나머지는 White Noise·Pink Noise 파형을 필터와 느린 엔벨로프로 움직여 만듭니다. 같은 방식으로 `gust`는 공명 저역 필터가 한 번의 물결을 타는 분홍 노이즈에 실제 나뭇잎 녹음을 얹고, `surf`는 파도 몸통(분홍 노이즈)과 물거품(백색 노이즈) 두 층에 시냇물 녹음을 깔았습니다. MODX의 음원이나 프로그램 데이터는 포함하지 않습니다.
+
+```json
+{
+  "kind": "sfx", "length": 6,
+  "events": [
+    {"voice": "foley", "clip": "pink_noise", "duration": 5.5, "lowpass": 420, "highpass": 110,
+     "resonance": 0.55, "swell": 0.2, "swell_depth": 0.9, "swell_cutoff": 2.2, "attack": 0.5, "release": 0.5},
+    {"voice": "foley", "clip": "door_creak", "at": 2, "rate": 0.8, "gain": 0.5, "lowpass": 6000, "lowpass_end": 1200}
+  ]
+}
+```
+
+### 생활 녹음 출처와 재빌드
+
+모든 녹음은 [Freesound](https://freesound.org)에 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)로 공개된 것이며, 녹음별 원제와 올린 사람, 주소는 `synthdive/banks/foley.json`에 있습니다. 뱅크는 Freesound의 고음질 Ogg 미리듣기를 32 kHz 모노 16비트로 변환해 앞뒤 무음을 자르고 피크를 맞춘 것입니다. 원본 무손실 파일은 Freesound 로그인이 필요해 쓰지 않았습니다. 다시 만들려면 FFmpeg를 준비하고 `python3 tools/build_foley.py`를 실행하세요. 내려받기 전에 각 페이지의 CC0 표기를 확인하고, 표기가 바뀐 녹음이 있으면 중단합니다.
+
+## 에이전트 연동
+
+CLI 성공 시 stdout으로 JSON 한 줄을 반환합니다. path, frames, sample_rate, channels, seconds, peak_dbfs, rms_dbfs, boundary_delta, loop를 확인하세요. boundary_delta는 채널별 첫 샘플과 마지막 샘플 차이의 절댓값 중 최댓값입니다. 단독으로 클릭 발생을 판정할 수는 없습니다. 렌더링 실패 시 종료 코드 1과 stderr의 JSON 오류를 확인하세요. 명령행 인자 오류는 종료 코드 2와 사용법을 반환합니다.
+
+프리셋을 JSON으로 저장한 뒤 원하는 이벤트만 수정하거나 직접 작성한 악보를 표준 입력으로 전달할 수 있습니다.
+
+```sh
+python3 -m synthdive render - -o output/spark.wav <<'JSON'
+{
+  "kind": "sfx", "length": 0.5, "seed": 42, "peak_db": -3,
+  "events": [
+    {"voice":"triangle", "pitch":320, "end_pitch":960, "duration":0.12},
+    {"voice":"bell", "at":0.08, "pitch":"E6", "duration":0.42, "gain":0.45, "pan":0.2}
+  ]
+}
+JSON
+```
+
+Python에서 프리셋을 편집하는 예입니다.
+
+```python
+from synthdive import preset, render
+
+score = preset("pursuit", seed=17, bpm=126, bars=8)
+for event in score["events"]:
+    if event["voice"] == "hat":
+        event["gain"] *= 0.5
+print(render(score, "output/chase.wav"))
+```
+
+## 악보 규칙
+
+| 필드 | 의미 |
+| --- | --- |
+| kind, length | sfx는 초, bgm은 4분음표 박 수로 길이를 지정합니다. 총 0.01~120초, length 자체는 0.01~600입니다. |
+| bpm | bgm에서 필수이며 30~300입니다. |
+| seed | 0~4294967295 정수입니다. 기본 0이며 프리셋 변주와 노이즈에 사용합니다. |
+| peak_db | 전체 믹스의 샘플 피크 목표값입니다. 기본 -1, 범위 -60~0 dBFS입니다. |
+| events | 1~4096개의 이벤트 배열입니다. 릴리스를 포함해 모든 이벤트의 길이를 합쳐 최대 1800초입니다. |
+
+각 이벤트에 voice와 duration이 필요합니다. 드럼 키트는 duration을 생략할 수 있습니다. 같은 at 값으로 여러 음을 겹쳐 화음이나 복합 효과음을 만듭니다.
+
+| 필드 | 의미 |
+| --- | --- |
+| at, duration | 프로젝트와 같은 단위입니다. 시작 위치는 기본 0, 길이는 0.001 이상이며 프로젝트 길이 이하입니다. sfx는 끝을 넘길 수 없고 bgm은 남은 음을 앞에 합산합니다. |
+| voice | sine, triangle, bell, pluck, pad, bass는 음정이 있는 소리입니다. noise는 잡음, kick, hat, snare는 고정 음색 드럼입니다. |
+| pitch, end_pitch | 음정은 15~8000 Hz 또는 A4, F#3, Bb2 같은 음명입니다. 기본 440 Hz이며 end_pitch를 지정하면 지수 곡선으로 이동합니다. noise는 pitch로 밝기를 조절하며 드럼은 음정 설정을 무시합니다. |
+| attack | 소리가 커지는 시간이며 박자와 무관하게 초 단위입니다. 기본 0.002초, 최대 10초이며 음 길이의 절반 이내로 제한됩니다. |
+| gain, pan | 상대 음량은 0~4(기본 1), 좌우 위치는 -1~1(기본 0)입니다. 전체 음량은 peak_db로 바꿉니다. |
+
+같은 실행 환경에서 악보와 시드를 고정하면 같은 PCM을 얻습니다. 시드만 변경해도 이미 저장된 악보의 음표는 그대로 유지됩니다. 음표 변주가 필요하면 새 시드로 프리셋을 다시 만드세요.

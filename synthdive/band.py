@@ -131,3 +131,40 @@ def legato(seed, bpm, bars):
             phrase(guitar, 3, t+2, 1.89, [2, 4, 6], [(.54, hammer), (.88, slide)], 83, .14)
     return dict(kind="bgm", length=bars*4, bpm=94 if bpm is None else bpm,
                 events=events, seed=seed, room=.12)
+
+
+def overdrive(seed, bpm, bars):
+    """Palm-muted pedal rhythm with a separate lead guitar and a four-bar turnaround."""
+    rng = random.Random(seed)
+    events = []
+    for i in range(bars):
+        t = i*4
+        root, bass, fifth = [("E2", "E1", "B2"), ("G2", "G1", "D3"),
+                             ("A2", "A1", "E3"), ("B2", "B1", "F#3")][i % 4]
+        for step in (0, .5, .75, 1.5, 2, 2.25, 2.75, 3.5):
+            accent = step in (0, 1.5, 2.75)
+            events.append(dict(voice="electric_guitar", articulation="palm_mute", pitch=root,
+                               at=t+step, duration=.21, release=.02, drive=.77, pan=-.32,
+                               velocity=rng.randint(99, 108) if accent else rng.randint(76, 88), gain=1.02))
+            if accent:
+                events.append(dict(voice="electric_guitar", articulation="palm_mute", pitch=fifth,
+                                   at=t+step+.012, duration=.22, drive=.77, velocity=84, pan=.39, gain=.75))
+                events.append(dict(voice="pick_bass", pitch=bass, at=t+step, duration=.92,
+                                   release=.07, velocity=88, gain=1.18))
+        for piece, beats, gain in [("kick", (0, 1.5, 2.75), 1.3), ("snare", (1, 3), .94),
+                                   ("closed_hat", (.5, 1, 1.5, 2, 2.5, 3, 3.5), .39)]:
+            for beat in beats:
+                events.append(dict(voice="drums", piece=piece, at=t+beat, gain=gain,
+                                   velocity=rng.randint(77, 90)))
+        if i % 4 == 0:
+            events.append(dict(voice="drums", piece="crash", at=t, velocity=72, gain=.52))
+        for beat, pitch, duration, bend in [
+            [(1.5, "D4", 1.92, 2)],
+            [(.5, "G4", 1.35, 0), (2, "B4", 1.56, 0)],
+            [(0, "E5", 1.8, -2), (2.5, "C5", 1.1, 0)],
+            [(0, "A4", 1.35, 0), (1.5, "F#4", 1.2, 0), (3, "D#4", .92, 1)],
+        ][i % 4]:
+            options = dict(articulation="bend", bend_semitones=bend) if bend else dict(articulation="tremolo_picking")
+            events.append(dict(voice="electric_guitar", pitch=pitch, at=t+beat, duration=duration,
+                               release=.32, drive=.64, gain=.8, velocity=94, pan=.12, **options))
+    return dict(kind="bgm", bpm=116 if bpm is None else bpm, length=bars*4, events=events, seed=seed, room=.115)

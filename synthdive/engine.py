@@ -4,6 +4,7 @@ import re
 
 import numpy as np
 
+from . import electric
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
 from .foley import add_clip
@@ -79,7 +80,7 @@ def synth(voice, n, start, end, attack, rng):
     return signal
 
 
-def mix_project(project, recorded=None, harmonics=None):
+def mix_project(project, recorded=None, harmonics=None, electric_takes=None):
     fields(project, "kind bpm length seed peak_db events room reverb_seconds")
     room = number(project, "room", 0, 1, 0)
     decay = number(project, "reverb_seconds", .2, 12) if "reverb_seconds" in project else None
@@ -113,7 +114,7 @@ def mix_project(project, recorded=None, harmonics=None):
                 if budget < 0:
                     raise ValueError("Exceeded combined voice time")
                 continue
-            fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents")
+            fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents bend_semitones")
             voice = event.get("voice")
             if voice not in VOICES:
                 raise ValueError(f"voice must be one of {VOICES}")
@@ -121,8 +122,9 @@ def mix_project(project, recorded=None, harmonics=None):
                 if "string" not in event or event.get("muted"):
                     raise ValueError("vibrato_cents requires an unmuted string and fret")
                 number(event, "vibrato_cents", 0, 100)
-            if "articulation" in event:
-                if event["articulation"] != "pinch_harmonic" or voice not in PINCH_RANGES:
+            electric.validate(event)
+            if event.get("articulation") == "pinch_harmonic":
+                if voice not in PINCH_RANGES:
                     raise ValueError("pinch_harmonic requires electric_guitar, finger_bass or pick_bass")
                 if "pitch" not in event or {"string", "fret", "moves", "muted"} & event.keys():
                     raise ValueError("pinch_harmonic requires sounding pitch without string, fret, moves or muted")
@@ -153,7 +155,8 @@ def mix_project(project, recorded=None, harmonics=None):
 
     takes = {}
     # Keep the original synth noise sequence for existing scores.
-    if any(e["voice"] in ("drums", "pizzicato", "spiccato") for e in events):
+    if any(e["voice"] in ("drums", "pizzicato", "spiccato") or
+           electric.articulation(e) in electric.ARTICULATIONS for e in events):
         schedule.sort()
     for offset, index, event in schedule:
         try:
@@ -192,7 +195,12 @@ def mix_project(project, recorded=None, harmonics=None):
                 velocity = number(event, "velocity", 1, 127, 80)
                 if type(velocity) is not int:
                     raise ValueError("velocity must be an integer")
-                group = (voice, event.get("piece", pitch), event.get("articulation"))
+                style = electric.articulation(event)
+                if style in electric.ARTICULATIONS:
+                    key, delta = electric.sounding_midi(event, pitch, unit, n)
+                    group = (voice, style, key, delta, event.get("string"))
+                else:
+                    group = (voice, event.get("piece", pitch), style)
                 take = takes.get(group, 0)
                 takes[group] = take+1
             if kit:
@@ -207,7 +215,12 @@ def mix_project(project, recorded=None, harmonics=None):
             budget -= n + tail
             if budget < 0:
                 raise ValueError("Exceeded 1800 seconds of combined voices")
-            if "string" in event:
+            if acoustic and style in electric.ARTICULATIONS:
+                samples, name = electric.play_take(style, key, delta, event.get("string"),
+                                                   velocity, n, tail, attack, take)
+                if electric_takes is not None:
+                    electric_takes.add(name)
+            elif "string" in event:
                 samples = render_phrase(event, unit, n, tail, velocity, attack, recorded)
             elif "articulation" in event:
                 samples, name = pinch(voice, pitch, velocity, n, tail, attack, take)
@@ -239,9 +252,12 @@ def mix_project(project, recorded=None, harmonics=None):
 def render(project, path):
     recorded = set()
     harmonics = set()
-    mix = mix_project(project, recorded, harmonics)
+    electric_takes = set()
+    mix = mix_project(project, recorded, harmonics, electric_takes)
     peak = number(project, "peak_db", -60, 0, -1)
     report = {**export(mix, path, peak), "loop": project["kind"] == "bgm"}
+    if electric_takes:
+        report["electric_takes"] = sorted(electric_takes)
     if harmonics:
         report["harmonic_takes"] = sorted(harmonics)
     if recorded or harmonics or any(e["voice"] == "electric_guitar" for e in project["events"]):

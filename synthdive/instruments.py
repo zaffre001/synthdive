@@ -46,6 +46,23 @@ def resample(source, step, limit):
     return interpolate(source, pos)
 
 
+def looped_sample(source, start, step, frames, decay=None, decay_start=0):
+    """Read mono samples with an offline crossfade and a non-repeating attack."""
+    # Append interpolation guards from the loop rather than the initial attack.
+    padded = np.r_[source, source[start:start+2]][:, None]
+    sound = np.empty((frames, 1))
+    for first in range(0, len(sound), RATE):
+        block = sound[first:first+RATE]
+        pos = np.arange(first, first+len(block))*step
+        wrap = pos >= len(source)
+        pos[wrap] = start + (pos[wrap]-start) % (len(source)-start)
+        block[:] = interpolate(padded, pos)
+        if decay:
+            t = np.arange(first, first+len(block))[:, None]/RATE
+            block *= np.exp(-np.maximum(0, t-decay_start)/decay)
+    return sound
+
+
 def interpolate(source, pos):
     idx = pos.astype(int)
     u = (pos-idx)[:, None]

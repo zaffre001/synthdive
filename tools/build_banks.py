@@ -9,6 +9,23 @@ RATE = 32000
 DEST = Path(__file__).resolve().parents[1] / "synthdive" / "banks"
 
 
+def loop_body(x, lower=.27, upper=.53, overlap=.075):
+    # Match both the phase and the movement of the vibrato. Crossfade once
+    # offline so every subsequent pass starts on a continuous waveform.
+    width = round(overlap*RATE)
+    start = round(lower*len(x))
+    stop = round(upper*len(x))
+    ref = x[-width:]
+    region = x[start:stop+width]
+    energy = np.cumsum(np.r_[0., region**2])
+    power = energy[width:] - energy[:-width]
+    similarity = np.correlate(region, ref, "valid") / np.sqrt(power+1e-12)
+    join = start + int(np.argmax(similarity))
+    fade = .5 - .5*np.cos(np.linspace(0, np.pi, width))
+    x[-width:] = ref*(1-fade) + x[join:join+width]*fade
+    return join+width
+
+
 def prepare(path, key, seconds, release=False, *, bowed=False):
     # Remove low room rumble without cutting the fundamental of low notes.
     cutoff = min(95, 0.52 * 440 * 2**((key-69)/12))

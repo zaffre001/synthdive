@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 
-from build_banks import DEST, RATE
+from build_banks import DEST, RATE, loop_body
 
 # Source id, start/end seconds and the centre of the audible partial in Hz.
 TAKES = [
@@ -17,23 +17,6 @@ TAKES = [
     (275364, .045, 2.120, 294),
     (275365, .095, 2.000, 392),
 ]
-
-
-def loop_body(x):
-    # Match both the phase and the movement of the vibrato. Crossfade once
-    # offline so every subsequent pass starts on a continuous waveform.
-    width = round(.075*RATE)
-    start = round(.27*len(x))
-    stop = round(.53*len(x))
-    ref = x[-width:]
-    region = x[start:stop+width]
-    energy = np.cumsum(np.r_[0., region**2])
-    power = energy[width:] - energy[:-width]
-    similarity = np.correlate(region, ref, "valid") / np.sqrt(power+1e-12)
-    join = start + int(np.argmax(similarity))
-    fade = .5 - .5*np.cos(np.linspace(0, np.pi, width))
-    x[-width:] = ref*(1-fade) + x[join:join+width]*fade
-    return join+width
 
 
 def build(folder):

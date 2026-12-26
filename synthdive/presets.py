@@ -3,10 +3,11 @@ import random
 
 from .foley import hit
 
-from .band import legato, trail
+from .band import legato, trail, overdrive
 
-SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf")
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow")
+SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
+       "bend", "palm_mute", "tremolo_picking")
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -25,6 +26,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in ("bend", "palm_mute", "tremolo_picking"):
+            return electric_demo(name, seed)
         if name in ("long_slide", "bass_slide", "pinch", "bass_pinch"):
             return ringing(name, seed)
         ratio = rng.uniform(.96, 1.04)
@@ -83,6 +86,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "overdrive":
+        return overdrive(seed, bpm, bars)
     if name == "afterglow":
         return afterglow(seed, bpm, bars)
     if name == "electric":
@@ -219,3 +224,29 @@ def afterglow(seed, bpm, bars):
                                velocity=78, release=4.2, gain=.23, pan=-.24))
     return dict(kind="bgm", bpm=82 if bpm is None else bpm, length=4*bars, seed=seed,
                 room=.24, reverb_seconds=5.6, events=events)
+
+
+def electric_demo(name, seed):
+    rng = random.Random(seed)
+    events = []
+
+    def note(at, duration, pitch, velocity, **options):
+        events.append(dict(voice="electric_guitar", articulation=name, at=at,
+                           duration=duration, pitch=pitch, drive=.47,
+                           velocity=velocity+rng.randint(-4, 4), **options))
+
+    if name == "bend":
+        note(.015, 1.38, "D4", 98, bend_semitones=2, release=.65)
+        note(1.69, 1.32, "E4", 85, bend_semitones=-2, release=1.5)
+        length, room = 5, .21
+    elif name == "palm_mute":
+        for step in (0, 1, 2, 3, 5, 6, 8, 9, 10, 11, 13, 15):
+            note(.01+step*.145, .121, {10: "G2", 11: "G2", 13: "A2"}.get(step, "E2"),
+                 106 if step in (0, 3, 6, 8, 13) else 85, release=.022)
+        length, room = 3, .075
+    else:
+        note(.015, 2.48, "E4", 95)
+        note(2.495, .58, "G4", 87)
+        note(3.075, 1.12, "F#4", 90)
+        length, room = 5.3, .14
+    return dict(kind="sfx", seed=seed, length=length, room=room, events=events)

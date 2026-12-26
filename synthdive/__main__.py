@@ -5,6 +5,7 @@ from pathlib import Path
 
 from . import preset, render
 from .foley import catalog
+from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import VOICES
 from .frets import TUNING, TECHNIQUES
 from .harmonics import PINCH_RANGES
@@ -33,7 +34,9 @@ def main():
         if args.cmd == "list":
             result = dict(sfx=SFX, bgm=BGM, voices=VOICES, drum_pieces=list(DRUMS),
                           tunings=TUNING, techniques=TECHNIQUES,
-                          articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES},
+                          articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES,
+                              **{k: {"electric_guitar": v} for k, v in ARTICULATIONS.items()}},
+                          bend_start_midi_ranges=BEND_RANGES,
                           midi_ranges={k: v[:2] for k, v in PROGRAMS.items()},
                           foley={k: dict(category=v["category"], seconds=v["seconds"],
                                          ambient=v["ambient"], hits=v["hits"])

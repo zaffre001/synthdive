@@ -1,0 +1,879 @@
+{
+  "HB-bridge_muted_54-02_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 64,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-02_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-06_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 66,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-06_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-10_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 68,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-10_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-14_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 70,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-14_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-18_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 72,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-18_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-22_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 74,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-22_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-26_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 76,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-26_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-30_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 78,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-30_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-34_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 80,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-34_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-38_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 82,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-38_1s_DI.wav"
+  },
+  "HB-bridge_muted_54-42_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 84,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_54-42_1s_DI.wav"
+  },
+  "HB-neck_muted_42-02_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 64,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-02_1s_DI.wav"
+  },
+  "HB-neck_muted_42-06_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 66,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-06_1s_DI.wav"
+  },
+  "HB-neck_muted_42-10_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 68,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-10_1s_DI.wav"
+  },
+  "HB-neck_muted_42-14_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 70,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-14_1s_DI.wav"
+  },
+  "HB-neck_muted_42-18_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 72,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-18_1s_DI.wav"
+  },
+  "HB-neck_muted_42-22_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 74,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-22_1s_DI.wav"
+  },
+  "HB-neck_muted_42-26_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 76,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-26_1s_DI.wav"
+  },
+  "HB-neck_muted_42-30_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 78,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-30_1s_DI.wav"
+  },
+  "HB-neck_muted_42-34_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 80,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-34_1s_DI.wav"
+  },
+  "HB-neck_muted_42-38_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 82,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-38_1s_DI.wav"
+  },
+  "HB-neck_muted_42-42_1s_DI": {
+    "articulation": "palm_mute",
+    "midi": 84,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_42-42_1s_DI.wav"
+  },
+  "HB-bridge_tremolo_18-02_1s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 64,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_18-02_1s_DI.wav",
+    "loop_start": 18828
+  },
+  "HB-bridge_tremolo_18-08_1s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 67,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_18-08_1s_DI.wav",
+    "loop_start": 26239
+  },
+  "HB-bridge_tremolo_18-14_1s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 70,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_18-14_1s_DI.wav",
+    "loop_start": 23574
+  },
+  "HB-bridge_tremolo_18-20_1s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 73,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_18-20_1s_DI.wav",
+    "loop_start": 13250
+  },
+  "HB-bridge_tremolo_18-26_1s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 76,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_18-26_1s_DI.wav",
+    "loop_start": 19834
+  },
+  "HB-bridge_tremolo_18-32_1s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 79,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_18-32_1s_DI.wav",
+    "loop_start": 21960
+  },
+  "HB-bridge_tremolo_18-38_1s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 82,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_18-38_1s_DI.wav",
+    "loop_start": 25316
+  },
+  "HB-bridge_tremolo_18-42_1s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 84,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_18-42_1s_DI.wav",
+    "loop_start": 25664
+  },
+  "HB-bridge_bend-up-halftone_145-02_1s_DI": {
+    "articulation": "bend",
+    "midi": 69,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_145-02_1s_DI.wav",
+    "loop_start": 21324
+  },
+  "HB-bridge_bend-up-halftone_145-08_1s_DI": {
+    "articulation": "bend",
+    "midi": 72,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_145-08_1s_DI.wav",
+    "loop_start": 23648
+  },
+  "HB-bridge_bend-up-halftone_145-14_1s_DI": {
+    "articulation": "bend",
+    "midi": 75,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_145-14_1s_DI.wav",
+    "loop_start": 24868
+  },
+  "HB-bridge_bend-up-halftone_145-20_1s_DI": {
+    "articulation": "bend",
+    "midi": 78,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_145-20_1s_DI.wav",
+    "loop_start": 24944
+  },
+  "HB-bridge_bend-up-halftone_145-21_1s_DI": {
+    "articulation": "bend",
+    "midi": 79,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_145-21_1s_DI.wav",
+    "loop_start": 24706
+  },
+  "HB-bridge_bend-down-halftone_163-02_1s_DI": {
+    "articulation": "bend",
+    "midi": 70,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_163-02_1s_DI.wav",
+    "loop_start": 28918
+  },
+  "HB-bridge_bend-down-halftone_163-08_1s_DI": {
+    "articulation": "bend",
+    "midi": 73,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_163-08_1s_DI.wav",
+    "loop_start": 29946
+  },
+  "HB-bridge_bend-down-halftone_163-14_1s_DI": {
+    "articulation": "bend",
+    "midi": 76,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_163-14_1s_DI.wav",
+    "loop_start": 29627
+  },
+  "HB-bridge_bend-down-halftone_163-20_1s_DI": {
+    "articulation": "bend",
+    "midi": 79,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_163-20_1s_DI.wav",
+    "loop_start": 25533
+  },
+  "HB-bridge_bend-down-halftone_163-21_1s_DI": {
+    "articulation": "bend",
+    "midi": 80,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_163-21_1s_DI.wav",
+    "loop_start": 30112
+  },
+  "HB-bridge_muted_53-02_2s_DI": {
+    "articulation": "palm_mute",
+    "midi": 59,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_53-02_2s_DI.wav"
+  },
+  "HB-bridge_muted_53-06_2s_DI": {
+    "articulation": "palm_mute",
+    "midi": 61,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_53-06_2s_DI.wav"
+  },
+  "HB-bridge_muted_53-10_2s_DI": {
+    "articulation": "palm_mute",
+    "midi": 63,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_53-10_2s_DI.wav"
+  },
+  "HB-neck_muted_41-02_2s_DI": {
+    "articulation": "palm_mute",
+    "midi": 59,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_41-02_2s_DI.wav"
+  },
+  "HB-neck_muted_41-06_2s_DI": {
+    "articulation": "palm_mute",
+    "midi": 61,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_41-06_2s_DI.wav"
+  },
+  "HB-neck_muted_41-10_2s_DI": {
+    "articulation": "palm_mute",
+    "midi": 63,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_41-10_2s_DI.wav"
+  },
+  "HB-bridge_tremolo_17-02_2s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 59,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_17-02_2s_DI.wav",
+    "loop_start": 23811
+  },
+  "HB-bridge_tremolo_17-08_2s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 62,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_17-08_2s_DI.wav",
+    "loop_start": 23862
+  },
+  "HB-bridge_bend-up-halftone_144-02_2s_DI": {
+    "articulation": "bend",
+    "midi": 64,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_144-02_2s_DI.wav",
+    "loop_start": 18855
+  },
+  "HB-bridge_bend-up-halftone_144-06_2s_DI": {
+    "articulation": "bend",
+    "midi": 66,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_144-06_2s_DI.wav",
+    "loop_start": 26074
+  },
+  "HB-bridge_bend-down-halftone_162-02_2s_DI": {
+    "articulation": "bend",
+    "midi": 65,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_162-02_2s_DI.wav",
+    "loop_start": 32769
+  },
+  "HB-bridge_bend-down-halftone_162-06_2s_DI": {
+    "articulation": "bend",
+    "midi": 67,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_162-06_2s_DI.wav",
+    "loop_start": 36158
+  },
+  "HB-bridge_bend-up-wholetone_121-02_2s_DI": {
+    "articulation": "bend",
+    "midi": 66,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_121-02_2s_DI.wav",
+    "loop_start": 19736
+  },
+  "HB-bridge_bend-up-wholetone_121-06_2s_DI": {
+    "articulation": "bend",
+    "midi": 68,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_121-06_2s_DI.wav",
+    "loop_start": 21829
+  },
+  "HB-bridge_bend-up-wholetone_121-10_2s_DI": {
+    "articulation": "bend",
+    "midi": 70,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_121-10_2s_DI.wav",
+    "loop_start": 23835
+  },
+  "HB-bridge_bend-up-wholetone_121-14_2s_DI": {
+    "articulation": "bend",
+    "midi": 72,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_121-14_2s_DI.wav",
+    "loop_start": 23259
+  },
+  "HB-bridge_bend-up-wholetone_121-18_2s_DI": {
+    "articulation": "bend",
+    "midi": 74,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_121-18_2s_DI.wav",
+    "loop_start": 24163
+  },
+  "HB-bridge_bend-up-wholetone_121-20_2s_DI": {
+    "articulation": "bend",
+    "midi": 75,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_121-20_2s_DI.wav",
+    "loop_start": 23816
+  },
+  "HB-bridge_bend-up-wholetone_121-21_2s_DI": {
+    "articulation": "bend",
+    "midi": 76,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_121-21_2s_DI.wav",
+    "loop_start": 24646
+  },
+  "HB-bridge_bend-down-wholetone_124-02_2s_DI": {
+    "articulation": "bend",
+    "midi": 68,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_124-02_2s_DI.wav",
+    "loop_start": 18855
+  },
+  "HB-bridge_bend-down-wholetone_124-06_2s_DI": {
+    "articulation": "bend",
+    "midi": 70,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_124-06_2s_DI.wav",
+    "loop_start": 17941
+  },
+  "HB-bridge_bend-down-wholetone_124-10_2s_DI": {
+    "articulation": "bend",
+    "midi": 72,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_124-10_2s_DI.wav",
+    "loop_start": 18221
+  },
+  "HB-bridge_bend-down-wholetone_124-14_2s_DI": {
+    "articulation": "bend",
+    "midi": 74,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_124-14_2s_DI.wav",
+    "loop_start": 17832
+  },
+  "HB-bridge_bend-down-wholetone_124-18_2s_DI": {
+    "articulation": "bend",
+    "midi": 76,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_124-18_2s_DI.wav",
+    "loop_start": 16706
+  },
+  "HB-bridge_bend-down-wholetone_124-20_2s_DI": {
+    "articulation": "bend",
+    "midi": 77,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_124-20_2s_DI.wav",
+    "loop_start": 17351
+  },
+  "HB-bridge_bend-up-1-5-tone_127-02_2s_DI": {
+    "articulation": "bend",
+    "midi": 71,
+    "bend_semitones": 3,
+    "file": "HB-bridge_bend-up-1-5-tone_127-02_2s_DI.wav",
+    "loop_start": 15106
+  },
+  "HB-bridge_bend-up-1-5-tone_127-06_2s_DI": {
+    "articulation": "bend",
+    "midi": 73,
+    "bend_semitones": 3,
+    "file": "HB-bridge_bend-up-1-5-tone_127-06_2s_DI.wav",
+    "loop_start": 16175
+  },
+  "HB-bridge_bend-up-1-5-tone_127-10_2s_DI": {
+    "articulation": "bend",
+    "midi": 75,
+    "bend_semitones": 3,
+    "file": "HB-bridge_bend-up-1-5-tone_127-10_2s_DI.wav",
+    "loop_start": 15108
+  },
+  "HB-bridge_bend-up-1-5-tone_127-11_2s_DI": {
+    "articulation": "bend",
+    "midi": 76,
+    "bend_semitones": 3,
+    "file": "HB-bridge_bend-up-1-5-tone_127-11_2s_DI.wav",
+    "loop_start": 18988
+  },
+  "HB-bridge_muted_52-02_3s_DI": {
+    "articulation": "palm_mute",
+    "midi": 55,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_52-02_3s_DI.wav"
+  },
+  "HB-bridge_muted_52-06_3s_DI": {
+    "articulation": "palm_mute",
+    "midi": 57,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_52-06_3s_DI.wav"
+  },
+  "HB-bridge_muted_52-10_3s_DI": {
+    "articulation": "palm_mute",
+    "midi": 59,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_52-10_3s_DI.wav"
+  },
+  "HB-neck_muted_40-02_3s_DI": {
+    "articulation": "palm_mute",
+    "midi": 55,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_40-02_3s_DI.wav"
+  },
+  "HB-neck_muted_40-06_3s_DI": {
+    "articulation": "palm_mute",
+    "midi": 57,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_40-06_3s_DI.wav"
+  },
+  "HB-neck_muted_40-10_3s_DI": {
+    "articulation": "palm_mute",
+    "midi": 59,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_40-10_3s_DI.wav"
+  },
+  "HB-bridge_tremolo_16-02_3s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 55,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_16-02_3s_DI.wav",
+    "loop_start": 18284
+  },
+  "HB-bridge_tremolo_16-08_3s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 58,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_16-08_3s_DI.wav",
+    "loop_start": 14596
+  },
+  "HB-bridge_bend-up-halftone_143-02_3s_DI": {
+    "articulation": "bend",
+    "midi": 60,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_143-02_3s_DI.wav",
+    "loop_start": 32680
+  },
+  "HB-bridge_bend-up-halftone_143-06_3s_DI": {
+    "articulation": "bend",
+    "midi": 62,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_143-06_3s_DI.wav",
+    "loop_start": 35107
+  },
+  "HB-bridge_bend-down-halftone_161-02_3s_DI": {
+    "articulation": "bend",
+    "midi": 61,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_161-02_3s_DI.wav",
+    "loop_start": 30031
+  },
+  "HB-bridge_bend-down-halftone_161-06_3s_DI": {
+    "articulation": "bend",
+    "midi": 63,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_161-06_3s_DI.wav",
+    "loop_start": 31967
+  },
+  "HB-bridge_bend-up-wholetone_115-02_3s_DI": {
+    "articulation": "bend",
+    "midi": 62,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_115-02_3s_DI.wav",
+    "loop_start": 28646
+  },
+  "HB-bridge_bend-up-wholetone_115-06_3s_DI": {
+    "articulation": "bend",
+    "midi": 64,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_115-06_3s_DI.wav",
+    "loop_start": 23586
+  },
+  "HB-bridge_bend-up-wholetone_115-10_3s_DI": {
+    "articulation": "bend",
+    "midi": 66,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_115-10_3s_DI.wav",
+    "loop_start": 24430
+  },
+  "HB-bridge_bend-up-wholetone_115-14_3s_DI": {
+    "articulation": "bend",
+    "midi": 68,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_115-14_3s_DI.wav",
+    "loop_start": 24170
+  },
+  "HB-bridge_bend-up-wholetone_115-18_3s_DI": {
+    "articulation": "bend",
+    "midi": 70,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_115-18_3s_DI.wav",
+    "loop_start": 23208
+  },
+  "HB-bridge_bend-up-wholetone_115-20_3s_DI": {
+    "articulation": "bend",
+    "midi": 71,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_115-20_3s_DI.wav",
+    "loop_start": 24028
+  },
+  "HB-bridge_bend-up-wholetone_115-21_3s_DI": {
+    "articulation": "bend",
+    "midi": 72,
+    "bend_semitones": 2,
+    "file": "HB-bridge_bend-up-wholetone_115-21_3s_DI.wav",
+    "loop_start": 29652
+  },
+  "HB-bridge_bend-down-wholetone_118-02_3s_DI": {
+    "articulation": "bend",
+    "midi": 64,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_118-02_3s_DI.wav",
+    "loop_start": 24847
+  },
+  "HB-bridge_bend-down-wholetone_118-06_3s_DI": {
+    "articulation": "bend",
+    "midi": 66,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_118-06_3s_DI.wav",
+    "loop_start": 27108
+  },
+  "HB-bridge_bend-down-wholetone_118-10_3s_DI": {
+    "articulation": "bend",
+    "midi": 68,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_118-10_3s_DI.wav",
+    "loop_start": 27596
+  },
+  "HB-bridge_bend-down-wholetone_118-14_3s_DI": {
+    "articulation": "bend",
+    "midi": 70,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_118-14_3s_DI.wav",
+    "loop_start": 25618
+  },
+  "HB-bridge_bend-down-wholetone_118-18_3s_DI": {
+    "articulation": "bend",
+    "midi": 72,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_118-18_3s_DI.wav",
+    "loop_start": 26797
+  },
+  "HB-bridge_bend-down-wholetone_118-20_3s_DI": {
+    "articulation": "bend",
+    "midi": 73,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_118-20_3s_DI.wav",
+    "loop_start": 24447
+  },
+  "HB-bridge_bend-down-wholetone_118-21_3s_DI": {
+    "articulation": "bend",
+    "midi": 74,
+    "bend_semitones": -2,
+    "file": "HB-bridge_bend-down-wholetone_118-21_3s_DI.wav",
+    "loop_start": 25828
+  },
+  "HB-bridge_muted_51-02_4s_DI": {
+    "articulation": "palm_mute",
+    "midi": 50,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_51-02_4s_DI.wav"
+  },
+  "HB-bridge_muted_51-06_4s_DI": {
+    "articulation": "palm_mute",
+    "midi": 52,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_51-06_4s_DI.wav"
+  },
+  "HB-bridge_muted_51-10_4s_DI": {
+    "articulation": "palm_mute",
+    "midi": 54,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_51-10_4s_DI.wav"
+  },
+  "HB-neck_muted_39-02_4s_DI": {
+    "articulation": "palm_mute",
+    "midi": 50,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_39-02_4s_DI.wav"
+  },
+  "HB-neck_muted_39-06_4s_DI": {
+    "articulation": "palm_mute",
+    "midi": 52,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_39-06_4s_DI.wav"
+  },
+  "HB-neck_muted_39-10_4s_DI": {
+    "articulation": "palm_mute",
+    "midi": 54,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_39-10_4s_DI.wav"
+  },
+  "HB-couple_muted_45-02_4s_DI": {
+    "articulation": "palm_mute",
+    "midi": 50,
+    "bend_semitones": 0,
+    "file": "HB-couple_muted_45-02_4s_DI.wav"
+  },
+  "HB-couple_muted_45-06_4s_DI": {
+    "articulation": "palm_mute",
+    "midi": 52,
+    "bend_semitones": 0,
+    "file": "HB-couple_muted_45-06_4s_DI.wav"
+  },
+  "HB-couple_muted_45-10_4s_DI": {
+    "articulation": "palm_mute",
+    "midi": 54,
+    "bend_semitones": 0,
+    "file": "HB-couple_muted_45-10_4s_DI.wav"
+  },
+  "HB-bridge_tremolo_15-02_4s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 50,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_15-02_4s_DI.wav",
+    "loop_start": 15890
+  },
+  "HB-bridge_tremolo_15-08_4s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 53,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_15-08_4s_DI.wav",
+    "loop_start": 26399
+  },
+  "HB-bridge_bend-up-halftone_142-04_4s_DI": {
+    "articulation": "bend",
+    "midi": 56,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_142-04_4s_DI.wav",
+    "loop_start": 36845
+  },
+  "HB-bridge_bend-down-halftone_160-04_4s_DI": {
+    "articulation": "bend",
+    "midi": 57,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_160-04_4s_DI.wav",
+    "loop_start": 34210
+  },
+  "HB-bridge_muted_50-02_5s_DI": {
+    "articulation": "palm_mute",
+    "midi": 45,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_50-02_5s_DI.wav"
+  },
+  "HB-bridge_muted_50-06_5s_DI": {
+    "articulation": "palm_mute",
+    "midi": 47,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_50-06_5s_DI.wav"
+  },
+  "HB-bridge_muted_50-10_5s_DI": {
+    "articulation": "palm_mute",
+    "midi": 49,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_50-10_5s_DI.wav"
+  },
+  "HB-neck_muted_38-02_5s_DI": {
+    "articulation": "palm_mute",
+    "midi": 45,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_38-02_5s_DI.wav"
+  },
+  "HB-neck_muted_38-06_5s_DI": {
+    "articulation": "palm_mute",
+    "midi": 47,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_38-06_5s_DI.wav"
+  },
+  "HB-neck_muted_38-10_5s_DI": {
+    "articulation": "palm_mute",
+    "midi": 49,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_38-10_5s_DI.wav"
+  },
+  "HB-couple_muted_44-02_5s_DI": {
+    "articulation": "palm_mute",
+    "midi": 45,
+    "bend_semitones": 0,
+    "file": "HB-couple_muted_44-02_5s_DI.wav"
+  },
+  "HB-couple_muted_44-06_5s_DI": {
+    "articulation": "palm_mute",
+    "midi": 47,
+    "bend_semitones": 0,
+    "file": "HB-couple_muted_44-06_5s_DI.wav"
+  },
+  "HB-couple_muted_44-10_5s_DI": {
+    "articulation": "palm_mute",
+    "midi": 49,
+    "bend_semitones": 0,
+    "file": "HB-couple_muted_44-10_5s_DI.wav"
+  },
+  "HB-bridge_tremolo_14-02_5s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 45,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_14-02_5s_DI.wav",
+    "loop_start": 16222
+  },
+  "HB-bridge_tremolo_14-08_5s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 48,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_14-08_5s_DI.wav",
+    "loop_start": 18773
+  },
+  "HB-bridge_bend-up-halftone_141-04_5s_DI": {
+    "articulation": "bend",
+    "midi": 51,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_141-04_5s_DI.wav",
+    "loop_start": 35127
+  },
+  "HB-bridge_bend-down-halftone_159-04_5s_DI": {
+    "articulation": "bend",
+    "midi": 52,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_159-04_5s_DI.wav",
+    "loop_start": 31944
+  },
+  "HB-bridge_muted_49-02_6s_DI": {
+    "articulation": "palm_mute",
+    "midi": 40,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_49-02_6s_DI.wav"
+  },
+  "HB-bridge_muted_49-06_6s_DI": {
+    "articulation": "palm_mute",
+    "midi": 42,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_49-06_6s_DI.wav"
+  },
+  "HB-bridge_muted_49-10_6s_DI": {
+    "articulation": "palm_mute",
+    "midi": 44,
+    "bend_semitones": 0,
+    "file": "HB-bridge_muted_49-10_6s_DI.wav"
+  },
+  "HB-neck_muted_37-02_6s_DI": {
+    "articulation": "palm_mute",
+    "midi": 40,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_37-02_6s_DI.wav"
+  },
+  "HB-neck_muted_37-06_6s_DI": {
+    "articulation": "palm_mute",
+    "midi": 42,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_37-06_6s_DI.wav"
+  },
+  "HB-neck_muted_37-10_6s_DI": {
+    "articulation": "palm_mute",
+    "midi": 44,
+    "bend_semitones": 0,
+    "file": "HB-neck_muted_37-10_6s_DI.wav"
+  },
+  "HB-couple_muted_43-02_6s_DI": {
+    "articulation": "palm_mute",
+    "midi": 40,
+    "bend_semitones": 0,
+    "file": "HB-couple_muted_43-02_6s_DI.wav"
+  },
+  "HB-couple_muted_43-06_6s_DI": {
+    "articulation": "palm_mute",
+    "midi": 42,
+    "bend_semitones": 0,
+    "file": "HB-couple_muted_43-06_6s_DI.wav"
+  },
+  "HB-couple_muted_43-10_6s_DI": {
+    "articulation": "palm_mute",
+    "midi": 44,
+    "bend_semitones": 0,
+    "file": "HB-couple_muted_43-10_6s_DI.wav"
+  },
+  "HB-bridge_tremolo_13-02_6s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 40,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_13-02_6s_DI.wav",
+    "loop_start": 21053
+  },
+  "HB-bridge_tremolo_13-08_6s_DI": {
+    "articulation": "tremolo_picking",
+    "midi": 43,
+    "bend_semitones": 0,
+    "file": "HB-bridge_tremolo_13-08_6s_DI.wav",
+    "loop_start": 20750
+  },
+  "HB-bridge_bend-up-halftone_140-04_6s_DI": {
+    "articulation": "bend",
+    "midi": 46,
+    "bend_semitones": 1,
+    "file": "HB-bridge_bend-up-halftone_140-04_6s_DI.wav",
+    "loop_start": 40283
+  },
+  "HB-bridge_bend-down-halftone_158-04_6s_DI": {
+    "articulation": "bend",
+    "midi": 47,
+    "bend_semitones": -1,
+    "file": "HB-bridge_bend-down-halftone_158-04_6s_DI.wav",
+    "loop_start": 41325
+  }
+}

@@ -18,9 +18,48 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 일렉기타 벤딩 · 팜뮤트 · 트레몰로 피킹
+
+```sh
+python3 -m synthdive sfx bend -o output/bend.wav --score-out output/bend.json
+python3 -m synthdive sfx palm_mute -o output/palm_mute.wav --score-out output/palm_mute.json
+python3 -m synthdive sfx tremolo_picking -o output/tremolo_picking.wav --score-out output/tremolo_picking.json
+python3 -m synthdive bgm overdrive --bars 4 -o output/overdrive.wav --score-out output/overdrive.json
+```
+
+`electric_guitar`의 `articulation`으로 선택합니다. 음명 또는 줄·프렛으로 연주할 수 있습니다. 각 이벤트는 한 주법을 담으며 `moves`와 `vibrato_cents`는 별도의 일반 연주 이벤트에서 사용합니다. `drive`와 `room`을 0으로 설정하면 앰프와 잔향을 끌 수 있습니다.
+
+| articulation | 녹음 수 | 연주 방식 |
+| --- | ---: | --- |
+| `bend` | 55 | 반음·온음·한 음 반 올리기, 반음·온음 프리벤드 풀기. 긴 음은 도착한 뒤의 진동만 연결합니다. |
+| `palm_mute` | 61 | 브리지·넥·혼합 픽업 녹음을 교대로 사용합니다. 기존 일렉기타의 `muted: true`에도 적용됩니다. |
+| `tremolo_picking` | 18 | 녹음 속 불규칙한 피킹 간격과 강세를 유지하고 긴 음은 연주 중간을 반복합니다. 노트가 끝나면 최대 24ms 안에 감쇠합니다. |
+
+```json
+{
+  "kind": "sfx", "length": 5, "room": 0.15,
+  "events": [
+    {"voice":"electric_guitar", "articulation":"palm_mute", "at":0, "duration":0.18, "pitch":"E2"},
+    {"voice":"electric_guitar", "articulation":"bend", "at":0.35, "duration":1, "pitch":"D4", "bend_semitones":2},
+    {"voice":"electric_guitar", "articulation":"bend", "at":1.55, "duration":1, "string":3, "fret":7, "bend_semitones":-2},
+    {"voice":"electric_guitar", "articulation":"tremolo_picking", "at":2.8, "duration":1.5, "pitch":"E4"}
+  ]
+}
+```
+
+`pitch`는 실제로 들리는 출발음입니다. 줄·프렛은 줄을 당기기 전 손가락 위치입니다. 예를 들어 3번 줄 7프렛(D4)에서 `-2`를 주면 처음에 미리 당겨 둔 E4가 들리고 D4로 내려옵니다. 개방현 벤딩은 지원하지 않습니다.
+
+| bend_semitones | -2 | -1 | 1 | 2 (기본) | 3 |
+| --- | --- | --- | --- | --- | --- |
+| 출발 MIDI 범위 | 59–82 | 42–84 | 41–83 | 57–82 | 66–81 |
+
+팜뮤트와 트레몰로 피킹은 MIDI 40~84를 지원합니다. 가장 가까운 실연을 이조하므로 음정에 따라 벤딩 시간과 피킹 속도가 조금 달라집니다. `duration`은 재생 길이를 정합니다. 너무 짧으면 도착음 전에 벤딩이 끝날 수 있습니다. 트레몰로의 개별 피킹은 BPM에 맞춰 양자화하지 않습니다.
+
+출처는 [EG-IPT v1](https://zenodo.org/records/15205644)의 Gibson SG Standard DI 녹음입니다. [제작진의 주법 설명](https://nime.org/proceedings/2025/nime2025_14.pdf) 3.2절을 참고했습니다. 배포 시 [CC BY 4.0 크레딧](synthdive/banks/CREDITS.txt)을 포함하세요. 렌더 결과의 `electric_takes`는 [주법별 원본 목록](synthdive/banks/electric_techniques.json)의 키입니다. 재빌드하려면 목록에 적힌 WAV 원본을 한 폴더에 모은 뒤 `python3 tools/build_electric.py /path/to/takes`를 실행하세요.
 
 ## 긴 슬라이드와 피킹 하모닉스
 
@@ -125,7 +164,7 @@ python3 -m synthdive bgm legato --bars 8 -o output/legato.wav --score-out output
 | finger_bass | D1–C3 | Yamaha RBX 전기 베이스, 손가락 연주 | 0.14초 |
 | pick_bass | D1–C3 | 같은 악기의 피크 연주 | 0.12초 |
 
-기타와 베이스는 음마다 한 강도로 녹음한 소리를 사용합니다. `velocity`로 음량과 밝기를 조절하고 `muted: true`로 고역과 울림을 빨리 감쇠시킵니다. 베이스는 원음이 모노이고 높은 음역은 가장 가까운 원음을 이조합니다. 기존 `bass`는 신스 베이스입니다.
+기타와 베이스는 `velocity`로 음량과 밝기를 조절합니다. `muted: true`는 일렉기타에 팜뮤트 녹음을 사용하고 어쿠스틱 기타와 베이스의 고역과 울림을 빨리 감쇠시킵니다. 베이스는 원음이 모노이고 높은 음역은 가장 가까운 원음을 이조합니다. 기존 `bass`는 신스 베이스입니다.
 
 `strum`은 낮은 줄부터 적은 음 1~6개를 개별 이벤트로 변환합니다. `up=True`는 높은 줄부터 치며 `spread`는 첫 줄과 마지막 줄의 시차입니다. 시간은 악보 단위로 지정합니다.
 

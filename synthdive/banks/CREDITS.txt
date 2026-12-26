@@ -8,6 +8,11 @@ https://creativecommons.org/licenses/by/4.0/
 Gibson SG Standard, neck pickup DI. Selected ordinario, hammer-on, pull-off
 and slide recordings. Used for electric notes, acoustic and electric guitar
 transitions, and pitch-shifted low-string pull-offs over bass notes.
+Additional EG-IPT DI takes recorded on the same model: 55 bends and
+18 tremolo picking performances on the bridge pickup, 61 palm-muted notes
+on bridge, neck and combined pickups. Trimmed, filtered, resampled, level
+adjusted and crossfaded for sustain. Playback includes transposition and
+optional saturation. File and pitch map in electric_techniques.json.
 
 Project16 — Fingered - Hammer on (bridge pickup) Rickenbacker bass
 (4001 - 1974), Freesound, 2012. Creative Commons Attribution 3.0 Unported

@@ -10,6 +10,7 @@ the research document; the other battle devices below are common practice, not f
 - the theme returns a minor third higher (F Dorian) with the full orchestra;
 - a chromatic run and drum rolls lead back to the start.
 Sections: theme 8, theme with new colours 8, B 8, theme in F 8, return 8.
+Melody notes are written once and played on parts (stacks of voices, see the README).
 Orchestration: trumpet has the theme first, then violins with flute and oboe; trombones
 and tuba play the syncopated chords; horns hold the chords and double the theme below;
 timpani mark the 3+3+2 accents.
@@ -95,6 +96,15 @@ SECTIONS = [
     ("c", ["Fm", "Fm", "Bb/F", "Fm", "Fm", "Eb/F", "Bb/F", "Fm"], THEME, 3),
     ("d", ["Db", "Eb", "Fm^", "Fm^", "Bb", "C", "Asus4", "A7"], RETURN, 0),
 ]
+# Doublings the built-in parts do not have. The others are built in: trumpet_violins,
+# violins_woodwinds, tutti_melody and orchestral_run.
+VIOLINS = dict(voice="strings", pan=-.26, release=.3)
+PARTS = {
+    "violins_oboe_flute": {"layers": [VIOLINS, dict(voice="oboe", gain=.55, pan=.06),
+                                      dict(voice="flute", gain=.42, pan=-.1)]},
+    "violins_flute_horn": {"layers": [VIOLINS, dict(voice="flute", gain=.45, pan=-.1),
+                                      dict(voice="horn", gain=.73, pan=-.15, octave=-1)]},
+}
 ROLES = []
 
 
@@ -116,6 +126,12 @@ class Score:
         self.events.append(e)
         self.roles.append(role)
 
+    def play(self, role, part, beat, length, pitch, v, gain):
+        """One note on a part: every layer of the part that can play it sounds."""
+        self.events.append(dict(at=round(beat*self.unit, 4), duration=round(length*self.unit, 4), part=part,
+                                pitch=name(pitch), velocity=self.vel(v), gain=gain))
+        self.roles.append(role)
+
     def hit(self, piece, beat, v, gain, pan=0):
         self.events.append(dict(at=round(beat*self.unit, 4), duration=round(.5*self.unit, 4), voice="drums", piece=piece,
                                 velocity=self.vel(v), gain=gain, pan=pan))
@@ -133,10 +149,7 @@ class Score:
     def run(self, beat, first, count, soft, loud):
         """A chromatic run in sixteenths for violins and flute, clarinet an octave below."""
         for j in range(count):
-            v = soft + (loud - soft)*j/(count - 1)
-            self.note("run strings", "strings", beat + j*.25, .24, first + j, v, .6, -.26, .12)
-            self.note("run flute", "flute", beat + j*.25, .24, first + j, v, .3, -.1, .1)
-            self.note("run clarinet", "clarinet", beat + j*.25, .24, first + j - 12, v, .3, .02, .1)
+            self.play("run", "orchestral_run", beat + j*.25, .24, first + j, soft + (loud - soft)*j/(count - 1), .6)
 
     def brass(self, beat, length, tones, v, top=True, gain=.2):
         for k, p in enumerate(tones):
@@ -154,33 +167,20 @@ def compose(seed=3):
             final = i == 7
             pair = chords[i] if isinstance(chords[i], tuple) else (chords[i], chords[i])
             build = sec == "d" and final
-            # melody
+            # melody: one event per note, the part supplies the doublings
             for at, length, pitch in melody[i]:
                 m = midi(pitch) + shift
                 on, held = b + at, length*.92
                 if sec == "a":
-                    s.note("melody trumpet", "trumpet", on, held, m, 90, .64, .16)
-                    s.note("melody violins", "strings", on, held, m, 84, .5, -.26, .3)
+                    s.play("melody", "trumpet_violins", on, held, m, 90, .64)
                 elif sec == "a2":
-                    s.note("melody violins", "strings", on, held, m, 98, .66, -.26, .3)
-                    s.note("melody flute", "flute", on, held, m + 12, 90, .46, -.1)
-                    s.note("melody oboe", "oboe", on, held, m, 86, .4, .06)
+                    s.play("melody", "violins_woodwinds", on, held, m, 98, .66)
                 elif sec == "b":
-                    grow = 2*i
-                    s.note("melody violins", "strings", on, held, m, 90 + grow, .72, -.26, .3)
-                    s.note("melody flute", "flute", on, held, m, 86 + grow, .3, -.1)
-                    s.note("melody oboe", "oboe", on, held, m, 84 + grow, .4, .06)
-                elif sec == "c":
-                    s.note("melody trumpet", "trumpet", on, held, m, 98, .56, .16)
-                    s.note("melody violins", "strings", on, held, m, 102, .66, -.26, .3)
-                    s.note("melody flute", "flute", on, held, m, 98, .3, -.1)
-                    s.note("melody horn", "horn", on, held, m - 12, 98, .5, -.15)
+                    s.play("melody", "violins_oboe_flute", on, held, m, 90 + 2*i, .72)
+                elif sec == "c" or 2 <= i <= 5:
+                    s.play("melody", "tutti_melody", on, held, m, 100, .66)
                 else:
-                    s.note("melody violins", "strings", on, held, m, 100, .66, -.26, .3)
-                    s.note("melody flute", "flute", on, held, m, 94, .3, -.1)
-                    s.note("melody horn", "horn", on, held, m - 12, 94, .48, -.15)
-                    if 2 <= i <= 5:
-                        s.note("melody trumpet", "trumpet", on, held, m, 94, .5, .16)
+                    s.play("melody", "violins_flute_horn", on, held, m, 98, .66)
             if sec == "b":
                 s.note("horn line", "horn", b, 3.8, midi(HORN_LINE[i]), 74 + 2*i, .42, -.15)
             if build:
@@ -241,7 +241,7 @@ def compose(seed=3):
             if sec == "b" and final:
                 s.snare_roll(b + 2, 2, 46, 104)
     ROLES[:] = s.roles
-    return dict(kind="bgm", bpm=BPM, length=160, seed=seed, room=.28, reverb_seconds=2.2, events=s.events)
+    return dict(kind="bgm", bpm=BPM, length=160, seed=seed, room=.28, reverb_seconds=2.2, parts=PARTS, events=s.events)
 
 
 def intro(seed=4):

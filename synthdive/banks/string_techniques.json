@@ -1,0 +1,1241 @@
+{
+  "staccato_45_1_0": {
+    "file": "A1_f_1.wav",
+    "articulation": "staccato",
+    "root": 45,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_45_1_1": {
+    "file": "A1_f_2.wav",
+    "articulation": "staccato",
+    "root": 45,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_45_0_0": {
+    "file": "A1_p_1.wav",
+    "articulation": "staccato",
+    "root": 45,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_45_0_1": {
+    "file": "A1_p_2.wav",
+    "articulation": "staccato",
+    "root": 45,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_57_1_0": {
+    "file": "A2_f_1.wav",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_57_1_1": {
+    "file": "A2_f_2.wav",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_57_0_0": {
+    "file": "A2_p_1.wav",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_57_0_1": {
+    "file": "A2_p_2.wav",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_69_1_0": {
+    "file": "A3_f_1.wav",
+    "articulation": "staccato",
+    "root": 69,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_69_1_1": {
+    "file": "A3_f_2.wav",
+    "articulation": "staccato",
+    "root": 69,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_69_0_0": {
+    "file": "A3_p_1.wav",
+    "articulation": "staccato",
+    "root": 69,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_69_0_1": {
+    "file": "A3_p_2.wav",
+    "articulation": "staccato",
+    "root": 69,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_81_1_0": {
+    "file": "A4_f_1.wav",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_81_1_1": {
+    "file": "A4_f_2.wav",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_81_0_0": {
+    "file": "A4_p_1.wav",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_81_0_1": {
+    "file": "A4_p_2.wav",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 0,
+    "take": 1
+  },
+  "vibrato_45_0_0": {
+    "file": "BKCtbss_SusVib_A1_v1_rr1.wav",
+    "articulation": "vibrato",
+    "root": 45,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_45_1_0": {
+    "file": "BKCtbss_SusVib_A1_v3_rr1.wav",
+    "articulation": "vibrato",
+    "root": 45,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_49_0_0": {
+    "file": "BKCtbss_SusVib_C#2_v1_rr1.wav",
+    "articulation": "vibrato",
+    "root": 49,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_49_1_0": {
+    "file": "BKCtbss_SusVib_C#2_v3_rr1.wav",
+    "articulation": "vibrato",
+    "root": 49,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_36_0_0": {
+    "file": "BKCtbss_SusVib_C1_v1_rr1.wav",
+    "articulation": "vibrato",
+    "root": 36,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_36_1_0": {
+    "file": "BKCtbss_SusVib_C1_v3_rr1.wav",
+    "articulation": "vibrato",
+    "root": 36,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_40_0_0": {
+    "file": "BKCtbss_SusVib_E1_v1_rr1.wav",
+    "articulation": "vibrato",
+    "root": 40,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_40_1_0": {
+    "file": "BKCtbss_SusVib_E1_v3_rr1.wav",
+    "articulation": "vibrato",
+    "root": 40,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_44_0_0": {
+    "file": "BKCtbss_SusVib_G#1_v1_rr1.wav",
+    "articulation": "vibrato",
+    "root": 44,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_44_1_0": {
+    "file": "BKCtbss_SusVib_G#1_v3_rr1.wav",
+    "articulation": "vibrato",
+    "root": 44,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_36_1_0": {
+    "file": "C1_f_1.wav",
+    "articulation": "staccato",
+    "root": 36,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_36_1_1": {
+    "file": "C1_f_2.wav",
+    "articulation": "staccato",
+    "root": 36,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_36_0_0": {
+    "file": "C1_p_1.wav",
+    "articulation": "staccato",
+    "root": 36,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_36_0_1": {
+    "file": "C1_p_2.wav",
+    "articulation": "staccato",
+    "root": 36,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_48_1_0": {
+    "file": "C2_f_1.wav",
+    "articulation": "staccato",
+    "root": 48,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_48_1_1": {
+    "file": "C2_f_2.wav",
+    "articulation": "staccato",
+    "root": 48,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_48_0_0": {
+    "file": "C2_p_1.wav",
+    "articulation": "staccato",
+    "root": 48,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_48_0_1": {
+    "file": "C2_p_2.wav",
+    "articulation": "staccato",
+    "root": 48,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_60_1_0": {
+    "file": "C3_f_1.wav",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_60_1_1": {
+    "file": "C3_f_2.wav",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_60_0_0": {
+    "file": "C3_p_1.wav",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_60_0_1": {
+    "file": "C3_p_2.wav",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_72_1_0": {
+    "file": "C4_f_1.wav",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_72_1_1": {
+    "file": "C4_f_2.wav",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_72_0_0": {
+    "file": "C4_p_1.wav",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_72_0_1": {
+    "file": "C4_p_2.wav",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_84_1_0": {
+    "file": "C5_f_1.wav",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_84_1_1": {
+    "file": "C5_f_2.wav",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_84_0_0": {
+    "file": "C5_p_1.wav",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_84_0_1": {
+    "file": "C5_p_2.wav",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_39_1_0": {
+    "file": "Eb1_f_1.wav",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_39_1_1": {
+    "file": "Eb1_f_2.wav",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_39_0_0": {
+    "file": "Eb1_p_1.wav",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_39_0_1": {
+    "file": "Eb1_p_2.wav",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_51_1_0": {
+    "file": "Eb2_f_1.wav",
+    "articulation": "staccato",
+    "root": 51,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_51_1_1": {
+    "file": "Eb2_f_2.wav",
+    "articulation": "staccato",
+    "root": 51,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_51_0_0": {
+    "file": "Eb2_p1.wav",
+    "articulation": "staccato",
+    "root": 51,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_51_0_1": {
+    "file": "Eb2_p2.wav",
+    "articulation": "staccato",
+    "root": 51,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_63_1_0": {
+    "file": "Eb3_f_1.wav",
+    "articulation": "staccato",
+    "root": 63,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_63_1_1": {
+    "file": "Eb3_f_2.wav",
+    "articulation": "staccato",
+    "root": 63,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_63_0_0": {
+    "file": "Eb3_p1.wav",
+    "articulation": "staccato",
+    "root": 63,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_63_0_1": {
+    "file": "Eb3_p2.wav",
+    "articulation": "staccato",
+    "root": 63,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_75_1_0": {
+    "file": "Eb4_f_1.wav",
+    "articulation": "staccato",
+    "root": 75,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_75_1_1": {
+    "file": "Eb4_f_2.wav",
+    "articulation": "staccato",
+    "root": 75,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_75_0_0": {
+    "file": "Eb4_p1.wav",
+    "articulation": "staccato",
+    "root": 75,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_75_0_1": {
+    "file": "Eb4_p2.wav",
+    "articulation": "staccato",
+    "root": 75,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_42_1_0": {
+    "file": "Gb1_f_1.wav",
+    "articulation": "staccato",
+    "root": 42,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_42_1_1": {
+    "file": "Gb1_f_2.wav",
+    "articulation": "staccato",
+    "root": 42,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_42_0_0": {
+    "file": "Gb1_p_1.wav",
+    "articulation": "staccato",
+    "root": 42,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_42_0_1": {
+    "file": "Gb1_p_2.wav",
+    "articulation": "staccato",
+    "root": 42,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_54_1_0": {
+    "file": "Gb2_f_1.wav",
+    "articulation": "staccato",
+    "root": 54,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_54_1_1": {
+    "file": "Gb2_f_2.wav",
+    "articulation": "staccato",
+    "root": 54,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_54_0_0": {
+    "file": "Gb2_p1.wav",
+    "articulation": "staccato",
+    "root": 54,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_54_0_1": {
+    "file": "Gb2_p2.wav",
+    "articulation": "staccato",
+    "root": 54,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_66_1_0": {
+    "file": "Gb3_f_1.wav",
+    "articulation": "staccato",
+    "root": 66,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_66_1_1": {
+    "file": "Gb3_f_2.wav",
+    "articulation": "staccato",
+    "root": 66,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_66_0_0": {
+    "file": "Gb3_p1.wav",
+    "articulation": "staccato",
+    "root": 66,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_66_0_1": {
+    "file": "Gb3_p2.wav",
+    "articulation": "staccato",
+    "root": 66,
+    "layer": 0,
+    "take": 1
+  },
+  "staccato_78_1_0": {
+    "file": "Gb4_f_1.wav",
+    "articulation": "staccato",
+    "root": 78,
+    "layer": 1,
+    "take": 0
+  },
+  "staccato_78_1_1": {
+    "file": "Gb4_f_2.wav",
+    "articulation": "staccato",
+    "root": 78,
+    "layer": 1,
+    "take": 1
+  },
+  "staccato_78_0_0": {
+    "file": "Gb4_p1.wav",
+    "articulation": "staccato",
+    "root": 78,
+    "layer": 0,
+    "take": 0
+  },
+  "staccato_78_0_1": {
+    "file": "Gb4_p2.wav",
+    "articulation": "staccato",
+    "root": 78,
+    "layer": 0,
+    "take": 1
+  },
+  "vibrato_57_1_0": {
+    "file": "LLVln_ArcoVib_A3_f.wav",
+    "articulation": "vibrato",
+    "root": 57,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_57_0_0": {
+    "file": "LLVln_ArcoVib_A3_p.wav",
+    "articulation": "vibrato",
+    "root": 57,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_69_1_0": {
+    "file": "LLVln_ArcoVib_A4_f.wav",
+    "articulation": "vibrato",
+    "root": 69,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_69_0_0": {
+    "file": "LLVln_ArcoVib_A4_p.wav",
+    "articulation": "vibrato",
+    "root": 69,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_81_1_0": {
+    "file": "LLVln_ArcoVib_A5_f.wav",
+    "articulation": "vibrato",
+    "root": 81,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_81_0_0": {
+    "file": "LLVln_ArcoVib_A5_p.wav",
+    "articulation": "vibrato",
+    "root": 81,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_60_1_0": {
+    "file": "LLVln_ArcoVib_C4_f.wav",
+    "articulation": "vibrato",
+    "root": 60,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_60_0_0": {
+    "file": "LLVln_ArcoVib_C4_p.wav",
+    "articulation": "vibrato",
+    "root": 60,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_72_1_0": {
+    "file": "LLVln_ArcoVib_C5_f.wav",
+    "articulation": "vibrato",
+    "root": 72,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_72_0_0": {
+    "file": "LLVln_ArcoVib_C5_p.wav",
+    "articulation": "vibrato",
+    "root": 72,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_84_1_0": {
+    "file": "LLVln_ArcoVib_C6_f.wav",
+    "articulation": "vibrato",
+    "root": 84,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_84_0_0": {
+    "file": "LLVln_ArcoVib_C6_p.wav",
+    "articulation": "vibrato",
+    "root": 84,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_64_1_0": {
+    "file": "LLVln_ArcoVib_E4_f.wav",
+    "articulation": "vibrato",
+    "root": 64,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_64_0_0": {
+    "file": "LLVln_ArcoVib_E4_p.wav",
+    "articulation": "vibrato",
+    "root": 64,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_76_1_0": {
+    "file": "LLVln_ArcoVib_E5_f.wav",
+    "articulation": "vibrato",
+    "root": 76,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_76_0_0": {
+    "file": "LLVln_ArcoVib_E5_p.wav",
+    "articulation": "vibrato",
+    "root": 76,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_88_1_0": {
+    "file": "LLVln_ArcoVib_E6_f.wav",
+    "articulation": "vibrato",
+    "root": 88,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_88_0_0": {
+    "file": "LLVln_ArcoVib_E6_p.wav",
+    "articulation": "vibrato",
+    "root": 88,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_55_1_0": {
+    "file": "LLVln_ArcoVib_G3_f.wav",
+    "articulation": "vibrato",
+    "root": 55,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_55_0_0": {
+    "file": "LLVln_ArcoVib_G3_p.wav",
+    "articulation": "vibrato",
+    "root": 55,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_67_1_0": {
+    "file": "LLVln_ArcoVib_G4_f.wav",
+    "articulation": "vibrato",
+    "root": 67,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_67_0_0": {
+    "file": "LLVln_ArcoVib_G4_p.wav",
+    "articulation": "vibrato",
+    "root": 67,
+    "layer": 0,
+    "take": 0
+  },
+  "vibrato_79_1_0": {
+    "file": "LLVln_ArcoVib_G5_f.wav",
+    "articulation": "vibrato",
+    "root": 79,
+    "layer": 1,
+    "take": 0
+  },
+  "vibrato_79_0_0": {
+    "file": "LLVln_ArcoVib_G5_p.wav",
+    "articulation": "vibrato",
+    "root": 79,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_59_0_0": {
+    "file": "Violas_trem_B2_v1_rr1.wav",
+    "articulation": "tremolo",
+    "root": 59,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_59_1_0": {
+    "file": "Violas_trem_B2_v2_rr1.wav",
+    "articulation": "tremolo",
+    "root": 59,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_62_0_0": {
+    "file": "Violas_trem_D3_v1_rr1.wav",
+    "articulation": "tremolo",
+    "root": 62,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_62_1_0": {
+    "file": "Violas_trem_D3_v2_rr1.wav",
+    "articulation": "tremolo",
+    "root": 62,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_65_0_0": {
+    "file": "Violas_trem_F3_v1_rr1.wav",
+    "articulation": "tremolo",
+    "root": 65,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_65_1_0": {
+    "file": "Violas_trem_F3_v2_rr1.wav",
+    "articulation": "tremolo",
+    "root": 65,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_55_0_0": {
+    "file": "Violas_trem_G2_v1_rr1.wav",
+    "articulation": "tremolo",
+    "root": 55,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_55_1_0": {
+    "file": "Violas_trem_G2_v2_rr1.wav",
+    "articulation": "tremolo",
+    "root": 55,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_69_0_0": {
+    "file": "VlnEns_Trem_A3_v1.wav",
+    "articulation": "tremolo",
+    "root": 69,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_69_1_0": {
+    "file": "VlnEns_Trem_A3_v2.wav",
+    "articulation": "tremolo",
+    "root": 69,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_83_0_0": {
+    "file": "VlnEns_Trem_B4_v1.wav",
+    "articulation": "tremolo",
+    "root": 83,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_83_1_0": {
+    "file": "VlnEns_Trem_B4_v2.wav",
+    "articulation": "tremolo",
+    "root": 83,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_72_0_0": {
+    "file": "VlnEns_Trem_C4_v1.wav",
+    "articulation": "tremolo",
+    "root": 72,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_72_1_0": {
+    "file": "VlnEns_Trem_C4_v2.wav",
+    "articulation": "tremolo",
+    "root": 72,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_86_0_0": {
+    "file": "VlnEns_Trem_D5_v1.wav",
+    "articulation": "tremolo",
+    "root": 86,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_86_1_0": {
+    "file": "VlnEns_Trem_D5_v2.wav",
+    "articulation": "tremolo",
+    "root": 86,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_76_0_0": {
+    "file": "VlnEns_Trem_E4_v1.wav",
+    "articulation": "tremolo",
+    "root": 76,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_76_1_0": {
+    "file": "VlnEns_Trem_E4_v2.wav",
+    "articulation": "tremolo",
+    "root": 76,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_79_0_0": {
+    "file": "VlnEns_Trem_G4_v1.wav",
+    "articulation": "tremolo",
+    "root": 79,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_79_1_0": {
+    "file": "VlnEns_Trem_G4_v2.wav",
+    "articulation": "tremolo",
+    "root": 79,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_47_0_0": {
+    "file": "trem_B1_v1_1.wav",
+    "articulation": "tremolo",
+    "root": 47,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_36_1_0": {
+    "file": "trem_C1_v2_1.wav",
+    "articulation": "tremolo",
+    "root": 36,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_50_0_0": {
+    "file": "trem_D2_v1_1.wav",
+    "articulation": "tremolo",
+    "root": 50,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_50_1_0": {
+    "file": "trem_D2_v2_1.wav",
+    "articulation": "tremolo",
+    "root": 50,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_40_0_0": {
+    "file": "trem_E1_v1_1.wav",
+    "articulation": "tremolo",
+    "root": 40,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_40_1_0": {
+    "file": "trem_E1_v2_1.wav",
+    "articulation": "tremolo",
+    "root": 40,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_53_0_0": {
+    "file": "trem_F2_v1_1.wav",
+    "articulation": "tremolo",
+    "root": 53,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_53_1_0": {
+    "file": "trem_F2_v2_1.wav",
+    "articulation": "tremolo",
+    "root": 53,
+    "layer": 1,
+    "take": 0
+  },
+  "tremolo_43_0_0": {
+    "file": "trem_G1_v1_1.wav",
+    "articulation": "tremolo",
+    "root": 43,
+    "layer": 0,
+    "take": 0
+  },
+  "tremolo_43_1_0": {
+    "file": "trem_G1_v2_1.wav",
+    "articulation": "tremolo",
+    "root": 43,
+    "layer": 1,
+    "take": 0
+  },
+  "legato_45_47_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 45,
+    "target": 47,
+    "center_ms": 39647,
+    "half_ms": 160,
+    "cents": 8.0
+  },
+  "legato_47_48_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 47,
+    "target": 48,
+    "center_ms": 40157,
+    "half_ms": 160,
+    "cents": 12.0
+  },
+  "legato_48_50_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 48,
+    "target": 50,
+    "center_ms": 40705,
+    "half_ms": 160,
+    "cents": 6.0
+  },
+  "legato_50_52_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 50,
+    "target": 52,
+    "center_ms": 41293,
+    "half_ms": 160,
+    "cents": 20.0
+  },
+  "legato_54_56_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 54,
+    "target": 56,
+    "center_ms": 42347,
+    "half_ms": 160,
+    "cents": 25.0
+  },
+  "legato_56_57_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 56,
+    "target": 57,
+    "center_ms": 42875,
+    "half_ms": 160,
+    "cents": 10.5
+  },
+  "legato_57_59_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 57,
+    "target": 59,
+    "center_ms": 43429,
+    "half_ms": 160,
+    "cents": 11.0
+  },
+  "legato_59_60_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 59,
+    "target": 60,
+    "center_ms": 43899,
+    "half_ms": 160,
+    "cents": 30.5
+  },
+  "legato_60_62_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 60,
+    "target": 62,
+    "center_ms": 44478,
+    "half_ms": 160,
+    "cents": 33.0
+  },
+  "legato_62_64_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 62,
+    "target": 64,
+    "center_ms": 45008,
+    "half_ms": 160,
+    "cents": 21.0
+  },
+  "legato_64_66_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 64,
+    "target": 66,
+    "center_ms": 45557,
+    "half_ms": 160,
+    "cents": 8.5
+  },
+  "legato_66_68_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 66,
+    "target": 68,
+    "center_ms": 46081,
+    "half_ms": 160,
+    "cents": 0.0
+  },
+  "legato_68_69_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 68,
+    "target": 69,
+    "center_ms": 46596,
+    "half_ms": 160,
+    "cents": -5.5
+  },
+  "legato_69_67_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 69,
+    "target": 67,
+    "center_ms": 47144,
+    "half_ms": 160,
+    "cents": 9.0
+  },
+  "legato_65_64_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 65,
+    "target": 64,
+    "center_ms": 48184,
+    "half_ms": 160,
+    "cents": 17.0
+  },
+  "legato_64_62_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 64,
+    "target": 62,
+    "center_ms": 48694,
+    "half_ms": 160,
+    "cents": 16.0
+  },
+  "legato_62_60_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 62,
+    "target": 60,
+    "center_ms": 49223,
+    "half_ms": 160,
+    "cents": 21.5
+  },
+  "legato_60_59_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 60,
+    "target": 59,
+    "center_ms": 49757,
+    "half_ms": 160,
+    "cents": 24.0
+  },
+  "legato_59_57_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 59,
+    "target": 57,
+    "center_ms": 50281,
+    "half_ms": 160,
+    "cents": 12.0
+  },
+  "legato_55_53_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 55,
+    "target": 53,
+    "center_ms": 51366,
+    "half_ms": 160,
+    "cents": 21.0
+  },
+  "legato_53_52_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 53,
+    "target": 52,
+    "center_ms": 51902,
+    "half_ms": 160,
+    "cents": 13.0
+  },
+  "legato_52_50_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 52,
+    "target": 50,
+    "center_ms": 52448,
+    "half_ms": 160,
+    "cents": 4.0
+  },
+  "legato_50_48_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 50,
+    "target": 48,
+    "center_ms": 52976,
+    "half_ms": 160,
+    "cents": 14.0
+  },
+  "legato_48_47_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 48,
+    "target": 47,
+    "center_ms": 53514,
+    "half_ms": 160,
+    "cents": 21.0
+  },
+  "legato_47_45_176099": {
+    "file": "176099.mp3",
+    "articulation": "legato",
+    "root": 47,
+    "target": 45,
+    "center_ms": 54058,
+    "half_ms": 160,
+    "cents": 13.0
+  },
+  "legato_55_57_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 55,
+    "target": 57,
+    "center_ms": 1299,
+    "half_ms": 160,
+    "cents": 12.0
+  },
+  "legato_57_58_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 57,
+    "target": 58,
+    "center_ms": 2369,
+    "half_ms": 160,
+    "cents": 13.0
+  },
+  "legato_58_60_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 58,
+    "target": 60,
+    "center_ms": 3281,
+    "half_ms": 160,
+    "cents": 6.0
+  },
+  "legato_62_63_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 62,
+    "target": 63,
+    "center_ms": 5218,
+    "half_ms": 160,
+    "cents": 1.0
+  },
+  "legato_65_67_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 65,
+    "target": 67,
+    "center_ms": 7139,
+    "half_ms": 160,
+    "cents": 22.5
+  },
+  "legato_67_65_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 67,
+    "target": 65,
+    "center_ms": 8172,
+    "half_ms": 160,
+    "cents": 8.0
+  },
+  "legato_65_63_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 65,
+    "target": 63,
+    "center_ms": 9060,
+    "half_ms": 160,
+    "cents": 5.0
+  },
+  "legato_63_62_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 63,
+    "target": 62,
+    "center_ms": 10063,
+    "half_ms": 160,
+    "cents": 0.0
+  },
+  "legato_58_57_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 58,
+    "target": 57,
+    "center_ms": 12941,
+    "half_ms": 160,
+    "cents": -4.0
+  },
+  "legato_57_55_356437": {
+    "file": "356437.mp3",
+    "articulation": "legato",
+    "root": 57,
+    "target": 55,
+    "center_ms": 13996,
+    "half_ms": 160,
+    "cents": 1.0
+  }
+}

@@ -237,3 +237,33 @@ def backbeat(seed, bpm, bars):
             hit("open_rimshot" if bar%2 == 0 else "flam", 3, 85, .72)
             hit("pedal_hat", 3.82, 73, .58)
     return dict(score, events=events)
+
+
+def chamber(seed, bpm, bars):
+    """A connected upper line over cello pulses, bowed bass and tremolo."""
+    rng = random.Random(seed)
+    events = []
+    harmony = [
+        ("D2", "A2", "F3", "A3", ("D4", "E4", "F4", "E4")),
+        ("Bb2", "F3", "D3", "F4", ("D4", "C4", "D4", "E4")),
+        ("G2", "D3", "Bb3", "D4", ("F4", "G4", "F4", "E4")),
+        ("A2", "E3", "C#3", "E4", ("D4", "C#4", "B3", "C#4")),
+    ]
+    for bar in range(bars):
+        bass, fifth, third, upper, lead = harmony[bar % 4]
+
+        def note(style, pitch, beat, length, v, gain, pan):
+            events.append(dict(voice="strings", articulation=style, pitch=pitch,
+                               at=bar*4+beat, duration=length, velocity=v+rng.randint(-3, 3),
+                               gain=gain, pan=pan))
+
+        note("vibrato", bass, 0, 3.69, 78, .61, .14)
+        note("tremolo", upper, .5, 3.36, 69, .45, -.36)
+        for beat, pitch, v in [(0, fifth, 90), (.5, fifth, 67), (1.5, third, 86),
+                               (2.25, fifth, 76), (3, third, 81), (3.5, fifth, 66)]:
+            note("staccato", pitch, beat, .29, v, .78, .36)
+        for pitch, beat, length, v in zip(lead, (0, 1.5, 2, 3.25), (1.5, .5, 1.25, .75),
+                                          (80, 78, 86, 78)):
+            note("legato", pitch, beat, length, v, 1., -.14)
+    return dict(kind="bgm", seed=seed, bpm=92 if bpm is None else bpm, length=bars*4,
+                events=events, room=.2, reverb_seconds=2.25)

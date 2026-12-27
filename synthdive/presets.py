@@ -3,12 +3,13 @@ import random
 
 from .foley import hit
 
-from .band import legato, trail, overdrive, pocket, backbeat
+from .band import legato, trail, overdrive, pocket, backbeat, chamber
 
+STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -27,6 +28,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in STRING_DEMOS:
+            return string_demo(name.removeprefix("string_"), seed)
         if name in DRUM_DEMOS:
             return drum_demo(name, seed)
         if name in ("slap", "pop", "ghost_note"):
@@ -91,6 +94,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "chamber":
+        return chamber(seed, bpm, bars)
     if name == "backbeat":
         return backbeat(seed, bpm, bars)
     if name == "pocket":
@@ -311,3 +316,35 @@ def drum_demo(name, seed):
             hit(piece, (0, .24, .48, .83, 1.07, 1.75, 2.17, 2.82)[i], 85 if i%2 == 0 else 72)
         length = 3.6
     return dict(kind="sfx", seed=seed, room=.065, length=length, events=events)
+
+
+def string_demo(style, seed):
+    rng = random.Random(seed)
+    events = []
+
+    def note(pitch, at, duration, velocity, pan=0):
+        events.append(dict(voice="strings", articulation=style, pitch=pitch, at=at+.01,
+                           duration=duration, velocity=velocity+rng.randint(-2, 2), pan=pan))
+
+    if style == "legato":
+        t = 0
+        for pitch, duration, v in [("A3", .65, 73), ("Bb3", .4, 80), ("C4", .75, 84),
+                                   ("D4", .4, 87), ("E4", .38, 82), ("D4", .5, 78),
+                                   ("C4", 1.05, 71)]:
+            note(pitch, t, duration, v)
+            t += duration
+        length = 5.4
+    elif style == "staccato":
+        for i, pitch in enumerate("D3 D3 D3 A3 F3 F3 E3 A2 D3".split()):
+            note(pitch, .31*i, .205, (93, 66, 70, 85, 96, 85, 73, 72, 101)[i])
+        length = 3.45
+    elif style == "tremolo":
+        note("D3", 0, 3.25, 80, .32)
+        note("A3", .73, 2.52, 70, -.35)
+        note("E5", 1.65, 1.6, 81, -.15)
+        length = 4.5
+    else:
+        note("A2", 0, 1.82, 82)
+        note("A4", 2.1, 2.65, 76)
+        length = 6
+    return dict(kind="sfx", seed=seed, room=.09, length=length, events=events)

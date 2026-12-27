@@ -4,7 +4,7 @@ import re
 
 import numpy as np
 
-from . import bass, electric
+from . import bass, bowed, electric
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
 from .foley import add_clip
@@ -80,7 +80,8 @@ def synth(voice, n, start, end, attack, rng):
     return signal
 
 
-def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None, drum_takes=None):
+def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None,
+                drum_takes=None, string_takes=None):
     from .parts import expand
     project, sources = expand(project)
     fields(project, "kind bpm length seed peak_db events room reverb_seconds")
@@ -109,6 +110,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     schedule = []
     hats = []
     strings = {}
+    lines = {}
     for index, event in enumerate(events):
         try:
             if isinstance(event, dict) and event.get("voice") == "foley":
@@ -116,7 +118,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if budget < 0:
                     raise ValueError("Exceeded combined voice time")
                 continue
-            fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents bend_semitones flam_ms")
+            fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents bend_semitones flam_ms line")
             voice = event.get("voice")
             if voice not in VOICES:
                 raise ValueError(f"voice must be one of {VOICES}")
@@ -125,7 +127,12 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     raise ValueError("vibrato_cents requires an unmuted string and fret")
                 number(event, "vibrato_cents", 0, 100)
             style = event.get("articulation")
-            if isinstance(style, str) and style in bass.ARTICULATIONS:
+            if "line" in event and (style != "legato" or not isinstance(event["line"], str)
+                                    or not event["line"].strip()):
+                raise ValueError("line requires a non-empty name and legato")
+            if voice == "strings" and "articulation" in event:
+                bowed.validate(event)
+            elif isinstance(style, str) and style in bass.ARTICULATIONS:
                 bass.validate(event)
             else:
                 electric.validate(event)
@@ -157,16 +164,22 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if offset in offsets:
                     raise ValueError("simultaneous attacks on the same string")
                 offsets.add(offset)
+            if style == "legato":
+                length = round(number(event, "duration", .001, project["length"])*unit*RATE)
+                line = lines.setdefault(event.get("line"), {})
+                line.setdefault(offset, []).append((index, length, bowed.midi(hz(event["pitch"]))))
             schedule.append((offset, index, event))
             if voice == "drums" and piece.endswith("_hat"):
                 hats.append(offset)
         except ValueError as exc:
             raise ValueError(f"events[{sources[index]}]: {exc}") from exc
 
+    incoming, outgoing = bowed.links(lines, frames if loop else 0)
     takes = {}
     # Keep the original synth noise sequence for existing scores.
     if any(e["voice"] in ("drums", "pizzicato", "spiccato") or
            electric.articulation(e) in electric.ARTICULATIONS or
+           e.get("articulation") == "staccato" or
            e.get("articulation") in bass.ARTICULATIONS for e in events):
         schedule.sort()
     for offset, index, event in schedule:
@@ -229,9 +242,16 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                                extend="duration" in event, used=drum_takes)
                 n = len(samples)
             budget -= n + tail
+            if index in outgoing:
+                budget -= outgoing[index].overlap
             if budget < 0:
                 raise ValueError("Exceeded 1800 seconds of combined voices")
-            if acoustic and style in bass.ARTICULATIONS:
+            if voice == "strings" and style == "legato":
+                samples = bowed.legato(pitch, velocity, n, tail, attack, incoming.get(index, 0),
+                                       outgoing.get(index), string_takes)
+            elif voice == "strings" and style in bowed.ARTICULATIONS:
+                samples = bowed.stroke(style, pitch, velocity, n, tail, attack, take, string_takes)
+            elif acoustic and style in bass.ARTICULATIONS:
                 name = choices[take % len(choices)]
                 samples = bass.play_take(name, key, velocity, n, tail, attack)
                 if bass_takes is not None:
@@ -276,11 +296,15 @@ def render(project, path):
     electric_takes = set()
     bass_takes = set()
     drum_takes = set()
-    mix = mix_project(project, recorded, harmonics, electric_takes, bass_takes, drum_takes)
+    string_takes = set()
+    mix = mix_project(project, recorded, harmonics, electric_takes, bass_takes, drum_takes, string_takes)
     peak = number(project, "peak_db", -60, 0, -1)
     from .parts import expand
     project = expand(project)[0]
     report = {**export(mix, path, peak), "loop": project["kind"] == "bgm"}
+    if string_takes:
+        report["string_takes"] = sorted(string_takes)
+        report["credits"] = str(BANKS/"CREDITS.txt")
     if drum_takes:
         report["drum_takes"] = sorted(drum_takes)
         report["credits"] = str(BANKS/"CREDITS.txt")

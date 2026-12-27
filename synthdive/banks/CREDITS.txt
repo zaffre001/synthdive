@@ -96,3 +96,31 @@ Freesound HQ previews and VCSL WAVs were excerpted, filtered, resampled,
 level adjusted and faded. The ghost-note group includes very soft strokes
 selected by ear. Every flam retains both strokes of one performance.
 See drum_techniques.json for file IDs and 32 kHz frame boundaries.
+
+Bowed string articulations
+
+Karoryfer Samples and bigcat instruments — Cello, staccato (CC0 1.0)
+https://github.com/sfzinstruments/karoryfer-bigcat.cello/tree/6fd75fbfc1dbb3109bf26220ba1adea46188a18b/Samples/staccato
+Versilian Studios — VSCO 2 Community Edition, Strings (CC0 1.0)
+Cello, viola and violin sections, solo contrabass and solo violin.
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings
+https://creativecommons.org/publicdomain/zero/1.0/
+WAVs selected, trimmed, filtered, level adjusted, resampled and faded.
+Sustained samples may be looped and transposed during playback.
+
+xserra — cello-Am-scale.wav, Freesound, 2013
+https://freesound.org/people/xserra/sounds/176099/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+MTG — Violin - A major, Freesound, Good-sounds dataset
+Music Technology Group, Universitat Pompeu Fabra, Barcelona, good-sounds-id 6316
+https://freesound.org/people/MTG/sounds/356437/
+Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+
+Individual changes of pitch isolated from the two scale exercises (Freesound
+HQ previews), filtered, resampled, level adjusted, tuned and crossfaded into
+VSCO section sustains. The legato classification is by SynthDive. The source
+descriptions do not specify bow direction or slurs. See string_techniques.json
+for filenames, sounding keys, pitch offsets and excerpt positions.

@@ -6,8 +6,8 @@ from .instruments import PROGRAMS
 
 NAMES = "C C# D D# E F F# G G# A A# B".split()
 LAYER = ("voice note_limit velocity_limit octave transpose gain pan velocity_offset "
-         "release attack piece articulation muted drive")
-DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive")
+         "release attack piece articulation muted drive line")
+DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive", "line")
 
 
 def layer(voice, gain=1, pan=0, **more):

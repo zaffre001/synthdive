@@ -18,9 +18,45 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 스트링 레가토 · 스타카토 · 트레몰로 · 비브라토
+
+`voice`가 `strings`일 때 `articulation`으로 주법을 선택합니다. 네 주법 모두 C2~E6(MIDI 36~88)를 받습니다. 원음이 없는 음높이는 가까운 녹음을 이조합니다. 주법을 생략하면 기존 섹션 지속음을 연주합니다.
+
+| articulation | 수록 구간 | 재생 방식 |
+|---|---:|---|
+| `legato` | 35 | 첼로·바이올린 음계 실연에서 반음·온음 상행과 하행을 발췌했습니다. 음이 바뀌는 지점을 다음 음표의 시작에 맞춰 섹션 지속음과 섞습니다. |
+| `staccato` | 68 | 첼로 17개 음높이마다 약음과 강음, 각각 2테이크를 사용합니다. velocity 78부터 강음이며 같은 음은 테이크를 번갈아 씁니다. 길게 눌러도 한 번만 연주합니다. 기존 `spiccato`와 별도입니다. |
+| `tremolo` | 30 | 첼로·비올라·바이올린 섹션의 활을 빠르게 되긋는 소리입니다. 두 강도가 있는 음은 velocity 52~102에서 섞습니다. |
+| `vibrato` | 34 | 콘트라베이스와 바이올린 독주의 실제 음높이 흔들림을 살립니다. velocity 78부터 강음으로 바뀝니다. 트레몰로와 비브라토는 긴 음에서 지속 구간을 겹쳐 반복합니다. |
+
+레가토는 같은 `line`의 두 `legato` 음표가 맞닿거나 겹치면 연결됩니다. 앞 음의 릴리즈와 다음 음의 어택 대신 최대 75ms 동안 소리를 겹칩니다. 반복 BGM의 끝과 시작도 연결됩니다. 같은 음 반복, 반음·온음 이외의 도약은 지속음끼리만 연결합니다. 쉼표 뒤에는 새 활로 시작합니다. 독립된 성부마다 다른 `line` 이름을 주면 됩니다. 생략하면 한 성부로 처리하며 그 안에서 동시에 시작하는 음들은 자동 연결에서 제외합니다.
+
+```json
+{
+  "kind":"sfx", "length":2.8, "room":0.12,
+  "events":[
+    {"voice":"strings","articulation":"legato","line":"lead","at":0,   "pitch":"C4","duration":0.6},
+    {"voice":"strings","articulation":"legato","line":"lead","at":0.6, "pitch":"D4","duration":0.4},
+    {"voice":"strings","articulation":"legato","line":"lead","at":1,   "pitch":"Eb4","duration":1.1}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive sfx string_legato -o output/string_legato.wav
+python3 -m synthdive sfx string_staccato -o output/string_staccato.wav
+python3 -m synthdive sfx string_tremolo -o output/string_tremolo.wav
+python3 -m synthdive sfx string_vibrato -o output/string_vibrato.wav
+python3 -m synthdive bgm chamber --bars 4 -o output/chamber.wav --score-out output/chamber.json
+```
+
+렌더 결과의 `string_takes`에는 새 뱅크에서 재생한 [녹음 목록](synthdive/banks/string_techniques.json)의 키가 표시됩니다. 레가토는 [xserra의 첼로](https://freesound.org/people/xserra/sounds/176099/)(CC BY 4.0), [MTG의 바이올린](https://freesound.org/people/MTG/sounds/356437/)(CC BY 3.0) 음계에서 음이 이어지는 구간을 선별했습니다. 원본에 한 활로 이은 구간이 따로 표시돼 있지 않습니다. 전환 녹음을 쓴 WAV를 배포할 때는 [크레딧](synthdive/banks/CREDITS.txt)을 포함하세요. 스타카토는 [Karoryfer와 Bigcat의 첼로](https://github.com/sfzinstruments/karoryfer-bigcat.cello), 트레몰로·비브라토와 섹션 지속음은 [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE)에서 가져왔습니다. 두 라이브러리는 CC0입니다.
+
+재빌드 시 목록의 원본 WAV 132개와 Freesound HQ 미리듣기 파일 `176099.mp3`, `356437.mp3`를 한 폴더에 모아 FFmpeg가 설치된 환경에서 `python3 tools/build_strings.py /path/to/takes`를 실행합니다.
 
 ## 베이스 슬랩 · 팝핑 · 고스트 노트
 
@@ -472,7 +508,7 @@ Yamaha MODX는 실제 환경 녹음을 스무 개 남짓만 싣고([Data List](h
 | octave, transpose | 옥타브 -3~3, 반음 -11~11만큼 옮겨 연주합니다. |
 | gain, pan | 이벤트의 gain에 곱하고 pan에 더합니다. |
 | velocity_offset | 이벤트의 velocity에 더합니다. 결과는 1~127로 제한됩니다. |
-| release, attack, articulation, muted, drive, piece | 이벤트가 같은 필드를 적지 않았을 때의 기본값입니다. |
+| release, attack, articulation, line, muted, drive, piece | 이벤트가 같은 필드를 적지 않았을 때의 기본값입니다. |
 
 - 레이어는 악기의 실제 음역 밖에서는 연주하지 않습니다. 한 옥타브 위 플루트 겹침은 플루트 최고음을 넘으면 빠지고 나머지 레이어만 남습니다. 어떤 레이어도 연주하지 않는 음은 오류입니다.
 - 이벤트의 나머지 필드는 모든 레이어에 그대로 전달됩니다. 신스 음색 레이어에는 velocity와 release를, 드럼 레이어에는 pitch, attack, release를 전달하지 않습니다.

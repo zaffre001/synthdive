@@ -17,10 +17,10 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22d3ee"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-a78bfa">
-  <img alt="의존성: NumPy" src="https://img.shields.io/badge/deps-NumPy%20only-f472b6">
-  <img alt="오프라인 렌더" src="https://img.shields.io/badge/render-offline-94a3b8">
+  <a href="LICENSE"><img alt="License: MIT" src="docs/assets/badges/license.svg"></a>
+  <img alt="Python 3.10+" src="docs/assets/badges/python.svg">
+  <img alt="의존성: NumPy" src="docs/assets/badges/deps.svg">
+  <img alt="오프라인 렌더" src="docs/assets/badges/render.svg">
 </p>
 
 <p align="center">

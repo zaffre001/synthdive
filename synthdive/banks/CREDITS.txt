@@ -557,3 +557,54 @@ Rebuild with python3 tools/build_fm.py /path/to/source. The source folder
 contains the 73 MP3s, TX81Z-Drums-AllanLegemaate/ and lately-bass/.
 SynthDive filtered low-frequency rumble, aligned note starts, adjusted
 levels and added short fades. The banks use 32 kHz stereo 16-bit PCM.
+
+SynthDive — DX7 recordings and separately labelled software recreations
+
+All 80 source files in dx7.json are CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+The manifest gives original pages, source paths and SHA-256 hashes of the
+input files. Frames and loop points are expressed at 32 kHz. The banks are
+stereo 16-bit PCM. SynthDive applies rumble filtering, level adjustment,
+resampling and edge fades. Playback can transpose and change envelopes.
+
+Freesound contributions (13)
+
+oceansonmars — Synthesizer Basses, 11 DX7Bass-labelled one-shots.
+https://freesound.org/people/oceansonmars/packs/39764/
+Only the DX7-labelled notes are included. The author describes the gear
+as vintage. The specific patch number and signal path are undocumented.
+Inputs are the HQ MP3 previews for the odd IDs from 711459 to 711479:
+https://cdn.freesound.org/previews/711/ID_15225418-hq.mp3
+The original pitches span Bb1 through Ab2. SynthDive corrects the mean
+offset of each attack without flattening its internal pitch movement.
+Keys outside that register transpose the nearest note.
+
+9voltplasma — Brooding Sci-Fi Ambience, two DX7 notes with a flange pedal.
+https://freesound.org/people/9voltplasma/sounds/721535/
+https://cdn.freesound.org/previews/721/721535_14554953-hq.mp3
+
+cottager — TroubleCreepyNoise.aif, a DX-7 sound processed with echo.
+https://freesound.org/people/cottager/sounds/90059/
+https://cdn.freesound.org/previews/90/90059_1454243-hq.ogg
+
+FreePats software instruments (67)
+
+Roberto for FreePats — Hexter software synthesizer.
+FM Synthesized Piano 1 (E. Piano 1, 36 samples), FM Synthesized Piano 2
+(bright variation, 12 samples), Synth Bass 2 (BASS 1, 9 samples).
+https://freepats.zenvoid.org/ElectricPiano/synthesized-piano.html
+https://freepats.zenvoid.org/Synthesizer/synth-bass.html
+https://github.com/freepats/fm-piano1/tree/89a92d10b47aea841597408f5cf2e9c8164ecb00
+https://github.com/freepats/fm-piano2/tree/2e1241f5db3ff6b938b1645a2f2f82f7e510c708
+https://github.com/freepats/synth-bass-2/tree/66e5cee74977d2b7804ce9820c1667e7aaf3737f
+
+Strix SoundFont Team and FreePats — Synth Brass 2 (BRASS 7, 10 samples)
+rendered with the Dexed software synthesizer.
+https://freepats.zenvoid.org/Synthesizer/synth-brass.html
+https://github.com/freepats/synth-brass-2/tree/d62f2c8af4553fb3282cb7509ac5dbc2c429937b
+
+Rebuild with python3 tools/build_dx7.py /path/to/source. The source directory
+contains ID.mp3 for the twelve HQ MP3 previews, 90059.ogg and the four
+FreePats checkouts named fm-piano1, fm-piano2, synth-bass-2 and synth-brass-2.
+FreePats key and velocity zones and release times come from the SFZ files.
+Brass loop points are rescaled and the seam is crossfaded at build time.

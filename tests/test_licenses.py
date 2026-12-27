@@ -118,6 +118,47 @@ class LicenseTests(unittest.TestCase):
             self.assertIs(report["attribution_required"], False)
             self.assertTrue(out.is_file())
 
+    def test_combined_credits_list_each_recording_once(self):
+        guitar = sfx(note("electric_guitar", pitch="E3"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            render(guitar, root/"bgm"/"field.wav")
+            render(sfx(note("electric_guitar", pitch="A3"), dict(voice="conga", articulation="heel")),
+                   root/"sfx"/"hit.wav")
+            render(preset("pickup"), root/"sfx"/"coin.wav")
+            (root/"sfx"/"notes.credits.txt").write_text("my own notes\n", encoding="utf8")
+            out = root/"CREDITS-audio.txt"
+            for _ in range(2):  # The second pass must not read the combined file back.
+                report = licenses.combine([root], out)
+                self.assertTrue(report["attribution_required"])
+                self.assertEqual(report["credits_files"], 2)
+                self.assertEqual(report["licenses"], ["CC-BY-4.0"])
+                self.assertEqual(report["output"], str(out.resolve()))
+                used = {item["text"].split(" by ")[0][:6]: [Path(f).name for f in item["files"]]
+                        for item in report["sources"]}
+                self.assertEqual(used, {"EG-IPT": ["field.wav", "hit.wav"], "Quinto": ["hit.wav"]})
+                text = out.read_text(encoding="utf8")
+                self.assertTrue(text.startswith(licenses.COMBINED))
+                self.assertEqual([line[2:] for line in text.splitlines() if line.startswith("- ")],
+                                 [item["text"] for item in report["sources"]])
+            # A folder and one of its files given together count once. No -o writes nothing.
+            again = licenses.combine([root/"bgm", root/"bgm"/"field.credits.txt"])
+            self.assertEqual((again["credits_files"], len(again["sources"])), (1, 1))
+            self.assertNotIn("output", again)
+            # Re-rendered without the guitar, nothing is owed and the stale list goes.
+            render(preset("pickup"), root/"bgm"/"field.wav")
+            render(preset("pickup"), root/"sfx"/"hit.wav")
+            empty = licenses.combine([root], out)
+            self.assertEqual((empty["attribution_required"], empty["sources"], empty["licenses"]), (False, [], []))
+            self.assertFalse(out.exists())
+            for bad, message in ((root/"sfx"/"notes.credits.txt", "not a credits file"),
+                                 (root/"missing", "does not exist")):
+                with self.assertRaisesRegex(ValueError, message):
+                    licenses.combine([bad])
+            render(guitar, root/"bgm"/"field.wav")
+            with self.assertRaisesRegex(ValueError, r"Expected \.txt"):
+                licenses.combine([root], root/"bgm"/"field.wav")
+
     def test_command_line(self):
         run = [sys.executable, "-m", "synthdive"]
         with tempfile.TemporaryDirectory() as tmp:
@@ -134,6 +175,14 @@ class LicenseTests(unittest.TestCase):
             report = json.loads(subprocess.check_output([*run, "render", str(score), "--cc0-only",
                                                          "-o", str(out)]))
             self.assertIs(report["attribution_required"], False)
+            combined = json.loads(subprocess.check_output([*run, "credits", tmp, "-o",
+                                                           str(Path(tmp)/"all.txt")]))
+            self.assertFalse(combined["attribution_required"])
+            json.loads(subprocess.check_output([*run, "sfx", "bend", "-o", str(out)]))
+            combined = json.loads(subprocess.check_output([*run, "credits", tmp, "-o",
+                                                           str(Path(tmp)/"all.txt")]))
+            self.assertEqual([Path(f).name for f in combined["sources"][0]["files"]], ["cue.wav"])
+            self.assertIn("EG-IPT", (Path(tmp)/"all.txt").read_text(encoding="utf8"))
         listing = json.loads(subprocess.check_output([*run, "list"]))
         self.assertEqual(listing["attribution_sources"]["eg_ipt"]["license"], "CC-BY-4.0")
 

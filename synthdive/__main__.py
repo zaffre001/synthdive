@@ -75,6 +75,9 @@ def main():
     parser = argparse.ArgumentParser(prog="synthdive")
     commands = parser.add_subparsers(dest="cmd", required=True)
     commands.add_parser("list")
+    credits = commands.add_parser("credits", help="Combine the credits of rendered files into one list")
+    credits.add_argument("paths", nargs="+", type=Path, help="Folders of renders or .credits.txt files")
+    credits.add_argument("-o", "--output", type=Path, help="Write the combined credits to this .txt")
     skill = commands.add_parser("skill", help="Check or install an optional Codex skill")
     skill.add_argument("action", choices=("status", "install"))
     skill.add_argument("name", choices=("splice", "manage-splice-sounds"))
@@ -102,6 +105,8 @@ def main():
         if args.cmd == "skill":
             from .skills import splice_skill
             result = splice_skill(args.action)
+        elif args.cmd == "credits":
+            result = licenses.combine(args.paths, args.output)
         elif args.cmd == "analyze":
             result = analyze_sample(args.path, start=args.start, end=args.end)
         elif args.cmd == "record":

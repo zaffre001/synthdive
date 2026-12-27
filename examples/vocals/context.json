@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "source": "project",
+  "project": "SynthDive",
+  "cue": "dance-vocals",
+  "role": "study",
+  "prompt": "보컬찹이나 콰이어도 넣을 수 있게 해주세요. edm이나 퓨처베이스위주",
+  "scene": {
+    "facts": ["추가 요청 원문은 ‘실제 녹음음원도 찾아보세요’이다.", "대상 게임과 장면은 지정되지 않았다."],
+    "assumptions": ["가사 없이 짧은 보컬이 선율을 맡고 콰이어가 화음을 받치는 드롭을 가정했다."],
+    "goal": "드럼과 베이스가 함께 울릴 때도 보컬찹의 리듬과 콰이어의 화음을 구분할 수 있게 한다.",
+    "constraints": ["기존 게임의 음악과 청취 결정에는 적용하지 않는다."],
+    "playback": "단독 음색은 한 번, 8마디 BGM은 WAV 전체를 반복한다. 48 kHz, 16비트 스테레오."
+  },
+  "renderer": "SynthDive 0.10.0, seed 0. 저장소 루트에서 python3 -m synthdive <kind> <id> -o examples/vocals/output/<id>.wav --score-out examples/vocals/output/<id>.json 으로 재생성한다. 음원 목록은 ../../synthdive/banks/vocal.json에 있다.",
+  "versions": [
+    {
+      "id": "vocal_chop", "kind": "sfx", "parent": null,
+      "score": "output/vocal_chop.json", "wav": "output/vocal_chop.wav",
+      "change": "owstu의 da·eh·air와 Karoryfer의 ah를 잘라 붙였다. 같은 음높이의 ah를 반복할 때 네 테이크를 순서대로 바꾼다."
+    },
+    {
+      "id": "choir", "kind": "sfx", "parent": null,
+      "score": "output/choir.json", "wav": "output/choir.wav",
+      "change": "독창 단음 여섯 개를 한 음으로 겹쳤다. 저음부터 차례로 더한 뒤 3.1초부터 퓨처베이스 화음을 들려준다."
+    },
+    {
+      "id": "synth_vocal_chop", "kind": "sfx", "parent": null,
+      "score": "output/synth_vocal_chop.json", "wav": "output/synth_vocal_chop.wav",
+      "change": "녹음판과 같은 선율을 모음 합성으로 연주한다. 4초 전후로 포먼트를 +2에서 -2반음으로 옮겼다."
+    },
+    {
+      "id": "synth_choir", "kind": "sfx", "parent": null,
+      "score": "output/synth_choir.json", "wav": "output/synth_choir.wav",
+      "change": "녹음판과 같은 화음에서 모음과 비브라토를 합성했다."
+    },
+    {
+      "id": "edm", "kind": "bgm", "parent": null,
+      "score": "output/edm.json", "wav": "output/edm.wav",
+      "change": "128 BPM. 매 박 킥과 엇박 베이스 사이로 녹음 찹을 반복한다. 4·8마디에는 톱니파 화음을 빼고 콰이어를 키웠다."
+    },
+    {
+      "id": "future_bass", "kind": "bgm", "parent": null,
+      "score": "output/future_bass.json", "wav": "output/future_bass.wav",
+      "change": "150 BPM. 세 번째 박에 스네어를 두고 신스 화음을 킥 뒤에서 키웠다. 녹음 찹 사이에 음높이가 미끄러지는 합성 보컬을 넣었다."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "presented": ["vocal_chop", "choir", "synth_vocal_chop", "synth_choir", "edm", "future_bass"],
+      "setting": "단독 음색과 두 가지 편곡. 게임 내 재생과 사용자 청취 평가는 미결이다.",
+      "hypothesis": "짧은 반복에는 실제 녹음의 자음을 살리고 길게 이어지는 응답에는 모음 합성을 쓰면 두 파트가 구별될 수 있다.",
+      "fixed": ["시드 0", "샘플 피크 -1 dBFS"],
+      "question": "두 루프에서 보컬찹과 뒤의 화음이 가장 잘 구분되는 구간은 어디인가요?",
+      "feedback": [],
+      "choice": null,
+      "status": "pending",
+      "decision": null
+    }
+  ],
+  "current": {
+    "accepted": null,
+    "resume_from": null,
+    "scope": "SynthDive 보컬 음색과 EDM·퓨처베이스 예제에 한정한다.",
+    "keep": [],
+    "avoid": [],
+    "next": "사용자가 지정한 장르와 구간의 악보에서 녹음 찹, 합성 응답, 콰이어의 비율을 조절한다."
+  }
+}

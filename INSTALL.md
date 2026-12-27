@@ -22,13 +22,13 @@ git --version
 df -h ~
 ```
 
-If Python is older than 3.10 or missing, stop and tell the user. Do not install or upgrade a system Python without asking. If less than 3 GB of disk is free, tell the user before downloading.
+If Python is older than 3.10 or missing, stop and tell the user. Do not install or upgrade a system Python without asking. If less than 3 GB of disk is free, tell the user before downloading. `df -h ~` reports the disk that holds the home folder, so if the user named a folder on another disk, pass that folder's parent in place of `~`.
 
 ### 2. Choose where to install
 
 Use the folder the user named. If they named none, use `~/synthdive`. The rest of this file writes that folder as `~/synthdive`.
 
-If the folder already holds a SynthDive clone, do not clone again. Update it as described under "Updating and removing" and continue from step 4. If the folder exists and holds something else, stop and ask the user for another location. Never delete a folder you did not create in this run.
+If the folder already holds a SynthDive clone, do not clone again. Update it with the commands under "Updating and removing", then continue from step 4. Step 4 is safe to run again, and it makes sure the virtual environment exists. If the folder exists and holds something else, stop and ask the user for another location. Never delete a folder you did not create in this run.
 
 ### 3. Download
 
@@ -53,7 +53,7 @@ python3 -m venv ~/synthdive/.venv
 ~/synthdive/.venv/bin/python -m pip install -e ~/synthdive
 ```
 
-The install worked if the output has a line that starts with `Successfully installed` and names `synthdive`. Pip may print a setuptools warning that begins "Please be careful with folders in your working directory". It is harmless.
+The install worked if the output has a line that starts with `Successfully installed` and names `synthdive`. That line is not always the last one. Pip may print a setuptools warning that begins "Please be careful with folders in your working directory", and a notice that a newer pip is available. Both are harmless, and pip does not need upgrading.
 
 On Windows, use `.venv\Scripts\python` in place of `.venv/bin/python`, and `.venv\Scripts\synthdive` in place of `.venv/bin/synthdive`.
 
@@ -99,11 +99,11 @@ SynthDive is installed at ~/synthdive. Run it as ~/synthdive/.venv/bin/synthdive
 
 - Do not install the optional Splice skill. It is installed only when the user asks for it.
 - Do not sign in to any service or ask the user for an API key. SynthDive needs neither.
-- Do not change files outside the install folder.
+- Do not change files outside the install folder. Pip's own cache and temporary files do not count.
 
 ## Updating and removing
 
-How to update depends on how SynthDive was cloned. `git -C ~/synthdive branch --show-current` prints `main` if `main` was installed, and prints nothing if a release was installed.
+Use this section when SynthDive is already installed and the user asks to update it. How to update depends on how SynthDive was cloned. `git -C ~/synthdive branch --show-current` prints `main` if `main` was installed, and prints nothing if a release was installed.
 
 If `main` was installed, pull the latest version:
 
@@ -111,14 +111,20 @@ If `main` was installed, pull the latest version:
 git -C ~/synthdive pull --ff-only
 ```
 
-If a release was installed, `git pull` reports "Already up to date" and changes nothing. Fetch the new release tag and switch to it, replacing `v0.2.0` with the tag you want:
+If a release was installed, `git pull` reports "Already up to date" and changes nothing. First list the release tags, newest first:
+
+```sh
+git -C ~/synthdive ls-remote --tags --refs --sort=-v:refname origin
+```
+
+The first line names the newest release, for example `refs/tags/v0.2.0`. If `git -C ~/synthdive describe --tags` already prints that tag, SynthDive is up to date. Otherwise fetch the tag and switch to it, replacing `v0.2.0` with the tag you want:
 
 ```sh
 git -C ~/synthdive fetch --depth 1 origin tag v0.2.0
 git -C ~/synthdive checkout v0.2.0
 ```
 
-The install is editable, so no reinstall is needed unless the release notes say so.
+The install is editable, so an update needs no reinstall unless the release notes say so. After updating, run the check from step 5 again. Then tell the user which version is now installed, using the output of `git -C ~/synthdive describe --tags --always`, or that it was already up to date.
 
 To remove SynthDive, delete the install folder. Nothing is installed outside it. Ask the user before deleting.
 

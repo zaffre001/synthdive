@@ -5,13 +5,14 @@ from .foley import hit
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept
 
+HARP_DEMOS = ("harp_glissando", "harp_arpeggio", "harp_harmonic", "harp_mute")
 PIANO_DEMOS = ("piano_sustain_pedal", "piano_key_release", "piano_pedal_noise", "piano_glissando")
 WIND_DEMOS = ("wind_legato", "wind_staccato", "wind_vibrato", "wind_flutter_tonguing")
 STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -30,6 +31,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in HARP_DEMOS:
+            return harp_demo(name.removeprefix("harp_"), seed)
         if name in PIANO_DEMOS:
             return piano_demo(name.removeprefix("piano_"), seed)
         if name in WIND_DEMOS:
@@ -100,6 +103,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "waterlily":
+        return waterlily(seed, bpm, bars)
     if name == "piano_study":
         return piano_study(seed, bpm, bars)
     if name == "windswept":
@@ -452,3 +457,59 @@ def piano_study(seed, bpm, bars):
                                at=start+3.38, duration=.8, velocity=68, gain=.22, pan=.3))
     return dict(kind="bgm", seed=seed, length=4*bars, bpm=84 if bpm is None else bpm,
                 events=events, room=.14, reverb_seconds=2.35)
+
+
+def harp_demo(style, seed):
+    rng = random.Random(seed)
+    events = []
+
+    def gesture(at, **kwargs):
+        events.append(dict(voice="harp", articulation=style, at=at,
+                           velocity=rng.randint(76, 91), **kwargs))
+
+    if style == "glissando":
+        gesture(.06, direction="up_down")
+        gesture(3.9, direction="up", pan=-.2, duration=1.24)
+        gesture(5.25, direction="down", pan=.2)
+        gesture(8.38, direction="up", pan=-.18, gain=.78)
+        gesture(10.53, direction="down", pan=.18, gain=.8)
+        length = 14.2
+    elif style == "arpeggio":
+        gesture(.06, gain=.63, duration=2.4)
+        gesture(2.15, pitches=["C3", "G3", "E4", "G4", "D5"], spread=.52, duration=1.8)
+        gesture(4.06, pitches=["F3", "C4", "A4", "C5"], spread=.66, duration=2, direction="down")
+        length = 7.4
+    elif style == "harmonic":
+        for i, pitch in enumerate(("C4", "G4", "E5", "D5", "A4")):
+            gesture(.06+i*.87, pitch=pitch, duration=1.18, release=1.3, pan=.09*(i-2))
+        length = 6.8
+    else:
+        for i, pitch in enumerate(("D3", "A3", "G3", "B3", "F3", "A3", "C4")):
+            gesture(.06+i*.48, pitch=pitch, pan=(-1)**i*.12)
+        length = 4.9
+    return dict(kind="sfx", seed=seed, length=length, events=events, room=.08 if style == "mute" else .15)
+
+
+def waterlily(seed, bpm, bars):
+    """An original harp loop. A final rising sweep leads back into the first roll."""
+    rng = random.Random(seed)
+    events = []
+    shapes = (("C3 G3 D4 E4", "G4 D5 E5", "G3 E3 G3"), ("A2 E3 G3 C4", "C5 A4 E4", "E3 A3 G3"),
+              ("F2 C3 A3 E4", "A4 G4 C5", "A3 F3 E3"), ("G2 D3 A3 C4", "D5 B4 G4", "D3 G3 B3"))
+    for bar in range(bars):
+        start = 4*bar
+        chord, melody, muted = (s.split() for s in shapes[bar%4])
+        events.append(dict(voice="harp", articulation="arpeggio", at=start, pitches=chord,
+                           duration=3.22, spread=.68, release=1.05, pan=-.18, velocity=rng.randint(73, 82)))
+        for i, pitch in enumerate(melody):
+            events.append(dict(voice="harp", articulation="harmonic", at=start+(.72, 1.54, 2.73)[i],
+                               pitch=pitch, duration=(.64, 1.04, .85)[i], release=.94, pan=.19,
+                               velocity=rng.randint(66, 78), gain=.76))
+        for i, at in enumerate((1.98, 2.44, 3.48)):
+            events.append(dict(voice="harp", articulation="mute", at=start+at, pitch=muted[i],
+                               pan=-.08, velocity=rng.randint(68, 79), gain=.56))
+        if bar%4 == 3:
+            events.append(dict(voice="harp", articulation="glissando", at=start+2.86,
+                               direction="up", duration=1.54, velocity=73, gain=.32))
+    return dict(kind="bgm", seed=seed, length=4*bars, bpm=86 if bpm is None else bpm,
+                events=events, room=.24, reverb_seconds=2.8)

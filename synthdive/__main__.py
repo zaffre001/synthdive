@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, piano, winds
+from . import bass, bowed, harp, piano, winds
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import VOICES
 from .frets import TUNING, TECHNIQUES
@@ -86,10 +86,13 @@ def main():
         elif args.cmd == "list":
             ranges = {style: {"strings": limits} for style, limits in bowed.ARTICULATIONS.items()}
             ranges["key_release"] = {"piano": PROGRAMS["piano"][:2]}
+            for style, limits in harp.RANGES.items():
+                ranges[style] = {"harp": limits}
             for style in winds.ARTICULATIONS:
                 ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
             result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, drum_pieces=list(DRUMS),
                           tunings=TUNING, techniques=TECHNIQUES, piano_articulations=piano.ARTICULATIONS,
+                          harp_articulations=harp.ARTICULATIONS,
                           articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES,
                               **ranges,
                               **{k: {"electric_guitar": v} for k, v in ARTICULATIONS.items()},

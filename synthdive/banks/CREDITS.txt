@@ -200,3 +200,35 @@ Individual sweeps selected by ear and spectral analysis from HQ previews.
 Source does not specify the keys for each Essex gesture. Filtered, trimmed,
 normalized, resampled and faded. Playback can include time stretching.
 See piano_techniques.json for filenames, frames and excerpt boundaries.
+
+SynthDive — harp gestures and stopped strings
+
+Daniel Musiklexikon, Wikimedia Commons. Released into the public domain
+by the author. Individual gestures, dynamics and note boundaries were
+selected by ear and by frequency analysis.
+String harmonic overtones on a harp.oga — two C5 flageolets
+https://commons.wikimedia.org/wiki/File:String_harmonic_overtones_on_a_harp.oga
+Etouffer.ogg — eight individual harp notes with string damping
+https://commons.wikimedia.org/wiki/File:Etouffer.ogg
+Gliss.ogg — C major glissando
+https://commons.wikimedia.org/wiki/File:Gliss.ogg
+AkkordGliss.ogg — chord glissando
+https://commons.wikimedia.org/wiki/File:AkkordGliss.ogg
+
+Freesound recordings, Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+everythingsounds — Harp Glissando, performed by the uploader's wife
+https://freesound.org/people/everythingsounds/sounds/594961/
+designerschoice — MUSCPluck-Blue Snowball Microphone, CU_Lap Harp,
+Quick Glisses_Nicholas Judy_TDC
+https://freesound.org/people/designerschoice/sounds/809123/
+dobroide — toy.harp.arpeggio.wav, tuned toy harp
+https://freesound.org/people/dobroide/sounds/4501/
+
+Commons originals and Freesound HQ previews were trimmed, high-pass
+filtered, level adjusted, resampled and faded. Harmonic decays were
+filtered to reduce extraneous noises. Playback can include transposition,
+time stretching, panning and reverb. See harp_techniques.json for exact
+source files and intervals. Custom arpeggios use individual Concert Harp
+notes from Versilian Studios VCSL (CC0 1.0), referenced as harp/key_layer.
+https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409

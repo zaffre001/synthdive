@@ -109,7 +109,8 @@ class PianoTests(unittest.TestCase):
                   dict(voice="piano", articulation="pedal_noise", action="both"),
                   dict(voice="piano", articulation="glissando", direction="left"),
                   dict(voice="piano", articulation="glissando", speed=0),
-                  dict(voice="harp", articulation="glissando", duration=.1)):
+                  dict(voice="marimba", articulation="glissando", duration=.1),
+                  dict(voice="harp", articulation="sustain_pedal", duration=.1)):
             with self.assertRaisesRegex(ValueError, r"events\[0\]"):
                 mix_project(score(e))
         with tempfile.TemporaryDirectory() as tmp:

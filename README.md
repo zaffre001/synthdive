@@ -18,9 +18,50 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 하프 글리산도 · 아르페지오 · 하모닉스 · 뮤트
+
+`voice`를 `harp`로 지정합니다. 주법을 생략하면 기존 콘서트 하프 단음을 연주합니다. `waterlily`는 네 주법을 섞은 하프 독주 루프입니다.
+
+| `articulation` | 녹음 | 연주 방법 |
+|---|---|---|
+| `glissando` | 상행 3개, 하행 3개, 왕복 2개 | `direction`은 `up`(기본), `down`, `up_down`입니다. 방향별로 연주 순서에 따라 테이크를 교대합니다. |
+| `arpeggio` | 조율한 소형 장난감 하프에서 한 번에 펼친 화음 1개 | `pitches`를 생략하면 녹음된 화음을 그대로 재생합니다. |
+| `arpeggio`와 `pitches` | VCSL 콘서트 하프 단음 | A1–C#7에서 2~8음을 골라 `up` 또는 `down` 방향으로 펼칩니다. 첫 음부터 마지막 음까지 걸리는 `spread`는 `duration`보다 짧게 설정합니다. |
+| `harmonic` | C5 플라절렛 실연 2개 | `pitch`는 들리는 음높이(C4–C6)입니다. `velocity` 1~82와 83~127에 서로 다른 녹음을 사용합니다. `duration`과 선택 사항인 `release`로 잔향을 조절합니다. |
+| `mute` | 현의 울림을 손으로 막는 에투페 실연 8개 | `pitch`는 G2–F4입니다. C3부터 C4까지 녹음한 다장조 음계에서 가까운 현을 고릅니다. 마지막 C4는 울림을 더 길게 둔 뒤 막습니다. |
+
+- 하모닉스와 뮤트는 원음의 주파수를 측정해 요청한 음으로 이조합니다. 기존 음 전체를 끊는 기능은 없습니다.
+- 글리산도와 녹음된 아르페지오는 `speed`를 0.6~1.6으로 조절해 원래 음높이로 재생합니다. 두 주법과 뮤트는 `duration`을 생략하면 녹음 끝까지 재생합니다. 지정한 길이가 더 짧으면 끝을 페이드 처리합니다.
+- 직접 펼치는 화음은 `duration`이 필수이며 모든 현이 같은 시점에 릴리즈를 시작합니다. `spread` 기본값은 0.3과 `duration`의 60% 중 작은 값입니다. `at`, `duration`, `spread`의 단위는 효과음에서 초, BGM에서 4분음표입니다. `release`는 항상 초입니다.
+
+```json
+{
+  "kind": "sfx", "length": 7, "room": 0.15,
+  "events": [
+    {"voice":"harp","articulation":"glissando","direction":"up","at":0.05},
+    {"voice":"harp","articulation":"arpeggio","at":1.4,"pitches":["C3","G3","E4","D5"],"spread":0.48,"duration":1.7},
+    {"voice":"harp","articulation":"harmonic","at":2.4,"pitch":"C5","duration":1.2,"velocity":86},
+    {"voice":"harp","articulation":"mute","at":3.9,"pitch":"D3"},
+    {"voice":"harp","articulation":"arpeggio","at":4.6,"duration":2.2}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive sfx harp_glissando -o output/harp_glissando.wav
+python3 -m synthdive sfx harp_arpeggio -o output/harp_arpeggio.wav
+python3 -m synthdive sfx harp_harmonic -o output/harp_harmonic.wav
+python3 -m synthdive sfx harp_mute -o output/harp_mute.wav
+python3 -m synthdive bgm waterlily --bars 4 -o output/waterlily.wav --score-out output/waterlily.json
+```
+
+Daniel Musiklexikon이 퍼블릭 도메인으로 공개한 [하모닉스](https://commons.wikimedia.org/wiki/File:String_harmonic_overtones_on_a_harp.oga), [에투페](https://commons.wikimedia.org/wiki/File:Etouffer.ogg), [다장조 글리산도](https://commons.wikimedia.org/wiki/File:Gliss.ogg), [화음 글리산도](https://commons.wikimedia.org/wiki/File:AkkordGliss.ogg)를 사용했습니다. [everythingsounds](https://freesound.org/people/everythingsounds/sounds/594961/)와 [designerschoice](https://freesound.org/people/designerschoice/sounds/809123/)의 글리산도, [dobroide의 소형 하프 아르페지오](https://freesound.org/people/dobroide/sounds/4501/)는 CC BY 4.0입니다. 해당 녹음을 사용한 WAV를 배포할 때 [크레딧](synthdive/banks/CREDITS.txt)을 포함하세요.
+
+렌더 결과의 `harp_takes`를 [녹음 구간과 주파수 목록](synthdive/banks/harp_techniques.json)과 대조할 수 있습니다. `harp/키_레이어`는 기존 단음 뱅크의 항목입니다. 직접 지정한 화음은 `harp_adaptations`에도 표시합니다. 뱅크를 다시 만들려면 위 Commons 원본 4개와 Freesound HQ 미리듣기 `594961.mp3`, `809123.mp3`, `4501.mp3`를 한 폴더에 모은 뒤 FFmpeg가 설치된 환경에서 `python3 tools/build_harp.py /path/to/takes`를 실행하세요.
 
 ## 피아노 페달 · 릴리즈 · 글리산도
 

@@ -1,0 +1,144 @@
+{
+  "glissando_up_down_0": {
+    "file": "594961.mp3",
+    "start_ms": 84,
+    "end_ms": 4200,
+    "frames": 131712,
+    "direction": "up_down"
+  },
+  "glissando_up_down_1": {
+    "file": "Gliss.ogg",
+    "start_ms": 770,
+    "end_ms": 4950,
+    "frames": 133760,
+    "direction": "up_down"
+  },
+  "glissando_up_0": {
+    "file": "594961.mp3",
+    "start_ms": 84,
+    "end_ms": 1320,
+    "frames": 39552,
+    "direction": "up"
+  },
+  "glissando_up_1": {
+    "file": "AkkordGliss.ogg",
+    "start_ms": 195,
+    "end_ms": 2900,
+    "frames": 86560,
+    "direction": "up"
+  },
+  "glissando_up_2": {
+    "file": "809123.mp3",
+    "start_ms": 3990,
+    "end_ms": 7860,
+    "frames": 123840,
+    "direction": "up"
+  },
+  "glissando_down_0": {
+    "file": "594961.mp3",
+    "start_ms": 1130,
+    "end_ms": 4200,
+    "frames": 98240,
+    "direction": "down"
+  },
+  "glissando_down_1": {
+    "file": "Gliss.ogg",
+    "start_ms": 1960,
+    "end_ms": 4950,
+    "frames": 95680,
+    "direction": "down"
+  },
+  "glissando_down_2": {
+    "file": "809123.mp3",
+    "start_ms": 87,
+    "end_ms": 3890,
+    "frames": 121696,
+    "direction": "down"
+  },
+  "arpeggio": {
+    "file": "4501.mp3",
+    "start_ms": 18,
+    "end_ms": 4460,
+    "frames": 142144
+  },
+  "harmonic_soft": {
+    "file": "String_harmonic_overtones_on_a_harp.oga",
+    "start_ms": 610,
+    "end_ms": 2370,
+    "frames": 56320,
+    "root": 72,
+    "hz": 524.7
+  },
+  "harmonic_loud": {
+    "file": "String_harmonic_overtones_on_a_harp.oga",
+    "start_ms": 3972,
+    "end_ms": 5960,
+    "frames": 63616,
+    "root": 72,
+    "hz": 523.9
+  },
+  "mute_48": {
+    "file": "Etouffer.ogg",
+    "start_ms": 303,
+    "end_ms": 750,
+    "frames": 14304,
+    "root": 48,
+    "hz": 130.5
+  },
+  "mute_50": {
+    "file": "Etouffer.ogg",
+    "start_ms": 751,
+    "end_ms": 1199,
+    "frames": 14336,
+    "root": 50,
+    "hz": 146.4
+  },
+  "mute_52": {
+    "file": "Etouffer.ogg",
+    "start_ms": 1200,
+    "end_ms": 1660,
+    "frames": 14720,
+    "root": 52,
+    "hz": 163.2
+  },
+  "mute_53": {
+    "file": "Etouffer.ogg",
+    "start_ms": 1665,
+    "end_ms": 2126,
+    "frames": 14752,
+    "root": 53,
+    "hz": 173.8
+  },
+  "mute_55": {
+    "file": "Etouffer.ogg",
+    "start_ms": 2127,
+    "end_ms": 2588,
+    "frames": 14752,
+    "root": 55,
+    "hz": 195.2
+  },
+  "mute_57": {
+    "file": "Etouffer.ogg",
+    "start_ms": 2589,
+    "end_ms": 3055,
+    "frames": 14912,
+    "root": 57,
+    "hz": 220.2
+  },
+  "mute_59": {
+    "file": "Etouffer.ogg",
+    "start_ms": 3056,
+    "end_ms": 3536,
+    "frames": 15360,
+    "root": 59,
+    "hz": 247.7
+  },
+  "mute_60": {
+    "file": "Etouffer.ogg",
+    "start_ms": 3540,
+    "end_ms": 4860,
+    "frames": 42240,
+    "root": 60,
+    "hz": 262.2
+  }
+}

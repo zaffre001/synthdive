@@ -24,6 +24,7 @@
 </p>
 
 <p align="center">
+  <a href="#聴いてみる">聴いてみる</a> ·
   <a href="#30秒で音を出す">クイックスタート</a> ·
   <a href="#エージェントに任せる">エージェントに任せる</a> ·
   <a href="#収録内容">内蔵音源</a> ·
@@ -32,6 +33,63 @@
 </p>
 
 ---
+
+## 聴いてみる
+
+すべての音源は、このリポジトリの楽譜を SynthDive でレンダリングしたものです。再生ボタンを押して、音声をオンにしてください。GitHub のプレーヤーはミュートの状態で始まります。
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/dbcc6af8-6b76-4987-b38d-7ba6c69525d2
+
+<b>引き潮の鐘</b><br>
+1 つのゲームの村・フィールド・ダンジョン・戦闘の音楽。 <a href="tidebell/README.md">ドキュメント</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/ff115a86-e23c-422a-8149-2e6c74b88cfa
+
+<b>黒い城門</b><br>
+混声合唱と管弦楽で書いたボス戦。 <a href="examples/choir/BATTLE.md">ドキュメント</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/d128a350-c518-4749-9be4-49815250de5d
+
+<b>窓際の席</b><br>
+ピアノの 1 フレーズを、旋律と和声で別々に推敲。 <a href="examples/window_seat/score.py">楽譜</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/5d4260a3-c514-4f0b-82af-009148db021e
+
+<b>効果音スタイル</b><br>
+6 つの動作をカートゥーン、リアル、SF で。 <a href="examples/sfx_styles/README.md">ドキュメント</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/cc0feec2-24bc-4b70-8af9-f2998d037e7d
+
+<b>軌道 7 号</b><br>
+同じ SF 機器の音を 2 通りの演出で。 <a href="examples/orbit7/README.md">ドキュメント</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/74d61704-48e5-4d98-9623-4d8387f38e34
+
+<b>エレキギターのセッション</b><br>
+タッピング、ダイブボム、フルバンド。 <a href="examples/guitar">楽譜と TAB</a>
+    </td>
+  </tr>
+</table>
+
+音源に使われた録音の出典は [CREDITS.md](docs/assets/demos/CREDITS.md) にあります。
 
 ## なぜ SynthDive か
 
@@ -184,17 +242,6 @@ Splice Sounds のサンプルをプロジェクトごとに登録・検証する
 ```sh
 synthdive skill install splice
 ```
-
-## サンプル
-
-| サンプル | 見どころ |
-| --- | --- |
-| [《引き潮の鐘》Tidebell](tidebell/README.md) | 1 つのゲームのフィールド・ダンジョン・戦闘の音楽と効果音、そしてその[判断の記録](tidebell/audio-context.json) |
-| [《黒い城門》ボス戦](examples/choir/BATTLE.md) | 混声合唱と管弦楽で書いたボス戦のループ |
-| [《窓際の席》](examples/window_seat/score.py) | 同じ 4 つの音を、旋律と和声で別々に推敲した過程 |
-| [効果音スタイルの比較](examples/sfx_styles/README.md) | 6 つの動作をカートゥーン、リアル、SF で聴き比べ |
-| [《軌道 7 号》](examples/orbit7/README.md) | 同じ SF 機器の音を 2 通りの演出で |
-| [エレキギターのセッション](examples/guitar) | タッピング、ダイブボム、ワウペダルを使った楽譜と TAB |
 
 ## ライセンスとクレジット
 

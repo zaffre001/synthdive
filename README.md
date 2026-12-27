@@ -24,6 +24,7 @@
 </p>
 
 <p align="center">
+  <a href="#listen">Listen</a> ·
   <a href="#sound-in-30-seconds">Quick start</a> ·
   <a href="#hand-it-to-your-agent">Hand it to your agent</a> ·
   <a href="#whats-inside">Built-in sounds</a> ·
@@ -32,6 +33,63 @@
 </p>
 
 ---
+
+## Listen
+
+Every clip was rendered by SynthDive from a score in this repository. Press play and turn the sound on. GitHub starts its players muted.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/dbcc6af8-6b76-4987-b38d-7ba6c69525d2
+
+<b>Tidebell</b><br>
+Village, field, dungeon and battle themes for one game. <a href="tidebell/README.md">Docs</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/ff115a86-e23c-422a-8149-2e6c74b88cfa
+
+<b>The Black Gate</b><br>
+A boss battle for SATB choir and orchestra. <a href="examples/choir/BATTLE.md">Docs</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/d128a350-c518-4749-9be4-49815250de5d
+
+<b>Window Seat</b><br>
+One piano phrase, revised as melody and as harmony. <a href="examples/window_seat/score.py">Score</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/5d4260a3-c514-4f0b-82af-009148db021e
+
+<b>SFX styles</b><br>
+Six actions in cartoon, realistic and sci-fi. <a href="examples/sfx_styles/README.md">Docs</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/cc0feec2-24bc-4b70-8af9-f2998d037e7d
+
+<b>Orbit 7</b><br>
+The same sci-fi equipment in two treatments. <a href="examples/orbit7/README.md">Docs</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/74d61704-48e5-4d98-9623-4d8387f38e34
+
+<b>Electric guitar session</b><br>
+Tapping, dive bombs and a full band. <a href="examples/guitar">Scores and TAB</a>
+    </td>
+  </tr>
+</table>
+
+Recordings used in these clips are credited in [CREDITS.md](docs/assets/demos/CREDITS.md).
 
 ## Why SynthDive
 
@@ -184,17 +242,6 @@ There is also an optional Codex skill that registers and verifies Splice Sounds 
 ```sh
 synthdive skill install splice
 ```
-
-## Examples
-
-| Example | What to look at |
-| --- | --- |
-| [Tidebell](tidebell/README.md) | Field, dungeon and battle music and sound effects for one game, with the [record of decisions](tidebell/audio-context.json) |
-| [The Black Gate boss battle](examples/choir/BATTLE.md) | A boss loop written for SATB choir and orchestra |
-| [Window Seat](examples/window_seat/score.py) | The same four notes revised separately as melody and as harmony |
-| [SFX style comparison](examples/sfx_styles/README.md) | Six actions side by side in cartoon, realistic and sci-fi |
-| [Orbit 7](examples/orbit7/README.md) | The same sci-fi equipment sounds in two treatments |
-| [Electric guitar session](examples/guitar) | Scores and TAB with tapping, dive bombs and a wah pedal |
 
 ## License and credits
 

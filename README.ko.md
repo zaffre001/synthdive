@@ -24,6 +24,7 @@
 </p>
 
 <p align="center">
+  <a href="#들어-보기">들어 보기</a> ·
   <a href="#30초-만에-소리-내기">빠른 시작</a> ·
   <a href="#에이전트에게-맡기기">에이전트에게 맡기기</a> ·
   <a href="#들어-있는-것">내장 음원</a> ·
@@ -32,6 +33,63 @@
 </p>
 
 ---
+
+## 들어 보기
+
+모든 음원은 이 저장소의 악보를 SynthDive로 렌더한 것입니다. 재생 버튼을 누르고 소리를 켜세요. GitHub 재생기는 음소거 상태로 시작합니다.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/dbcc6af8-6b76-4987-b38d-7ba6c69525d2
+
+<b>썰물의 종</b><br>
+한 게임의 마을·필드·던전·전투 음악. <a href="tidebell/README.md">문서</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/ff115a86-e23c-422a-8149-2e6c74b88cfa
+
+<b>검은 성문</b><br>
+혼성 합창과 관현악으로 쓴 보스전. <a href="examples/choir/BATTLE.md">문서</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/d128a350-c518-4749-9be4-49815250de5d
+
+<b>창가 한 자리</b><br>
+피아노 한 구절을 선율과 화성으로 따로 퇴고. <a href="examples/window_seat/score.py">악보</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/5d4260a3-c514-4f0b-82af-009148db021e
+
+<b>효과음 스타일</b><br>
+여섯 동작을 카툰, 실사, SF로. <a href="examples/sfx_styles/README.md">문서</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/cc0feec2-24bc-4b70-8af9-f2998d037e7d
+
+<b>궤도 7호</b><br>
+같은 SF 장비 소리를 두 가지 연출로. <a href="examples/orbit7/README.md">문서</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/74d61704-48e5-4d98-9623-4d8387f38e34
+
+<b>일렉기타 세션</b><br>
+태핑, 다이브밤, 풀밴드. <a href="examples/guitar">악보와 TAB</a>
+    </td>
+  </tr>
+</table>
+
+음원에 쓰인 녹음의 출처는 [CREDITS.md](docs/assets/demos/CREDITS.md)에 있습니다.
 
 ## 왜 SynthDive인가
 
@@ -182,17 +240,6 @@ Splice Sounds의 샘플을 프로젝트별로 등록하고 검증하는 Codex �
 ```sh
 synthdive skill install splice
 ```
-
-## 예제
-
-| 예제 | 볼 만한 점 |
-| --- | --- |
-| [《썰물의 종》](tidebell/README.md) | 한 게임의 필드·던전·전투 음악과 효과음, 그리고 그 [결정 기록](tidebell/audio-context.json) |
-| [《검은 성문》 보스전](examples/choir/BATTLE.md) | 혼성 합창과 관현악으로 쓴 보스전 루프 |
-| [《창가 한 자리》](examples/window_seat/score.py) | 같은 네 음을 선율과 화성으로 따로 퇴고한 과정 |
-| [효과음 스타일 비교](examples/sfx_styles/README.md) | 여섯 동작을 카툰, 실사, SF로 나란히 듣기 |
-| [《궤도 7호》](examples/orbit7/README.md) | 같은 SF 장비 소리를 두 가지 연출로 |
-| [일렉기타 세션](examples/guitar) | 태핑, 다이브밤, 와우 페달을 쓴 악보와 TAB |
 
 ## 라이선스와 크레딧
 

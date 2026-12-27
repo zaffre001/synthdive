@@ -24,6 +24,7 @@
 </p>
 
 <p align="center">
+  <a href="#试听">试听</a> ·
   <a href="#30-秒出声">快速开始</a> ·
   <a href="#交给智能体">交给智能体</a> ·
   <a href="#内置内容">内置音源</a> ·
@@ -32,6 +33,63 @@
 </p>
 
 ---
+
+## 试听
+
+所有音频都是用 SynthDive 渲染这个仓库里的乐谱得到的。点击播放并打开声音。GitHub 的播放器默认静音。
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/dbcc6af8-6b76-4987-b38d-7ba6c69525d2
+
+<b>退潮之钟</b><br>
+一款游戏的村庄、野外、地下城与战斗音乐。 <a href="tidebell/README.md">文档</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/ff115a86-e23c-422a-8149-2e6c74b88cfa
+
+<b>黑色城门</b><br>
+用混声合唱和管弦乐写成的 Boss 战。 <a href="examples/choir/BATTLE.md">文档</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/d128a350-c518-4749-9be4-49815250de5d
+
+<b>靠窗的座位</b><br>
+同一句钢琴乐句，分别从旋律与和声推敲。 <a href="examples/window_seat/score.py">乐谱</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/5d4260a3-c514-4f0b-82af-009148db021e
+
+<b>音效风格</b><br>
+六个动作的卡通、写实、科幻版本。 <a href="examples/sfx_styles/README.md">文档</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/cc0feec2-24bc-4b70-8af9-f2998d037e7d
+
+<b>轨道 7 号</b><br>
+同一批科幻装备的声音，两种演绎。 <a href="examples/orbit7/README.md">文档</a>
+    </td>
+    <td width="50%" valign="top">
+
+https://github.com/user-attachments/assets/74d61704-48e5-4d98-9623-4d8387f38e34
+
+<b>电吉他演奏</b><br>
+点弦、俯冲轰炸与完整乐队。 <a href="examples/guitar">乐谱与 TAB</a>
+    </td>
+  </tr>
+</table>
+
+音频所用录音的来源见 [CREDITS.md](docs/assets/demos/CREDITS.md)。
 
 ## 为什么选择 SynthDive
 
@@ -184,17 +242,6 @@ synthdive sample samples/gen-riff.wav --source-key 'F#min' --source-bpm 120 \
 ```sh
 synthdive skill install splice
 ```
-
-## 示例
-
-| 示例 | 看点 |
-| --- | --- |
-| [《退潮之钟》Tidebell](tidebell/README.md) | 一款游戏的野外、地下城、战斗音乐与音效，以及相应的[决策记录](tidebell/audio-context.json) |
-| [《黑色城门》Boss 战](examples/choir/BATTLE.md) | 用混声合唱和管弦乐写成的 Boss 战循环 |
-| [《靠窗的座位》](examples/window_seat/score.py) | 同样的四个音，分别从旋律与和声两方面推敲的过程 |
-| [音效风格对比](examples/sfx_styles/README.md) | 六个动作的卡通、写实、科幻版本并排试听 |
-| [《轨道 7 号》](examples/orbit7/README.md) | 同一批科幻装备的声音，两种不同的演绎 |
-| [电吉他演奏](examples/guitar) | 用到点弦、俯冲轰炸和哇音踏板的乐谱与 TAB |
 
 ## 许可与署名
 

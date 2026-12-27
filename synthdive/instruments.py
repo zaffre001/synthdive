@@ -85,6 +85,35 @@ def interpolate(source, pos):
     return b + .5*u*((c-a) + u*((2*a-5*b+4*c-d) + u*(3*(b-c)+d-a)))
 
 
+@lru_cache(maxsize=1)
+def endings():
+    with np.load(BANKS / "wind_endings.npz") as bank:
+        return {name: bank[name] for name in bank.files}
+
+
+def let_go(sound, voice, key, layer, step, held):
+    """Key-off: after note-off the held tone gives way to the recorded end of that note.
+
+    Returns False where no ending was recorded, leaving the sound as it was.
+    """
+    source = endings().get(f"{voice}_{key}_{layer}")
+    if source is None or len(sound)-held < 2:
+        return False
+    clip = resample(source, step, len(sound)-held)
+    # Start no louder than the tone is at this moment (vibrato and swells move it around).
+    window = round(.02*RATE)
+    now = np.sqrt(np.mean(sound[max(0, held-4*window):held]**2))
+    loudest = max(np.sqrt(np.mean(clip[i:i+window]**2)) for i in range(0, min(len(clip), 4*window), window//2))
+    clip *= min(2, now/max(loudest, 1e-9))
+    fade = min(len(clip), round(.04*RATE))
+    phase = np.linspace(0, math.pi/2, fade)[:, None]
+    sound[held:held+fade] *= np.cos(phase)
+    sound[held+fade:] = 0
+    sound[held:held+fade] += clip[:fade]*np.sin(phase)
+    sound[held+fade:held+len(clip)] = clip[fade:]
+    return True
+
+
 def sustain(sound, length):
     """Overlap the interior of a held bow stroke, leaving its attack intact."""
     if length <= len(sound):
@@ -186,13 +215,16 @@ def play(voice, pitch, velocity, held, tail, attack, take=0, muted=False):
         # Equal-power blend between two independently bowed or blown performances.
         blend = min(1, max(0, (velocity-52)/50)) * math.pi/2
         sound = np.zeros((held+tail, 2))
+        ended = voice in WINDS
         for layer, level in enumerate((math.cos(blend), math.sin(blend))):
             if level > 1e-8:
-                stroke = resample(sample(voice, f"{key}_{layer}_0"), step, held+tail)
-                sound += level*sustain(stroke, held+tail)
+                stroke = sustain(resample(sample(voice, f"{key}_{layer}_0"), step, held+tail), held+tail)
+                ended = ended and let_go(stroke, voice, key, layer, step, held)
+                sound += level*stroke
     elif voice in WINDS:
         # One recorded dynamic: quieter breath loses its upper partials.
         sound = sustain(resample(sample(voice, name), step, held+tail), held+tail)
+        ended = let_go(sound, voice, key, 0, step, held)
         smooth = np.cumsum(np.pad(sound, ((16, 0), (0, 0))), axis=0)
         bright = (velocity/127)**1.4
         sound = bright*sound + (1-bright)*(smooth[16:] - smooth[:-16])/16
@@ -203,16 +235,17 @@ def play(voice, pitch, velocity, held, tail, attack, take=0, muted=False):
     damper = None
     if voice == "piano" and key <= 84 and len(sound) > held:
         damper = resample(sample(voice, name+"_off"), step, len(sound)-held)
-    return envelope(sound, held, tail, velocity, attack, damper)
+    return envelope(sound, held, tail, velocity, attack, damper, voice in WINDS and ended)
 
 
-def envelope(sound, held, tail, velocity, attack, damper=None):
+def envelope(sound, held, tail, velocity, attack, damper=None, ended=False):
     fade = min(len(sound)//2, max(2, round(attack*RATE)))
     sound[:fade] *= np.linspace(0, 1, fade)[:, None]
     if len(sound) > held:
         # Damp after note-off. A separate close-mic recording adds damper noise.
         u = np.arange(len(sound)-held) / tail
-        sound[held:] *= ((1-u)**3)[:, None]
+        # A recorded ending dies away by itself and is only brought to zero by the end of the release.
+        sound[held:] *= (1-u**3 if ended else (1-u)**3)[:, None]
         if damper is not None:
             ramp = np.minimum(1, np.arange(len(damper))/(.004*RATE))
             sound[held:held+len(damper)] += damper * (ramp*(1-u[:len(damper)])**2)[:, None]

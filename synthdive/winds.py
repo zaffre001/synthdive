@@ -6,8 +6,8 @@ import math
 import numpy as np
 
 from .audio import RATE
-from .instruments import (BANK_RATE, BANKS, PROGRAMS, WINDS, envelope, play,
-                          resample, sample, sustain)
+from .instruments import (BANK_RATE, BANKS, PROGRAMS, WINDS, endings, envelope, let_go, play,
+                          resample, roots, sample, sustain)
 from .legato import blend, connected
 
 ARTICULATIONS = ("legato", "staccato", "vibrato", "flutter_tonguing")
@@ -61,6 +61,16 @@ def select(voice, style, key, velocity, take):
     return matches[take % len(matches)]
 
 
+def key_off(wave, voice, key, velocity, held):
+    """Key-off for a held technique: the voice's recorded ending nearest to the note."""
+    root = min(roots(voice), key=lambda k: (abs(k-key), k))
+    loud = int(velocity >= 78)
+    layer = next((n for n in (loud, 1-loud) if f"{voice}_{root}_{n}" in endings()), None)
+    if layer is None:
+        return False
+    return let_go(wave, voice, root, layer, (BANK_RATE/RATE)*2**((key-root)/12), held)
+
+
 def report(voice, name, meta, used, adaptations):
     if used is not None:
         used.add(name)
@@ -79,7 +89,9 @@ def stroke(voice, style, pitch, velocity, held, tail, attack, take, used, adapta
     wave = resample(source, step, n)
     if style != "staccato":
         wave = sustain(wave, n)
-    sound = envelope(wave, held, tail, velocity, attack)
+    # Held tones stop as the player did; a staccato recording already holds its own end.
+    ended = style in ("sustain", "vibrato") and key_off(wave, voice, key, velocity, held)
+    sound = envelope(wave, held, tail, velocity, attack, ended=ended)
     if style == "flutter_tonguing":
         # Follow the recorded tongue pulses at their original speed on a
         # native sustain. Transposing the recording alone speeds up the trill.

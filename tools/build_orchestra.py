@@ -1,11 +1,14 @@
 """Build the CC0 brass, woodwind and timpani banks from VSCO 2 CE (requires ffmpeg).
 
     python3 tools/build_orchestra.py /path/to/VSCO-2-CE
+    python3 tools/build_orchestra.py /path/to/VSCO-2-CE endings   (only wind_endings.npz)
 
 Wind notes are stored as `<midi>_<layer>_0` (layer 0 soft, 1 loud; some notes have
 only one recording). Timpani strikes are stored as `<midi>_<layer>_<take>`.
+The recorded end of each wind note goes to wind_endings.npz as `<voice>_<midi>_<layer>`.
 """
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -62,6 +65,60 @@ def steady(x):
     return np.rint(x).astype("<i2")
 
 
+def ending(path, root, held):
+    """The recorded end of a held note, from just before the player lets go until it has died away.
+
+    Its start is matched to the level of `held`, the stored sustain, so one can follow the other.
+    Returns None when the recording stops before the note does, or ends on another pitch.
+    """
+    cutoff = min(95, 0.52 * 440 * 2**((root-69)/12))
+    raw = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-i", str(path), "-af", f"highpass=f={cutoff},highpass=f={cutoff}",
+        "-ar", str(RATE), "-ac", "2", "-f", "f32le", "-"])
+    x = np.frombuffer(raw, "<f4").reshape(-1, 2).astype(float)
+    hop = RATE//100
+    power = np.array([np.mean(x[i:i+hop]**2) for i in range(0, len(x)-hop, hop)])
+    onset = np.argmax(power > .005*power.max())
+    span = len(power)-onset
+    body = np.median(power[onset+span//4:onset+span*3//5])
+    # Some players fade before they stop: the last moment within 10 dB of the body is the stop itself.
+    stop = np.flatnonzero(power >= .1*body)[-1]*hop
+    clip = x[max(0, stop-RATE*6//100):stop+RATE*64//100].copy()
+    head = np.sqrt(np.mean(clip[:RATE*3//100]**2))
+    if len(clip) < RATE//5 or np.sqrt(np.mean(clip[-RATE//20:]**2)) > .18*head:
+        return None
+    # A few recordings crack to another note as the player stops: keep only endings on the note.
+    n = min(len(clip), RATE//5)
+    spectrum = np.abs(np.fft.rfft(clip[:n].mean(axis=1)*np.hanning(n), 4*n))
+    partial = np.argmax(spectrum)*RATE/(4*n) / (440 * 2**((root-69)/12))
+    if round(partial) < 1 or abs(partial-round(partial)) > .04*round(partial):
+        return None
+    quiet = np.flatnonzero(np.abs(clip).max(axis=1) > .003*np.abs(clip).max())[-1]
+    clip = clip[:max(RATE//5, quiet)]
+    level = np.sqrt(np.mean(held[len(held)//4:len(held)*9//10].astype(float)**2))
+    clip *= min(4, level/(head*32767))*32767
+    fade = len(clip)//3
+    clip[-fade:] *= np.cos(np.linspace(0, np.pi/2, fade))[:, None]**2
+    return np.rint(np.clip(clip, -32767, 32767)).astype("<i2")
+
+
+def build_endings(source, used):
+    """Write wind_endings.npz from the same recordings as the wind banks."""
+    paths = {p.name: p for p in source.rglob("*.wav")}
+    bank = {}
+    for voice, (pattern, notes) in WINDS.items():
+        with np.load(DEST/f"{voice}.npz") as held:
+            for note, marks in notes.items():
+                root = RETUNED.get((voice, note), key(note))
+                for layer, mark in enumerate(marks):
+                    name = pattern.format(note, mark)
+                    clip = ending(paths[name], root, held[f"{root}_{layer}_0"])
+                    if clip is not None:
+                        bank[f"{voice}_{root}_{layer}"] = clip
+                        used[f"wind_endings/{voice}_{root}_{layer}"] = name
+    np.savez_compressed(DEST/"wind_endings.npz", **bank)
+
+
 def retune(x, semitones):
     """Resample so that a drum between two semitones lands on a tempered note."""
     step = 2**(semitones/12)
@@ -90,11 +147,22 @@ def build(source):
                 bank[f"{root}_{layer}_{take}"] = retune(prepare(paths[name], root, 4), root-measured)
                 used[f"timpani/{root}_{layer}_{take}"] = name
     np.savez_compressed(DEST/"timpani.npz", **bank)
+    build_endings(source, used)
+    record(used)
+
+
+def record(used):
     index = DEST/"sources.json"
     known = json.loads(index.read_text(encoding="utf8"))
-    known = {k: v for k, v in known.items() if k.split("/")[0] not in (*WINDS, "timpani")}
+    known = {k: v for k, v in known.items() if k.split("/")[0] not in {name.split("/")[0] for name in used}}
     index.write_text(json.dumps(known | used, indent=2) + "\n", encoding="utf8")
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]))
+    if sys.argv[2:] == ["endings"]:
+        # Only the endings, from the wind banks already built.
+        found = {}
+        build_endings(Path(sys.argv[1]), found)
+        record(found)
+    else:
+        build(Path(sys.argv[1]))

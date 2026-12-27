@@ -429,13 +429,18 @@ python3 tools/build_band.py /path/to/VCSL /path/to/VSCO-2-CE /path/to/spanish-cl
 
 - 기본 관악기 지속음은 스트링처럼 velocity 52~102에서 약음과 강음 녹음을 섞습니다. 녹음이 한 강도뿐인 음(플루트 전체, 호른 D5·F5, 트롬본 A#1·C#2, 튜바 F1·D4, 바순 D#5 원음)은 velocity가 낮을수록 고역을 줄입니다. 원음보다 긴 음은 녹음 중간을 겹쳐 반복합니다.
 - 호른은 C4와 D5 사이에 원음이 없어 그 사이 음을 최대 7반음 이조합니다.
+- 관악기의 음이 끝나면(`duration`이 지난 뒤) 같은 녹음에서 연주자가 숨을 멈춘 순간부터의 실제 끝소리가 0.04초에 걸쳐 이어집니다. 끝소리의 크기는 그 순간의 음량에 맞춥니다. 대부분 0.1~0.3초 안에 20 dB 줄고 길이는 최대 0.7초이며, `release`가 그보다 짧으면 `release` 끝에서 0이 되도록 줄입니다. 홀의 잔향까지 들으려면 `release`를 0.4초 이상으로 적습니다. 끝소리를 쓸 수 없는 원음 넷(클라리넷 D3 약음·F3 강음·D6 강음, 튜바 A#3 약음)은 예전처럼 지속음을 줄여 끝냅니다.
+- 끝소리는 [관악기 주법](#관악기-주법)의 `legato`와 `vibrato`에도 붙습니다. 레가토로 이어진 음 사이에는 나오지 않고 줄의 마지막 음(쉼표 앞)에서만 나옵니다. 주법 녹음에는 가장 가까운 원음의 끝소리를 음높이에 맞춰 씁니다. `staccato`는 녹음 자체의 끝을 쓰고, `flutter_tonguing`은 섞이는 지속음 쪽에만 붙습니다.
 - 팀파니는 velocity 84 이상에서 강타 녹음을 쓰고, 가장 낮은 드럼은 한 강도뿐입니다. 드럼의 실제 음을 가까운 평균율 음(F2, B2, D3, E3, G3)으로 맞춰 저장했습니다. 롤 녹음은 없으므로 짧은 타격을 빠르게 반복해 연주합니다. `duration`은 타격 후 손으로 막을 때까지의 시간입니다.
 
 원음은 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e)([CC0](https://creativecommons.org/publicdomain/zero/1.0/))의 Brass/F Horn/sus, Brass/Trumpet/sus, Brass/Tenor Trombone/sus, Brass/Tuba/sus, Woodwinds/Flute/susvib, Woodwinds/Oboe/Vib, Woodwinds/Clarinet/susLong, Woodwinds/Bassoon/sus, Percussion/Timpani입니다. 사용한 파일 이름은 `synthdive/banks/sources.json`에 있습니다. 다시 만들 때는 FFmpeg를 설치하고 아래처럼 실행하세요.
 
 ```sh
 python3 tools/build_orchestra.py /path/to/VSCO-2-CE
+python3 tools/build_orchestra.py /path/to/VSCO-2-CE endings
 ```
+
+두 번째 명령은 이미 만든 관악 뱅크는 두고 끝소리 뱅크(`wind_endings.npz`, 139개)만 다시 만듭니다.
 
 ## 피아노 · 하프 · 마림바
 

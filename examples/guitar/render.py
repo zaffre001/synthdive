@@ -8,7 +8,8 @@ import struct
 
 import numpy as np
 
-from synthdive import preset, render
+from synthdive import render
+from synthdive.pick_band import pick_solo
 from synthdive.audio import RATE
 from synthdive.engine import mix_project
 from synthdive.whammy import motion
@@ -24,7 +25,7 @@ PPQ = 960
 
 def score_for(name):
     if name == "legato":
-        score = preset("pick_solo", bpm=112, bars=8, seed=0)
+        score = pick_solo(bpm=112, bars=8, seed=0)
         score["parts"] = {"lead": score["parts"]["lead"]}
         score["events"] = [e for e in score["events"] if e["part"] == "lead"]
         score["room"] = 0

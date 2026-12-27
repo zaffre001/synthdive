@@ -11,6 +11,7 @@ from . import orchestral_percussion as percussion
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import LIBRARIES, VOICES
 from .frets import TUNING, TECHNIQUES
+from .forms import FORMS, full_length, sections
 from .harmonics import PINCH_RANGES
 from .house import PATCHES
 from .instruments import DRUMS, PROGRAMS
@@ -93,7 +94,7 @@ def main():
                            help=f"Sound design for {', '.join(ACTIONS)}")
         if cmd == "bgm":
             p.add_argument("--bpm", type=float)
-            p.add_argument("--bars", type=int, default=8)
+            p.add_argument("--bars", type=int, help="Override preset length (8 for the original clip)")
         p.add_argument("--cc0-only", action="store_true",
                        help="Refuse a score that uses recordings requiring attribution")
         p.add_argument("-o", "--output", required=True, type=Path)
@@ -136,7 +137,8 @@ def main():
             for style, limits in bass.ARTICULATIONS.items():
                 ranges.setdefault(style, {}).update(dict.fromkeys(bass.VOICES, limits))
             result = dict(sfx=SFX, sfx_styles={key: ACTIONS for key in STYLES},
-                          bgm=BGM, voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
+                          bgm=BGM, bgm_forms={k: dict(sections(k, full_length(k))) for k in FORMS},
+                          voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
                           sampler_patches=PATCHES,
                           vocal_articulations=vocals.BANK.styles | vocals.ARTICULATIONS,
                           drum_pieces=list(DRUMS), orchestral_percussion_articulations=percussion.ARTICULATIONS,
@@ -173,7 +175,7 @@ def main():
                                         if k not in ("cmd", "output", "score_out", "fx", "tail")})
             else:
                 score = preset(args.name, args.seed, getattr(args, "bpm", None),
-                               getattr(args, "bars", 8), style=getattr(args, "style", None))
+                               getattr(args, "bars", None), style=getattr(args, "style", None))
             if args.cmd != "render":
                 set_tone(score, args.fx, getattr(args, "fx_part", None), sample=args.cmd == "sample")
                 tail = getattr(args, "tail", 0)
@@ -182,6 +184,8 @@ def main():
                 score["length"] += tail
             result = render(score, args.output, base_dir=base_dir,
                             cc0_only=getattr(args, "cc0_only", False))
+            if args.cmd == "bgm" and (plan := sections(args.name, score["length"] // 4)):
+                result["section_bars"] = dict(plan)
             if score_out:
                 score_out.parent.mkdir(parents=True, exist_ok=True)
                 if args.cmd == "sample":

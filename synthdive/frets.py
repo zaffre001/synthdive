@@ -101,13 +101,13 @@ def slide_path(interval, frames):
     return distance - .78*np.sin(2*np.pi*distance)/(2*np.pi)
 
 
-def string_motion(length, travel, vibrato):
+def string_motion(length, travel, vibrato, rate=5.1, delay_ms=150):
     pos = np.arange(length, dtype=float)
     if vibrato:
         # Let the finger settle, then ease into a slightly irregular vibrato.
-        t = np.maximum(0, pos/RATE-.15)
+        t = np.maximum(0, pos/RATE-delay_ms/1000)
         depth = vibrato * (1-np.exp(-5*t)) * np.exp(-.24*t)
-        cents = depth*np.sin(2*np.pi*5.1*t + .36*np.sin(2*np.pi*1.3*t))
+        cents = depth*np.sin(2*np.pi*rate*t + .36*np.sin(2*np.pi*1.3*t))
         pos = np.cumsum(np.exp2(cents/1200))-1
     if travel is not None:
         count = len(travel)
@@ -115,7 +115,8 @@ def string_motion(length, travel, vibrato):
     return pos
 
 
-def stroke(voice, midi, length, offset, travel=None, match=None, ring=0, vibrato=0):
+def stroke(voice, midi, length, offset, travel=None, match=None, ring=0, vibrato=0,
+           rate=5.1, delay_ms=150):
     root = min(roots(voice), key=lambda k: abs(k-midi))
     source = sample(voice, f"{root}_0")
     step = BANK_RATE/RATE * 2**((midi-root)/12)
@@ -132,10 +133,11 @@ def stroke(voice, midi, length, offset, travel=None, match=None, ring=0, vibrato
     limit = (7+round(8*ring))*RATE
     if length > limit:
         sound = np.zeros((length, 2))
-        sound[:limit] = stroke(voice, midi, limit, offset, ring=ring, vibrato=vibrato)
+        sound[:limit] = stroke(voice, midi, limit, offset, ring=ring, vibrato=vibrato,
+                               rate=rate, delay_ms=delay_ms)
         sound[limit-RATE:limit] *= np.linspace(1, 0, RATE)[:, None]
         return sound
-    pos = string_motion(length, travel, vibrato)
+    pos = string_motion(length, travel, vibrato, rate, delay_ms)
     pos = offset*BANK_RATE + step*pos
     # Long held notes reuse the decaying body, never the pick transient.
     if pos[-1] >= .62*len(source):
@@ -174,11 +176,12 @@ def render_phrase(event, unit, held, tail, velocity, attack, takes=None, picked=
         skip = 0 if not prev else {"slide": .105, "hammer_on": .069, "pull_off": .034,
                                    "tap": .047}[prev.technique]
         ring = min(1., max(0., (tail/RATE-3)/2)) if not nxt else 0
-        vibrato = event.get("vibrato_cents", 0) if not nxt else 0
+        vibrato = (event.get("vibrato_cents", 0) if not nxt else 0,
+                   event.get("vibrato_hz", 5.1), event.get("vibrato_delay_ms", 150))
         if i == 0 and picked is not None:
-            body = picked(end, string_motion(end, travel, vibrato))
+            body = picked(end, string_motion(end, travel, *vibrato))
         else:
-            body = stroke(voice, midi, end-start, skip, travel, match, ring, vibrato)
+            body = stroke(voice, midi, end-start, skip, travel, match, ring, *vibrato)
         if prev:
             n = prev.end-start
             ref = sound[max(0, prev.start-round(.055*RATE)):prev.start]

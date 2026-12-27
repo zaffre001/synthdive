@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 
+from . import whammy
 from .audio import RATE
 from .frets import parse_phrase
 from .instruments import BANK_RATE, BANKS, envelope, looped_sample, pluck_dynamics, resample, sample
@@ -27,6 +28,24 @@ def articulation(event):
 
 def validate(event):
     kind = event.get("articulation")
+    if "sustain_curve" in event:
+        if (event["voice"] != "electric_guitar" or "string" not in event or
+                kind not in (None, "bend") or event.get("muted")):
+            raise ValueError("sustain_curve requires a fretted electric guitar note or bend")
+        points = event["sustain_curve"]
+        duration = event.get("duration")
+        if (not isinstance(points, list) or not 2 <= len(points) <= 64 or
+                type(duration) not in (int, float) or points[0] != [0, 0, 0]):
+            raise ValueError("sustain_curve needs duration and 2–64 points starting at [0, 0, 0]")
+        last = -1
+        for point in points:
+            if (not isinstance(point, list) or len(point) != 3 or
+                    not all(type(x) in (float, int) for x in point)):
+                raise ValueError("expected [time, cents, dB] in sustain_curve")
+            at, cents, db = point
+            if not last < at <= duration or not -100 <= cents <= 100 or not -48 <= db <= 6:
+                raise ValueError("sustain_curve needs increasing times in duration, ±100 cents and -48 to 6 dB")
+            last = at
     if "bend_semitones" in event and kind != "bend":
         raise ValueError("bend_semitones requires bend")
     if "articulation" in event and kind != "pinch_harmonic":
@@ -63,6 +82,23 @@ def sounding_midi(event, pitch, unit, held):
     if not low-.001 <= key <= high+.001:
         raise ValueError(f"{kind} start pitch outside MIDI range {low}–{high}")
     return key, delta
+
+
+def shape_sustain(sound, points, unit):
+    """Follow finger pressure and damping on the DI, before the amp and echoes."""
+    # Use the same smooth interpolation as the tremolo arm, but follow the
+    # recorded bend or fretting movement instead of replacing its pitch.
+    cents = whammy.motion([(t, c) for t, c, db in points], unit, len(sound))
+    db = whammy.motion([(t, db) for t, c, db in points], unit, len(sound))
+    samples = np.arange(len(sound))
+    pos = np.cumsum(np.exp2(cents/1200))-1
+    for channel in sound.T:
+        channel[:] = np.interp(pos, samples, channel, right=0)
+    sound *= np.power(10., db[:, None]/20)
+    # A downward drift reads slightly less of the source release.
+    fade = min(round(.004*RATE), len(sound)//2)
+    if fade:
+        sound[-fade:] *= np.linspace(1, 0, fade)[:, None]
 
 
 def bend_motion(held, tail, cents, speed, delta, release_at, rate=5.65, delay_ms=None):

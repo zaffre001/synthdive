@@ -2,6 +2,7 @@
 import random
 
 from .foley import hit
+from .forms import ARRANGEMENTS, BAND, full_length, sections
 from . import dx7_presets, fm_presets, sfx_styles, vcsl_presets, vocal_presets, vsco_presets
 from .pick_band import pick_band, pick_solo
 
@@ -21,10 +22,10 @@ DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
        "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS, *HAND_DEMOS, *HAND_DRUM_DEMOS, *BRIGHT_DEMOS, *vsco_presets.DEMOS,
        *vcsl_presets.DEMOS, *fm_presets.DEMOS, *dx7_presets.DEMOS, *PICK_DEMOS, *vocal_presets.DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza", "lanterns", "clocktower", "nightbus", "fm_drive", "blue_hour", "pick_riff", "pick_band", "pick_solo", *vocal_presets.LOOPS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza", "lanterns", "clocktower", "nightbus", "fm_drive", "blue_hour", "pick_riff", "pick_band", "pick_solo", *vocal_presets.LOOPS, *BAND)
 
 
-def preset(name, seed=0, bpm=None, bars=8, *, style=None):
+def preset(name, seed=0, bpm=None, bars=None, *, style=None):
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("Expected unsigned 32-bit seed")
     if style is not None:
@@ -138,10 +139,41 @@ def preset(name, seed=0, bpm=None, bars=8, *, style=None):
             add("bell", .065, .26, 990*ratio, .6)
         return dict(kind="sfx", seed=seed, events=events,
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
-    if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
-        raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name not in BGM:
+        raise ValueError("Expected a known preset")
+    from .tones import guitar_defaults
+    score = _bgm(name, seed, bpm, bars)
+    guitar_defaults(name, score)
+    return score
+
+
+def _bgm(name, seed, bpm, bars):
+    """Arrange the performance before assigning the preset's guitar buses."""
+    default = full_length(name)
+    if bars is None:
+        bars = default
+        # Fit whole phrases into the renderer's two minutes at slower tempos.
+        if type(bpm) in (int, float) and 30 <= bpm <= 300:
+            bars = min(bars, int(bpm // 8) * 4)
+    if type(bars) is not int or not 1 <= bars <= default:
+        raise ValueError(f"Expected 1 to {default} bars")
+    plan = sections(name, bars)
     if name in vocal_presets.LOOPS:
-        return vocal_presets.dance(name, seed, bpm, bars)
+        return vocal_presets.dance(name, seed, bpm, bars, plan)
+    if name in BAND:
+        from .band_forms import band
+        return band(name, seed, bpm, plan or [("clip", bars)])
+    if plan and name in ARRANGEMENTS:
+        from .arrangements import arrange
+        return arrange(name, _clip(name, seed, bpm, 8), plan)
+    if plan:
+        from .orchestral_forms import orchestral
+        return orchestral(name, seed, bpm, plan)
+    return _clip(name, seed, bpm, bars)
+
+
+def _clip(name, seed, bpm, bars):
+    """The original short performances, also used as the heads of the long scores."""
     if name == "blue_hour":
         return dx7_presets.blue_hour(seed, bpm, bars)
     if name == "fm_drive":
@@ -194,6 +226,13 @@ def preset(name, seed=0, bpm=None, bars=8, *, style=None):
         return trail(seed, bpm, bars)
     if name in ("nocturne", "grove"):
         return acoustic_score(name, seed, bpm, bars)
+    rng = random.Random(seed)
+    events = []
+
+    def add(voice, at, duration, pitch, gain, pan=0, **kwargs):
+        events.append(dict(voice=voice, at=at, duration=duration, pitch=pitch,
+                           gain=gain, pan=pan, **kwargs))
+
     fast = name == "pursuit"
     chords = [
         ("D2", ["F3", "A3", "C4", "E4"]),

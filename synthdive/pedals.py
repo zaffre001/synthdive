@@ -7,6 +7,7 @@ from .engine import fields, number
 # Numeric control ranges and defaults. None denotes an alternative time base.
 LFO = dict(rate_hz=(.05, 16, None), period=(.05, 64, None))
 PARAMETERS = {
+    "amp": dict(gain=(.1, 60, 23), level_db=(-36, 6, -14)),
     "overdrive": dict(drive=(0, 1, .62), tone=(0, 1, .52), level_db=(-24, 12, 0)),
     "phaser": dict(**LFO, depth=(0, 1, .85), center_hz=(160, 1600, 680),
                    feedback=(-.85, .85, .42), spread=(0, 1, .3)),
@@ -19,6 +20,7 @@ PARAMETERS = {
     "reverb": dict(decay=(.2, 12, 2), predelay_ms=(0, 250, 18), tone=(0, 1, .55)),
 }
 OPTIONS = {
+    "amp": dict(cabinet=("studio", "closed_4x12", "vintage_2x12")),
     "rotary": dict(speed=("slow", "fast")),
     "wah": dict(mode=("touch", "auto", "pedal"), direction=("up", "down")),
     "tremolo": dict(wave=("sine", "triangle", "square")),
@@ -113,6 +115,61 @@ def smooth(x, taps, loop):
     border = taps//2
     return np.convolve(np.pad(x, border, mode="wrap" if loop else "constant"),
                        window/window.sum(), "valid")
+
+
+def amp_channel(x, drive=23, loop=True, cabinet="studio"):
+    """Pick Band studio preamp and cabinet on one complete guitar channel."""
+    def mono_eq(source, curve):
+        n = len(source) if loop else 4097
+        db = np.interp(np.fft.rfftfreq(n, 1/RATE), *zip(*curve))
+        response = 10**(db/20)
+        if loop:
+            return np.fft.irfft(np.fft.rfft(source)*response, n=n)
+        # A finite, windowed response keeps distant attacks out of silence.
+        kernel = np.fft.fftshift(np.fft.irfft(response, n=n))*np.hanning(n)
+        size = 1 << (len(source)+n-2).bit_length()
+        spectrum = np.fft.rfft(source, n=size)*np.fft.rfft(kernel, n=size)
+        return np.fft.irfft(spectrum, n=size)[n//2:n//2+len(source)]
+
+    x = mono_eq(x, [(0,-70), (100,-24), (210,-9), (350,-1), (700,0), (1090,2),
+                    (1800,5), (3000,8), (6800,10), (10500,4), (15000,-20)])
+    # Oversample in bounded blocks. One neighbour on either side supplies
+    # all seven taps at each retained sample, including the loop seam.
+    padded = np.pad(x, 1, mode="wrap" if loop else "constant")
+    kernel = np.hanning(7)
+    kernel /= kernel.sum()
+    for start in range(0, len(x), RATE):
+        block = padded[start:start+RATE+2]
+        y = np.empty(3*(len(block)-1)+1)
+        y[::3] = block
+        y[1::3] = (2*block[:-1]+block[1:])/3
+        y[2::3] = (block[:-1]+2*block[1:])/3
+        v = np.tanh(drive*y+.19)-np.tanh(.19)
+        v = np.tanh(1.85*v+.33*v*v)
+        x[start:start+RATE] = np.convolve(v, kernel, "valid")[::3]
+    if cabinet == "vintage_2x12":
+        # Broad low mids and a dip around the nasal upper midrange.
+        return mono_eq(x, [(0,-80), (63,-27), (104,-3), (170,2), (280,1), (405,-4),
+                           (510,-3), (740,-6), (910,-9), (1210,-3), (1540,1), (2020,-5),
+                           (2510,1), (2960,-4), (3710,0), (4640,-9), (6200,-26),
+                           (8300,-45), (24000,-80)])
+    if cabinet == "closed_4x12":
+        # Voiced by ear. Low resonance, recessed low mids, two presence
+        # peaks and a steep high cut after the distortion stage.
+        return mono_eq(x, [(0,-80), (55,-29), (90,-3), (120,5), (175,3), (270,1),
+                           (410,-3), (600,-6), (910,-4), (1170,-1), (1560,-3),
+                           (1910,1), (2380,-3), (3100,1.5), (3550,-2.5), (4200,-1),
+                           (5200,-10), (6500,-24), (9000,-49), (24000,-80)])
+    return mono_eq(x, [(0,-80), (120,-25), (200,-6), (350,0), (590,0), (760,-1),
+                       (920,-2.5), (1300,.6), (1750,-1.8), (2170,1.8), (2640,-2.2),
+                       (3200,2), (4030,-1.3), (4650,-4), (7800,-25), (10000,-40), (24000,-80)])
+
+
+def amp(bus, p, loop):
+    out = np.empty_like(bus)
+    for side, x in enumerate(bus.T):
+        out[:, side] = amp_channel(x, p["gain"], loop, p["cabinet"])
+    return out * 10**(p["level_db"]/20)
 
 
 def overdrive(bus, p, loop):
@@ -323,6 +380,6 @@ def process(bus, chain, unit, loop):
         elif kind in ("phaser", "tremolo", "chorus"):
             wet = modulation(bus, p, unit, loop)
         else:
-            wet = {"rotary": rotary, "overdrive": overdrive, "reverb": reverb}[kind](bus, p, loop)
+            wet = {"amp": amp, "rotary": rotary, "overdrive": overdrive, "reverb": reverb}[kind](bus, p, loop)
         bus *= 1-mix
         bus += wet*mix

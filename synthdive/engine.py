@@ -171,21 +171,27 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             else:
                 fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted "
                        "string fret moves drive articulation vibrato_cents vibrato_hz vibrato_delay_ms "
-                       "bend_semitones bend_release_at pinch_partial whammy flam_ms line")
+                       "bend_semitones bend_release_at pinch_partial pick_contact pickup_texture sustain_curve "
+                       "whammy flam_ms line")
+            for control in ("pick_contact", "pickup_texture"):
+                if control not in event:
+                    continue
+                if voice != "electric_guitar" or "string" not in event or style not in (None, "bend") or event.get("muted"):
+                    raise ValueError(f"{control} requires a fretted electric guitar note or bend")
+                number(event, control, 0, 1)
             if "whammy" in event:
                 whammy.validate(event)
-            if {"vibrato_hz", "vibrato_delay_ms", "pinch_partial"} & event.keys():
+            if "pinch_partial" in event:
                 if voice != "electric_guitar" or style != "bend":
-                    raise ValueError("vibrato_hz, vibrato_delay_ms and pinch_partial require a guitar bend")
-                if "pinch_partial" in event:
-                    partial = event["pinch_partial"]
-                    if type(partial) is not int or partial not in (2, 3, 4, 5):
-                        raise ValueError("pinch_partial must be an integer from 2 to 5")
-                if "vibrato_hz" in event or "vibrato_delay_ms" in event:
-                    if "vibrato_cents" not in event:
-                        raise ValueError("bend vibrato settings require vibrato_cents")
-                    number(event, "vibrato_hz", 1, 12, 5.65)
-                    number(event, "vibrato_delay_ms", 0, 2000, 0)
+                    raise ValueError("pinch_partial requires a guitar bend")
+                partial = event["pinch_partial"]
+                if type(partial) is not int or partial not in (2, 3, 4, 5):
+                    raise ValueError("pinch_partial must be an integer from 2 to 5")
+            if "vibrato_hz" in event or "vibrato_delay_ms" in event:
+                if voice != "electric_guitar" or "vibrato_cents" not in event:
+                    raise ValueError("vibrato settings require electric guitar with vibrato_cents")
+                number(event, "vibrato_hz", 1, 12, 5.65)
+                number(event, "vibrato_delay_ms", 0, 2000, 0)
             if "vibrato_cents" in event:
                 if "string" not in event or event.get("muted"):
                     raise ValueError("vibrato_cents requires an unmuted string and fret")
@@ -475,6 +481,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 end = hz(event.get("end_pitch", pitch))
                 samples = synth(voice, n, pitch, end, attack, rng)[:, None]
             if voice == "electric_guitar":
+                if event.get("pick_contact") or event.get("pickup_texture"):
+                    picking.add_contact(samples, event, n, velocity, takes, picking_takes)
+                if "sustain_curve" in event:
+                    electric.shape_sustain(samples, event["sustain_curve"], unit)
                 drive = number(event, "drive", 0, 1, 0)
                 samples = electric_amp(samples, drive)
                 if index in voicings:

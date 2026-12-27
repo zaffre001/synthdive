@@ -114,7 +114,7 @@ class DX7Tests(unittest.TestCase):
                     m = BANK.catalog()[k]
                     heard.add((m["voice"], m["articulation"]))
             self.assertEqual(heard, set(BANK.zones()))
-            loop = render(preset("blue_hour"), out)
+            loop = render(preset("blue_hour", bars=8), out)
             self.assertTrue(loop["loop"])
             self.assertEqual(loop["frames"], 20*RATE)
             self.assertIn("fm_takes", loop)

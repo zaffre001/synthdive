@@ -17,6 +17,7 @@ from .instruments import DRUMS, PROGRAMS
 from .parts import catalog as parts
 from .presets import BGM, SFX
 from .sampler import MODES
+from .sfx_styles import ACTIONS, STYLES
 from .nonghyeon import SHAPES
 from .tones import TONES, set_tone
 
@@ -83,10 +84,13 @@ def main():
         if cmd == "render":
             p.add_argument("score", help="JSON path or - for stdin")
         else:
-            p.add_argument("name", choices=SFX if cmd == "sfx" else BGM)
+            p.add_argument("name", choices=tuple(dict.fromkeys(SFX + ACTIONS)) if cmd == "sfx" else BGM)
             p.add_argument("--seed", type=int, default=0)
             p.add_argument("--score-out", type=Path)
             effect_options(p, loop=cmd == "bgm")
+        if cmd == "sfx":
+            p.add_argument("--style", choices=STYLES,
+                           help=f"Sound design for {', '.join(ACTIONS)}")
         if cmd == "bgm":
             p.add_argument("--bpm", type=float)
             p.add_argument("--bars", type=int, default=8)
@@ -125,7 +129,8 @@ def main():
                 ranges.setdefault(style, {})["electric_guitar"] = limits
             for style, limits in bass.ARTICULATIONS.items():
                 ranges.setdefault(style, {}).update(dict.fromkeys(bass.VOICES, limits))
-            result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
+            result = dict(sfx=SFX, sfx_styles={key: ACTIONS for key in STYLES},
+                          bgm=BGM, voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
                           sampler_patches=PATCHES,
                           drum_pieces=list(DRUMS), orchestral_percussion_articulations=percussion.ARTICULATIONS,
                           hand_percussion_articulations=percussion.HAND_ARTICULATIONS,
@@ -160,7 +165,7 @@ def main():
                                         if k not in ("cmd", "output", "score_out", "fx", "tail")})
             else:
                 score = preset(args.name, args.seed, getattr(args, "bpm", None),
-                               getattr(args, "bars", 8))
+                               getattr(args, "bars", 8), style=getattr(args, "style", None))
             if args.cmd != "render":
                 set_tone(score, args.fx, getattr(args, "fx_part", None), sample=args.cmd == "sample")
                 tail = getattr(args, "tail", 0)

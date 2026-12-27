@@ -28,6 +28,21 @@ python3 -m unittest discover -s tests -v
 - 배경음악은 blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
 
+## 게임 스타일별 효과음
+
+[같은 여섯 동작을 세 스타일로 비교](examples/sfx_styles/README.md)할 수 있습니다. 저장소 루트에서 다음 명령을 실행하면 마지막 줄이 오프라인 비교판 `examples/sfx_styles/output/SynthDive-SFX.html`과 전체 음원 묶음을 만듭니다.
+
+```sh
+python3 -m synthdive sfx attack --style cartoon --seed 7 -o output/swing.wav
+python3 -m synthdive sfx attack --style realistic --seed 7 -o output/blade.wav
+python3 -m synthdive sfx attack --style sci-fi --seed 7 -o output/blast.wav
+python3 -m examples.sfx_styles.render
+```
+
+`--style`은 메뉴 이동 `move`, 선택 `confirm`, 취소 `cancel`, 아이템 획득 `pickup`, 공격 `attack`, 피격 `hurt`에 적용합니다. `confirm`과 `pickup`은 생략하면 기존 소리를 냅니다. 나머지 네 동작에는 스타일을 지정하세요. `list`의 `sfx_styles`에서 조합을 확인할 수 있습니다. Python에서는 `preset("attack", seed=7, style="sci-fi")`로 편집 가능한 악보를 받습니다.
+
+[《궤도 7호》](examples/orbit7/README.md)에서 같은 SF 장비의 카툰풍과 실사풍을 들어 볼 수 있습니다. `python3 -m examples.orbit7.render`로 비교판과 음원을 만든 뒤 `examples/orbit7/output/Orbit7-Helmet.html`을 여세요.
+
 ## Yamaha DX7 베이스와 일렉피아노
 
 `dx7_epianos`는 같은 건반을 약·중·강으로 치고 아르페지오와 화음을 들려줍니다. 0초에 E. Piano 1, 약 7초에 밝은 변형이 나옵니다. 두 음색 모두 [FreePats의 Hexter 재현판](https://freepats.zenvoid.org/ElectricPiano/synthesized-piano.html)입니다. 일렉피아노의 CC0 실기 단음은 확인하지 못했습니다.

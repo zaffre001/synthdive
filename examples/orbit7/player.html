@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>궤도 7호 · 효과음 비교</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--back:#0a101b;--ink:#f2f6fd;--soft:#a5b2c7;--line:#2a374d;--tile:#141f31;--cyan:#98e6ff}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 59% -22%,#19345a66,transparent 60%),var(--back);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;min-height:100vh}
+main{width:min(920px,94%);margin:0 auto;padding:clamp(18px,4vh,48px) 0}
+header,.line,.toolbar,.readout,.choice,.pad,.column,.pickbar{display:flex;align-items:center}
+header,.line,.readout,.pickbar{justify-content:space-between}
+header{margin-bottom:22px}
+h1{letter-spacing:-.055em;font-size:clamp(27px,4.7vw,39px);line-height:1.24;margin:5px 0 7px}
+p{color:var(--soft);margin:0;font-size:14px}
+.tag{color:var(--cyan);font-size:10px;letter-spacing:.22em;font-weight:700}
+.orbit{width:182px;flex-shrink:0}
+button,a,textarea{font:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer;text-decoration:none}
+button{background:var(--tile);border:1px solid var(--line);border-radius:11px;padding:11px 15px;font-size:14px;font-weight:600;white-space:nowrap}
+button:disabled{cursor:default;opacity:.42}
+button:hover:not(:disabled),a:hover{filter:brightness(1.22);border-color:#8397b7}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f5f0d2;outline-offset:2px}
+.toolbar{gap:8px;flex-wrap:wrap}
+#scenes{background:#dcf2ff;color:#0f233b;border-color:#dcf2ff}
+#stop{margin-left:auto}
+#remix{display:flex;align-items:center;gap:7px;margin:0 0 12px;flex-wrap:wrap}
+#remix[hidden]{display:none}
+#remix button{color:#9deadc;border-color:#28555a;background:#10282e}
+#remix small{color:#9deadc;font-size:12px;padding-right:6px}
+.readout{font-size:13px;margin-top:15px;min-height:24px;gap:6px}
+#clock{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:3px;background:#29374e;margin:7px 0 20px;border-radius:2px}
+#bar{width:0;background:var(--cyan);height:100%;border-radius:2px}
+#grid{display:grid;grid-template-columns:1.05fr repeat(2,2fr);gap:8px}
+.A{--tone:#ffc18a;--shade:#29212a;--edge:#513744}
+.B{--tone:#81e5dc;--shade:#10282e;--edge:#205055}
+.legend{color:var(--soft);font-size:12px;align-self:center;padding-left:13px}
+.column{color:var(--tone);background:var(--shade);border:1px solid var(--edge);gap:9px;justify-content:center}
+.column b{font-size:16px}
+.column span{font-size:11px;opacity:.88}
+.row{font-size:14px;text-align:left;padding:10px 13px;display:flex;align-items:center;justify-content:space-between}
+.row span{color:#b0bad0;font-size:11px}
+.choice{border:1px solid var(--edge);border-radius:11px;color:var(--tone);background:var(--shade);min-width:0}
+.choice:has(.pad:hover){border-color:var(--tone)}
+.pad,.fav{border:0;background:none}
+.pad{flex:1;min-width:0;padding:10px 11px;gap:13px;text-align:left}
+.pad svg{min-width:0;flex:1;height:35px}
+.pad span{font-size:12px;font-weight:500;min-width:74px}
+.fav{font-size:20px;padding:3px 10px;border-left:1px solid var(--edge);border-radius:0;color:#a7b4cb}
+.fav[aria-pressed=true]{color:var(--tone)}
+.lit{box-shadow:0 0 0 1px var(--tone);border-color:var(--tone)}
+.lit .pad{color:#0b1826;background:var(--tone)}
+.pickbar{margin:14px 0 13px;gap:8px;flex-wrap:wrap}
+.pickbar p{flex:1;font-size:13px}
+.pickbar button{padding:8px 12px;font-size:13px}
+details{padding:11px 0;border-top:1px solid var(--line);color:var(--soft);font-size:13px}
+summary{cursor:pointer}
+textarea{display:block;margin:12px 0;padding:10px;width:100%;border:1px solid var(--line);background:var(--tile);border-radius:8px;color:var(--ink);resize:vertical}
+details p{font-size:13px;margin-top:10px}
+pre{white-space:pre-wrap;word-break:break-all;font-size:12px}
+@media(max-width:740px){
+.orbit{width:118px}.pad span{min-width:0}.pad{gap:6px}.toolbar{gap:6px}
+}
+@media(max-width:610px){
+#remix small{display:none}#remix button{flex:1}
+header{position:relative;margin-bottom:15px}.orbit{position:absolute;top:0;right:0;width:96px}header p{font-size:13px;max-width:94%;margin-top:13px}
+button{font-size:12px;padding:10px 7px;border-radius:9px}
+#grid{grid-template-columns:1.07fr 1.5fr 1.5fr;gap:5px}
+.column{gap:5px}.column b{font-size:13px}.column span,.row span{display:none}
+.row{white-space:normal;padding:7px;font-size:12px}.legend{padding-left:5px;font-size:11px}
+.pad{display:grid;grid-template-columns:1fr;gap:1px;padding:6px 1px 6px 7px;justify-items:center}
+.pad svg{height:23px;width:100%}.pad span{font-size:10px}.fav{padding:8px 6px;font-size:16px;border:0}
+.pickbar p{flex-basis:100%;font-size:12px}
+.readout{font-size:12px}.track{margin-bottom:13px}
+}
+@media(max-width:355px){
+.toolbar{gap:4px}.toolbar button{font-size:11px;padding:10px 5px}
+.readout{min-height:36px}.readout #clock{font-size:10px}
+}
+@media(max-width:610px){h1{font-size:clamp(17px,5.25vw,25px);letter-spacing:-.055em}.orbit{width:23vw}}
+</style>
+<main>
+<header>
+<div><div class="tag">SYNTHDIVE　/　ORBIT 07</div>
+<h1>궤도 7호</h1>
+<p>정거장에서 배터리를 장착하고 경비 드론에 맞섭니다. 두 버전의 장비와 조작 시점은 같습니다.</p></div>
+<svg class="orbit" viewBox="0 0 210 116" aria-hidden="true">
+<defs><linearGradient id="planet" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ffd69f"/><stop offset=".36" stop-color="#e98963"/><stop offset=".62" stop-color="#985369"/><stop offset="1" stop-color="#342443"/></linearGradient><clipPath id="clip"><circle cx="106" cy="57" r="46"/></clipPath></defs>
+<g fill="#afd3f7"><circle cx="37" cy="31" r="1.4"/><circle cx="66" cy="16" r="1"/><circle cx="184" cy="65" r="1"/><circle cx="156" cy="91" r="1.5"/><circle cx="63" cy="104" r=".9"/><circle cx="167" cy="24" r=".9"/></g>
+<g transform="rotate(-19 106 57)">
+<ellipse cx="106" cy="57" rx="104" ry="19" fill="none" stroke="#6099b6"/>
+<circle cx="106" cy="57" r="46" fill="url(#planet)"/>
+<g clip-path="url(#clip)" fill="none"><path d="M42 39Q103 56 165 40 M42 47Q110 64 165 47 M42 79Q100 93 165 81" stroke="#ffd69f" opacity=".22" stroke-width="4"/><path d="M60 63Q119 78 165 62" stroke="#7d435d" opacity=".35" stroke-width="8"/></g>
+<path d="M2 57a104 19 0 0 0 208 0" stroke="#a7eafd" fill="none" stroke-width="1.5"/>
+<circle cx="183" cy="69.7" r="4.5" fill="#91fff3"/><circle cx="183" cy="69.7" r="9" fill="none" stroke="#91fff3" opacity=".4"/>
+</g></svg>
+</header>
+<div id="remix" hidden><small>실사풍 비교</small><button id="revision">▶ 실사 초판 → 수정판</button><button id="radio">▶ 무전 끔 → 켬</button></div>
+<div class="toolbar"><button id="scenes">▶ 장면 A → B</button><button id="pairs">▶ 동작별 비교</button><button id="reverse">⇄ 순서 변경</button><button id="stop">■ 정지</button></div>
+<div class="readout"><output id="status" aria-live="polite">왼쪽 동작을 누르면 한 쌍씩, 파형을 누르면 하나씩 재생합니다.</output><span id="clock"></span></div>
+<div class="track"><div id="bar"></div></div>
+<section id="grid" aria-label="동작별 효과음"><div class="legend">동작별 비교</div></section>
+<div class="pickbar"><p>☆로 동작별 소리를 고르세요. 선택하지 않은 동작은 A로 재생합니다.</p><button id="custom" disabled>▶ 내 조합 듣기</button><button id="clear" disabled>선택 해제</button></div>
+<details><summary>선택과 의견을 파일로 저장</summary>
+<p>선택과 메모는 이 화면에만 남습니다. 페이지를 닫기 전에 JSON으로 저장하면 다음 수정에 쓸 수 있습니다.</p>
+<textarea id="note" rows="2" aria-label="청취 메모" placeholder="어떤 동작을 유지하거나 바꾸고 싶은지 적어 주세요."></textarea>
+<button id="save">청취 기록 저장 ↓</button></details>
+<details><summary>재생 조건과 음원 출처</summary><p>두 장면은 각각 6.6초입니다. 단독 음원에서는 정거장 환경음을 뺐습니다. 48 kHz · 16비트 스테레오</p><pre>{{CREDITS}}</pre></details>
+</main>
+<script>
+const spec={{DATA}}, clips={{AUDIO}};
+const $=id=>document.getElementById(id);
+const definitions={
+  move:['메뉴 이동','센서 방울','접점 클릭'],
+  confirm:['선택','두 번 튀기','스위치 체결'],
+  cancel:['취소','미끄러짐','모터 복귀'],
+  pickup:['배터리 장착','자석과 반짝임','금속 잠금쇠'],
+  attack:['코일건 발사','탄성 반동','방전과 냉각'],
+  hurt:['보호막 피격','출렁이는 막','파열과 경보']
+};
+const actions=Object.keys(spec.duration), looks=spec.looks, letters=['A','B'], names=['카툰풍','실사풍'];
+const revised=looks[1]==='helmet';
+if(revised){
+  document.title='궤도 7호 · 실사풍 수정판';
+  document.querySelector('h1').textContent='궤도 7호 · 실사풍 수정판';
+  document.querySelector('header p').textContent='손목 단말과 코일건은 정거장 안에서 울리고, 상태 신호는 헬멧 무전기로 들어옵니다.';
+  $('remix').hidden=false;
+  names[1]='실사 수정판';
+  names.push('실사 초판','수정판 · 무전 끔');
+  for(const [i,a] of actions.entries())definitions[a][2]=['손목 접점','통신 연결','스위치 복귀','잠금과 수신','격발과 반사음','충격과 무전'][i];
+}
+let selected={}, reverse=false, ctx, decoded, bus, serial=0, nodes=[], active;
+const order=()=>reverse?[1,0]:[0,1];
+const key=(j,a)=>looks[j]+'/'+a;
+function button(cls,label,inside,fn){
+  const b=document.createElement('button');
+  b.className=cls;b.setAttribute('aria-label',label);b.innerHTML=inside;b.onclick=fn;return b;
+}
+function refresh(){
+  for (const b of document.querySelectorAll('.fav')){
+    const fixed=selected[b.dataset.action]===Number(b.dataset.j);
+    b.setAttribute('aria-pressed',String(fixed));b.textContent=fixed?'★':'☆';
+  }
+  const count=Object.keys(selected).length;
+  $('custom').disabled=$('clear').disabled=!count;
+  $('custom').textContent='▶ 내 조합 듣기'+(count?' · '+count+'/6':'');
+}
+function highlight(id){
+  if(active)active.classList.remove('lit');
+  active=id?$(id):null;
+  if(active)active.classList.add('lit');
+}
+function stop(){
+  serial++;
+  if(nodes.length){
+    const now=ctx.currentTime;
+    bus.gain.setTargetAtTime(0,now,.004);
+    for(const n of nodes)n.stop(now+.023);
+  }
+  nodes=[];highlight(null);$('bar').style.width='0';$('clock').textContent='';
+}
+async function play(events,seconds){
+  stop();
+  const token=serial;
+  try{
+    ctx??=new AudioContext({sampleRate:48000});
+    await ctx.resume();
+    decoded??=Promise.all(Object.entries(clips).map(async([id,c])=>{
+      const bytes=Uint8Array.from(atob(c.wav),v=>v.charCodeAt(0));
+      return [id,await ctx.decodeAudioData(bytes.buffer)];
+    })).then(Object.fromEntries);
+    const buffers=await decoded;
+    if(token!==serial)return;
+    const t0=ctx.currentTime+.03;
+    bus=ctx.createGain();bus.connect(ctx.destination);
+    for(const {id,at} of events){
+      const node=ctx.createBufferSource();node.buffer=buffers[id];node.connect(bus);
+      node.start(t0+at);nodes.push(node);
+    }
+    let next=0;
+    function frame(){
+      if(token!==serial)return;
+      const t=Math.max(0,ctx.currentTime-t0);
+      while(next<events.length&&t>=events[next].at){
+        const {id,label}=events[next++];
+        highlight(id==='cabin'?null:id);$('status').textContent=label;
+      }
+      $('clock').textContent=Math.min(t,seconds).toFixed(1)+' / '+seconds.toFixed(1)+' s';
+      $('bar').style.width=Math.min(100,100*t/seconds)+'%';
+      if(t<seconds)requestAnimationFrame(frame);
+      else{highlight(null);nodes=[];bus.disconnect()}
+    }
+    frame();
+  }catch(err){
+    if(token===serial){stop();decoded=null;$('status').textContent='재생할 수 없습니다. 압축 파일의 WAV를 열어 주세요.'}
+  }
+}
+function cue(at,j,a){
+  const id=j===2?'realistic/'+a:j===3?'helmet/'+a+'-muted':key(j,a);
+  return {at,id,label:(letters[j]??'비교')+' · '+names[j]+'　/　'+definitions[a][0]+(j<2?'　·　'+definitions[a][j+1]:'')};
+}
+function mission(versions){
+  const events=[];
+  versions.forEach((v,i)=>{
+    const base=i*spec.seconds;
+    events.push({at:base,id:'cabin',label:(v===null?'내 조합':names[v])+'　/　정거장 내부'});
+    for(const [t,a] of spec.events)events.push(cue(base+t,v??selected[a]??0,a));
+  });
+  return play(events,versions.length*spec.seconds);
+}
+function pairs(list){
+  return play(list.flatMap((a,i)=>order().map((j,k)=>cue(i*spec.group+k*spec.step+spec.lead,j,a))),spec.group*list.length);
+}
+looks.forEach((look,j)=>{
+  $('grid').append(button('column '+letters[j],names[j]+' 장면 재생',
+    '<b>'+letters[j]+'　'+names[j]+'</b><span>▶ 6.6초</span>',()=>mission([j])));
+});
+actions.forEach(a=>{
+  const [name]=definitions[a];
+  $('grid').append(button('row',name+' 비교',name+'<span>▶</span>',()=>pairs([a])));
+  looks.forEach((look,j)=>{
+    const id=key(j,a),desc=names[j]+' '+name;
+    const div=document.createElement('div');div.className='choice '+letters[j];div.id=id;
+    const bars=clips[id].shape.map((v,i)=>{
+      const h=Math.max(1.5,33*Math.sqrt(v/100));
+      return '<rect x="'+(i*3)+'" y="'+(17-h/2)+'" width="1.8" height="'+h+'" rx=".9"/>';
+    }).join('');
+    const svg='<svg aria-hidden="true" viewBox="0 0 144 34" preserveAspectRatio="none" fill="currentColor">'+bars+'</svg>';
+    const pad=button('pad',desc+' 듣기',svg+'<span>'+definitions[a][j+1]+'</span>',()=>play([cue(0,j,a)],Math.max(.32,spec.duration[a])));
+    const fav=button('fav',desc+' 선택','☆',()=>{
+      if(selected[a]===j)delete selected[a];else selected[a]=j;
+      refresh();
+    });
+    fav.dataset.j=j;fav.dataset.action=a;
+    div.append(pad,fav);$('grid').append(div);
+  });
+});
+$('revision').onclick=()=>mission([2,1]);
+$('radio').onclick=()=>mission([3,1]);
+$('scenes').onclick=()=>mission(order());
+$('pairs').onclick=()=>pairs(actions);
+$('reverse').onclick=()=>{
+  reverse=!reverse;
+  const label=order().map(j=>letters[j]).join(' → ');
+  $('scenes').textContent='▶ 장면 '+label;$('status').textContent='다음 비교 순서　'+label;
+};
+$('custom').onclick=()=>mission([null]);
+$('clear').onclick=()=>{selected={};refresh()};
+$('stop').onclick=()=>{stop();$('status').textContent='정지'};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('stop').click()});
+function feedback(){
+  return {project:'궤도 7호',round:revised?'r2':'r1',choices:Object.fromEntries(actions.map(a=>
+    [a,a in selected?looks[selected[a]]+'-'+a:null])),note:$('note').value};
+}
+$('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(feedback(),null,2)],{type:'application/json'}));
+  a.download=revised?'Orbit7-r2-feedback.json':'Orbit7-feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+refresh();
+</script>
+</html>

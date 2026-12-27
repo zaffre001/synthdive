@@ -2,7 +2,7 @@
 import random
 
 from .foley import hit
-from . import dx7_presets, fm_presets, vcsl_presets, vsco_presets
+from . import dx7_presets, fm_presets, sfx_styles, vcsl_presets, vsco_presets
 from .pick_band import pick_band, pick_solo
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept, pick_riff
@@ -24,9 +24,15 @@ SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide
 BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza", "lanterns", "clocktower", "nightbus", "fm_drive", "blue_hour", "pick_riff", "pick_band", "pick_solo")
 
 
-def preset(name, seed=0, bpm=None, bars=8):
+def preset(name, seed=0, bpm=None, bars=8, *, style=None):
     if type(seed) is not int or not 0 <= seed < 2**32:
         raise ValueError("Expected unsigned 32-bit seed")
+    if style is not None:
+        if bpm is not None:
+            raise ValueError("bpm only applies to bgm")
+        return sfx_styles.styled_sfx(name, style, seed)
+    if name in sfx_styles.ACTIONS and name not in SFX:
+        raise ValueError(f"{name} requires an SFX style: {', '.join(sfx_styles.STYLES)}")
     rng = random.Random(seed)
     events = []
 

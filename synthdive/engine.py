@@ -83,7 +83,7 @@ def synth(voice, n, start, end, attack, rng):
 def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None,
                 drum_takes=None, string_takes=None):
     from .parts import expand
-    project, sources = expand(project)
+    project, sources, routes = expand(project)
     fields(project, "kind bpm length seed peak_db events room reverb_seconds")
     room = number(project, "room", 0, 1, 0)
     decay = number(project, "reverb_seconds", .2, 12) if "reverb_seconds" in project else None
@@ -176,6 +176,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
 
     incoming, outgoing = bowed.links(lines, frames if loop else 0)
     takes = {}
+    buses = {}
     # Keep the original synth noise sequence for existing scores.
     if any(e["voice"] in ("drums", "pizzicato", "spiccato") or
            electric.articulation(e) in electric.ARTICULATIONS or
@@ -275,18 +276,30 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             if voice == "electric_guitar":
                 samples = electric_amp(samples, number(event, "drive", 0, 1, 0))
             stereo = samples * (gain * np.array([math.cos(pan), math.sin(pan)]))
+            out = mix
+            if routes[index] is not None:
+                # A part with effects is summed on a bus of its own first.
+                out = buses.setdefault(id(routes[index]), (routes[index], np.zeros_like(mix)))[1]
             # A long release can span several passes through a short loop.
             while len(stereo):
                 count = min(len(stereo), frames-offset)
-                mix[offset:offset+count] += stereo[:count]
+                out[offset:offset+count] += stereo[:count]
                 if not loop:
                     break
                 stereo = stereo[count:]
                 offset = 0
         except ValueError as exc:
             raise ValueError(f"events[{sources[index]}]: {exc}") from exc
+    send = None
+    if buses:
+        from .effects import apply
+        send = mix.copy()
+        for effects, bus in buses.values():
+            apply(bus, effects, unit, loop)
+            mix += bus
+            send += bus*effects.get("reverb_send", 1)
     if room:
-        add_room(mix, room, loop, decay)
+        add_room(mix, room, loop, decay, send)
     return mix
 
 

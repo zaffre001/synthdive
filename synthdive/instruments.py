@@ -221,13 +221,16 @@ def envelope(sound, held, tail, velocity, attack, damper=None):
     return sound * (velocity/90)**1.55
 
 
-def add_room(mix, amount, loop, decay=None):
-    """Stereo response with optional RT60 in seconds. Circular convolution preserves loop tails."""
+def add_room(mix, amount, loop, decay=None, send=None):
+    """Stereo response with optional RT60 in seconds. Circular convolution preserves loop tails.
+
+    The room hears `send` when given (parts can send more or less of themselves), else the mix.
+    """
     frames = len(mix)
     rng = np.random.default_rng(231)
     size = int(1.65*RATE) if decay is None else round((.026+1.15*decay)*RATE)
     t = np.arange(size)/RATE
-    dry = mix.mean(axis=1)
+    dry = (mix if send is None else send).mean(axis=1)
     length = frames if loop else frames+size-1
     if decay is not None and not loop:
         length = 1 << (length-1).bit_length()

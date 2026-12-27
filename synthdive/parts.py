@@ -1,6 +1,7 @@
 """Parts: an event names a stack of voices, each with its own range, shift, level and position."""
 import math
 
+from .effects import validate
 from .engine import fields, hz, number
 from .instruments import PROGRAMS
 
@@ -100,28 +101,37 @@ def compile_part(layers):
 def expand(project):
     """Replace each part event by one event per sounding layer.
 
-    Returns the project to mix and, for every event in it, the index of the event it came from.
+    Returns the project to mix and, for every event in it, the index of the event it came from
+    and the effects of its part (None without effects; events of one part share one object).
     """
     events = project.get("events") if isinstance(project, dict) else None
     if not isinstance(events, list):
-        return project, []
+        return project, [], []
     custom = project.get("parts", {})
     if "parts" not in project and not any(isinstance(e, dict) and "part" in e for e in events):
-        return project, list(range(len(events)))
+        return project, list(range(len(events))), [None]*len(events)
     if not isinstance(custom, dict):
         raise ValueError("parts must be an object of part names")
-    compiled = {}
+    compiled, effects = {}, {}
     for part, definition in custom.items():
         try:
-            fields(definition, "layers category")
-            compiled[part] = compile_part(definition.get("layers"))
+            fields(definition, "layers category effects")
+            # A built-in part may be named with effects alone; it keeps its layers.
+            layers = definition["layers"] if "layers" in definition or part not in PARTS else PARTS[part][1]
+            compiled[part] = compile_part(layers)
+            if definition.get("effects"):
+                try:
+                    effects[part] = validate(definition["effects"])
+                except ValueError as exc:
+                    raise ValueError(f"effects: {exc}") from exc
         except ValueError as exc:
             raise ValueError(f"parts.{part}: {exc}") from exc
-    out, sources = [], []
+    out, sources, routes = [], [], []
     for index, event in enumerate(events):
         if not isinstance(event, dict) or "part" not in event:
             out.append(event)
             sources.append(index)
+            routes.append(None)
             continue
         try:
             part = event["part"]
@@ -159,11 +169,12 @@ def expand(project):
                         new.pop("release", None)
                 out.append(new)
                 sources.append(index)
+                routes.append(effects.get(part))
             if len(out) == count:
                 raise ValueError(f"no layer of part {part} plays pitch {pitch} at velocity {velocity}")
         except ValueError as exc:
             raise ValueError(f"events[{index}]: {exc}") from exc
-    return {**{k: v for k, v in project.items() if k != "parts"}, "events": out}, sources
+    return {**{k: v for k, v in project.items() if k != "parts"}, "events": out}, sources, routes
 
 
 def catalog():

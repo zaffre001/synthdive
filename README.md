@@ -24,9 +24,66 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## VCSL 악기와 TX81Z
+
+[Versilian Community Sample Library](https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409)의 CC0 녹음으로 음색 46종을 추가했습니다. 악기와 주법 조합은 114개입니다. 단음과 연주 동작 1,599개에 별도 릴리스 녹음 369개를 연결했습니다.
+
+### TX81Z 세 음색 비교
+
+`tx81z` 데모는 같은 음을 약·중·강으로 세 번 치고, 짧은 선율과 화음을 연주합니다. 세 음색의 시작 시각은 각각 약 0초, 5초, 10초입니다. 표의 `voice`를 효과음 프리셋 이름으로 쓰면 한 음색씩 들을 수 있습니다.
+
+| 원본 패치 | voice | 실제 음역 | 녹음 수 | 기본 릴리스 |
+| --- | --- | --- | ---: | ---: |
+| Clavisynth | `tx81z_clavisynth` | C2–C8 | 57 | 0.065초 |
+| FM Piano | `tx81z_fm_piano` | C0–C7 | 66 | 0.84초 |
+| Piano 1 | `tx81z_piano_1` | C1–C8 | 65 | 0.48초 |
+
+[VCSL의 TX81Z 폴더](https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409/Electrophones/TX81Z)에 공개된 사용자 패치 세 개를 하드웨어에서 녹음한 소리입니다. 엔진은 녹음의 음역과 배음을 유지하고, 가장 가까운 기준음을 골라 반음 사이를 채웁니다. `velocity`는 1–53, 54–94, 95–127에서 녹음을 바꾸며 각 구간 안에서도 음량이 달라집니다. Piano 1의 원본 `C0_vl1`은 FM Piano의 `C7_vl3`과 파형이 같아 제외했습니다. 기준음 C1의 약타에는 C1 중간 세기 녹음을 낮은 음량으로 씁니다.
+
+```sh
+python3 -m synthdive sfx tx81z -o output/tx81z.wav --score-out output/tx81z.json
+python3 -m synthdive sfx tx81z_fm_piano -o output/tx81z_fm_piano.wav
+python3 -m synthdive bgm nightbus --bars 8 -o output/nightbus.wav --score-out output/nightbus.json
+```
+
+`nightbus`는 102 BPM의 8마디 루프입니다. Clavisynth가 짧은 베이스를, FM Piano가 화음을, Piano 1과 테너 색소폰이 번갈아 선율을 연주합니다. `part`에 `tx81z_split`을 지정하면 C2–B2에는 Clavisynth가, C3–C7에는 좌우로 배치한 두 피아노가 함께 울립니다.
+
+```json
+{
+  "kind": "sfx", "length": 3.1,
+  "events": [
+    {"part": "tx81z_split", "pitch": "D2", "duration": 0.36, "velocity": 97},
+    {"part": "tx81z_split", "pitch": "F4", "at": 0.28, "duration": 0.83, "velocity": 76},
+    {"part": "tx81z_split", "pitch": "A4", "at": 0.34, "duration": 0.77, "velocity": 72},
+    {"voice": "tx81z_piano_1", "pitch": "E5", "at": 0.91, "duration": 1.1, "release": 0.8}
+  ]
+}
+```
+
+### 악기군별 데모
+
+`python3 -m synthdive sfx vcsl_reeds -o output/vcsl_reeds.wav`처럼 실행합니다. 각 행은 데모에 음색이 나오는 순서입니다.
+
+| 프리셋 | 악기 | 녹음 수 |
+| --- | --- | ---: |
+| `vcsl_reeds` | 테너 색소폰, 삭셀로, C조·F조·크로매틱 하모니카 | 269 |
+| `vcsl_flutes` | 소프라노·알토·테너·베이스 리코더, 소형·일반 오카리나 | 185 |
+| `vcsl_keys` | 영국·플랑드르·프랑스·이탈리아 하프시코드, 야마하 업라이트, 르네상스 오르간 | 324 |
+| `vcsl_strings` | 포크 하프, 스트럼스틱, 프살테리, 단짜인 단음과 글리산도 | 256 |
+| `vcsl_mbiras` | 케냐·탄자니아 칼림바, 마벰베·냐마로파 음계의 음비라, 늉가늉가 | 103 |
+| `vcsl_mallets` | 발라폰, 비브라폰, 핸드차임, 튜블러 글로켄슈필, 와인잔, 네팔 핸드벨 | 161 |
+| `vcsl_drums` | 프레임 드럼, 다르부카, 로프 스네어, 우드블록, 손뼉 | 90 |
+| `vcsl_effects` | 디저리두, 오션 드럼, 볼 휘슬, 기차 호루라기, 사이렌 휘슬 | 23 |
+
+`python3 -m synthdive list`의 `tx81z_patches`, `vcsl_articulations`, `articulation_midi_ranges`에서 음색 이름, 주법, 주법별 음역을 확인하세요. 첫 주법이 기본값입니다. 예를 들어 `tenor_sax`는 `sustain`, `vibrato`, `staccato`를, `vibraphone`은 `soft`, `hard`, `bowed`를 지원합니다. `dan_tranh_gliss` 같은 고정된 연주 동작에는 `pitch`를 생략합니다.
+
+`duration`을 생략하면 뱅크에 저장된 길이만큼 재생합니다. `duration`을 적으면 `release`로 잔향 길이를 초 단위로 조절할 수 있습니다. 긴 관악기 지속음은 중간 구간을 겹쳐 이어 붙입니다. 하모니카, 오카리나, 하프시코드, 야마하 업라이트와 와인잔은 대응하는 릴리스 파일이 있을 때 그 녹음을 음 끝에 재생합니다. 야마하 업라이트는 기존 Upright No. 1을 VCSL에서 다시 편집한 버전입니다.
+
+렌더 보고서의 `vcsl_takes`를 [녹음 목록](synthdive/banks/vcsl.json)에서 찾으면 원본 파일 경로와 기준음, 강도, 조율값을 확인할 수 있습니다. [음원 출처와 편집 내역](synthdive/banks/CREDITS.txt)에 명시한 버전의 VCSL을 준비하고 FFmpeg가 설치된 환경에서 `python3 tools/build_vcsl.py /path/to/VCSL`을 실행하면 뱅크를 다시 만들 수 있습니다.
 
 ## VSCO 2 CE 추가 악기
 
@@ -1223,6 +1280,7 @@ python3 -m synthdive render output/lead.json -o output/edited.wav
 | `tutti_melody` | Ensemble | C2–C7 | B3–D6 | strings, trumpet, flute, horn −1옥타브 |
 | `orchestral_run` | Ensemble | C2–G7 | D4–E6 | strings, flute, clarinet −1옥타브 |
 | `flute_piano` | Keys | A0–G7 | B3–C7 | flute, piano |
+| `tx81z_split` | Keys | C2–C7 | 없음(분할) | tx81z_clavisynth (C2–B2), tx81z_fm_piano와 tx81z_piano_1 (C3–C7) |
 | `bass_piano_split` | Keys | D1–G7 | 없음(분할) | finger_bass (D1–B2), piano (C3–G7) |
 | `timpani_accent` | Percussion | D2–A3 | D2–A3 | timpani, drums (kick, velocity 100 이상) |
 

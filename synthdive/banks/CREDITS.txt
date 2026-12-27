@@ -486,3 +486,33 @@ in cents and the velocity threshold for each take. Offsets and lengths are
 from the recorded release at release_offset. Playback can transpose, loop
 the sustain with a crossfade, blend the real note-off, alternate takes
 and adjust dynamics, pan, envelope and room sound.
+
+SynthDive — additional VCSL instruments and Yamaha TX81Z
+
+Versilian Studios LLC and contributors, Versilian Community Sample Library
+https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+https://versilian-studios.com/vcsl/
+CC0 1.0 Universal https://creativecommons.org/publicdomain/zero/1.0/
+
+The vcsl_*.npz banks use 1,599 note and gesture recordings and 369
+distinct matching release recordings. vcsl.json lists the original paths
+(file and release_file) relative to that commit. Upright Piano, Yamaha
+is VCSL's remaster of Upright No. 1, here with separate note releases.
+Each entry gives a voice, articulation, minimum velocity, bank and take
+length. Pitched entries include a sounding MIDI root and tuning offset
+in cents. Frame counts and offsets refer to 32 kHz stereo audio.
+
+Electrophones/TX81Z contains 3 user patches recorded from the hardware
+using Samplit, as documented in Origin.txt. The 188 included recordings
+comprise Clavisynth (57), FM Piano (66) and Piano 1 (65). Piano 1_C0_vl1
+duplicates the audio of FMPiano_C7_vl3 and is omitted. We map the patches
+to sounding register and use a short release on Clavisynth as suggested
+in Clavisynth/A Note.txt. These recordings cover the sampled patches only.
+
+SynthDive trimmed and filtered recordings, resampled to 32 kHz stereo,
+adjusted levels and applied fades. Playback may transpose, select dynamic
+layers and alternate takes, loop a sustained section, mix a recorded
+release, or change velocity, envelope, pan and room response. At gate,
+a separate key_off recording starts when the note is released. Otherwise
+release_offset identifies the original end of a held note. Plucked strings,
+FM keys and percussive strikes decay without repeating.

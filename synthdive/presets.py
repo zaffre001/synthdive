@@ -2,7 +2,7 @@
 import random
 
 from .foley import hit
-from . import vsco_presets
+from . import vcsl_presets, vsco_presets
 from .pick_band import pick_band, pick_solo
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept, pick_riff
@@ -19,8 +19,9 @@ WIND_DEMOS = ("wind_legato", "wind_staccato", "wind_vibrato", "wind_flutter_tong
 STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS, *HAND_DEMOS, *HAND_DRUM_DEMOS, *BRIGHT_DEMOS, *vsco_presets.DEMOS, *PICK_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza", "lanterns", "clocktower", "pick_riff", "pick_band", "pick_solo")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS, *HAND_DEMOS, *HAND_DRUM_DEMOS, *BRIGHT_DEMOS, *vsco_presets.DEMOS,
+       *vcsl_presets.DEMOS, *PICK_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza", "lanterns", "clocktower", "nightbus", "pick_riff", "pick_band", "pick_solo")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -39,6 +40,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in vcsl_presets.DEMOS:
+            return vcsl_presets.audition(name, seed)
         if name in vsco_presets.DEMOS:
             return vsco_presets.audition(name, seed)
         if name in BRIGHT_DEMOS:
@@ -125,6 +128,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "nightbus":
+        return vcsl_presets.nightbus(seed, bpm, bars)
     if name == "clocktower":
         return vsco_presets.clocktower(seed, bpm, bars)
     if name == "lanterns":

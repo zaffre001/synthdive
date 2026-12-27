@@ -6,10 +6,10 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, harp, marimba, piano, picking, vsco, winds
+from . import bass, bowed, harp, marimba, piano, picking, vcsl, vsco, winds
 from . import orchestral_percussion as percussion
 from .electric import ARTICULATIONS, BEND_RANGES
-from .engine import VOICES
+from .engine import LIBRARIES, VOICES
 from .frets import TUNING, TECHNIQUES
 from .harmonics import PINCH_RANGES
 from .house import PATCHES
@@ -114,9 +114,12 @@ def main():
             for style in winds.ARTICULATIONS:
                 ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
             midi_ranges = {k: v[:2] for k, v in PROGRAMS.items()}
-            for voice, styles in vsco.PITCHED.items():
+            for voice, library in LIBRARIES.items():
+                if voice not in library.pitched:
+                    continue
+                styles = library.pitched[voice]
                 for style in styles:
-                    ranges.setdefault(style, {})[voice] = vsco.limits_for(voice, style)
+                    ranges.setdefault(style, {})[voice] = library.limits_for(voice, style)
                 midi_ranges[voice] = ranges[styles[0]][voice]
             for style, limits in (ARTICULATIONS | picking.RANGES).items():
                 ranges.setdefault(style, {})["electric_guitar"] = limits
@@ -128,7 +131,8 @@ def main():
                           hand_percussion_articulations=percussion.HAND_ARTICULATIONS,
                           hand_drum_articulations=percussion.HAND_DRUM_ARTICULATIONS,
                           bright_percussion_articulations=percussion.BRIGHT_ARTICULATIONS,
-                          vsco_articulations=vsco.STYLES,
+                          vsco_articulations=vsco.STYLES, vcsl_articulations=vcsl.STYLES,
+                          tx81z_patches=vcsl.TX81Z,
                           tunings=TUNING, techniques=TECHNIQUES, piano_articulations=piano.ARTICULATIONS,
                           harp_articulations=harp.ARTICULATIONS, marimba_articulations=marimba.ARTICULATIONS,
                           articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES, **ranges},

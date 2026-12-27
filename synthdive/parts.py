@@ -1,9 +1,8 @@
 """Parts: an event names a stack of voices, each with its own range, shift, level and position."""
 import math
 
-from . import vsco
 from .effects import validate
-from .engine import fields, hz, number
+from .engine import LIBRARIES, fields, hz, number
 from .frets import fret_pitch, string_id
 from .harmonics import PINCH_RANGES
 from .instruments import FRETTED, PROGRAMS
@@ -43,6 +42,9 @@ PARTS = {
     # A split: bass below C3, piano from C3 up.
     "bass_piano_split": ("Keys", [layer("finger_bass", 1, 0, note_limit=["D1", "B2"]),
                                   layer("piano", .6, 0, note_limit=["C3", "G7"])]),
+    "tx81z_split": ("Keys", [layer("tx81z_clavisynth", note_limit=["C2", "B2"]),
+                             layer("tx81z_fm_piano", .62, -.23, note_limit=["C3", "C7"]),
+                             layer("tx81z_piano_1", .76, .23, note_limit=["C3", "C7"])]),
     # The bass drum joins only on accents.
     "timpani_accent": ("Percussion", [layer("timpani", 1, -.1, release=.8),
                                       layer("drums", 1.3, 0, piece="kick", velocity_limit=[100, 127])]),
@@ -165,6 +167,7 @@ def expand(project):
             count = len(out)
             for one in compiled[part]:
                 voice = one["voice"]
+                library = LIBRARIES.get(voice)
                 written = note
                 if voice in FRETTED and "string" in event:
                     fretted = dict(event, voice=voice)
@@ -182,7 +185,7 @@ def expand(project):
                 if voice == "drums":
                     for field in ("pitch", "end_pitch", "attack", "release"):
                         new.pop(field, None)
-                elif voice in UNPITCHED or voice in vsco.UNPITCHED or triangle_alias(new) or glock_sweep(new):
+                elif voice in UNPITCHED or (library and voice not in library.pitched) or triangle_alias(new) or glock_sweep(new):
                     # A pitch may select a layer, but the percussion is unpitched.
                     new.pop("pitch", None)
                     new.pop("end_pitch", None)
@@ -195,10 +198,10 @@ def expand(project):
                     if one["shift"]:
                         raise ValueError("transposing a fretted layer requires pitch")
                 else:
-                    if voice in vsco.PITCHED:
-                        vsco.validate(new)
-                        style = new.get("articulation", vsco.PITCHED[voice][0])
-                        low, high = vsco.limits_for(voice, style)
+                    if library:
+                        library.validate(new)
+                        style = new.get("articulation", library.pitched[voice][0])
+                        low, high = library.limits_for(voice, style)
                         if not low <= note+one["shift"] <= high:
                             continue
                     # Event overrides can switch a glock layer between pitched bars and a sweep.
@@ -212,7 +215,7 @@ def expand(project):
                         new["pitch"] = shifted(pitch, one["shift"])
                     if "end_pitch" in event:
                         new["end_pitch"] = shifted(event["end_pitch"], one["shift"])
-                    if voice not in PROGRAMS and voice not in vsco.PITCHED and voice != "sampler":
+                    if voice not in PROGRAMS and not library and voice != "sampler":
                         # Synth voices have no dynamics or release of their own.
                         del new["velocity"]
                         new.pop("release", None)

@@ -381,3 +381,64 @@ QuintoHeel1R.aif by ramjac (2006), https://freesound.org/people/ramjac/sounds/21
 QuintoTip1L.aif by ramjac (2006), https://freesound.org/people/ramjac/sounds/21381/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, filtered, resampled, faded and level adjusted by SynthDive.
 QuintoTip1R.aif by ramjac (2006), https://freesound.org/people/ramjac/sounds/21382/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, filtered, resampled, faded and level adjusted by SynthDive.
 QuintoOFLam.aif by ramjac (2006), https://freesound.org/people/ramjac/sounds/21352/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, filtered, resampled, faded and level adjusted by SynthDive.
+
+Timbales, cowbell, claves, glockenspiel and wind chimes — CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Versilian Studios — Versilian Community Sample Library (37 WAVs)
+https://versilian-studios.com/vcsl/
+https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+Idiophones/Struck Idiophones, Cowbells (Normal, Muted, Double), Claves
+(Claves2), Glockenspiel and Mark Trees/Legacy (windchimes).
+
+Versilian Studios — VSCO 2 Community Edition (29 WAVs)
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e
+Percussion (Claves1_Hit and Cowbell1_Hit stereo sums) and Miscellania
+Raw/Misc 2/glock_glisses. Sweeps are grouped by audible direction and
+measured duration, which can differ from the file's speed label.
+
+Freesound — 59 excerpts from 34 CC0 HQ MP3 previews
+
+Sassaby — LP Matador timbales, high head, low head and high rimshot
+https://freesound.org/people/Sassaby/sounds/533095/
+https://freesound.org/people/Sassaby/sounds/533094/
+https://freesound.org/people/Sassaby/sounds/533089/
+
+hello_flowers — 50 Timbales Hits.mp3
+https://freesound.org/people/hello_flowers/sounds/41196/
+Thirteen gestures. Individual hits were not labelled. The short high
+and low groups, accents, double and ruff were classified by listening,
+resonant pitch, decay and attack spacing. No stroke position is implied.
+
+Neotone — Cowbell2.wav (drumstick)
+https://freesound.org/people/Neotone/sounds/75339/
+curesforbrokenhearts — COWBELL WITH BLASTICK
+https://freesound.org/people/curesforbrokenhearts/sounds/432202/
+andrescompovigo — cowbell.wav (nine stopped hits at different points)
+https://freesound.org/people/andrescompovigo/sounds/219628/
+
+MarleneAyni — clavelow.wav and claveshi.wav
+https://freesound.org/people/MarleneAyni/sounds/90016/
+https://freesound.org/people/MarleneAyni/sounds/90017/
+Sadiquecat — Claves - NT5 and SM58 dual mono (six long-side strikes)
+https://freesound.org/people/Sadiquecat/sounds/791105/
+LloydEvans09 — Close claves (bouncing sticks)
+https://freesound.org/people/LloydEvans09/sounds/186992/
+
+hollandm — Toy Glockenspiel, plastic beater (20 notes, 693338–693357)
+https://freesound.org/people/hollandm/packs/38756/
+The individual sound URLs are in bright_percussion.json.
+
+loganzsound — 36 Bar Chimes Sweep Ascend and Descend Long Ring Out 01
+and Aluminum Wind Chimes 09
+https://freesound.org/people/loganzsound/sounds/874687/
+https://freesound.org/people/loganzsound/sounds/874688/
+https://freesound.org/people/loganzsound/sounds/874683/
+
+SynthDive trimmed, high-pass filtered, resampled to stereo 32 kHz,
+level adjusted and faded the recordings. See bright_percussion.json
+for 125 source excerpts with offsets, lengths and sweep end markers in
+32 kHz frames. Glockenspiel notes use the measured sounding pitch in Hz
+rather than the written octave in the filename. Playback may transpose
+single notes, alternate takes, retime sweeps independently of their
+decay, change release, gain and pan, and add room sound.

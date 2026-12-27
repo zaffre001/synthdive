@@ -97,6 +97,8 @@ def main():
                 ranges[style] = {"marimba": PROGRAMS["marimba"][:2]}
             for style in percussion.ARTICULATIONS["timpani"]:
                 ranges.setdefault(style, {})["timpani"] = PROGRAMS["timpani"][:2]
+            for style, limits in percussion.GLOCK_RANGES.items():
+                ranges.setdefault(style, {})["glockenspiel"] = limits
             for style in winds.ARTICULATIONS:
                 ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
             result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
@@ -104,6 +106,7 @@ def main():
                           drum_pieces=list(DRUMS), orchestral_percussion_articulations=percussion.ARTICULATIONS,
                           hand_percussion_articulations=percussion.HAND_ARTICULATIONS,
                           hand_drum_articulations=percussion.HAND_DRUM_ARTICULATIONS,
+                          bright_percussion_articulations=percussion.BRIGHT_ARTICULATIONS,
                           tunings=TUNING, techniques=TECHNIQUES, piano_articulations=piano.ARTICULATIONS,
                           harp_articulations=harp.ARTICULATIONS, marimba_articulations=marimba.ARTICULATIONS,
                           articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES,

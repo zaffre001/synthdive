@@ -28,11 +28,23 @@ HAND_DRUM_ARTICULATIONS = {
               "open_slap", "closed_slap", "manoteo", "high_finger_roll", "low_finger_roll"),
     "cajon": ("bass", "short_bass", "tone", "thump", "thud", "snare", "rimshot", "slap", "kick"),
 }
-STYLES = ARTICULATIONS | HAND_ARTICULATIONS | HAND_DRUM_ARTICULATIONS
-UNPITCHED = tuple(voice for voice in STYLES if voice != "timpani")
+GLOCK_RANGES = {"hit": PROGRAMS["glockenspiel"][:2], "plastic_mallet": (84, 103)}
+BRIGHT_ARTICULATIONS = {
+    "timbales": ("high", "low", "high_rimshot", "high_short", "low_short", "accent", "ruff", "double"),
+    "cowbell": ("hit", "open", "muted", "low_open", "low_muted", "double", "drumstick", "blastick", "stopped"),
+    "claves": ("hit", "bright", "low", "high", "side", "bounce"),
+    "glockenspiel": (*GLOCK_RANGES, "glissando_up", "glissando_down", "fast_glissando_up",
+                     "fast_glissando_down", "slow_glissando_up", "slow_glissando_down",
+                     "pentatonic_up", "pentatonic_down"),
+    "wind_chimes": ("up", "down", "fast_up", "slow_up", "slow_down", "random",
+                    "long_up", "long_down", "aluminum"),
+}
+STYLES = ARTICULATIONS | HAND_ARTICULATIONS | HAND_DRUM_ARTICULATIONS | BRIGHT_ARTICULATIONS
+UNPITCHED = tuple(voice for voice in STYLES if voice not in PROGRAMS)
 RELEASE = {"timpani": 2.2, "concert_bass_drum": 7, "orchestral_cymbal": 10,
            "tambourine": 5.5, "orchestral_triangle": 11, "shaker": 4.5,
-           "conga": .75, "bongo": .6, "cajon": .5}
+           "conga": .75, "bongo": .6, "cajon": .5, "timbales": 1.1, "cowbell": .85,
+           "claves": .35, "glockenspiel": PROGRAMS["glockenspiel"][2], "wind_chimes": 10}
 
 
 @lru_cache(maxsize=1)
@@ -51,8 +63,13 @@ def hand_drum_catalog():
 
 
 @lru_cache(maxsize=1)
+def bright_catalog():
+    return json.loads((BANKS/"bright_percussion.json").read_text(encoding="utf8"))
+
+
+@lru_cache(maxsize=1)
 def recordings():
-    return catalog() | hand_catalog() | hand_drum_catalog()
+    return catalog() | hand_catalog() | hand_drum_catalog() | bright_catalog()
 
 
 @lru_cache(maxsize=None)
@@ -66,10 +83,14 @@ def triangle_alias(event):
     return event.get("voice") == "triangle" and "articulation" in event
 
 
+def glock_sweep(event):
+    return event.get("voice") == "glockenspiel" and event.get("articulation", "hit") not in ("hit", "plastic_mallet")
+
+
 def handles(event):
     voice = event.get("voice")
     # Ordinary, gated timpani notes retain the original instrument path.
-    return (voice in UNPITCHED or triangle_alias(event)
+    return (voice in UNPITCHED or voice == "glockenspiel" or triangle_alias(event)
             or (voice == "timpani" and ("articulation" in event or "duration" not in event)))
 
 
@@ -79,10 +100,11 @@ def validate(event):
     styles = STYLES[voice]
     if event.get("articulation", styles[0]) not in styles:
         raise ValueError(f"{voice} articulation must be one of {styles}")
+    pitched = voice not in UNPITCHED and not glock_sweep(event)
     fields(event, "voice at articulation velocity gain pan attack duration release"
-           + (" pitch" if voice == "timpani" else ""))
-    if voice == "timpani" and "pitch" not in event:
-        raise ValueError("timpani requires pitch")
+           + (" pitch" if pitched else ""))
+    if pitched and "pitch" not in event:
+        raise ValueError(f"{voice} requires pitch")
     if "release" in event and "duration" not in event:
         raise ValueError("release needs a duration to start from")
 
@@ -94,14 +116,14 @@ def select(event, pitch, velocity, held, shake_index=0):
     if voice == "shaker" and style == "shake":
         style = ("down", "up")[shake_index % 2]
     choices = [(k, m) for k, m in zone(voice, style) if m["dynamic"] <= velocity]
-    if voice == "timpani":
+    if voice == "timpani" or (voice == "glockenspiel" and style in GLOCK_RANGES):
         midi = 69+12*math.log2(pitch/440)
-        low, high = PROGRAMS[voice][:2]
+        low, high = GLOCK_RANGES[style] if voice == "glockenspiel" else PROGRAMS[voice][:2]
         if not low-.001 <= midi <= high+.001:
-            raise ValueError(f"timpani pitch outside MIDI range {low}–{high}")
-        # Roll tunings differ slightly between dynamics. For ordinary hits the
-        # lowest drum has only a soft layer, so choose that drum before dynamics.
-        if style == "roll":
+            raise ValueError(f"{voice} pitch outside MIDI range {low}–{high}")
+        # Different dynamics can have slightly different tunings. For ordinary
+        # timpani hits the lowest drum only has a soft layer, so pick it first.
+        if style == "roll" or voice == "glockenspiel":
             layer = max(m["dynamic"] for _, m in choices)
             choices = [(k, m) for k, m in choices if m["dynamic"] == layer]
         root = min((m["hz"] for _, m in choices), key=lambda hz: abs(math.log2(hz/pitch)))
@@ -128,7 +150,7 @@ def limits(name, step, held, tail, timed):
             raise ValueError(f'{meta["articulation"]} needs at least 20 ms per stroke')
         remaining = math.ceil((total-meta["onsets"][-1])/step) - held//count
         return held, min(tail, max(0, remaining))
-    pivot = meta.get("end", meta.get("peak"))
+    pivot = meta.get("end", meta.get("peak", meta.get("sweep_end")))
     if pivot is None:
         length = math.ceil(total/step)
         return min(held, length), min(tail, max(0, length-held))
@@ -204,6 +226,22 @@ def timed_gesture(pcm, onsets, step, held, tail):
     return out
 
 
+def sweep(pcm, end, step, held, tail):
+    """Retime the moving part of the glissando, leaving the ringing bars alone."""
+    from .sampler import stretch_interval
+    pivot = round(end/step)
+    sound = resample(pcm, step, pivot+tail)
+    if pivot == held:
+        return sound
+    # Blend back to the unchanged recording just before the end of the sweep.
+    overlap = min(RATE//40, held//4, pivot//4)
+    body = stretch_interval(sound[:pivot], held)
+    if overlap:
+        w = np.linspace(0, 1, overlap)[:, None]
+        body[-overlap:] += w*(sound[pivot-overlap:pivot]-body[-overlap:])
+    return np.concatenate((body, sound[pivot:]))
+
+
 def stroke(name, step, velocity, held, tail, attack, timed, used):
     meta = recordings()[name]
     if used is not None:
@@ -211,7 +249,9 @@ def stroke(name, step, velocity, held, tail, attack, timed, used):
     pcm = sample(meta["bank"], meta.get("sample", name))
     if held+tail < 2:
         return np.zeros((held+tail, 2))
-    if "onsets" in meta and timed:
+    if "sweep_end" in meta and timed:
+        sound = sweep(pcm, meta["sweep_end"], step, held, tail)
+    elif "onsets" in meta and timed:
         sound = timed_gesture(pcm, meta["onsets"], step, held, tail)
     elif "end" in meta and (timed or "release_file" in meta):
         if not timed:
@@ -225,4 +265,5 @@ def stroke(name, step, velocity, held, tail, attack, timed, used):
         attack = max(attack, min(.12, .15*held/RATE))
     else:
         sound = resample(pcm, step, held+tail)
-    return envelope(sound, held, tail, velocity, attack, ended="end" in meta or "peak" in meta)
+    return envelope(sound, held, tail, velocity, attack,
+                    ended="end" in meta or "peak" in meta or "sweep_end" in meta)

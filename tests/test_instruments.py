@@ -9,6 +9,8 @@ from synthdive.instruments import PROGRAMS, WINDS
 
 def strike(voice="piano", **kwargs):
     pitch = "C2" if voice.endswith("_bass") else "A2" if voice in ("tuba", "timpani") else "A4"
+    if voice == "glockenspiel":
+        pitch = "A6"
     event = dict(voice=voice, pitch=pitch, duration=.35) | kwargs
     return mix_project(dict(kind="sfx", length=1, events=[event]))
 
@@ -34,7 +36,8 @@ class InstrumentTests(unittest.TestCase):
                     self.assertLess(abs(ratio - round(ratio)), .02)
                     self.assertFalse(np.allclose(mix[:, 0], mix[:, 1]))
                 else:
-                    self.assertLess(abs(np.argmax(spectrum) - 440), 6)
+                    fundamental = 1760 if voice == "glockenspiel" else 440
+                    self.assertLess(abs(np.argmax(spectrum) - fundamental), 6)
                     if voice == "electric_guitar":
                         np.testing.assert_allclose(mix[:, 0], mix[:, 1])
                     elif voice != "acoustic_guitar":

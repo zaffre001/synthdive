@@ -5,6 +5,7 @@ from .foley import hit
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept
 
+BRIGHT_DEMOS = ("timbales", "cowbell", "claves", "glockenspiel", "wind_chimes")
 HAND_DRUM_DEMOS = ("conga", "quinto_techniques", "bongo", "cajon")
 HAND_DEMOS = ("tambourine", "orchestral_triangle", "shaker")
 PERCUSSION_DEMOS = ("timpani_techniques", "concert_bass_drum", "orchestral_cymbal")
@@ -15,8 +16,8 @@ WIND_DEMOS = ("wind_legato", "wind_staccato", "wind_vibrato", "wind_flutter_tong
 STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS, *HAND_DEMOS, *HAND_DRUM_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS, *HAND_DEMOS, *HAND_DRUM_DEMOS, *BRIGHT_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza", "lanterns")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -35,6 +36,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in BRIGHT_DEMOS:
+            return bright_demo(name, seed)
         if name in HAND_DRUM_DEMOS:
             return hand_drum_demo(name, seed)
         if name in HAND_DEMOS:
@@ -115,6 +118,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "lanterns":
+        return lanterns(seed, bpm, bars)
     if name == "plaza":
         return plaza(seed, bpm, bars)
     if name == "boardwalk":
@@ -827,3 +832,100 @@ def plaza(seed, bpm, bars):
                  duration=.52, release=.44, articulation="single_stroke")
     return dict(kind="bgm", seed=seed, bpm=104 if bpm is None else bpm,
                 length=4*bars, events=events, room=.14, reverb_seconds=1.35)
+
+
+def bright_demo(voice, seed):
+    """Compare dry strokes, full gestures and the two glockenspiel timbres."""
+    rng = random.Random(seed)
+    events = []
+
+    def hit(at, style, velocity=85, **options):
+        events.append(dict(voice=voice, at=round(at, 4), articulation=style,
+                           velocity=velocity+rng.randint(-2, 2), **options))
+
+    if voice == "timbales":
+        hit(.06, "high", pan=.14)
+        hit(.8, "low", pan=-.14)
+        hit(1.73, "high_rimshot", 90, pan=.14)
+        for i in range(4):
+            hit(2.66+i*.34, ("high_short", "low_short")[i%2], 79, pan=.14*(-1)**i)
+        hit(4.21, "accent")
+        hit(5.1, "double")
+        hit(6.32, "ruff")
+        length = 7.85
+    elif voice == "cowbell":
+        for i, velocity in enumerate((40, 66, 88, 105)):
+            hit(.08+i*.44, "hit", velocity)
+        for i, style in enumerate(("open", "muted", "low_open", "low_muted", "double", "drumstick", "blastick")):
+            hit(2.05+i*.65, style, 89)
+        for i in range(9):
+            hit(6.81+i*.23, "stopped", 78)
+        length = 9.6
+    elif voice == "claves":
+        for i, style in enumerate(("hit", "bright")):
+            for j, velocity in enumerate((53, 82, 98)):
+                hit(.08+i*1.22+j*.36, style, velocity)
+        hit(2.62, "low")
+        hit(3.1, "high")
+        for i in range(4):
+            hit(3.69+i*.23, "side", 82)
+        hit(4.87, "bounce")
+        length = 5.6
+    elif voice == "glockenspiel":
+        for i, style in enumerate(("hit", "plastic_mallet")):
+            for j, pitch in enumerate(("C6", "E6", "G6", "C7")):
+                hit(.08+i*2.12+j*.39, style, (54, 76, 89, 101)[j], pitch=pitch,
+                    duration=.34, release=1.06)
+        for at, style, duration in [(4.6, "fast_glissando_up", .48), (5.96, "fast_glissando_down", .48),
+                                    (7.36, "glissando_up", 1.08), (9.28, "glissando_down", 1.08),
+                                    (11.18, "pentatonic_up", .92), (13.02, "pentatonic_down", .75),
+                                    (14.72, "slow_glissando_up", 1.85), (17.42, "slow_glissando_down", 1.68)]:
+            hit(at, style, 80, duration=duration, release=1.56 if at < 17 else 3.5)
+        length = 22.8
+    else:
+        for at, style, duration in [(.05, "fast_up", .9), (2.48, "up", 1.96), (5.94, "down", 2.65),
+                                    (10.16, "slow_up", 4.22), (16.05, "slow_down", 3.9),
+                                    (21.6, "random", 4.5), (27.98, "aluminum", 3.6),
+                                    (33.2, "long_up", 3.9), (39.8, "long_down", 4.1)]:
+            hit(at, style, 83, duration=duration, release=2.4 if at < 39 else 5.8)
+        length = 50
+    return dict(kind="sfx", seed=seed, length=length, events=events)
+
+
+def lanterns(seed, bpm, bars):
+    """A two-bar 3–2 clave under a glockenspiel answer and a short timbales fill."""
+    rng = random.Random(seed)
+    events = []
+    harmony = [("C2", "G3 E4", "E6 G6 A6"), ("A1", "E3 C4", "C7 B6 G6"),
+               ("F1", "C4 A4", "A6 G6 E6"), ("G1", "D4 B4", "D6 G6 D6")]
+    for bar in range(bars):
+        def play(beat, voice, velocity, gain, pan, **options):
+            events.append(dict(voice=voice, at=bar*4+beat, velocity=velocity+rng.randint(-2, 2),
+                               gain=gain, pan=pan, **options))
+
+        bass, chord, melody = harmony[bar%4]
+        for at in (0, 2.5):
+            play(at, "finger_bass", 90, .72, 0, pitch=bass, duration=.89, release=.19)
+        for at in (.75, 2.25):
+            for i, note in enumerate(chord.split()):
+                play(at+.06*i, "harp", 85, .62, -.15, pitch=note, duration=.37, release=.48)
+        for beat in ((1, 2) if bar%2 else (0, 1.5, 3)):
+            play(beat, "claves", 88, .47, -.36, articulation="side" if bar%2 else "hit")
+        for beat, style in ((.5, "low_muted"), (1.75, "muted"), (2.5, "low_open"), (3.5, "muted")):
+            play(beat, "cowbell", 72, .27, .34, articulation=style)
+        play(0, "timbales", 81, .56, -.08, articulation="low")
+        play(1.25, "timbales", 76, .38, .1, articulation="high_short")
+        finish = bar%4 == 3 or bar == bars-1
+        if finish:
+            play(3.25, "timbales", 76, .47, .12, articulation="ruff")
+        else:
+            play(3, "timbales", 78, .4, .12, articulation="accent" if bar%2 else "high")
+        for beat, pitch in zip((.25, 1, 2.75) if bar%2 == 0 else (0, 1.5, 2), melody.split()):
+            play(beat, "glockenspiel", 79, .58, .06, articulation="plastic_mallet" if bar%2 else "hit",
+                 pitch=pitch, duration=.51, release=.85)
+        if bar%4 == 0:
+            play(0, "wind_chimes", 71, .32, -.23, articulation="fast_up", duration=1.4, release=1.4)
+        if finish:
+            play(2.5, "wind_chimes", 74, .4, .24, articulation="up", duration=1.5, release=1.7)
+    return dict(kind="bgm", seed=seed, bpm=108 if bpm is None else bpm,
+                length=4*bars, events=events, room=.115, reverb_seconds=1.27)

@@ -18,9 +18,65 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 팀발레스 · 카우벨 · 클라베스 · 글로켄슈필 · 윈드차임
+
+`voice`로 악기를, `articulation`으로 주법을 선택합니다. 각 악기의 첫 주법이 기본값입니다. `python3 -m synthdive list`의 `bright_percussion_articulations`에 42개 주법이 나옵니다.
+
+| 악기 | 실연 구간 | 주법 |
+| --- | ---: | --- |
+| 팀발레스 `timbales` | 16 | 고음·저음 북 `high`·`low`, 고음 북 림샷 `high_rimshot`, 짧은 타격 `high_short`·`low_short`, 악센트 `accent`, 약한 연타 뒤 강하게 치는 `ruff`, 두 번 치는 `double` |
+| 카우벨 `cowbell` | 29 | 기본 타격 `hit`, 오픈·뮤트 `open`·`muted`, 낮은 벨 `low_open`·`low_muted`, 더블 `double`, 드럼스틱 `drumstick`, 플라스틱 번들 스틱 `blastick`, 울림을 막고 여러 지점을 친 `stopped` |
+| 클라베스 `claves` | 18 | 기본·밝은 타격 `hit`·`bright`, 저음·고음 `low`·`high`, 긴 옆면을 맞대는 `side`, 튕기는 `bounce` |
+| 글로켄슈필 `glockenspiel` | 53 | 일반 단음 `hit`, 플라스틱 말렛 `plastic_mallet`, 상행·하행 글리산도 `glissando_up`·`glissando_down`, 빠른 `fast_glissando_up`·`fast_glissando_down`, 느린 `slow_glissando_up`·`slow_glissando_down`, 5음 음계 `pentatonic_up`·`pentatonic_down` |
+| 윈드차임 `wind_chimes` | 9 | 상행·하행 `up`·`down`, 빠른 상행 `fast_up`, 느린 상행·하행 `slow_up`·`slow_down`, 불규칙하게 흔들기 `random`, 긴 잔향의 36바 차임 `long_up`·`long_down`, 알루미늄 풍경 `aluminum` |
+
+**음정과 강약**
+
+- 글로켄슈필 단음에만 `pitch`를 적습니다. `hit`는 G5–C8(MIDI 79–108), `plastic_mallet`은 C6–G7(84–103)입니다. 악보에는 실제 들릴 음을 적으세요. 원본 파일의 옥타브 표기가 서로 달라 각 금속판의 기본 주파수를 측정해 조율했습니다. 플라스틱 말렛은 빈티지 완구 글로켄슈필을 녹음한 것으로, 일반 단음과 악기 자체도 다릅니다.
+- 글로켄슈필 `hit`는 `velocity` 58과 96, 카우벨 `hit`는 44·76·104, 클라베스 `hit`·`bright`는 58과 94부터 강한 녹음으로 전환합니다. 같은 주법과 강도에 여러 녹음이 있으면 시간순으로 교대합니다.
+- 팀발레스의 `high`·`low`·`high_rimshot`은 연주자가 명시한 주법입니다. 나머지 다섯 주법은 개별 타격에 설명이 없는 50개 타격 중에서 음높이·감쇠·타격 간격을 비교하고 청취해 분류했습니다. 러프와 더블은 한 번에 녹음된 연주를 그대로 씁니다.
+
+**스윕과 잔향**
+
+`duration`을 생략하면 녹음의 속도와 잔향을 유지합니다. 글로켄슈필 글리산도와 윈드차임 방향별 스윕에 길이를 지정하면 음높이를 유지하며 쓸어 연주한 구간만 늘이거나 줄입니다. 마지막 타격 이후로는 같은 녹음에서 잦아드는 부분을 이어 붙입니다. 일반 타격과 `random`·`aluminum`은 녹음 속도 그대로 지정한 길이까지 재생한 뒤 감쇠합니다.
+
+`duration`은 효과음에서 초, BGM에서 4분음표 단위입니다. `release`는 그 뒤에 남길 최대 울림으로 0–12초입니다. 기본값은 팀발레스 1.1초, 카우벨 0.85초, 클라베스 0.35초, 글로켄슈필 3.5초, 윈드차임 10초입니다. 36바 차임의 긴 잔향을 전부 들으려면 효과음 `length`를 34초 이상으로 잡고 `duration`과 `release`를 생략하세요.
+
+```json
+{
+  "kind": "bgm", "bpm": 108, "length": 4,
+  "events": [
+    {"voice":"timbales","articulation":"low","at":0},
+    {"voice":"claves","articulation":"side","at":0},
+    {"voice":"glockenspiel","pitch":"E6","at":0.25,"velocity":75},
+    {"voice":"cowbell","articulation":"low_muted","at":0.5},
+    {"voice":"claves","at":1.5},
+    {"voice":"glockenspiel","articulation":"plastic_mallet","pitch":"G6","at":2},
+    {"voice":"wind_chimes","articulation":"fast_up","at":2.5,"duration":1.5,"release":1.1,"gain":0.35},
+    {"voice":"claves","at":3},
+    {"voice":"timbales","articulation":"ruff","at":3.25}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive sfx timbales -o output/timbales.wav
+python3 -m synthdive sfx cowbell -o output/cowbell.wav
+python3 -m synthdive sfx claves -o output/claves.wav
+python3 -m synthdive sfx glockenspiel -o output/glockenspiel.wav
+python3 -m synthdive sfx wind_chimes -o output/wind_chimes.wav
+python3 -m synthdive bgm lanterns --bars 4 -o output/lanterns.wav --score-out output/lanterns.json
+```
+
+**녹음 출처**
+
+다섯 악기의 실연 구간 125개는 모두 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)입니다. [VCSL](https://versilian-studios.com/vcsl/)과 [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE)의 WAV 66개, Freesound 녹음 34개에서 추출한 59개 구간을 사용했습니다. 렌더 보고서의 `percussion_takes` 키로 [녹음 목록](synthdive/banks/bright_percussion.json)에서 원본과 편집 위치를 확인할 수 있습니다. `offset`은 원본에서 시작한 위치, `frames`는 추출 길이, `sweep_end`는 추출 구간 안에서 잔향으로 넘어가는 위치입니다. 단위는 32 kHz 프레임입니다.
+
+재빌드하려면 [출처](synthdive/banks/CREDITS.txt)의 WAV와 Freesound HQ 미리듣기 파일(`<ID>.mp3`)을 모아 FFmpeg가 설치된 환경에서 `python3 tools/build_bright_percussion.py /path/to/takes`를 실행하세요.
 
 ## 콩가 · 봉고 · 카혼
 

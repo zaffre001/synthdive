@@ -20,7 +20,7 @@ PROGRAMS = {
     "acoustic_guitar": (40, 84, .32), "finger_bass": (26, 48, .14), "pick_bass": (26, 48, .12),
     "horn": (34, 79, .22), "trumpet": (52, 86, .18), "trombone": (34, 70, .2), "tuba": (28, 62, .22),
     "flute": (59, 96, .2), "oboe": (58, 91, .18), "clarinet": (50, 91, .2), "bassoon": (34, 75, .2),
-    "timpani": (38, 57, 1.6),
+    "timpani": (38, 57, 1.6), "glockenspiel": (79, 108, 3.5),
 }
 # Drum map: key, dynamics, alternating takes.
 DRUMS = {

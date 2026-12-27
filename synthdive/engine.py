@@ -5,7 +5,7 @@ import re
 
 import numpy as np
 
-from . import (bass, bowed, dx7, electric, fm, harp, legato, licenses, marimba, piano, picking, vcsl, vocals,
+from . import (bass, bowed, choir, dx7, electric, fm, harp, legato, licenses, marimba, piano, picking, vcsl, vocals,
                vsco, whammy, winds)
 from . import orchestral_percussion as percussion
 from .audio import RATE, export
@@ -14,7 +14,7 @@ from .foley import add_clip
 from .frets import string_id, render_phrase
 from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electric_amp, play
 
-SAMPLE_BANKS = (vsco.BANK, vcsl.BANK, fm.BANK, dx7.BANK, vocals.BANK)
+SAMPLE_BANKS = (vsco.BANK, vcsl.BANK, fm.BANK, dx7.BANK, vocals.BANK, choir.BANK, choir.TONE_BANK)
 LIBRARIES = {voice: bank for bank in SAMPLE_BANKS for voice in bank.styles}
 VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare",
           *vocals.RANGES, *PROGRAMS, *percussion.UNPITCHED, *LIBRARIES, "drums", "foley", "sampler")
@@ -93,6 +93,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 piano_takes=None, harp_takes=None, harp_adaptations=None,
                 marimba_takes=None, marimba_adaptations=None, percussion_takes=None,
                 vsco_takes=None, vcsl_takes=None, fm_takes=None, dx7_takes=None, vocal_takes=None,
+                choir_takes=None, choir_tones_takes=None,
                 picking_takes=None, sampled=None, base_dir=".", output=None):
     from .parts import expand
     from .sampler import Sampler
@@ -251,7 +252,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     incoming, outgoing = legato.links(lines, frames if loop else 0)
     takes = {}
     library_takes = {vsco.BANK: vsco_takes, vcsl.BANK: vcsl_takes, fm.BANK: fm_takes, dx7.BANK: dx7_takes,
-                     vocals.BANK: vocal_takes}
+                     vocals.BANK: vocal_takes, choir.BANK: choir_takes, choir.TONE_BANK: choir_tones_takes}
     shake_index = 0
     buses = {}
     # Keep the original synth noise sequence for existing scores.

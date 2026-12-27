@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, dx7, fm, harp, licenses, marimba, piano, picking, vcsl, vocals, vsco, winds
+from . import bass, bowed, choir, dx7, fm, harp, licenses, marimba, piano, picking, vcsl, vocals, vsco, winds
 from . import orchestral_percussion as percussion
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import LIBRARIES, VOICES
@@ -139,6 +139,7 @@ def main():
                           bgm=BGM, voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
                           sampler_patches=PATCHES,
                           vocal_articulations=vocals.BANK.styles | vocals.ARTICULATIONS,
+                          choir_articulations=choir.BANK.styles | choir.TONE_BANK.styles,
                           drum_pieces=list(DRUMS), orchestral_percussion_articulations=percussion.ARTICULATIONS,
                           hand_percussion_articulations=percussion.HAND_ARTICULATIONS,
                           hand_drum_articulations=percussion.HAND_DRUM_ARTICULATIONS,

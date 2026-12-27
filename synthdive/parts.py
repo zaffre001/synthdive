@@ -32,6 +32,11 @@ PARTS = {
     "flute_clarinet_octaves": ("Woodwind", [layer("flute", 1, -.1), layer("clarinet", 1, .02, octave=-1)]),
     "bassoon_cellos": ("Woodwind", [layer("bassoon", 1, .12), layer("strings", 1.2, .34, release=.5)]),
     "violins_flute": ("Ensemble", [layer("strings", 1, -.26, release=.5), layer("flute", .6, -.1)]),
+    "choir_octaves": ("Ensemble", [
+        layer("choir_soprano", 1, -.34, note_limit=["F4", "A5"]),
+        layer("choir_alto", .91, .32, octave=-1, note_limit=["F4", "A5"]),
+        layer("choir_tenor", .94, -.18, octave=-1, note_limit=["F4", "A5"]),
+        layer("choir_bass", 1.22, .14, octave=-2, note_limit=["F4", "A5"])]),
     "violins_woodwinds": ("Ensemble", [layer("strings", 1, -.26, release=.3), layer("oboe", .6, .06),
                                        layer("flute", .7, -.1, octave=1)]),
     "tutti_melody": ("Ensemble", [layer("strings", 1, -.26, release=.3), layer("trumpet", .85, .16),

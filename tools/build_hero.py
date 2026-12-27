@@ -15,14 +15,14 @@ WIDTH, HEIGHT, BARS = 1200, 360, 150
 LEFT, RIGHT, MID, REACH = 60, 1140, 236, 74
 
 
-def levels():
+def levels(count=BARS):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "trail.wav"
         render(preset("trail", bars=8), str(path))
         with wave.open(str(path)) as wav:
             pcm = np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2")
     mono = pcm.reshape(-1, 2).mean(axis=1) / 32768
-    rms = np.array([np.sqrt(np.mean(chunk ** 2)) for chunk in np.array_split(mono, BARS)])
+    rms = np.array([np.sqrt(np.mean(chunk ** 2)) for chunk in np.array_split(mono, count)])
     floor = rms.min() * 0.85
     return ((rms - floor) / (rms.max() - floor)) ** 1.3
 

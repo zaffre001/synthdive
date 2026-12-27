@@ -57,6 +57,17 @@ python3 -m synthdive bgm pick_riff --bars 4 --cc0-only -o output/riff.wav
 python3 -m synthdive render output/drift.json --cc0-only -o output/edit.wav
 ```
 
+한 게임의 소리를 여러 개 만들었다면 `credits` 명령으로 크레딧을 하나로 합칩니다. 폴더를 주면 그 아래의 `.credits.txt`를 모두 읽어 같은 출처는 한 번만 남깁니다.
+
+```sh
+python3 -m synthdive credits output -o output/CREDITS-audio.txt
+```
+
+- 결과 JSON의 `sources`에 출처별 표기 문구(`text`), 라이선스, 그 녹음을 쓴 WAV 목록(`files`)이 나옵니다. `-o`를 주면 표기 문구만 모은 텍스트 파일을 씁니다.
+- 폴더 대신 `.credits.txt` 파일을 직접 나열할 수도 있고, 폴더와 파일을 섞어도 됩니다.
+- 크레딧 파일이 없는 WAV는 표기할 것이 없는 소리이므로 목록에 나오지 않습니다. 이 기능이 생기기 전에 렌더한 WAV는 크레딧 파일이 없으니 다시 렌더하세요.
+- 표기할 출처가 하나도 없으면 `attribution_required`가 `false`이고 파일을 쓰지 않습니다. 이전에 이 명령으로 만든 같은 경로의 파일은 지웁니다.
+
 `python3 -m synthdive list`의 `attribution_sources`에서 출처별 라이선스와 해당 주법을 확인할 수 있습니다. 판별 대상은 내장 음원입니다. [WAV 샘플러](#wav-샘플러)로 불러온 파일의 라이선스는 직접 확인하세요. 전체 출처와 편집 내역은 [CREDITS.txt](synthdive/banks/CREDITS.txt)에 있으며 렌더 보고서의 `credits`가 그 경로입니다.
 
 ## EDM과 퓨처베이스의 보컬찹과 콰이어

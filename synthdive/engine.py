@@ -4,7 +4,7 @@ import re
 
 import numpy as np
 
-from . import bass, bowed, dx7, electric, fm, harp, legato, marimba, piano, picking, vcsl, vsco, whammy, winds
+from . import bass, bowed, dx7, electric, fm, harp, legato, marimba, piano, picking, vcsl, vocals, vsco, whammy, winds
 from . import orchestral_percussion as percussion
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
@@ -12,10 +12,10 @@ from .foley import add_clip
 from .frets import string_id, render_phrase
 from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electric_amp, play
 
-SAMPLE_BANKS = (vsco.BANK, vcsl.BANK, fm.BANK, dx7.BANK)
+SAMPLE_BANKS = (vsco.BANK, vcsl.BANK, fm.BANK, dx7.BANK, vocals.BANK)
 LIBRARIES = {voice: bank for bank in SAMPLE_BANKS for voice in bank.styles}
 VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare",
-          *PROGRAMS, *percussion.UNPITCHED, *LIBRARIES, "drums", "foley", "sampler")
+          *vocals.RANGES, *PROGRAMS, *percussion.UNPITCHED, *LIBRARIES, "drums", "foley", "sampler")
 ONE_SHOTS = {"piano": piano.ONE_SHOTS, "harp": harp.ONE_SHOTS, "marimba": marimba.ONE_SHOTS,
              "electric_guitar": picking.ONE_SHOTS}
 TAU = 2 * np.pi
@@ -90,8 +90,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 drum_takes=None, string_takes=None, *, wind_takes=None, wind_adaptations=None,
                 piano_takes=None, harp_takes=None, harp_adaptations=None,
                 marimba_takes=None, marimba_adaptations=None, percussion_takes=None,
-                vsco_takes=None, vcsl_takes=None, fm_takes=None, dx7_takes=None, picking_takes=None,
-                base_dir=".", output=None):
+                vsco_takes=None, vcsl_takes=None, fm_takes=None, dx7_takes=None, vocal_takes=None,
+                picking_takes=None, base_dir=".", output=None):
     from .parts import expand
     from .sampler import Sampler
     project, sources, routes = expand(project)
@@ -141,10 +141,12 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if budget < 0:
                     raise ValueError("Exceeded combined voice time")
                 continue
-            if percussion.handles(event) or voice in LIBRARIES:
+            if voice in vocals.RANGES or percussion.handles(event) or voice in LIBRARIES:
                 if percussion.triangle_alias(event):
                     event = dict(event, voice="orchestral_triangle")
-                if voice in LIBRARIES:
+                if voice in vocals.RANGES:
+                    vocals.validate(event)
+                elif voice in LIBRARIES:
                     LIBRARIES[voice].validate(event)
                 else:
                     percussion.validate(event)
@@ -246,7 +248,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     piano.prepare_pedals(pedals, frames if loop else 0)
     incoming, outgoing = legato.links(lines, frames if loop else 0)
     takes = {}
-    library_takes = {vsco.BANK: vsco_takes, vcsl.BANK: vcsl_takes, fm.BANK: fm_takes, dx7.BANK: dx7_takes}
+    library_takes = {vsco.BANK: vsco_takes, vcsl.BANK: vcsl_takes, fm.BANK: fm_takes, dx7.BANK: dx7_takes,
+                     vocals.BANK: vocal_takes}
     shake_index = 0
     buses = {}
     # Keep the original synth noise sequence for existing scores.
@@ -283,11 +286,14 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             if offset >= frames or (not loop and offset+n > frames+1):
                 raise ValueError("Event outside project")
             acoustic = voice in PROGRAMS or note is not None or orchestral
+            synth_vocal = voice in vocals.RANGES
             tail = 0
-            if acoustic:
-                if "end_pitch" in event:
+            if acoustic or synth_vocal:
+                if acoustic and "end_pitch" in event:
                     raise ValueError("end_pitch is not available on sampled instruments")
-                if orchestral:
+                if synth_vocal:
+                    default = vocals.RELEASE[voice]
+                elif orchestral:
                     releases = library.releases if library else percussion.RELEASE
                     default = releases[voice] if "duration" in event else 0
                 else:
@@ -300,7 +306,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     n = min(n, limit)
                     tail = min(tail, limit-n)
             elif not kit and ("velocity" in event or "release" in event):
-                raise ValueError("velocity and release require a sampled instrument")
+                raise ValueError("velocity and release require a sampled instrument or vocal voice")
             for key in string_keys.get(index, ()):
                 offsets = strings[key]
                 following = min((t for t in offsets if t > offset),
@@ -314,13 +320,15 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             pitch = hz(event.get("pitch", 440))
             gain = number(event, "gain", 0, 4, 1)
             pan = (number(event, "pan", -1, 1, 0)+1)*math.pi/4
-            attack = number(event, "attack", 0, 10, .0004 if acoustic else .002)
-            if acoustic or kit:
+            attack = number(event, "attack", 0, 10, vocals.ATTACK.get(voice, .0004 if acoustic else .002))
+            if acoustic or kit or synth_vocal:
                 velocity = number(event, "velocity", 1, 127, 80)
                 if type(velocity) is not int:
                     raise ValueError("velocity must be an integer")
                 style = electric.articulation(event)
-                if library:
+                if synth_vocal:
+                    group = None
+                elif library:
                     choices, step = library.select(event, pitch, velocity)
                     group = (voice, choices)
                 elif orchestral:
@@ -398,7 +406,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 budget -= outgoing[index].overlap
             if budget < 0:
                 raise ValueError("Exceeded 1800 seconds of combined voices")
-            if library:
+            if synth_vocal:
+                end = hz(event.get("end_pitch", pitch))
+                samples = vocals.play(event, pitch, end, n, tail, velocity, attack, seed)
+            elif library:
                 samples = library.stroke(name, step, velocity, n, tail, attack, library_takes[library])
             elif orchestral:
                 samples = percussion.stroke(name, step, velocity, n, tail, attack,

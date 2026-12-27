@@ -1,6 +1,7 @@
 """Parts: an event names a stack of voices, each with its own range, shift, level and position."""
 import math
 
+from . import vocals
 from .effects import validate
 from .engine import LIBRARIES, fields, hz, number
 from .frets import fret_pitch, string_id
@@ -11,7 +12,7 @@ from .orchestral_percussion import GLOCK_RANGES, UNPITCHED, glock_sweep, triangl
 NAMES = "C C# D D# E F F# G G# A A# B".split()
 DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive", "line", "sample", "mode",
             "nonghyeon", "pluck_response", "key_release", "pedal_noise", "action", "direction", "speed", "spread",
-            "gap_ms", "include_octave", "strum_ms")
+            "gap_ms", "include_octave", "strum_ms", "formant_shift", "breath")
 LAYER = "voice note_limit velocity_limit octave transpose gain pan velocity_offset " + " ".join(DEFAULTS)
 
 
@@ -101,8 +102,10 @@ def compile_part(layers):
                 # highest fretted note. Still respect the written split.
                 bottom, top = PINCH_RANGES[voice]
                 ranges["pinch_harmonic"] = (max(low, bottom-shift), min(high, top-shift))
-            if voice in PROGRAMS and voice != "glockenspiel":
-                low, high = max(low, PROGRAMS[voice][0] - shift), min(high, PROGRAMS[voice][1] - shift)
+            limits = vocals.RANGES.get(voice, PROGRAMS.get(voice))
+            if limits and voice != "glockenspiel":
+                bottom, top = limits[:2]
+                low, high = max(low, bottom-shift), min(high, top-shift)
             offset = number(source, "velocity_offset", -126, 126, 0)
             if type(offset) is not int:
                 raise ValueError("velocity_offset must be an integer")
@@ -218,8 +221,8 @@ def expand(project):
                         new["pitch"] = shifted(pitch, one["shift"])
                     if "end_pitch" in event:
                         new["end_pitch"] = shifted(event["end_pitch"], one["shift"])
-                    if voice not in PROGRAMS and not library and voice != "sampler":
-                        # Synth voices have no dynamics or release of their own.
+                    if voice not in PROGRAMS and voice not in vocals.RANGES and not library and voice != "sampler":
+                        # Basic synth voices have no dynamics or release of their own.
                         del new["velocity"]
                         new.pop("release", None)
                 out.append(new)

@@ -2,7 +2,7 @@
 import random
 
 from .foley import hit
-from . import dx7_presets, fm_presets, sfx_styles, vcsl_presets, vsco_presets
+from . import dx7_presets, fm_presets, sfx_styles, vcsl_presets, vocal_presets, vsco_presets
 from .pick_band import pick_band, pick_solo
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept, pick_riff
@@ -20,8 +20,8 @@ STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vi
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
        "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS, *HAND_DEMOS, *HAND_DRUM_DEMOS, *BRIGHT_DEMOS, *vsco_presets.DEMOS,
-       *vcsl_presets.DEMOS, *fm_presets.DEMOS, *dx7_presets.DEMOS, *PICK_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza", "lanterns", "clocktower", "nightbus", "fm_drive", "blue_hour", "pick_riff", "pick_band", "pick_solo")
+       *vcsl_presets.DEMOS, *fm_presets.DEMOS, *dx7_presets.DEMOS, *PICK_DEMOS, *vocal_presets.DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza", "lanterns", "clocktower", "nightbus", "fm_drive", "blue_hour", "pick_riff", "pick_band", "pick_solo", *vocal_presets.LOOPS)
 
 
 def preset(name, seed=0, bpm=None, bars=8, *, style=None):
@@ -46,6 +46,8 @@ def preset(name, seed=0, bpm=None, bars=8, *, style=None):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in vocal_presets.DEMOS:
+            return vocal_presets.audition(name, seed)
         if name in dx7_presets.DEMOS:
             return dx7_presets.audition(name, seed)
         if name in fm_presets.DEMOS:
@@ -138,6 +140,8 @@ def preset(name, seed=0, bpm=None, bars=8, *, style=None):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name in vocal_presets.LOOPS:
+        return vocal_presets.dance(name, seed, bpm, bars)
     if name == "blue_hour":
         return dx7_presets.blue_hour(seed, bpm, bars)
     if name == "fm_drive":

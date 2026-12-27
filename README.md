@@ -1,6 +1,6 @@
 # SynthDive
 
-AI 에이전트가 게임용 효과음과 보컬 없는 배경음악을 설계하고 WAV로 렌더링하는 로컬 Python 엔진입니다. 에이전트가 자연어 요청을 프리셋이나 JSON 악보로 바꾸면 엔진이 음표와 합성 파라미터를 해석합니다. 내장 음원은 네트워크, API 키, 외부 파일 없이 쓸 수 있습니다. [WAV 샘플러](#wav-샘플러)로 로컬 파일이나 직접 녹음한 소리도 사용할 수 있습니다.
+AI 에이전트가 게임용 효과음과 배경음악을 설계하고 WAV로 렌더링하는 로컬 Python 엔진입니다. 에이전트가 자연어 요청을 프리셋이나 JSON 악보로 바꾸면 엔진이 음표와 합성 파라미터를 해석합니다. 내장 음원은 네트워크, API 키, 외부 파일 없이 쓸 수 있습니다. [WAV 샘플러](#wav-샘플러)로 로컬 파일이나 직접 녹음한 소리도 사용할 수 있습니다.
 
 게임 음악을 의뢰받았다면 [작곡 에이전트 가이드](docs/composition/README.md)에서 시작하세요. [장면별 음악 관습과 근거](docs/composition/scenes.md)에는 필드·던전·전투 등에서 시도할 편곡과 예외가, [청취 피드백과 작업 기록](docs/composition/feedback.md)에는 다음 작곡에 이어 쓸 예시와 양식이 있습니다.
 
@@ -24,8 +24,8 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 dx7_epianos, dx7_basses, dx7_bass, dx7_fx, dx7_epiano_1_hexter, dx7_epiano_bright_hexter, dx7_bass_1_hexter, dx7_brass_7_dexed, fm_basses, tx81z_bass, lately_bass_dexed, tx81z_init_ea1, tx81z_dirty_grand, tx81z_drums, tx81z_percussion, tx81z_fx, tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 vocal_chop, choir, synth_vocal_chop, synth_choir, dx7_epianos, dx7_basses, dx7_bass, dx7_fx, dx7_epiano_1_hexter, dx7_epiano_bright_hexter, dx7_bass_1_hexter, dx7_brass_7_dexed, fm_basses, tx81z_bass, lately_bass_dexed, tx81z_init_ea1, tx81z_dirty_grand, tx81z_drums, tx81z_percussion, tx81z_fx, tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 edm(보컬찹·콰이어, 128 BPM), future_bass(하프타임 드럼·보컬찹·콰이어, 150 BPM), blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
 
 ## 음원 라이선스와 크레딧
@@ -57,6 +57,49 @@ python3 -m synthdive render output/drift.json --cc0-only -o output/edit.wav
 ```
 
 `python3 -m synthdive list`의 `attribution_sources`에서 출처별 라이선스와 해당 주법을 확인할 수 있습니다. 판별 대상은 내장 음원입니다. [WAV 샘플러](#wav-샘플러)로 불러온 파일의 라이선스는 직접 확인하세요. 전체 출처와 편집 내역은 [CREDITS.txt](synthdive/banks/CREDITS.txt)에 있으며 렌더 보고서의 `credits`가 그 경로입니다.
+
+## EDM과 퓨처베이스의 보컬찹과 콰이어
+
+`edm`은 128 BPM의 매 박 킥과 엇박 베이스, `future_bass`는 150 BPM의 하프타임 스네어와 킥 뒤에 부풀어 오르는 신스 화음을 씁니다. 둘 다 4·8마디에서 신스 화음을 쉬고 콰이어가 앞으로 나옵니다. 보컬만 들어 보려면 `sfx` 뒤에 아래 표의 악기 이름을 넣으세요. 음원은 패키지에 들어 있습니다.
+
+```sh
+python3 -m synthdive sfx vocal_chop -o examples/vocals/output/vocal_chop.wav --score-out examples/vocals/output/vocal_chop.json
+python3 -m synthdive sfx choir -o examples/vocals/output/choir.wav --score-out examples/vocals/output/choir.json
+python3 -m synthdive bgm edm -o examples/vocals/output/edm.wav --score-out examples/vocals/output/edm.json
+python3 -m synthdive bgm future_bass -o examples/vocals/output/future_bass.wav --score-out examples/vocals/output/future_bass.json
+```
+
+| `voice` | `articulation`과 지원 음역 | 쓰임새 |
+| --- | --- | --- |
+| `vocal_chop` | `da`(기본)·`eh` C3–C6, `air` C4–C6, `ah` C2–C5 | 여성 보컬의 자음이 있는 음절, 짧은 모음, 가벼운 고음과 남성 보컬의 ‘아’. `ah`는 같은 원음의 녹음 4개를 순서대로 돌려 씁니다. |
+| `choir` | `mixed`(기본) C2–C6 | 한 음마다 가까운 음역의 독창 녹음 6개를 좌우로 겹칩니다. 저음과 고음 끝에서는 한 가수의 여러 테이크를 씁니다. 화음을 내려면 같은 `at`에 음표를 여러 개 적으세요. |
+| `synth_vocal_chop` | `ah`(기본), `eh`, `ee`, `oh`, `oo`, `ya`, `hey`, `woah` C2–C7 | 모음의 공명 주파수를 움직이며 합성합니다. `end_pitch`로 음을 미끄러뜨릴 수 있습니다. |
+| `synth_choir` | `ah`(기본), `eh`, `ee`, `oh`, `oo` C2–C6 | 음정과 비브라토가 조금씩 다른 여섯 목소리를 합성합니다. |
+
+`pitch`는 음명 또는 Hz, `velocity`는 1–127입니다. 녹음 음역을 벗어나면 지원 범위 안에서 가까운 녹음을 이조합니다. 녹음판의 `duration`을 생략하면 한 번 재생합니다. 길게 지정해도 찹은 원음 끝에서 멈추고 콰이어는 음의 중간을 반복해 유지합니다. 기본 `release`는 찹 0.028초, 콰이어 0.48초입니다.
+
+합성판 두 악기는 `duration`이 필요합니다. `formant_shift`는 음높이를 유지하고 공명만 -12~12반음 옮깁니다. 음수면 굵어지고 양수면 가벼워집니다. `breath`는 숨소리의 양으로 0~1, 기본 0.25입니다. 두 필드는 파트 레이어에도 지정할 수 있습니다. 기본 `attack`은 합성 찹 0.004초, 합성 콰이어 0.115초입니다.
+
+```json
+{
+  "kind": "bgm", "bpm": 150, "length": 4, "room": 0.16,
+  "events": [
+    {"voice":"choir", "pitch":"G3",  "duration":3.7, "gain":0.4},
+    {"voice":"choir", "pitch":"Bb3", "duration":3.7, "gain":0.4},
+    {"voice":"choir", "pitch":"D4",  "duration":3.7, "gain":0.4},
+    {"voice":"vocal_chop", "at":0.5,  "pitch":"Bb4", "duration":0.5, "articulation":"air"},
+    {"voice":"vocal_chop", "at":1.25, "pitch":"G4",  "duration":0.2, "articulation":"da"},
+    {"voice":"vocal_chop", "at":1.5,  "pitch":"G4",  "duration":0.2, "articulation":"eh"},
+    {"voice":"synth_vocal_chop", "at":2.5, "pitch":"F4", "end_pitch":"G4", "duration":0.6,
+     "articulation":"ya", "formant_shift":2, "breath":0.4}
+  ]
+}
+```
+
+두 BGM 악보의 `chops`는 녹음 찹에 핑퐁 딜레이를 걸고, `reply`는 합성 찹으로 응답합니다. `voices`는 녹음 콰이어에 합성 ‘오’를 덧댑니다. 녹음만 남기려면 `events`에서 `part`가 `reply`인 음표를 빼고 `parts.voices.layers`에서 `synth_choir` 레이어를 빼세요. 직접 녹음한 음절을 쓰려면 [WAV 샘플러](#wav-샘플러)의 `start`, `end`, `root`로 구간과 원음을 지정할 수 있습니다.
+
+[owstu가 부른 단음 44개](https://freesound.org/people/owstu/packs/28504/)의 고음질 MP3 미리듣기와 [Karoryfer Samples의 Hadzi-Fia 튜토리얼](https://github.com/sfzinstruments/legato_vocal_tutorial)의 짧은 음 92개와 지속음 23개를 사용했습니다. 두 자료의 해당 녹음은 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)입니다. 렌더 보고서의 `vocal_takes`로 [음원별 출처](synthdive/banks/vocal.json)를 조회할 수 있습니다. [뱅크 재생성 방법](synthdive/banks/CREDITS.txt) · [시안과 청취 기록](examples/vocals/context.json)
+
 ## 게임 스타일별 효과음
 
 [같은 여섯 동작을 세 스타일로 비교](examples/sfx_styles/README.md)할 수 있습니다. 저장소 루트에서 다음 명령을 실행하면 마지막 줄이 오프라인 비교판 `examples/sfx_styles/output/SynthDive-SFX.html`과 전체 음원 묶음을 만듭니다.
@@ -1133,7 +1176,7 @@ python3 tools/build_orchestra.py /path/to/VSCO-2-CE endings
 - `velocity`는 1~127 정수이며 기본값은 80입니다. 녹음을 선택하고 상대 음량을 조절합니다. `gain`은 선택한 음색의 음량만 바꿉니다. 단음만 출력하면 전체 피크 정규화가 음량 차이를 줄입니다.
 - `duration`은 건반을 누르는 시간입니다. `release`는 손을 뗀 뒤 감쇠하는 시간으로 0~12초입니다. 피아노는 C6 이하의 원본 건반에 별도 댐퍼 녹음을 더합니다. 실제 녹음이 끝나면 소리는 멈춥니다. 페달을 쓰지 않는 피아노는 최대 6초, 하프는 5초, 마림바는 3초 분량의 원음을 사용하며 이조에 따라 길이가 달라집니다.
 - `room`은 프로젝트 전체의 공간 잔향량입니다. 0~1이며 기본값은 0입니다. BGM은 릴리스와 잔향을 다음 반복에 이어 붙입니다. 효과음은 프로젝트 끝에서 잘리므로 length에 여유를 주세요.
-- 샘플 악기는 `end_pitch`를 지원하지 않습니다. 기본 attack은 0.0004초입니다. 신스에는 `velocity`와 `release`를 지정하지 마세요.
+- 샘플 악기는 `end_pitch`를 지원하지 않습니다. 기본 attack은 0.0004초입니다. 기본 신스에는 `velocity`와 `release`를 지정하지 마세요. 합성 보컬은 두 필드를 모두 지원합니다.
 
 예를 들어, 다음 효과음은 부드러운 하프에 마림바를 얹습니다.
 
@@ -1288,7 +1331,7 @@ Yamaha MODX는 실제 환경 녹음을 스무 개 남짓만 싣고([Data List](h
 | release, attack, articulation, line, muted, drive, piece, direction, strum_ms, include_octave | 이벤트가 같은 필드를 적지 않았을 때의 기본값입니다. |
 
 - 레이어는 악기의 실제 음역 밖에서는 연주하지 않습니다. 한 옥타브 위 플루트 겹침은 플루트 최고음을 넘으면 빠지고 나머지 레이어만 남습니다. 어떤 레이어도 연주하지 않는 음은 오류입니다.
-- 이벤트의 나머지 필드는 모든 레이어에 그대로 전달됩니다. 신스 음색 레이어에는 velocity와 release를, 드럼 레이어에는 pitch, attack, release를 전달하지 않습니다.
+- 이벤트의 나머지 필드는 모든 레이어에 그대로 전달됩니다. 합성 보컬을 제외한 기본 신스 레이어에는 velocity와 release를, 드럼 레이어에는 pitch, attack, release를 전달하지 않습니다.
 - `parts`에 정의한 이름이 내장 파트와 같으면 악보의 정의를 씁니다. 이벤트 수 제한 4096개는 펼친 뒤의 개수에 적용됩니다.
 - 오류 메시지의 `events[n]`은 펼치기 전 악보의 순서입니다.
 
@@ -1608,7 +1651,7 @@ print(render(score, "output/chase.wav"))
 | 필드 | 의미 |
 | --- | --- |
 | at, duration | 프로젝트와 같은 단위입니다. 시작 위치는 기본 0, 길이는 0.001 이상이며 프로젝트 길이 이하입니다. sfx는 끝을 넘길 수 없고 bgm은 남은 음을 앞에 합산합니다. |
-| voice | sine, triangle, bell, pluck, pad, bass는 음정이 있는 소리입니다. noise는 잡음, kick, hat, snare는 고정 음색 드럼입니다. |
+| voice | [보컬찹과 콰이어](#edm과-퓨처베이스의-보컬찹과-콰이어)는 녹음과 합성 음색이 있습니다. sine, triangle, bell, pluck, pad, bass는 음정이 있는 소리입니다. noise는 잡음, kick, hat, snare는 고정 음색 드럼입니다. |
 | pitch, end_pitch | 음정은 15~8000 Hz 또는 A4, F#3, Bb2 같은 음명입니다. 기본 440 Hz이며 end_pitch를 지정하면 지수 곡선으로 이동합니다. noise는 pitch로 밝기를 조절하며 드럼은 음정 설정을 무시합니다. |
 | attack | 소리가 커지는 시간이며 박자와 무관하게 초 단위입니다. 기본 0.002초, 최대 10초이며 음 길이의 절반 이내로 제한됩니다. |
 | gain, pan | 상대 음량은 0~4(기본 1), 좌우 위치는 -1~1(기본 0)입니다. 전체 음량은 peak_db로 바꿉니다. |

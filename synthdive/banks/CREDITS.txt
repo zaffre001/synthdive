@@ -608,3 +608,34 @@ contains ID.mp3 for the twelve HQ MP3 previews, 90059.ogg and the four
 FreePats checkouts named fm-piano1, fm-piano2, synth-bass-2 and synth-brass-2.
 FreePats key and velocity zones and release times come from the SFZ files.
 Brass loop points are rescaled and the seam is crossfaded at build time.
+
+
+Vocal chops and layered choir (vocal.npz)
+
+All 159 source recordings are CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+vocal.json lists the files, original pages, SHA-256 hashes, trim offsets
+at 32 kHz and pitch corrections for each cut or contributing choir layer.
+
+owstu — Female Vocal Single Notes (44 recordings, March 2020)
+https://freesound.org/people/owstu/packs/28504/
+HQ MP3 previews use IDs 508324 through 508367 inclusive.
+https://cdn.freesound.org/previews/508/ID_1690102-hq.mp3
+The labels da, eh and air describe the cuts as used by SynthDive.
+
+Karoryfer Samples — Hadzi-Fia, vowel a (115 recordings)
+https://github.com/sfzinstruments/legato_vocal_tutorial/tree/fac6461ee4c7f498b23246eced644616fa58d2ec
+Only the CC0 tutorial's Samples/vowel_short/a and Samples/vowel_sustain/a
+are used. 23 keys with four short takes and one sustained take per key.
+The audible fundamentals are around C2 to Bb3, an octave below the names.
+
+SynthDive filters, trims, adjusts pitch and levels, and converts the cuts
+to 32 kHz stereo 16-bit PCM. The 136 chops play once. Each of the 13 choir
+keys combines six nearby takes, individually tuned, panned and crossfaded
+for sustain. The sources are solo voices. At the extremes of the range a
+section uses multiple takes by one vocalist. The choir is not a recording
+of a live ensemble. synth_vocal_chop and synth_choir are synthesized.
+
+Rebuild with python3 tools/build_vocals.py /path/to/source (requires FFmpeg
+and NumPy). Put the owstu previews named ID.mp3 and the tutorial's Samples/
+tree in that directory. No network access is needed for building or playing.

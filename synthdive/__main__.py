@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, dx7, fm, harp, licenses, marimba, piano, picking, vcsl, vsco, winds
+from . import bass, bowed, dx7, fm, harp, licenses, marimba, piano, picking, vcsl, vocals, vsco, winds
 from . import orchestral_percussion as percussion
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import LIBRARIES, VOICES
@@ -120,6 +120,10 @@ def main():
             for style in winds.ARTICULATIONS:
                 ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
             midi_ranges = {k: v[:2] for k, v in PROGRAMS.items()}
+            midi_ranges.update(vocals.RANGES)
+            for voice, styles in vocals.ARTICULATIONS.items():
+                for style in styles:
+                    ranges.setdefault(style, {})[voice] = vocals.RANGES[voice]
             for voice, library in LIBRARIES.items():
                 if voice not in library.pitched:
                     continue
@@ -134,6 +138,7 @@ def main():
             result = dict(sfx=SFX, sfx_styles={key: ACTIONS for key in STYLES},
                           bgm=BGM, voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
                           sampler_patches=PATCHES,
+                          vocal_articulations=vocals.BANK.styles | vocals.ARTICULATIONS,
                           drum_pieces=list(DRUMS), orchestral_percussion_articulations=percussion.ARTICULATIONS,
                           hand_percussion_articulations=percussion.HAND_ARTICULATIONS,
                           hand_drum_articulations=percussion.HAND_DRUM_ARTICULATIONS,

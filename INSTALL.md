@@ -22,7 +22,7 @@ git --version
 df -h ~
 ```
 
-If Python is older than 3.10 or missing, stop and tell the user. Do not install or upgrade a system Python without asking. If less than 3 GB of disk is free, tell the user before downloading. `df -h ~` reports the disk that holds the home folder, so if the user named a folder on another disk, pass that folder's parent in place of `~`.
+If Python is older than 3.10 or missing, stop and tell the user. Do not install or upgrade a system Python without asking. If less than 3 GB of disk is free, tell the user before downloading. `df -h ~` reports the disk that holds the home folder. If the user named a folder elsewhere, pass the nearest parent folder that already exists in place of `~`, because `df` fails on a path that does not exist.
 
 ### 2. Choose where to install
 

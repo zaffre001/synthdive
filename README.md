@@ -24,7 +24,7 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 vocal_chop, choir, synth_vocal_chop, synth_choir, dx7_epianos, dx7_basses, dx7_bass, dx7_fx, dx7_epiano_1_hexter, dx7_epiano_bright_hexter, dx7_bass_1_hexter, dx7_brass_7_dexed, fm_basses, tx81z_bass, lately_bass_dexed, tx81z_init_ea1, tx81z_dirty_grand, tx81z_drums, tx81z_percussion, tx81z_fx, tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 효과음은 choir_satb, choir_vowels, choir_pp, choir_messa, choir_forte, vocal_chop, choir, synth_vocal_chop, synth_choir, dx7_epianos, dx7_basses, dx7_bass, dx7_fx, dx7_epiano_1_hexter, dx7_epiano_bright_hexter, dx7_bass_1_hexter, dx7_brass_7_dexed, fm_basses, tx81z_bass, lately_bass_dexed, tx81z_init_ea1, tx81z_dirty_grand, tx81z_drums, tx81z_percussion, tx81z_fx, tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
 - 배경음악은 edm(보컬찹·콰이어, 128 BPM), future_bass(하프타임 드럼·보컬찹·콰이어, 150 BPM), blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
 
@@ -41,6 +41,7 @@ python3 -m unittest discover -s tests -v
 | 관악기의 `legato`, 호른·플루트·오보에의 `flutter_tonguing` | MTG Good-sounds, TaranP, CBFdataset | CC BY 3.0, 4.0 |
 | 피아노의 `key_release`와 페달을 밟은 음의 건반 해제음 | Salamander Grand Piano v3 | CC BY 3.0 |
 | 하프의 `glissando` 일부 테이크와 `pitches` 없는 `arpeggio` | everythingsounds, designerschoice, dobroide | CC BY 4.0 |
+| 성부별 합창과 들숨, `choir_satb`와 발성별 변형 | VocalSet | CC BY 4.0 |
 | 콩가의 `heel`·`tip`·`flam` | ramjac | CC BY 4.0 |
 
 렌더할 때마다 실제로 쓴 녹음만 판별합니다.
@@ -99,6 +100,39 @@ python3 -m synthdive bgm future_bass -o examples/vocals/output/future_bass.wav -
 두 BGM 악보의 `chops`는 녹음 찹에 핑퐁 딜레이를 걸고, `reply`는 합성 찹으로 응답합니다. `voices`는 녹음 콰이어에 합성 ‘오’를 덧댑니다. 녹음만 남기려면 `events`에서 `part`가 `reply`인 음표를 빼고 `parts.voices.layers`에서 `synth_choir` 레이어를 빼세요. 직접 녹음한 음절을 쓰려면 [WAV 샘플러](#wav-샘플러)의 `start`, `end`, `root`로 구간과 원음을 지정할 수 있습니다.
 
 [owstu가 부른 단음 44개](https://freesound.org/people/owstu/packs/28504/)의 고음질 MP3 미리듣기와 [Karoryfer Samples의 Hadzi-Fia 튜토리얼](https://github.com/sfzinstruments/legato_vocal_tutorial)의 짧은 음 92개와 지속음 23개를 사용했습니다. 두 자료의 해당 녹음은 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)입니다. 렌더 보고서의 `vocal_takes`로 [음원별 출처](synthdive/banks/vocal.json)를 조회할 수 있습니다. [뱅크 재생성 방법](synthdive/banks/CREDITS.txt) · [시안과 청취 기록](examples/vocals/context.json)
+
+## 혼성 합창 · 와, 오, 아, 우
+
+[검은 성문 V4 · 음색 비교와 보스전 악보](examples/choir/TONES.md)에서 기존 합창, 피아니시모, 메사 디 보체, 포르테를 비교할 수 있습니다. 네 성부 이름 뒤에 `_pp`, `_messa`, `_forte`를 붙이세요. 예를 들어 `choir_bass_forte`는 강한 베이스, `choir_alto_pp`는 여린 알토입니다. 새 음색의 녹음 구간과 사용한 가수는 [choir_tones.json](synthdive/banks/choir_tones.json)에 있습니다.
+
+[《검은 성문》과 성부별 연주판](examples/choir/README.md)에는 무반주 보스전 예시와 네 성부의 짧고 긴 발성이 있습니다. 첫 두 명령으로 발음과 화음을 비교하고, 마지막 명령으로 `examples/choir/output/v2/`에 개별 WAV 40개와 악보, 연주판을 만듭니다.
+
+```sh
+python3 -m synthdive sfx choir_vowels -o output/sections.wav
+python3 -m synthdive sfx choir_satb -o output/choir.wav --score-out output/choir.json
+python3 -m examples.choir.render
+```
+
+| 성부 | `voice` 또는 단독 `sfx` | 음역 |
+| --- | --- | --- |
+| 베이스 | `choir_bass` | D2–A3 |
+| 테너 | `choir_tenor` | C3–A4 |
+| 알토 | `choir_alto` | F3–D5 |
+| 소프라노 | `choir_soprano` | C4–A5 |
+
+`articulation`은 `wa`(와), `o`(오), `a`(아, 기본값), `u`(우) 중에서 고릅니다. `choir_octaves`는 F4–A5의 소프라노 음을 적으면 테너와 알토가 한 옥타브 아래, 베이스가 두 옥타브 아래를 받칩니다.
+
+```json
+{
+  "kind": "sfx", "length": 5, "room": 0.33, "reverb_seconds": 2.6,
+  "events": [
+    {"voice": "choir_bass", "pitch": "D3", "articulation": "o", "duration": 0.4},
+    {"part": "choir_octaves", "pitch": "A4", "articulation": "wa", "at": 0.65, "duration": 2}
+  ]
+}
+```
+
+성부마다 여섯 명의 목소리를 겹치고, 다섯 기준음에서 각각 두 테이크를 번갈아 재생합니다. 들숨은 음높이 없이 `{"voice": "choir_breath", "gain": 0.11}`로 따로 넣습니다. 긴 음표는 첫 발음 뒤의 모음만 반복합니다. [VocalSet v1.2](https://zenodo.org/records/1442513)의 개인별 모음 녹음을 이조해 겹쳤으며 ‘와’는 ‘우·오·아’를 이어 만들었습니다. 배포할 때 [CC BY 4.0 크레딧](synthdive/banks/CREDITS.txt)을 포함하세요. 렌더 결과의 `choir_takes`를 [원본 구간 목록](synthdive/banks/choir.json)과 대조할 수 있습니다.
 
 ## 게임 스타일별 효과음
 

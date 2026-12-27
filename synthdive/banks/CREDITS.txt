@@ -639,3 +639,37 @@ of a live ensemble. synth_vocal_chop and synth_choir are synthesized.
 Rebuild with python3 tools/build_vocals.py /path/to/source (requires FFmpeg
 and NumPy). Put the owstu previews named ID.mp3 and the tutorial's Samples/
 tree in that directory. No network access is needed for building or playing.
+
+SynthDive — wordless choir (choir.npz, choir.json)
+
+VocalSet: A Singing Voice Dataset, v1.2 (2018), Julia Wilkins, Prem
+Seetharaman, Alison Wahl and Bryan Pardo, Northwestern University.
+https://doi.org/10.5281/zenodo.1442513
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Isolated a, o and u vowels and two breaths from 20 singers.
+Straight tones via
+https://github.com/mblackman/vocalset-vowel-voicebanks/tree/c48ab544e94e9788fec11be52b365026bb4a017c/source/vocalset
+Forte and messa di voce tones for f3, f4, f5, f8, m3, m4, m8, m11 via
+https://huggingface.co/datasets/stemsai/vocalset/tree/9763b3439b6034b797a6f2cd8118b8842a430c2f/VocalSet/FULL
+SynthDive selects individual tones, adjusts their playback rate, EQ,
+timing and level, crossfades sustains and endings, and mixes two stereo
+variations per root. Each section uses six singers. Some appear in
+multiple sections. The wa attack blends u, o and a. Inhales are trimmed,
+filtered and faded separately. Source files and frame bounds (44.1 kHz)
+are listed in choir.json. Place the listed WAVs in a single directory
+and rebuild with python3 tools/build_choir.py /path/to/combined.
+
+SynthDive — additional choir tones (choir_pp, choir_messa, choir_forte)
+
+VocalSet: A Singing Voice Dataset, Julia Wilkins, Prem Seetharaman,
+Alison Wahl and Bryan Pardo (2018). As above, CC BY 4.0.
+https://doi.org/10.5281/zenodo.1442513
+https://creativecommons.org/licenses/by/4.0/
+Source for all sustained pp, messa di voce and forte a/o/u vowels
+https://huggingface.co/datasets/stemsai/vocalset/tree/9763b3439b6034b797a6f2cd8118b8842a430c2f/VocalSet/FULL
+Selected isolated notes from 171 files, transposed with a fixed rate,
+equalized, looped and mixed into stereo groups of 2, 3, 5 or 6 singers.
+The wa onset layers the same group's u, o and a. Recording filenames
+and 44.1 kHz frame ranges are listed in choir_tones.json.
+Rebuild with python3 -m tools.build_choir_tones /path/to/combined.

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>검은 성문 · SynthDive 합창</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#efc58b;--paper:#fff3df;--ash:#c4bdba;--edge:#534641}
+body{margin:0;color:var(--paper);font:15px/1.55 system-ui,sans-serif;background:radial-gradient(ellipse at 78% 0,#3c2528,transparent 63%),#151416;min-height:100vh}
+main{max-width:880px;padding:5vh 24px 30px;margin:auto}
+header,.strip,footer,.modes,.playing{display:flex;align-items:center;gap:12px}
+header,.strip,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--edge);padding-bottom:20px}
+h1{font:600 clamp(32px,6vw,48px)/1.15 'AppleMyungjo',serif;letter-spacing:-.04em;margin:12px 0}
+small,summary{color:var(--ash)}
+.brand{color:var(--gold);font:600 12px/1.4 system-ui;letter-spacing:.22em}
+button,a{color:inherit;border-radius:6px;font:inherit;text-decoration:none}
+button{background:none;border:1px solid var(--edge);padding:9px 14px;cursor:pointer;touch-action:manipulation}
+button:hover,a:hover{color:var(--gold);border-color:var(--gold)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.strip{margin:18px 0;flex-wrap:wrap}
+.modes{gap:4px;background:#100f11;border-radius:7px;padding:4px}
+.modes button{border:0;color:var(--ash);padding:7px 15px}
+.modes button[aria-pressed=true]{background:#49383a;color:var(--paper)}
+#colors{flex-wrap:wrap}
+#colors[hidden]{display:none}
+#pads{display:grid;grid-template-columns:minmax(94px,.87fr) repeat(4,1fr);gap:9px;align-items:center}
+label{font-weight:600;letter-spacing:-.02em}
+label small{display:block;font:13px/1.6 ui-monospace,monospace;color:var(--gold)}
+.pad{position:relative;height:clamp(68px,9vh,104px);font:600 24px 'AppleMyungjo',serif;
+  background:linear-gradient(150deg,#393236,#242123);box-shadow:inset 0 1px #ffffff12,0 3px #0f0e10}
+.pad small{font:11px/1.2 system-ui;display:block;letter-spacing:.14em;margin-top:6px}
+.pad kbd{font:12px ui-monospace,monospace;color:#b4a49b;position:absolute;top:7px;left:10px}
+.pad.full{background:linear-gradient(135deg,#5d3327,#342025);border-color:#855f46;color:#ffdda7}
+button.live{background:#edc38c;color:#22181a;border-color:var(--gold);box-shadow:0 0 22px #db8e4740}
+.live small,.live kbd{color:#463330}
+footer{border-top:1px solid var(--edge);margin:24px 0 16px;padding-top:16px;flex-wrap:wrap}
+.playing{font-size:14px}
+#save{color:var(--gold);border:1px solid var(--edge);padding:8px 12px}
+#progress{height:3px;background:var(--edge);margin:18px 0}
+#meter{background:var(--gold);width:0;height:100%}
+summary{cursor:pointer;font-size:13px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ash);font-size:12px}
+@media(max-width:640px){main{padding:24px 12px}header{align-items:start;flex-direction:column}
+#pads{grid-template-columns:68px repeat(4,1fr);gap:6px}.pad{padding:4px;font-size:20px;height:68px}
+kbd{display:none}label{font-size:13px}.strip{gap:8px}.strip small{font-size:11px}
+button{font-size:13px}.modes button{padding:6px 10px}footer{margin-top:14px}.playing{font-size:13px}}
+</style>
+<main data-version="{{VERSION}}">
+  <header>
+    <div><div class="brand">SYNTHDIVE &nbsp; / &nbsp; CHOIR V{{VERSION}}</div><h1>검은 성문</h1>
+    <small>무반주 혼성 합창 &nbsp;·&nbsp; 48 kHz 스테레오</small></div>
+    <div class="playing">
+      <button id="cue">▶ 전투 예시 &nbsp;23초</button>
+      <button id="reel">▶ 성부 비교 &nbsp;20초</button>
+    </div>
+  </header>
+  <div class="strip">
+    <div class="modes" role="group" aria-label="발성 길이">
+      <button aria-pressed="true" id="short">짧게</button>
+      <button aria-pressed="false" id="long">길게</button>
+    </div>
+    <div class="modes" role="group" id="colors" aria-label="합창 음색" hidden>
+      <button aria-pressed="true" id="mixed">기존</button>
+      <button aria-pressed="false" id="pp">여리게</button>
+      <button aria-pressed="false" id="messa">점점 키웠다 줄이기</button>
+      <button aria-pressed="false" id="forte">힘있게</button>
+    </div>
+    <small id="tip">같은 성부를 다시 누르면 앞 소리가 멈춥니다.</small>
+  </div>
+  <div id="pads"></div>
+  <div id="progress"><div id="meter"></div></div>
+  <footer>
+    <div class="playing"><button id="stop">■ 정지 <kbd>Esc</kbd></button>
+      <span id="current" aria-live="polite">발음을 눌러 들어 보세요.</span></div>
+    <a id="save" hidden>↓ 선택한 WAV 저장</a>
+  </footer>
+  <details><summary>녹음 출처와 가공 내역 · VocalSet · CC BY 4.0</summary><pre>{{CREDITS}}</pre></details>
+</main>
+<script>
+const sounds = {{SOUNDS}};
+const byId = id => document.getElementById(id);
+const tones = document.querySelector('main').dataset.version === '4';
+let color = 'mixed';
+const rows = [
+  ['soprano','소프라노','A4','1234'], ['alto','알토','F4','QWER'],
+  ['tenor','테너','A3','ASDF'], ['bass','베이스','D3','ZXCV'], ['choir','혼성 합창','Dm','']
+];
+const keys = {}, active = new Map(), urls = new Map();
+let mode = 'short', last;
+function stop(row) {
+  const item = active.get(row);
+  if (!item) return;
+  item.audio.pause();
+  item.button.classList.remove('live');
+  active.delete(row);
+}
+function silence() {
+  for (const row of active.keys()) stop(row);
+  byId('meter').style.width = '0';
+}
+function play(id, row, button, name) {
+  if (row==='choir') silence();
+  else {stop('choir'); stop(row)}
+  if (!sounds) urls.set(id,id+'.wav');
+  if (!urls.has(id)) {
+    const bytes = Uint8Array.from(atob(sounds[id]), c => c.charCodeAt(0));
+    urls.set(id, URL.createObjectURL(new Blob([bytes], {type:'audio/wav'})));
+  }
+  const url = urls.get(id), audio = new Audio(url);
+  active.set(row,{audio,button});
+  audio.volume = row==='choir' ? .78 : .44;
+  button.classList.add('live');
+  byId('current').textContent = name;
+  const save = byId('save');
+  save.href = url;
+  save.download = id.replaceAll('/','-')+'.wav';
+  save.hidden = false;
+  last = audio;
+  function progress() {
+    if (last!==audio) return;
+    byId('meter').style.width = (audio.duration ? audio.currentTime/audio.duration*100 : 0)+'%';
+    if (!audio.paused) requestAnimationFrame(progress);
+  }
+  audio.onended = () => { if (active.get(row)?.audio===audio) stop(row) };
+  audio.play().then(progress).catch(() => {
+    if (active.get(row)?.audio===audio) {
+      stop(row);
+      byId('current').textContent = 'WAV를 저장한 뒤 재생해 주세요.';
+    }
+  });
+}
+for (const [row,title,pitch,shortcuts] of rows) {
+  const label = document.createElement('label');
+  label.innerHTML = title+'<small>'+pitch+'</small>';
+  byId('pads').append(label);
+  ['wa','o','a','u'].forEach((v,i) => {
+    const syllable = '와오아우'[i], name = title+' '+pitch+' · '+syllable;
+    const b = document.createElement('button');
+    b.className = row==='choir' ? 'pad full' : 'pad';
+    b.setAttribute('aria-label',name);
+    b.innerHTML = syllable+'<small>'+v.toUpperCase()+'</small>';
+    if (shortcuts) {
+      b.innerHTML += '<kbd>'+shortcuts[i]+'</kbd>';
+      keys[(row==='soprano'?'Digit':'Key')+shortcuts[i]] = b;
+    }
+    b.onclick = () => play((tones ? 'vowels/'+color+'/' : '')+mode+'/'+row+'-'+v,row,b,
+      name+' · '+byId(mode).textContent+(tones ? ' · '+byId(color).textContent : ''));
+    byId('pads').append(b);
+  });
+}
+for (const id of ['short','long']) byId(id).onclick = () => {
+  mode = id;
+  for (const option of ['short','long']) byId(option).setAttribute('aria-pressed',String(id===option));
+};
+byId('cue').onclick = () => play('black-gate','choir',byId('cue'),'검은 성문 · 136 BPM');
+byId('reel').onclick = () => play('sections','choir',byId('reel'),'베이스 → 테너 → 알토 → 소프라노');
+if (tones) {
+  byId('colors').hidden = false;
+  byId('tip').textContent = '발음을 누른 뒤 음색을 바꾸면 같은 발음을 다시 들어볼 수 있습니다.';
+  byId('cue').textContent = '▶ 관현악판 · 1분 46초';
+  byId('reel').textContent = '▶ 음색 비교 · 32초';
+  byId('cue').onclick = () => play('black-gate-boss','choir',byId('cue'),'검은 성문 · 관현악판');
+  byId('reel').onclick = () => play('voices','choir',byId('reel'),'기존 → 여리게 → 점점 키웠다 줄이기 → 힘있게');
+  const colors = ['mixed','pp','messa','forte'];
+  let pad;
+  byId('pads').addEventListener('click',e => { pad = e.target.closest('.pad') });
+  for (const id of colors) byId(id).onclick = () => {
+    color = id;
+    for (const option of colors) byId(option).setAttribute('aria-pressed',String(id===option));
+    if (pad) { silence(); pad.click() }
+  };
+}
+byId('stop').onclick = silence;
+document.addEventListener('keydown',e => {
+  if(e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+  if(e.code==='Escape') silence();
+  else if(keys[e.code]) keys[e.code].click();
+});
+</script>
+</html>

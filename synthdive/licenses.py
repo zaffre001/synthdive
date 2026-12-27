@@ -20,6 +20,11 @@ EDITS = "Excerpted, filtered, resampled and level adjusted by SynthDive. Playbac
 
 # id: title, author, URL, licence, where the engine uses it.
 SOURCES = {
+    "vocalset": ("VocalSet: A Singing Voice Dataset, v1.2",
+                 "Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo (2018)",
+                 "https://doi.org/10.5281/zenodo.1442513", "CC-BY-4.0",
+                 "choir_bass, choir_tenor, choir_alto, choir_soprano, their pp, messa and forte variants, "
+                 "and choir_breath"),
     "eg_ipt": ("EG-IPT Dataset (Electric Guitar Instrumental Playing Techniques), Version 1",
                "Marco Fiorini, Nicolas Brochec, Joakim Borg and Riccardo Pasini (2025)",
                "https://doi.org/10.5281/zenodo.15205644", "CC-BY-4.0",
@@ -130,6 +135,8 @@ def catalog():
 def attributions(report, sampled=()):
     """Credits a render owes: one {license, text} per attribution source, in a stable order."""
     found = {}
+    if report.get("choir_takes") or report.get("choir_tones_takes"):
+        found["vocalset"] = entry("vocalset")
     if "electric_guitar" in sampled:
         found["eg_ipt"] = entry("eg_ipt")
     sources = manifest("sources")

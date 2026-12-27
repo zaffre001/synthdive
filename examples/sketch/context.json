@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "source": "project",
+  "project": "SynthDive",
+  "cue": "melody-and-harmony",
+  "role": "study",
+  "prompt": "LLM이 루프나 멜로디 생성이 세련된느낌이 안나고 비슷비슷한느낌과 큰 편차없는 멜로디와 진행만 차용해",
+  "scene": {
+    "facts": ["특정 게임이나 청취한 악보는 지정되지 않았다."],
+    "assumptions": ["악기와 속도를 맞춰 선율과 진행이 구별되는지 먼저 살핀다."],
+    "goal": "반복할 때 기억할 구절이 있으면서 시안끼리는 다른 음악으로 들리게 한다.",
+    "constraints": ["기존 프리셋과 다른 게임의 결정은 유지한다."],
+    "playback": "96 BPM, 4/4, 8마디, 20초. WAV 전체를 반복한다."
+  },
+  "renderer": "SynthDive 0.10.0 작업본. 저장소 루트에서 python3 -m examples.sketch.render 실행. 개별 악보는 python3 -m synthdive render 경로.json -o 출력.wav 로 재생성한다.",
+  "versions": [
+    {
+      "id": "A", "parent": null, "score": "output/A.json", "wav": "output/A.wav",
+      "change": "비교 기준으로 고른 nocturne, 시드 0. 템포를 96으로 조정하고 peak_db를 -2.1로 맞췄다."
+    },
+    {
+      "id": "B", "parent": null, "score": "output/B.json", "wav": "output/B.wav",
+      "change": "sketch 시드 7, peak_db -1.9. 도를 유지한 채 위 화음을 바꾸고 마지막 두 박에서 레♭로 벗어났다가 도로 복귀한다."
+    },
+    {
+      "id": "C", "parent": null, "score": "output/C.json", "wav": "output/C.wav",
+      "change": "sketch 시드 22, peak_db -1. 도약을 늦게 시작하고 4마디에 단조 색채를 빌린 뒤 마지막 두 마디에서 화음의 길이를 3+3+2박으로 바꿨다."
+    },
+    {
+      "id": "D", "parent": "B", "score": "output/D.json", "wav": "output/D.wav",
+      "change": "B의 1–2마디 선율을 유지했다. 3마디의 긴 고음과 5–6마디의 베이스 응답을 직접 썼다. 비브라폰과 전자피아노를 겹치고 악구 끝에서 드럼을 덜어냈다. peak_db -2.1."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "presented": ["A", "B", "C", "D"],
+      "setting": "피아노 시안 세 개와 B를 편곡한 D. FFmpeg ebur128로 측정한 통합 음량은 모두 약 -16.2 LUFS다.",
+      "hypothesis": "기억할 리듬을 남기면서 저음의 이동과 응답 위치를 다르게 쓰면 루프가 반복돼도 다음 구절을 덜 쉽게 예측할 수 있다.",
+      "fixed": ["템포", "마디 수", "통합 음량", "A·B·C의 피아노 음색"],
+      "question": "두 바퀴째에도 다음 구절이 궁금했던 버전이나 마디가 있나요?",
+      "feedback": [],
+      "choice": null,
+      "status": "pending",
+      "decision": null
+    }
+  ],
+  "current": {
+    "accepted": null,
+    "resume_from": null,
+    "scope": "SynthDive 작곡 예제에만 해당한다.",
+    "keep": [],
+    "avoid": [],
+    "next": "선호 구간이 확인되면 해당 버전에서 선율 또는 반주 한쪽만 다시 써서 비교한다."
+  }
+}

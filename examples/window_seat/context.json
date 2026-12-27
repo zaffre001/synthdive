@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "source": "project",
+  "project": "SynthDive",
+  "cue": "window-seat",
+  "role": "study",
+  "prompt": "근데 시드로 다양하게 만드는거보다 LLM이 직접 작곡할때 세련된 멜로디랑 코드진행을 만들어내는게 더 중요해",
+  "scene": {
+    "facts": [
+      "앞선 비교는 ../sketch/context.json에 있다. 이번 피드백은 직접 작곡하는 방식의 우선순위에 관한 것이며 특정 시안을 채택한 것은 아니다.",
+      "r3 이후 작곡 가이드에 대한 요청 원문 — 앞으로 LLM이 직접 작곡할때 같은 분위기랑 악기 구성이라도 이렇게 박자나 템포, 곡 구조까지 다양하게 가져갈 수 있게 작곡 가이드에 반영해줘"
+    ],
+    "assumptions": ["창가에 앉아 누군가를 기다리는 장면을 가정했다. 특정 게임과 장르는 지정되지 않았다."],
+    "goal": "첫 구절을 알아볼 수 있게 하면서 두 번째에는 그 밑에서 기분이 바뀌게 한다.",
+    "constraints": ["이 비교에서는 같은 피아노 한 대로 선율과 화성 각각의 영향을 듣는다."],
+    "playback": "각 WAV 전체 반복. r1·r2는 6/8박자 10마디, 4분음표 기준 80 BPM, 22.5초. r3는 4/4 54 BPM 40초, 5/8 100 BPM 27초, 3/4 135 BPM 32초."
+  },
+  "renderer": "SynthDive 0.10.0 작업본. 저장소 루트에서 r1은 python3 -m examples.window_seat.score, r2는 python3 -m examples.window_seat.three, r3는 python3 -m examples.window_seat.forms 실행. 각 악보에 직접 적은 음표를 사용한다.",
+  "versions": [
+    {
+      "id": "first", "parent": null, "score": "output/first.json", "wav": "output/first.wav",
+      "change": "첫 구절은 베이스와 함께 시작한다. 2·6마디 첫 박에서 미를 다시 친다. peak_db -2.1."
+    },
+    {
+      "id": "melody", "parent": "first", "score": "output/melody.json", "wav": "output/melody.wav",
+      "change": "반주를 고정했다. 1·5마디의 시작을 8분음표 하나 늦추고 마지막 미를 다음 마디까지 잇는다. 4·6마디의 응답을 줄이고 7마디에 높은 라를 한 번 둔다. peak_db -2."
+    },
+    {
+      "id": "harmony", "parent": "first", "score": "output/harmony.json", "wav": "output/harmony.wav",
+      "change": "선율 전체와 반주 리듬을 고정했다. 베이스를 1–4마디 레–도♯–시–라, 5–9마디 시–시♭–라–솔♯–솔로 고쳤다. 5–9마디에 안쪽 레를 공통음으로 둔다. peak_db -2.9."
+    },
+    {
+      "id": "window-seat", "parent": "melody", "score": "output/window-seat.json", "wav": "output/window-seat.wav",
+      "change": "melody의 선율과 harmony의 반주를 합쳤다. 6마디에서 미가 끊어지지 않은 채 저음과 내성의 시가 시♭로 내려간다. peak_db -2.1."
+    },
+    {
+      "id": "rainglass", "parent": null, "score": "output/three/rainglass.json", "wav": "output/three/rainglass.wav",
+      "change": "r2 《창을 타는 비》. 첫 세 마디에 미♭ 저음을 두고 높은 솔에서 레로 떨어뜨렸다. 선율을 유지하고 7마디의 솔과 시♭ 반주를 벌려 짧은 레–미♭가 드러나게 했다. peak_db -2.4."
+    },
+    {
+      "id": "folded-letter", "parent": null, "score": "output/three/folded-letter.json", "wav": "output/three/folded-letter.wav",
+      "change": "r2 《접어 둔 편지》. 미를 두 번 두드리고 라로 뛰는 첫 구절을 Am9와 Fmaj9 위에서 다르게 이었다. 5마디에서 파를 다시 치던 자리를 길게 이어 6마디의 반복음이 먼저 들리게 했다. peak_db -3.5."
+    },
+    {
+      "id": "lit-windows", "parent": null, "score": "output/three/lit-windows.json", "wav": "output/three/lit-windows.wav",
+      "change": "r2 《맞은편 불빛》. 두 박의 반주 위에 세 번씩 울리는 넓은 도약을 썼다. 4–5마디는 화성을 유지한 채 짧은 도를 거쳐 라를 다음 마디까지 이었다. 7마디 파♯를 늘리고 미가 8마디로 넘어가게 했다. peak_db -1.7."
+    },
+    {
+      "id": "empty-chair", "parent": null, "score": "output/forms/empty-chair.json", "wav": "output/forms/empty-chair.wav",
+      "change": "r3 《빈 의자》. 4/4박자 9마디. 3+4+2마디에 걸쳐 선율을 왼손에서 오른손으로 넘겼다가 다시 낮춘다. 첫 세 마디의 오른손은 두고 저음을 가볍게 쳤다. 4마디 안쪽 레♭를 일찍 떼어 선율의 레♭를 새로 짚을 틈을 냈다. peak_db -1.1."
+    },
+    {
+      "id": "escapement", "parent": null, "score": "output/forms/escapement.json", "wav": "output/forms/escapement.wav",
+      "change": "r3 《태엽시계》. 5/8박자 18마디. 7마디부터 3+2를 2+3으로 뒤집고 높은 레를 약하게 쳤다. 시계가 멈추는 11–12마디의 오른손을 유지하고 왼손 네 음의 세기를 낮춰 빈자리를 남겼다. 13마디부터 고음이 돌아오고 17마디부터 음이 빠진다. peak_db -1.7."
+    },
+    {
+      "id": "last-waltz", "parent": null, "score": "output/forms/last-waltz.json", "wav": "output/forms/last-waltz.wav",
+      "change": "r3 《불 꺼진 극장의 왈츠》. 3/4박자 24마디. 9마디부터 바단조로 바뀌고 17마디에 주제가 돌아온다. 오른손 선율을 고정하고 3마디 셋째 박의 반주를 비워 높은 파 끝의 레를 드러냈다. 19마디에는 같은 자리에 여린 파 하나만 남겨 높은 솔을 길게 받쳤다. peak_db -3.0."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "presented": ["first", "melody", "harmony", "window-seat"],
+      "setting": "같은 음색으로 5–7마디와 반복 경계를 비교한다. FFmpeg ebur128로 측정한 네 파일의 통합 음량은 각각 약 -16.5 LUFS다.",
+      "hypothesis": "미를 다시 치지 않으면 화음이 어두워지는 순간이 드러나고 7마디의 높은 라를 기다릴 여유가 생긴다.",
+      "fixed": ["피아노", "템포와 길이", "반주 타이밍", "공간감", "통합 음량"],
+      "question": "9초부터 첫 구절이 돌아올 때 어느 판에서 그 뒤의 변화가 가장 자연스럽게 들리나요?",
+      "feedback": [],
+      "choice": null,
+      "status": "pending",
+      "decision": null
+    },
+    {
+      "id": "r2",
+      "prompt": "그럼 같은 분위기에 같은 악기 구성으로 멜로디랑 코드진행은 완전히 다른 루프 3개 직접 작곡해봐",
+      "presented": ["rainglass", "folded-letter", "lit-windows"],
+      "setting": "r1의 window-seat에서 차분히 기다리는 분위기와 피아노 편성을 가져왔다. 템포, 박자와 길이도 같게 두고 세 곡의 선율과 진행을 각각 새로 썼다. 마디별 코드는 three.md에 있다.",
+      "hypothesis": "긴 하행, 짧은 반복음, 박을 가로지르는 도약에 서로 다른 저음과 화성 경로를 붙이면 같은 장소에서도 세 곡을 각각 기억할 수 있다.",
+      "fixed": ["피아노 한 대와 파트 설정", "6/8박자, 4분음표 기준 80 BPM", "10마디 22.5초", "room 0.24, reverb_seconds 1.95", "통합 음량 약 -16.5 LUFS"],
+      "question": "세 곡 중 반복해서 들어도 가장 기억에 남는 구절은 어디인가요?",
+      "feedback": ["아직 세곡 다 비슷비슷한 느낌이 나는데 분위기랑 악기만 유지하고 박자나 템포, 곡 구조도 완전히 다르게 해서 3개 다시 작곡해봐"],
+      "choice": null,
+      "status": "revise",
+      "decision": "공통 박자와 길이, 마디마다 비슷하게 움직이는 반주가 닮게 들리는 원인으로 보인다. r3에서 차분한 기다림과 피아노 한 대만 이어받아 세 곡을 새로 쓴다."
+    },
+    {
+      "id": "r3",
+      "prompt": "아직 세곡 다 비슷비슷한 느낌이 나는데 분위기랑 악기만 유지하고 박자나 템포, 곡 구조도 완전히 다르게 해서 3개 다시 작곡해봐",
+      "presented": ["empty-chair", "escapement", "last-waltz"],
+      "setting": "각 곡의 첫 구절과 중간부, 마지막 마디에서 첫 마디로 넘어가는 곳을 비교한다. 4분음표 기준 BPM과 마디별 진행은 forms.md에 있다. FFmpeg ebur128로 측정한 각 WAV의 통합 음량은 -16.5 LUFS다.",
+      "hypothesis": "느리게 손을 바꾸는 한 구절, 쌓이다 멎는 시계 리듬, 단조 중간부를 거쳐 돌아오는 왈츠는 첫 몇 초의 박동과 한 바퀴의 모양이 모두 다르게 들릴 것이다.",
+      "fixed": ["차분하게 누군가를 기다리는 분위기", "피아노 한 대"],
+      "question": "이번에도 서로 비슷하게 느껴지는 두 곡이나 구간이 있나요?",
+      "feedback": [],
+      "choice": null,
+      "status": "pending",
+      "decision": null
+    }
+  ],
+  "current": {
+    "accepted": null,
+    "resume_from": null,
+    "scope": "차분한 기다림과 피아노 한 대는 《창가 한 자리》에 한정한다. 같은 분위기와 편성에서도 독립된 곡마다 박자·템포·구조를 새로 정하는 방법은 작곡 가이드에 반영한다.",
+    "keep": ["차분하게 누군가를 기다리는 분위기", "피아노 한 대", "선율과 코드 진행 직접 작곡"],
+    "avoid": ["세 곡에 같은 박자와 템포, 곡 구조를 쓰는 것"],
+    "next": "r3에 대한 반응이 오면 지목된 곡과 구간의 악보를 바탕으로 수정한다. 이전 두 회차의 악보는 보존한다."
+  }
+}

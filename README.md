@@ -28,6 +28,36 @@ python3 -m unittest discover -s tests -v
 - 배경음악은 edm(보컬찹·콰이어, 128 BPM), future_bass(하프타임 드럼·보컬찹·콰이어, 150 BPM), blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
 
+## 음원 라이선스와 크레딧
+
+내장 음원 대부분은 CC0이거나 조건 없이 쓸 수 있어 결과물에 아무 표기도 필요 없습니다. 아래 주법과 음색에만 CC BY 녹음이 들어 있고, 이를 쓴 WAV를 게임에 넣어 배포할 때는 출처를 표기해야 합니다. 비상업·동일조건·변경금지 조건이 붙은 음원은 없습니다.
+
+| 표기가 필요한 사용 | 출처 | 라이선스 |
+| --- | --- | --- |
+| `electric_guitar`의 피킹이 아닌 단음, `palm_mute`·`bend`·`tremolo_picking`, 기타의 `hammer_on`·`pull_off`·`slide`·`tap`, 베이스의 `pull_off` | EG-IPT v1 | CC BY 4.0 |
+| 베이스의 `hammer_on` | Project16 | CC BY 3.0 |
+| 베이스의 `pinch_harmonic` | n_audioman | CC BY 4.0 |
+| `strings`의 `legato` | xserra, MTG Good-sounds | CC BY 4.0, 3.0 |
+| 관악기의 `legato`, 호른·플루트·오보에의 `flutter_tonguing` | MTG Good-sounds, TaranP, CBFdataset | CC BY 3.0, 4.0 |
+| 피아노의 `key_release`와 페달을 밟은 음의 건반 해제음 | Salamander Grand Piano v3 | CC BY 3.0 |
+| 하프의 `glissando` 일부 테이크와 `pitches` 없는 `arpeggio` | everythingsounds, designerschoice, dobroide | CC BY 4.0 |
+| 콩가의 `heel`·`tip`·`flam` | ramjac | CC BY 4.0 |
+
+렌더할 때마다 실제로 쓴 녹음만 판별합니다.
+
+- 렌더 보고서의 `attribution_required`가 `false`이면 표기할 것이 없습니다.
+- `true`이면 `attributions`에 표기 문구가, `licenses`에 해당 라이선스가 나오고, WAV 옆에 `이름.credits.txt`가 생깁니다. 이 파일의 문구를 게임의 크레딧 화면이나 동봉 문서에 넣으세요. 제작자, 원본 주소, 라이선스, SynthDive의 편집 사실이 들어 있습니다.
+- 같은 경로에 표기가 필요 없는 소리를 다시 렌더하면 SynthDive가 만든 이전 크레딧 파일은 지웁니다.
+- 크레딧을 넣을 수 없는 프로젝트라면 `--cc0-only`를 붙이세요. 표기가 필요한 녹음을 쓰는 악보는 오류로 거부하고 파일을 쓰지 않습니다. Python에서는 `render(score, path, cc0_only=True)`입니다.
+
+```sh
+python3 -m synthdive bgm overdrive --bars 4 -o output/overdrive.wav      # output/overdrive.credits.txt 생성
+python3 -m synthdive bgm pick_riff --bars 4 --cc0-only -o output/riff.wav
+python3 -m synthdive render output/drift.json --cc0-only -o output/edit.wav
+```
+
+`python3 -m synthdive list`의 `attribution_sources`에서 출처별 라이선스와 해당 주법을 확인할 수 있습니다. 판별 대상은 내장 음원입니다. [WAV 샘플러](#wav-샘플러)로 불러온 파일의 라이선스는 직접 확인하세요. 전체 출처와 편집 내역은 [CREDITS.txt](synthdive/banks/CREDITS.txt)에 있으며 렌더 보고서의 `credits`가 그 경로입니다.
+
 ## EDM과 퓨처베이스의 보컬찹과 콰이어
 
 `edm`은 128 BPM의 매 박 킥과 엇박 베이스, `future_bass`는 150 BPM의 하프타임 스네어와 킥 뒤에 부풀어 오르는 신스 화음을 씁니다. 둘 다 4·8마디에서 신스 화음을 쉬고 콰이어가 앞으로 나옵니다. 보컬만 들어 보려면 `sfx` 뒤에 아래 표의 악기 이름을 넣으세요. 음원은 패키지에 들어 있습니다.
@@ -946,7 +976,7 @@ python3 -m synthdive bgm electric --bars 4 -o output/electric.wav --score-out ou
 
 지정한 음정과 이동 방향에 가장 가까운 실연 구간을 골라 속도와 음높이를 조정하고, 기존 단음과 겹쳐 연결합니다. 긴 슬라이드는 중간 구간에 실연이 들어갑니다. 같은 피치라도 현별 녹음을 전부 보유한 것은 아닙니다. 일렉기타의 줄별 초기 감쇠는 로컬 Ample Guitar SC 연습 렌더 720개의 단음 구간에서 측정한 초기·후기 음량 비율을 참고했습니다. 렌더 원본은 포함하지 않습니다.
 
-**배포 시 출처 표기**. 새 주법과 일렉기타에는 CC BY 자료가 포함됩니다. 해당 WAV를 게임에 넣을 때 [크레딧](synthdive/banks/CREDITS.txt)을 게임의 음원 출처에 함께 넣으세요. 렌더 결과 JSON의 `credits`는 이 파일의 경로입니다. `transition_takes`는 선택한 전환음 목록, `adaptations`는 다른 악기의 전환음을 섞은 항목입니다. [원본별 목록](synthdive/banks/sources.json)에서 사용한 파일명을 확인할 수 있습니다.
+**배포 시 출처 표기**. 새 주법과 일렉기타에는 CC BY 자료가 포함됩니다. 해당 WAV를 게임에 넣을 때 [크레딧](synthdive/banks/CREDITS.txt)을 게임의 음원 출처에 함께 넣으세요. 렌더 결과의 `attributions`와 WAV 옆의 `.credits.txt`에 실제로 쓴 녹음의 표기 문구만 나옵니다([음원 라이선스와 크레딧](#음원-라이선스와-크레딧)). `credits`는 전체 출처 파일의 경로입니다. `transition_takes`는 선택한 전환음 목록, `adaptations`는 다른 악기의 전환음을 섞은 항목입니다. [원본별 목록](synthdive/banks/sources.json)에서 사용한 파일명을 확인할 수 있습니다.
 
 - [EG-IPT v1](https://doi.org/10.5281/zenodo.15205644), Fiorini 외 3인, CC BY 4.0
 - [Project16의 베이스 해머온](https://freesound.org/people/Project16/packs/10120/), Freesound에 개별 공개된 CC BY 3.0 녹음 4개
@@ -1627,3 +1657,9 @@ print(render(score, "output/chase.wav"))
 | gain, pan | 상대 음량은 0~4(기본 1), 좌우 위치는 -1~1(기본 0)입니다. 전체 음량은 peak_db로 바꿉니다. |
 
 같은 실행 환경에서 악보와 시드를 고정하면 같은 PCM을 얻습니다. 시드만 변경해도 이미 저장된 악보의 음표는 그대로 유지됩니다. 음표 변주가 필요하면 새 시드로 프리셋을 다시 만드세요.
+
+## 라이선스
+
+- **코드와 문서**: [SynthDive 소프트웨어 사용권 계약](LICENSE)을 따릅니다. 상업적 목적을 포함해 설치하고 실행할 수 있지만, 코드를 재배포하거나 수정할 수는 없습니다.
+- **결과물**: 렌더한 WAV와 직접 쓰거나 고친 악보에는 SynthDive가 권리를 주장하지 않습니다. 게임에 넣어 자유롭게 배포할 수 있습니다.
+- **내장 음원**: 원저작자의 라이선스(CC0, CC BY)를 따르며 이 계약의 제한을 받지 않습니다. 표기가 필요한 경우는 [음원 라이선스와 크레딧](#음원-라이선스와-크레딧)을 참고하세요.

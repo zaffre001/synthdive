@@ -8,6 +8,7 @@ version = "0.10.0"
 description = "Offline game audio renderer for agents"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
+classifiers = ["Private :: Do Not Upload"]
 
 [project.scripts]
 synthdive = "synthdive.__main__:main"

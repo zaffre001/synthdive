@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, dx7, fm, harp, marimba, piano, picking, vcsl, vocals, vsco, winds
+from . import bass, bowed, dx7, fm, harp, licenses, marimba, piano, picking, vcsl, vocals, vsco, winds
 from . import orchestral_percussion as percussion
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import LIBRARIES, VOICES
@@ -94,6 +94,8 @@ def main():
         if cmd == "bgm":
             p.add_argument("--bpm", type=float)
             p.add_argument("--bars", type=int, default=8)
+        p.add_argument("--cc0-only", action="store_true",
+                       help="Refuse a score that uses recordings requiring attribution")
         p.add_argument("-o", "--output", required=True, type=Path)
     args = parser.parse_args()
     try:
@@ -152,6 +154,7 @@ def main():
                           bend_start_midi_ranges=BEND_RANGES,
                           midi_ranges=midi_ranges,
                           parts=parts(), guitar_fx=TONES,
+                          attribution_sources=licenses.catalog(),
                           foley={k: dict(category=v["category"], seconds=v["seconds"],
                                          ambient=v["ambient"], hits=v["hits"])
                                  for k, v in catalog().items()})
@@ -177,7 +180,8 @@ def main():
                 if not 0 <= tail <= 120:
                     raise ValueError("tail must be 0–120 seconds")
                 score["length"] += tail
-            result = render(score, args.output, base_dir=base_dir)
+            result = render(score, args.output, base_dir=base_dir,
+                            cc0_only=getattr(args, "cc0_only", False))
             if score_out:
                 score_out.parent.mkdir(parents=True, exist_ok=True)
                 if args.cmd == "sample":

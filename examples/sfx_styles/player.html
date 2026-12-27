@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SynthDive · 게임 효과음 비교</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f5fb;--muted:#a4afc4;--line:#303747}
+body{margin:0;background:#10131b;color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{width:min(960px,95vw);margin:clamp(15px,5vh,48px) auto}
+header,footer,.between,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+b{color:#91d6cc;font-size:11px;letter-spacing:.22em}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.05em;margin:2px 0 0}
+p{font-size:14px;color:var(--muted);margin:7px 0 21px}
+button,a{color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none;font:inherit}
+button{background:#1c2331;border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-weight:600}
+button:hover{background:#293143;border-color:#748096}
+button:focus-visible,a:focus-visible{outline:3px solid #f4ede3;outline-offset:2px}
+#all{color:#112520;background:#a0e2d1;border:0}
+#grid{display:grid;grid-template-columns:1fr repeat(3,1.68fr);gap:9px}
+.corner{color:#8f9ab2;display:flex;align-items:center;padding-left:12px;letter-spacing:.1em;font-size:10px}
+.cartoon{--tone:#ffbc86;--bg:#30251f;--edge:#553e30}
+.realistic{--tone:#a2e1b2;--bg:#172b27;--edge:#2d4941}
+.scifi{--tone:#98ceff;--bg:#1c283b;--edge:#30465f}
+.col,.cell{color:var(--tone);border-color:var(--edge);background:var(--bg)}
+.col{font-size:17px;display:flex;align-items:center;justify-content:center;gap:9px}
+.col small,.act small{font-size:10px;letter-spacing:.12em;opacity:.8}
+.act{text-align:left;font-size:15px;padding:12px}
+.act .between{gap:3px}
+.act small{display:block;color:var(--muted);margin-top:3px}
+.play{font-size:10px}
+.cell{display:flex;align-items:center;gap:8px;padding:10px 14px;position:relative}
+.cell svg{width:100%;height:36px;flex:1;min-width:0}
+.cell small{font-size:11px;font-weight:400;white-space:nowrap;opacity:.85;font-variant-numeric:tabular-nums}
+.cell:hover,.col:hover,.cell.lit{border-color:var(--tone);background:var(--bg);box-shadow:inset 0 0 0 1px var(--tone)}
+.cell.lit{background:var(--tone);color:#151923}
+footer{margin:18px 0 13px;background:#181d28;border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+#status{font-size:14px}
+a{font-size:13px;color:#9ce1cf;white-space:nowrap}a:not([href]){display:none}
+details{font-size:12px;color:#95a1b7;margin:8px 3px}
+summary{cursor:pointer}pre{white-space:pre-wrap;word-break:break-word}
+@media(max-width:710px){
+header{flex-wrap:wrap;gap:8px}.controls{gap:6px}
+#grid{gap:5px;grid-template-columns:1.16fr repeat(3,1fr)}
+button{border-radius:9px;font-size:13px;padding:9px}
+.cell{display:grid;justify-items:center;padding:7px 5px;gap:0}.cell svg{height:30px}
+.col,.act{font-size:13px;padding:9px 6px;gap:4px}
+.col small,.corner,.cell .play{display:none}.act small{font-size:9px}.act .play{font-size:8px}
+#grid .col:first-of-type{grid-column:2}.cell small{font-size:10px}
+footer{margin-top:12px;padding:10px}p{font-size:13px;margin-bottom:12px}#status{font-size:12px}
+}
+</style>
+<main>
+<header><div><b>SYNTHDIVE　/　SFX</b><h1>한 동작, 세 가지 소리</h1></div>
+<div class="controls"><button id="all">▶ 전체 듣기</button><button id="stop">■ 정지</button></div></header>
+<p>왼쪽 동작을 누르면 세 스타일이 차례로 재생됩니다. 위쪽 스타일을 누르면 여섯 동작을 이어서 들을 수 있습니다.</p>
+<section id="grid" aria-label="스타일별 게임 효과음"><div class="corner">ACTION / STYLE</div></section>
+<footer><output id="status" aria-live="polite">파형을 눌러 한 소리씩 비교해 보세요.</output><a id="download">WAV 저장 ↓</a></footer>
+<details><summary>음원 정보와 녹음 출처</summary><p>각 파형은 해당 음원 전체의 크기 변화를 표시합니다. 48 kHz · 16비트 스테레오 · seed 7</p><pre>{{CREDITS}}</pre></details>
+</main>
+<script>
+const clips={{AUDIO}};
+const styles=['카툰풍','실사풍','SF풍'], colors=['cartoon','realistic','scifi'];
+const labels=['메뉴 이동','선택','취소','아이템 획득','공격','피격'];
+const names=['MOVE','CONFIRM','CANCEL','PICKUP','ATTACK','HURT'];
+const $=id=>document.getElementById(id);
+let ctx, decoded, serial=0, nodes=[], active;
+function highlight(key){
+  if(active)active.classList.remove('lit');
+  active=key?$('pad-'+key):null;
+  if(!active)return;
+  active.classList.add('lit');
+  const [i,j]=key.split('-'), clip=clips[key];
+  $('status').textContent=labels[i]+'　·　'+styles[j]+'　·　'+clip.ms+' ms';
+  $('download').href='data:audio/wav;base64,'+clip.wav;
+  $('download').download=clip.name;
+}
+function stop(){
+  serial++;
+  if(ctx)for(const [src,vol] of nodes){
+    const t=ctx.currentTime;
+    vol.gain.setTargetAtTime(0,t,.003);
+    src.stop(t+.018);
+  }
+  nodes=[];highlight(null);
+}
+async function play(items){
+  stop();
+  const own=serial;
+  try{
+    ctx??=new AudioContext();
+    await ctx.resume();
+    decoded??=Promise.all(Object.entries(clips).map(async ([id,c])=>{
+      const bytes=Uint8Array.from(atob(c.wav),ch=>ch.charCodeAt(0));
+      return [id,await ctx.decodeAudioData(bytes.buffer)];
+    })).then(Object.fromEntries);
+    const audio=await decoded;
+    if(serial!==own)return;
+    const origin=ctx.currentTime+.02;
+    for(const [id,at] of items){
+      const src=ctx.createBufferSource(),vol=ctx.createGain();
+      src.buffer=audio[id];src.connect(vol).connect(ctx.destination);
+      src.start(origin+at);nodes.push([src,vol]);
+    }
+    let prev=-1;
+    const [last,at]=items[items.length-1];
+    function paint(){
+      if(serial!==own)return;
+      const pos=ctx.currentTime-origin;
+      while(prev+1<items.length&&pos>=items[prev+1][1])highlight(items[++prev][0]);
+      if(pos<at+Math.max(.23,audio[last].duration))requestAnimationFrame(paint);
+      else{nodes=[];highlight(null)}
+    }
+    paint();
+  }catch(err){
+    if(serial===own){decoded=null;stop();$('status').textContent='재생할 수 없습니다. 압축 파일에서 WAV를 열어 주세요.'}
+  }
+}
+function button(css,title,inside,items){
+  const btn=document.createElement('button');
+  btn.className=css;btn.setAttribute('aria-label',title);btn.innerHTML=inside;
+  btn.onclick=()=>play(items);$('grid').append(btn);return btn;
+}
+const row=i=>styles.map((_,j)=>[i+'-'+j,j*.8]);
+styles.forEach((title,j)=>button('col '+colors[j],title+' 여섯 동작',
+  '<span class="play">▶</span>'+title+'<small>6종</small>',labels.map((_,i)=>[i+'-'+j,i])));
+labels.forEach((label,i)=>{
+  button('act',label+' 세 가지 스타일','<span class="between">'+label+'<span class="play">▶</span></span><small>'+names[i]+'</small>',row(i));
+  styles.forEach((title,j)=>{
+    const key=i+'-'+j,clip=clips[key];
+    const bars=clip.shape.map((v,x)=>{const h=Math.max(1.5,34*Math.sqrt(v/100));return '<rect x="'+x*3+'" y="'+(18-h/2)+'" width="1.8" height="'+h+'" rx=".9"/>'}).join('');
+    const wave='<svg viewBox="0 0 144 36" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">'+bars+'</svg>';
+    button('cell '+colors[j],title+' '+label,'<span class="play">▶</span>'+wave+'<small>'+clip.ms+' ms</small>',[[key,0]]).id='pad-'+key;
+  });
+});
+$('all').onclick=()=>play(labels.flatMap((_,i)=>row(i).map(([k,t])=>[k,i*2.65+t])));
+$('stop').onclick=()=>{stop();$('status').textContent='정지';$('download').removeAttribute('href')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('stop').click()});
+</script>
+</html>

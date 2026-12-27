@@ -108,7 +108,15 @@ https://github.com/user-attachments/assets/8360156d-6c25-43dd-a288-665c0fe32788
 
 ## 快速开始
 
-SynthDive 在 Python 3.10 及以上版本运行，只需要 NumPy 这一个依赖包。仓库里带有乐器录音，所以体积约为 1.4 GB。先克隆仓库并安装。
+最快的方法是让智能体来安装。把下面这一行粘贴到 Codex 或 Claude Code 这类能执行 shell 的智能体中。
+
+```text
+请阅读 https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md ，并按照其中的步骤安装 SynthDive。
+```
+
+智能体会按照 [INSTALL.md](INSTALL.md) 的步骤克隆仓库，把它安装到虚拟环境中，渲染一个音效来确认安装成功，然后告诉你安装位置和使用方法。
+
+如果想自己安装，请按照下面的步骤操作。SynthDive 在 Python 3.10 及以上版本运行，只需要 NumPy 这一个依赖包。仓库里带有乐器录音，所以下载量约为 1.5 GB，安装后占用约 3 GB 磁盘空间。先克隆仓库并安装。
 
 ```sh
 git clone https://github.com/zaffre001/synthdive.git

@@ -1,0 +1,9 @@
+{
+  "instrument": "solo acoustic cello with a woody resonant tone, open A string",
+  "notes": ["A3"],
+  "articulations": ["arco", "pizzicato"],
+  "dynamics": ["medium"],
+  "round_robin": 2,
+  "seconds": 2.5,
+  "seed": 817
+}

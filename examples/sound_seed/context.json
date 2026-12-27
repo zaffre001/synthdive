@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "source": "project",
+  "project": "SynthDive 작곡 실험",
+  "cue": "언덕 위 간이역",
+  "prompt": "비지엠 작곡은 openai sound로 부터 아이디어나 시드를 얻어서 제작하는 기능을 실험해보세요",
+  "scene": {
+    "facts": [
+      "Sound가 생성한 짧은 음악을 작곡의 출발점으로 삼는다."
+    ],
+    "assumptions": [
+      "승강장 주변을 천천히 돌아보는 게임 상황을 가정한다.",
+      "해가 뜰 때와 막차를 기다릴 때 같은 장소를 떠올리게 한다."
+    ],
+    "goal": "음색과 속도가 바뀌어도 첫 선율을 알아보는지 확인한다.",
+    "constraints": [
+      "같은 네 마디에서 두 곡을 시작한다."
+    ],
+    "playback": "완성된 WAV 전체를 반복한다. 장면 전환은 실험에 포함하지 않았다."
+  },
+  "renderer": "SynthDive 0.10.0, 48 kHz 16-bit stereo. python3 -m examples.sound_seed.station",
+  "versions": [
+    {
+      "id": "motif",
+      "parent": null,
+      "score": "motif.json",
+      "wav": "../../output/sound-seed/motif.wav",
+      "change": "r1. 13개 음을 8분음표 간격에 맞춰 적었다. 길이와 세기는 추정했다."
+    },
+    {
+      "id": "day",
+      "parent": "motif",
+      "score": "../../output/sound-seed/day.json",
+      "wav": "../../output/sound-seed/day.wav",
+      "change": "r1. D장조 중심. 96 BPM. 어쿠스틱 기타와 셰이커로 걸음의 속도를 표현한다. 플루트 선율을 살리려고 9~12마디 현악기의 gain을 0.29에서 0.19로 내렸다."
+    },
+    {
+      "id": "night",
+      "parent": "motif",
+      "score": "../../output/sound-seed/night.json",
+      "wav": "../../output/sound-seed/night.wav",
+      "change": "r1. B단조 중심. 80 BPM. 피아노와 하프가 선율을 교대하고 여백을 둔다. 현악기의 gain을 0.22에서 0.17로 내려 주선율을 살렸다."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "presented": [
+        "motif",
+        "day",
+        "night"
+      ],
+      "setting": "원본과 악보 재연주를 듣고 두 곡의 같은 마디를 비교한다. 양쪽 WAV의 반복 경계를 점검했다.",
+      "hypothesis": "처음 세 번의 반복음과 2마디의 도약이 시간대가 달라져도 같은 장소를 떠올리게 한다.",
+      "fixed": [
+        "첫 주제의 음정과 시작 박",
+        "두 곡 모두 16마디"
+      ],
+      "question": "두 버전이 같은 역의 다른 시간대로 들리는가?",
+      "feedback": [],
+      "choice": null,
+      "status": "pending",
+      "decision": null
+    }
+  ],
+  "current": {
+    "accepted": null,
+    "resume_from": "motif",
+    "scope": "이번 실험에만 적용한다.",
+    "keep": [],
+    "avoid": [],
+    "next": "선율과 두 편곡의 청취 피드백을 기다린다."
+  },
+  "material": {
+    "generator": "OpenAI Sound",
+    "wav": "../../output/sound-seed/originals/idea.wav",
+    "notes": "../../output/sound-seed/measurements.json",
+    "description": "마림바 독주 10초. 96 BPM과 네 마디는 지정했다. 구체적인 선율과 리듬은 생성 결과에서 추출했다."
+  }
+}

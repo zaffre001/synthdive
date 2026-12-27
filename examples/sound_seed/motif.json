@@ -1,0 +1,99 @@
+{
+  "kind": "bgm",
+  "length": 16,
+  "bpm": 96.0,
+  "peak_db": -8.2,
+  "events": [
+    {
+      "voice": "marimba",
+      "at": 0.0,
+      "pitch": "D4",
+      "duration": 0.86,
+      "velocity": 88
+    },
+    {
+      "voice": "marimba",
+      "at": 1.0,
+      "pitch": "D4",
+      "duration": 0.43,
+      "velocity": 89
+    },
+    {
+      "voice": "marimba",
+      "at": 1.5,
+      "pitch": "D4",
+      "duration": 1.29,
+      "velocity": 90
+    },
+    {
+      "voice": "marimba",
+      "at": 3.0,
+      "pitch": "E4",
+      "duration": 0.86,
+      "velocity": 87
+    },
+    {
+      "voice": "marimba",
+      "at": 4.0,
+      "pitch": "D4",
+      "duration": 0.43,
+      "velocity": 89
+    },
+    {
+      "voice": "marimba",
+      "at": 4.5,
+      "pitch": "A4",
+      "duration": 0.86,
+      "velocity": 81
+    },
+    {
+      "voice": "marimba",
+      "at": 5.5,
+      "pitch": "F#4",
+      "duration": 1.4,
+      "velocity": 85
+    },
+    {
+      "voice": "marimba",
+      "at": 8.0,
+      "pitch": "F#4",
+      "duration": 0.86,
+      "velocity": 87
+    },
+    {
+      "voice": "marimba",
+      "at": 9.0,
+      "pitch": "E4",
+      "duration": 0.43,
+      "velocity": 84
+    },
+    {
+      "voice": "marimba",
+      "at": 9.5,
+      "pitch": "G4",
+      "duration": 0.86,
+      "velocity": 88
+    },
+    {
+      "voice": "marimba",
+      "at": 10.5,
+      "pitch": "F#4",
+      "duration": 0.43,
+      "velocity": 85
+    },
+    {
+      "voice": "marimba",
+      "at": 11.0,
+      "pitch": "E4",
+      "duration": 0.86,
+      "velocity": 86
+    },
+    {
+      "voice": "marimba",
+      "at": 12.0,
+      "pitch": "D4",
+      "duration": 1.4,
+      "velocity": 89
+    }
+  ]
+}

@@ -18,9 +18,53 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 탬버린 · 트라이앵글 · 셰이커
+
+세 악기는 `pitch` 없이 연주합니다. `voice`로 악기를 고르고 `articulation`으로 주법을 지정하세요. `python3 -m synthdive list`의 `hand_percussion_articulations`에서 악기별 주법을 확인할 수 있습니다.
+
+| 악기와 기본 주법 | 실연 녹음 | 주법 |
+| --- | ---: | --- |
+| `tambourine` · `hit` | 18 | 타격 `hit`, 흔들기 `shake`, 내림·올림 `down`·`up`, 일반·느린·빠른 롤 `roll`·`slow_roll`·`fast_roll`, 크레셴도 `crescendo` |
+| `orchestral_triangle` · `open` | 13 | 열린 타격 `open`, 짧은 울림 `damped`, 뮤트 `muted`, 롤 `roll` |
+| `shaker` · `shake` | 25 | 내림·올림 `down`·`up`, 더블 `double_down`·`double_up`, 대형 셰이커 `large_down`·`large_up`, 타격 `hit`, 슬랩 `slap`, 롤 `roll`, 에그 셰이커 크레셴도 `crescendo` |
+
+- 셰이커의 기본 `shake`는 연주 순서대로 내림과 올림을 교대합니다. 방향별로 녹음 두 개를 번갈아 쓰며 `velocity` 80부터 밝은 HighFaster 음색을 선택합니다. `double_down`과 `double_up`은 원본 Double 그룹의 각 방향을 한 번씩 재생합니다. 두 방향이 모두 필요하면 두 이벤트를 적습니다.
+- 트라이앵글의 세 타격은 원본 Hit, HitM, HitFM을 울림 길이에 따라 구분했습니다. `damped`나 `muted`를 연주하면 앞서 울리던 `open`과 `roll`이 멈춥니다. 다음 반복의 첫 타격에도 적용합니다. `voice`가 `triangle`이면 주법을 생략할 때 기존 삼각파를, 주법을 지정할 때 트라이앵글 실연을 사용합니다.
+- 탬버린 일반 타격과 트라이앵글 타격은 `velocity` 84부터 강한 녹음을 씁니다. 탬버린 일반 롤은 1–57, 58–97, 98–127 세 강도로 나뉩니다.
+- `duration`을 생략하면 녹음 길이대로 연주합니다. 지정하면 롤은 그 시점에 멈추고 녹음한 끝소리가 이어집니다. `crescendo`는 녹음에서 소리가 커지는 구간의 정점을 그 시점에 맞추고 이후 잦아드는 연주를 이어 갑니다. 길이 단위는 효과음에서 초, BGM에서 4분음표입니다. `release`는 `duration` 뒤에 남길 최대 시간(0–12초)입니다.
+
+아래 한 마디에서 셰이커는 강약과 관계없이 방향을 바꾸고, 트라이앵글은 3박째에 울림이 끊깁니다.
+
+```json
+{
+  "kind": "bgm", "bpm": 112, "length": 4,
+  "events": [
+    {"voice":"orchestral_triangle","articulation":"open","at":0},
+    {"voice":"shaker","at":0,"velocity":94},
+    {"voice":"shaker","at":0.5,"velocity":65},
+    {"voice":"tambourine","articulation":"hit","at":1},
+    {"voice":"shaker","at":1,"velocity":88},
+    {"voice":"shaker","at":1.5,"velocity":68},
+    {"voice":"orchestral_triangle","articulation":"muted","at":2},
+    {"voice":"tambourine","articulation":"fast_roll","at":3,"duration":1,"release":0.3}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive sfx tambourine -o output/tambourine.wav
+python3 -m synthdive sfx orchestral_triangle -o output/orchestral_triangle.wav
+python3 -m synthdive sfx shaker -o output/shaker.wav
+python3 -m synthdive bgm boardwalk --bars 4 -o output/boardwalk.wav --score-out output/boardwalk.json
+```
+
+[VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE)와 [VCSL](https://versilian-studios.com/vcsl/)의 WAV 50개, brunoboselli의 [탬버린](https://freesound.org/people/brunoboselli/sounds/699895/)과 [에그 셰이커](https://freesound.org/people/brunoboselli/sounds/249706/)에서 추출한 6개 연주 구간은 모두 CC0입니다. 렌더 결과의 `percussion_takes`에서 사용한 키를 [녹음 목록](synthdive/banks/hand_percussion.json)에서 찾을 수 있습니다. `offset`은 원본 내 시작 위치이며 `frames`, `end`, `peak`는 추출한 구간의 길이, 롤 종료 위치, 크레셴도 정점입니다. 단위는 32 kHz 프레임입니다.
+
+재빌드하려면 [출처](synthdive/banks/CREDITS.txt)에 안내된 원본 WAV와 Freesound HQ 미리듣기 `699895.mp3`, `249706.mp3`를 모은 뒤 FFmpeg가 설치된 환경에서 `python3 tools/build_hand_percussion.py /path/to/takes`를 실행하세요.
 
 ## 팀파니 · 콘서트 베이스 드럼 · 오케스트라 심벌
 

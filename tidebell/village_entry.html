@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>썰물의 종 · 마을에서 전투로</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081b26;color:#e8f6f6;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;min-height:100svh;display:grid;place-items:center;word-break:keep-all}
+main{width:min(92vw,740px);margin:32px auto}
+header,.row,.captions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 2px 17px;flex-wrap:wrap}b{font-size:.71rem;color:#8fcac7;letter-spacing:.2em}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.05em;margin:4px 0 0}
+output,details,.captions,p{font-size:.87rem;color:#afccd0}output{font-variant-numeric:tabular-nums}
+article{border-radius:24px;overflow:hidden;border:1px solid #285060;background:#102c38}
+svg{display:block;width:100%}section{padding:clamp(15px,4vw,28px)}
+h2{font-size:1.15rem;letter-spacing:-.025em;margin:0}p{margin:6px 0 14px}
+button{flex:1;cursor:pointer;font:inherit;font-weight:650;color:inherit;border:1px solid #426472;background:#163948;border-radius:13px;padding:13px 7px}
+button.primary{background:#abeee1;color:#0b3038;border-color:transparent}
+button.active{outline:2px solid #ffcd9a;outline-offset:3px}
+button:hover:enabled{filter:brightness(1.15)}button:focus-visible{outline:3px solid #ffe1a9;outline-offset:3px}
+button:disabled{opacity:.43;cursor:default}
+#stop{flex:0 0 19%}#enter{color:#ffceac;border-color:#a76955}
+hr{border:none;border-top:1px solid #2b515d;margin:23px 0}
+#bar{height:5px;background:#31505c;margin:19px 0 7px;border-radius:3px;overflow:hidden}
+#fill{height:100%;width:0;background:#90dfcf}
+details{margin:15px 4px}summary{cursor:pointer}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}
+@media(max-width:520px){.row{gap:9px}button{font-size:14px}.captions{font-size:12px}}
+</style>
+<main>
+<header><div><b>TIDEBELL　/　SYNTHDIVE</b><h1>마을에서 전투로</h1></div>
+<output id="state" aria-live="polite">썰물의 종</output></header>
+<article>
+{{HARBOUR}}
+<section>
+<h2>부표를 매는 아침　→　한 발 먼저</h2>
+<p>두 버전 모두 7.5초에 전투곡 초판이 시작됩니다. 누르면 처음부터 다시 들을 수 있어요.</p>
+<div class="row">
+<button id="a">A　바로 전환</button><button id="b" class="primary">B　연결구로 전환</button>
+</div>
+<div id="bar"><div id="fill"></div></div>
+<div class="captions"><span id="time">0:00</span><span id="place">마을 1마디</span><span id="length">0:15</span></div>
+<hr>
+<h2>직접 전환하기</h2>
+<p>마을을 재생한 뒤 원하는 순간에 전투를 시작하세요. 다음 큰 박에 맞춰 현악기가 전투곡으로 이어 줍니다.</p>
+<div class="row"><button id="town">마을 재생</button><button id="enter" disabled>전투 진입</button><button id="stop" disabled>정지</button></div>
+</section>
+</article>
+<details><summary>악기 녹음 출처</summary><pre>{{CREDITS}}</pre></details>
+</main>
+<script type="application/octet-stream" id="village">{{VILLAGE}}</script>
+<script type="application/octet-stream" id="skirmish">{{BATTLE}}</script>
+<script type="application/octet-stream" id="entry">{{ENTRY}}</script>
+<script>
+const $=id=>document.getElementById(id);
+const {pulse,lead,fadeStart,fadeEnd,edge}={{TIMING}};
+const curve=Float32Array.from({length:257},(_,i)=>Math.cos(Math.PI*i/512)**2);
+let ctx, data, session, token=0;
+function voice(id, at, loop=false) {
+  const src=ctx.createBufferSource(), gain=ctx.createGain();
+  src.buffer=data[id]; src.loop=loop;
+  src.connect(gain).connect(session.master);
+  src.start(at);
+  session.voices.push(src);
+  return gain.gain;
+}
+function enter(when, bridge) {
+  const g=session.village;
+  session.hit=when;
+  session.start=bridge?when-lead:when;
+  if(bridge){
+    voice('entry',session.start);
+    g.setValueCurveAtTime(curve,session.start+fadeStart,fadeEnd-fadeStart);
+  } else {
+    g.setValueAtTime(1,when-edge).linearRampToValueAtTime(0,when);
+  }
+  const fight=voice('skirmish',when,true);
+  fight.setValueAtTime(0,when).linearRampToValueAtTime(1,when+edge);
+  $('enter').disabled=true;
+}
+function stop(){
+  token++;
+  if(session){
+    const now=ctx.currentTime;
+    session.master.gain.cancelAndHoldAtTime(now);
+    session.master.gain.linearRampToValueAtTime(0,now+.015);
+    for(const v of session.voices) v.stop(now+.018);
+    session=null;
+  }
+  $('stop').disabled=$('enter').disabled=true;
+  $('state').textContent='정지';
+  document.querySelectorAll('.active').forEach(b=>b.classList.remove('active'));
+}
+async function play(mode){
+  stop();
+  const own=token;
+  $('state').textContent='불러오는 중';
+  $('stop').disabled=false;
+  try {
+    ctx??=new AudioContext();
+    await ctx.resume();
+    if(own!==token)return;
+    if(!data){
+      const items=await Promise.all(['village','skirmish','entry'].map(async id=>{
+        const raw=Uint8Array.from(atob($(id).textContent),c=>c.charCodeAt(0));
+        return [id,await ctx.decodeAudioData(raw.buffer)];
+      }));
+      if(own!==token)return;
+      data=Object.fromEntries(items);
+    }
+    const origin=ctx.currentTime+.035, master=ctx.createGain();
+    master.connect(ctx.destination);
+    const live=mode==='town';
+    session={origin,master,voices:[],live,start:Infinity,hit:Infinity};
+    session.village=voice('village',origin,true);
+    session.village.setValueAtTime(0,origin).linearRampToValueAtTime(1,origin+edge);
+    if(live) $('enter').disabled=false;
+    else {
+      enter(origin+8*pulse,mode==='b');
+      master.gain.setValueAtTime(1,origin+15-1/3).linearRampToValueAtTime(0,origin+15);
+      for(const v of session.voices)v.stop(origin+15);
+    }
+    $(mode).classList.add('active');
+    $('length').textContent=live?'1:00 반복':'0:15';
+    function draw(){
+      if(own!==token)return;
+      const now=ctx.currentTime, elapsed=Math.max(0,now-origin);
+      const inBattle=now>=session.hit;
+      const local=(inBattle?now-session.hit:elapsed)%60;
+      const pos=live?local:Math.min(15,elapsed);
+      $('fill').style.width=(pos/(live?60:15)*100)+'%';
+      $('fill').style.background=inBattle?'#ffba91':'#90dfcf';
+      $('place').textContent=(inBattle?'전투 ':'마을 ')+(1+Math.floor(local/(2*pulse)))+'마디';
+      $('time').textContent='0:'+String(Math.floor(pos)).padStart(2,'0');
+      const state=inBattle?'한 발 먼저 · 초판':now>=session.start?'전투 진입 중':'부표를 매는 아침';
+      if($('state').textContent!==state)$('state').textContent=state;
+      if(!live && elapsed>=15){stop();$('state').textContent='재생 완료';return}
+      requestAnimationFrame(draw);
+    }
+    draw();
+  } catch(e) {
+    if(own===token){stop();$('state').textContent='오디오를 재생할 수 없습니다';console.error(e)}
+  }
+}
+for(const id of ['a','b','town'])$(id).onclick=()=>play(id);
+$('enter').onclick=()=>{
+  const t=ctx.currentTime-session.origin+.035;
+  const landing=Math.ceil((t+lead)/pulse)*pulse;
+  enter(session.origin+landing,true);
+  $('town').classList.remove('active');
+  $('enter').classList.add('active');
+};
+$('stop').onclick=stop;
+</script>
+</html>

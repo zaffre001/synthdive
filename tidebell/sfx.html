@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>썰물의 종 · 효과음 청취판</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--foam:#a0e5d5;--muted:#a8c0c8;--line:#2c505d}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#081b26;color:#edf8f6;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{width:min(94vw,810px);padding:25px 0}
+header,.row,footer,.inside{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{margin:0 3px 15px}
+b{font-size:11px;letter-spacing:.21em;color:#86c9c7}
+h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.05em;line-height:1.2;margin:6px 0 0}
+h1 span{font-weight:400;color:var(--muted);font-size:.62em;margin-left:.6em}
+output{font-size:14px;color:var(--foam);text-align:right;font-variant-numeric:tabular-nums}
+article{border-radius:22px;border:1px solid var(--line);overflow:hidden;background:#102b38}
+#harbour{max-height:208px;overflow:hidden;display:flex;align-items:flex-start}
+#harbour svg{width:100%;display:block;transition:filter .5s}
+#harbour[data-index="1"] svg{filter:hue-rotate(-19deg) saturate(1.2)}
+#harbour[data-index="2"] svg{filter:hue-rotate(34deg) brightness(.57)}
+#harbour[data-index="3"] svg{filter:sepia(.45) hue-rotate(-35deg) saturate(1.5)}
+#harbour[data-index="4"] svg{filter:sepia(.5) hue-rotate(-64deg) brightness(.63) saturate(1.55)}
+section{padding:20px 23px 23px}
+button,select,input{font:inherit;cursor:pointer;touch-action:manipulation}
+select,button{border:1px solid #39616d;border-radius:11px;color:inherit;background:#173b48}
+button:hover,select:hover{border-color:#9cc}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd892;outline-offset:3px}
+button{user-select:none;-webkit-user-select:none}
+select{font-size:14px;padding:10px 13px;min-width:121px}
+#toggle{font-size:14px;font-weight:700;color:#0d3338;background:var(--foam);border-color:transparent;padding:11px 14px;min-width:98px}
+#toggle[aria-pressed=true]{background:#fee4ba}
+.row{justify-content:flex-start;gap:10px}
+.range{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+input{width:112px;accent-color:var(--foam)}
+#pads{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:19px}
+.pad{--tint:#a4e5d5;display:flex;flex-direction:column;gap:7px;text-align:left;padding:14px 17px;border-radius:15px;background:linear-gradient(125deg,#1c4150,#153544);transition:transform .1s,border-color .1s}
+.pad:nth-child(4){--tint:#ffda89}
+.pad:nth-child(n+5){--tint:#ffb49c}
+.pad:hover{border-color:var(--tint)}
+.pad.on,.pad:active{border-color:var(--tint);background:#244e58;transform:translateY(2px)}
+.inside{width:100%}
+.pad svg{width:30px;height:30px;color:var(--tint);stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+kbd{border:1px solid #54737f;padding:0 7px;border-radius:6px;color:#bdd5da;font:13px/1.6 ui-monospace,monospace}
+strong{font-size:18px;letter-spacing:-.02em}
+small{font-size:12px;color:var(--muted)}
+.pad small{display:block;margin-top:2px}
+footer{margin:12px 3px 0;font-size:13px;color:var(--muted);flex-wrap:wrap}
+details{font-size:12px;color:var(--muted);margin:9px 3px}
+summary{cursor:pointer}pre{font-size:12px;white-space:pre-wrap;word-break:break-word}
+@media(max-width:615px){main{padding:14px 0}section{padding:13px}#pads{grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.pad{padding:10px 13px;gap:3px}.pad svg{width:23px;height:23px}.row{flex-wrap:wrap;gap:8px}select{flex:1}.range{width:100%;justify-content:space-between}input{flex:1}.pad small{font-size:11px}strong{font-size:16px}output{font-size:12px}h1 span{display:none}#harbour{max-height:108px}footer{font-size:12px;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<header><div><b>TIDEBELL　/　SYNTHDIVE</b><h1>썰물의 종<span>효과음 청취판</span></h1></div>
+<output id="status" aria-live="polite">효과음을 눌러 보세요</output></header>
+<article>
+<div id="harbour">{{HARBOUR}}</div>
+<section>
+<div class="row">
+<select aria-label="배경음악 장면" id="scene"></select>
+<button id="toggle" aria-pressed="false">▶ BGM 재생</button>
+<label class="range">BGM 음량<input id="volume" type="range" min="0" max="100" value="70"><span id="value">70%</span></label>
+</div>
+<div id="pads">
+<button class="pad" data-action="move"><span class="inside"><svg viewBox="0 0 28 28"><path d="M3 5h21M3 23h21M3 10l6 4-6 4zM13 14h11"/></svg><kbd>1</kbd></span><span><strong>메뉴 이동</strong><small>나무 단추 · 마림바</small></span></button>
+<button class="pad" data-action="confirm"><span class="inside"><svg viewBox="0 0 28 28"><path d="M14 2 26 14 14 26 2 14Z M9 14l3.5 3.5 7-7"/></svg><kbd>2</kbd></span><span><strong>선택</strong><small>나일론 기타 · 하프</small></span></button>
+<button class="pad" data-action="cancel"><span class="inside"><svg viewBox="0 0 28 28"><path d="m11 4-8 7 8 7M3 11h13a7 7 0 0 1 0 14h-4"/></svg><kbd>3</kbd></span><span><strong>취소</strong><small>종이 · 낮은 피치카토</small></span></button>
+<button class="pad" data-action="item"><span class="inside"><svg viewBox="0 0 28 28"><path d="m12 5 2.7 7.3L22 15l-7.3 2.7L12 25l-2.7-7.3L2 15l7.3-2.7ZM22 2v6m-3-3h6M23 21v4m-2-2h4"/></svg><kbd>4</kbd></span><span><strong>아이템 획득</strong><small>금속 · 마을의 종</small></span></button>
+<button class="pad" data-action="attack"><span class="inside"><svg viewBox="0 0 28 28"><path d="M8 16 19 5l6-2-2 6-11 11M5 13l10 10M10 18l-6 6M2 22l4 4M15 13l6-6"/></svg><kbd>5</kbd></span><span><strong>공격</strong><small>칼바람 · 날의 울림</small></span></button>
+<button class="pad" data-action="hurt"><span class="inside"><svg viewBox="0 0 28 28"><path d="m14 2 10 4v7q0 7-10 13Q4 20 4 13V6ZM16 3l-5 9h6l-6 11"/></svg><kbd>6</kbd></span><span><strong>피격</strong><small>충격 · 낮은 현과 쇳소리</small></span></button>
+</div>
+</section>
+</article>
+<footer><span>숫자 키 1–6 또는 버튼으로 재생</span><span>이동 · 공격 · 피격은 세 가지 소리가 번갈아 나옵니다.</span></footer>
+<details><summary>녹음 출처</summary><pre>{{CREDITS}}</pre></details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const clips={{CLIPS}}, tracks={{MUSIC}};
+const pads=[...document.querySelectorAll('.pad')], cache=new Map(), counts=new Map();
+const names=Object.keys(tracks);
+for(const name of names)$('scene').add(new Option(name,name));
+if(!names.length)document.querySelector('.row').style.display='none';
+let ctx, mix, active=null, wanted=false, serial=0;
+function engine(){
+  if(!ctx){
+    ctx=new AudioContext();
+    mix=ctx.createGain();mix.gain.value=.84;
+    const limiter=ctx.createDynamicsCompressor();
+    limiter.threshold.value=-2;limiter.knee.value=1;limiter.ratio.value=18;
+    limiter.attack.value=.002;limiter.release.value=.095;
+    mix.connect(limiter).connect(ctx.destination);
+  }
+  if(ctx.state!=='running')ctx.resume();
+}
+function load(id,bytes){
+  if(!cache.has(id)){
+    const raw=Uint8Array.from(atob(bytes),c=>c.charCodeAt(0));
+    cache.set(id,ctx.decodeAudioData(raw.buffer).catch(e=>{cache.delete(id);throw e}));
+  }
+  return cache.get(id);
+}
+async function trigger(pad){
+  engine();
+  const key=pad.dataset.action, files=clips[key], index=(counts.get(key)||0)%files.length;
+  counts.set(key,index+1);
+  $('status').textContent=pad.querySelector('strong').textContent+(files.length>1?'　'+(index+1)+' / '+files.length:'');
+  pad.classList.add('on');
+  clearTimeout(pad.timer);
+  pad.timer=setTimeout(()=>pad.classList.remove('on'),155);
+  try{
+    const src=ctx.createBufferSource();
+    src.buffer=await load(key+index,files[index]);
+    src.connect(mix);src.start();
+  }catch(e){$('status').textContent='효과음을 열 수 없습니다'}
+}
+pads.forEach(pad=>pad.onclick=()=>trigger(pad));
+addEventListener('keydown',ev=>{
+  if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.repeat||!/^[1-6]$/.test(ev.key))return;
+  ev.preventDefault();trigger(pads[Number(ev.key)-1]);
+});
+function fadeOut(){
+  if(!active)return;
+  const t=ctx.currentTime, p=active.gain.gain;
+  p.cancelScheduledValues(t);p.setTargetAtTime(0,t,.021);
+  active.node.stop(t+.15);active=null;
+}
+function label(){
+  $('toggle').setAttribute('aria-pressed',String(wanted));
+  $('toggle').textContent=wanted?'■ BGM 정지':'▶ BGM 재생';
+}
+async function music(on){
+  engine();
+  const own=++serial;
+  wanted=on;label();fadeOut();
+  if(!on)return;
+  const name=$('scene').value;
+  try{
+    const buf=await load(name,tracks[name]);
+    if(own!==serial)return;
+    const node=ctx.createBufferSource(),gain=ctx.createGain();
+    node.buffer=buf;node.loop=true;
+    node.connect(gain).connect(mix);
+    gain.gain.setValueAtTime(0,ctx.currentTime);
+    gain.gain.linearRampToValueAtTime($('volume').value/100,ctx.currentTime+.08);
+    node.start();active={node,gain};
+  }catch(e){
+    if(own===serial){wanted=false;label();$('status').textContent='배경음악을 열 수 없습니다'}
+  }
+}
+$('scene').onchange=()=>{
+  $('harbour').dataset.index=$('scene').selectedIndex;
+  if(wanted)music(true);
+};
+$('toggle').onclick=()=>music(!wanted);
+$('volume').oninput=()=>{
+  $('value').textContent=$('volume').value+'%';
+  if(active)active.gain.gain.setTargetAtTime($('volume').value/100,ctx.currentTime,.015);
+};
+</script>
+</html>

@@ -1,0 +1,271 @@
+{
+  "format": 1,
+  "source": "project",
+  "project": "썰물의 종",
+  "cue": "skirmish",
+  "role": "normal_battle",
+  "prompt": "이번에는 일반 전투보다는 보스전 음악같은 느낌입니다. 이 곡은 보스전용으로 남겨두고 일반 전투 음악을 따로 작곡해봅시다.",
+  "scene": {
+    "facts": [
+      "사용자가 〈청동 파수꾼〉 v03을 보스전용으로 남기고 일반 전투곡을 따로 요청했다. 해당 결정은 ../battle/context.json의 r3에 있다.",
+      "같은 RPG의 장면별 인상과 작품 전체의 통일감을 함께 살리는 것이 최초 요청이다.",
+      "r1에서 마을과 일반 전투 사이의 연결이 추가 청취 기준이 되었다.",
+      "r4에서 사용자가 〈한 발 먼저〉 v01을 그대로 두고 마을에서 전투로 넘어가는 구간만 수정하도록 지정했다.",
+      "r6에서 사용자가 일반 전투가 끝난 뒤 마을로 돌아오는 전환도 요청했다. 진입 연결구에 대한 평가는 아직 없다."
+    ],
+    "assumptions": [
+      "썰물에 열린 돌길에서 작은 적들과 여러 번 맞붙고 다시 탐색을 이어 간다.",
+      "전투 중에는 연결구를 반복하지 않는다. 전투 시작을 알리는 연출의 길이는 아직 정해지지 않았다.",
+      "일반 교전이 끝나면 짧게 숨을 돌리고 하던 일을 이어 간다. 떠났을 때 다음에 나올 네 마디 구절을 기억해 둔다."
+    ],
+    "goal": "전투의 마지막 합주가 맺히고 마을에서 듣던 다음 구절을 자연스럽게 이어 듣는다.",
+    "constraints": [
+      "보스전 본편과 진입음을 그대로 보존한다.",
+      "battle의 r1·r2를 참고해 필드 같은 긴 합주와 기존 선율을 빨리 감은 듯한 인상을 피한다. 사용자가 특정 BPM을 정하지는 않았다.",
+      "r4에서 정한 일반 전투 초판과 마을 원본을 유지한다. r6에서 기존 진입 연결구를 보존하고 복귀 방향을 추가한다.",
+      "r2에서 사용자가 선율과 리듬이 불분명하게 겹치는 소리에 불쾌감을 느꼈다. 전투 단독과 마을 전환에서 각각 선율을 구분해 들을 수 있게 한다."
+    ],
+    "playback": "마을의 큰 박 간격은 45,000프레임이다. 그 경계에 일반전 첫 음이 오도록 67,500프레임 먼저 연결구를 한 번 시작한다. 연결구의 4,260~25,140프레임에 마을 음량을 줄인다. 전투는 05-skirmish.wav의 첫 프레임부터 시작하고 이 파일만 60초 단위로 반복한다. 48 kHz 기준이다. 복귀 시 전투의 큰 박 11,250프레임 전에 복귀 연결구를 시작한다. 연결구 시작 101,250프레임 뒤에 마을의 다음 네 마디 구절 첫 박을 맞춘다. 상세 재생 조건은 r6에 있다."
+  },
+  "renderer": "SynthDive 0.10.0 · v01은 tidebell/skirmish.py, v02는 tidebell/skirmish_v2.py · 4/4 · 128 BPM · 32마디 · seed 89 · v01 room 0.18, reverb_seconds 1.23, peak_db −2.6 · v02 room 0.22, reverb_seconds 1.64, peak_db −1.8 · v03은 tidebell/skirmish_v3.py, 같은 BPM과 마디 수와 seed, room 0.16, reverb_seconds 1.21, peak_db −1.2",
+  "versions": [
+    {
+      "id": "v01",
+      "parent": null,
+      "score": "output/05-skirmish.json",
+      "wav": "output/05-skirmish.wav",
+      "change": "〈한 발 먼저〉 첫 독립 악보. 레를 두 번 친 뒤 반 박을 비우고 클라리넷이 답한다. 15초에 오보에, 30초에 종과 마림바, 45초에 처음의 현악 주제가 이어진다. 마을 v01 첫 마디와 공유하는 라–레–미–도♯–레를 8·17·21·28마디에서 하프·마림바·합성 종으로 연주한다."
+    },
+    {
+      "id": "v02",
+      "parent": "v01",
+      "score": "output/05-skirmish-v02.json",
+      "wav": "output/05-skirmish-v02.wav",
+      "change": "r1 반영. 첫 레 두 음은 남겨 두고 음색과 이후 선율을 새로 썼다. 금관과 오보에를 걷고 하프와 일렉 기타, 피아노, 엇박 킥, 묵직한 합성 저음을 썼다. 마을 v01 1~32마디의 화성 흐름을 따르며 저음과 화음의 색을 바꿨다. 마을의 기타와 선율 조각은 마디 안의 원래 시점에 들어온다. 마을 1마디의 다섯 음과 리듬은 8·17·28마디에 돌아온다."
+    },
+    {
+      "id": "v03",
+      "parent": "v02",
+      "score": "output/05-skirmish-v03.json",
+      "wav": "output/05-skirmish-v03.wav",
+      "stems": {
+        "lead": "output/05-skirmish-v03-lead.wav",
+        "backing": "output/05-skirmish-v03-backing.wav"
+      },
+      "change": "r2 반영. v02의 32마디 화성 흐름과 주선율을 바탕으로 8·17·28마디에는 다섯 음의 종만 선율을 맡는다. 전투 안에서 겹치던 마을 기타와 0.75박 딜레이를 없애고 모든 시작점을 8분음표 단위로 맞췄다. 킥과 저음은 85번 같은 위치에서 친다. 엇박 저음은 선율의 새 음과 겹치지 않는다. 마을 전환에 쓸 선율과 반주를 따로 출력했다."
+    },
+    {
+      "id": "battle-v01",
+      "parent": null,
+      "score": "../battle/output/04-battle.json",
+      "wav": "../battle/output/04-battle.wav",
+      "change": "r3 이후 다시 제시한 첫 네 곡 중 전투곡 〈청동 파수꾼〉 원본. battle의 v01 전체 40마디를 그대로 참조한다. 렌더 조건은 ../battle/context.json에 있다."
+    },
+    {
+      "id": "entry-v01",
+      "parent": null,
+      "role": "village_to_skirmish",
+      "target": "v01",
+      "score": "output/05-village-entry.json",
+      "wav": "output/05-village-entry.wav",
+      "renderer": "SynthDive 0.10.0 · tidebell/village_entry.py · seed 305 · room 0.25 · reverb_seconds 1.26 · peak_db −6.7",
+      "change": "r4 반영. 본편과 분리한 일회성 연결구. 낮은 현을 먼저 깔고 마을의 하프와 종에서 전투의 짧은 현으로 라–미–솔–도♯를 이어 준다. 도♯가 초판의 레로 풀린다. 본편 시작 이후에는 잔향만 남는다."
+    },
+    {
+      "id": "return-flute-v01",
+      "parent": null,
+      "role": "skirmish_to_village",
+      "target": "village/v01",
+      "score": "output/05-return-flute.json",
+      "wav": "output/05-return-flute.wav",
+      "renderer": "SynthDive 0.10.0 · tidebell/village_return.py · seed 419 · room 0.32 · reverb_seconds 1.43 · peak_db −6.3",
+      "change": "r6 복귀 연결구. 레와 라 위에 기타가 파♯를 얹으며 마을의 6/8박자로 돌아온다. 마을 5·17마디 직전에 플루트가 파♯–라–도♯를 연주한다."
+    },
+    {
+      "id": "return-clarinet-v01",
+      "parent": null,
+      "role": "skirmish_to_village",
+      "target": "village/v01",
+      "score": "output/05-return-clarinet.json",
+      "wav": "output/05-return-clarinet.wav",
+      "renderer": "SynthDive 0.10.0 · tidebell/village_return.py · seed 419 · room 0.32 · reverb_seconds 1.43 · peak_db −6.3",
+      "change": "r6 복귀 연결구. 레와 라 위에 기타가 파♯를 얹으며 마을의 6/8박자로 돌아온다. 마을 1·9·13·21·25·29마디 직전에 클라리넷이 하프와 함께 레–파♯–라를 연주한다."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "presented": [
+        "v01"
+      ],
+      "setting": "필드 전환본은 필드 16~24초, 일반전 첫 15초, 필드 24~32초 순서다. 비교본은 일반전 v01과 보스전 battle v03의 도입부 각 12초를 +0.1 dB, −0.2 dB 조정해 각각 −17.0 LUFS로 맞췄다. 보스 진입음은 비교에서 생략했다. 실제 게임 효과음과의 조합은 미확인이다.",
+      "previews": {
+        "field_round_trip": "output/05-field-to-skirmish.wav",
+        "normal_then_boss": "output/05-skirmish-and-boss.wav"
+      },
+      "hypothesis": "짧은 현악 동기와 목관의 응답, 끊기지 않는 저음 리듬이 공격과 방어를 주고받는 교전을 떠올리게 할 수 있다.",
+      "fixed": "다섯 음의 종 신호와 음색을 공유한다. 기존 마을·필드·던전·보스전 원본을 유지한다.",
+      "question": "필드를 걷다 이 곡으로 바뀌면, 자주 마주칠 만한 적과 짧게 맞붙는 장면이 떠오르나요?",
+      "feedback": [
+        "전투가 옛스러운느낌? 그리고 마을하고 전혀 트랜지션이 자연스럽지못함"
+      ],
+      "choice": null,
+      "status": "revise",
+      "decision": "사용자가 전투에서 옛스러운 느낌을 받았고 마을과의 연결이 자연스럽지 않다고 했다. 직전 시안인 일반전 v01에 대한 반응으로 해석했다. 이전에는 필드 전환만 제시했다. 사용자 청취 위치나 전환 방식은 특정하지 않았다. 작곡자는 금관이 현을 겹쳐 연주하는 음색과 강박에 몰린 타격, 두 장면의 다른 화성 진행이 단절을 키웠을 수 있다고 봤다. 마을과 보스 원본은 보존하고 일반전과 전환 방식을 함께 바꿨다."
+    },
+    {
+      "id": "r2",
+      "presented": [
+        "v01",
+        "v02"
+      ],
+      "setting": "마을 v01을 고정했다. 30초 왕복본은 7.500~9.375초에 전투로, 20.625~24.375초에 마을로 바뀐다. 비교본의 앞 15초는 마을 5마디에서 v01 같은 마디로 바로 자른 재구성이고 뒤 15초는 같은 위치에서 v02로 서서히 전환한다. 비교 구간 모두 −17.2 LUFS이며 추가 음량 보정은 없다. 보스 비교는 일반전 +0.1 dB, 보스 −0.2 dB로 각 −17.0 LUFS다. 실제 게임의 효과음과 조합한 결과는 미확인이다.",
+      "previews": {
+        "village_return": "output/05-village-roundtrip.wav",
+        "comparison": "output/05-village-compare.wav",
+        "interactive": "output/Tidebell-live.html",
+        "field_round_trip": "output/05-field-to-skirmish-v02.wav",
+        "normal_then_boss": "output/05-skirmish-and-boss-v02.wav"
+      },
+      "hypothesis": "마을의 기타와 화성을 이어 가며 전자 저음과 엇박 드럼이 선명해지면, 같은 장소에서 플레이 상태가 바뀌는 순간이 자연스럽게 느껴질 수 있다.",
+      "fixed": "마을곡과 보스곡 원본, 두 버전의 128 BPM과 60초 길이, 첫 레 두 음과 다섯 음의 종소리.",
+      "question": "전투가 시작될 때와 마을로 돌아올 때, 어느 쪽에서 음악이 끊겨 들리나요? 전투 음색에서도 옛스러운 느낌이 남아 있나요?",
+      "feedback": [
+        "전투의 멜로디와 리듬이 너무 애매하게 겹쳐서 불쾌하게 들립니다"
+      ],
+      "choice": null,
+      "status": "revise",
+      "decision": "직전 일반전 v02에 대한 반응으로 해석했다. 사용자는 구간이나 특정 악기를 지목하지 않았다. 선율, 리듬, 나머지 반주를 나눠 들어 보니 4/4 선율에 0.75박 간격의 메아리, 마을의 6/8 기타, 서로 다른 시점의 저음 강세가 함께 들렸다. 이 조합이 주선율을 가렸을 수 있어 v03에서는 음이 시작되는 위치와 역할을 정리했다. 전환 자체의 선호는 미확인이다."
+    },
+    {
+      "id": "r3",
+      "presented": [
+        "v02",
+        "v03"
+      ],
+      "setting": "전투곡 첫 15초씩 v02 다음 v03 순서다. 두 발췌 구간은 각각 −17.2 LUFS로 추가 보정하지 않았다. 마을 왕복은 7.5~9.375초에 진입하고 20.625~24.375초에 복귀한다. 두 장면의 선율이 동시에 들리지 않도록 중간 지점에서 전투 반주만 남긴다. 보스 비교는 일반전 0 dB와 보스 −0.2 dB로 각 −17.0 LUFS다. 게임 효과음은 포함하지 않았다.",
+      "previews": {
+        "comparison": "output/05-skirmish-compare-v03.wav",
+        "village_return": "output/05-village-roundtrip-v03.wav",
+        "interactive": "output/Tidebell-live-v03.html",
+        "field_round_trip": "output/05-field-to-skirmish-v03.wav",
+        "normal_then_boss": "output/05-skirmish-and-boss-v03.wav"
+      },
+      "hypothesis": "선율이 새 음을 칠 때 엇박 저음이 쉬고, 하나의 리듬에 베이스와 킥을 맞추면 선율과 박동을 함께 따라가기 쉬울 수 있다.",
+      "fixed": "60초, 128 BPM, 32마디, 첫 레 두 음과 주선율의 윤곽, 마을의 마디 길이와 화성 흐름, 마을과 보스 원본.",
+      "question": "전투곡에서 멜로디를 따라갈 때 반주가 끼어들어 걸리는 부분이 남아 있나요?",
+      "feedback": [
+        "쿵짝 노랜데? 제일 처음이 낫다"
+      ],
+      "choice": null,
+      "status": "revise",
+      "decision": "사용자는 v03을 ‘쿵짝’으로 느끼고 처음 곡을 더 선호했다. 1·3박에 킥과 저음을 묶고 2·4박에 스네어를 반복한 결과 번갈아 치는 소리가 두드러졌을 수 있다. ‘제일 처음’이 어느 초판인지는 특정되지 않았다. v03 편곡을 멈추고 최초 전투곡을 잠정 기준으로 삼는다."
+    },
+    {
+      "id": "r4",
+      "presented": [
+        "battle-v01",
+        "v01"
+      ],
+      "setting": "최초 전투곡 〈청동 파수꾼〉을 먼저 제시하고 일반전 분리 후 첫 곡 〈한 발 먼저〉도 연결했다. 둘 다 당시 배포한 60초 WAV 그대로다.",
+      "hypothesis": "‘제일 처음’은 마을·필드·던전과 함께 처음 들려준 〈청동 파수꾼〉일 수 있다.",
+      "fixed": "두 초판의 악보와 음원, 보스전 battle v03 및 진입음을 보존한다.",
+      "question": "‘제일 처음’은 어느 초판을 가리키는가?",
+      "feedback": [
+        "제가 말한 제일 처음은 한 발 먼저 초판입니다. 이 곡은 그대로 두고 마을에서 전투로 넘어가는 트랜지션만 자연스럽게 해봅시다."
+      ],
+      "choice": "v01",
+      "status": "accepted",
+      "decision": "사용자가 ‘제일 처음’을 〈한 발 먼저〉 초판으로 명시했다. 일반 전투 본편을 v01로 고정하고 r3의 잠정 해석을 바로잡았다. 전환 방식에 대한 선택은 별도다."
+    },
+    {
+      "id": "r5",
+      "presented": [
+        "v01",
+        "entry-v01"
+      ],
+      "setting": "비교본의 앞 15초는 바로 전환하고 뒤 15초는 연결구를 쓴다. 두 구간 모두 마을 첫 마디부터 7.5초 뒤에 전투 초판이 처음부터 시작한다. 두 구간 모두 −17.0 LUFS다. 64개 진입 지점의 합산 피크를 검사했다. 실제 게임의 효과음과 조합한 결과는 미확인이다.",
+      "previews": {
+        "village_to_skirmish": "output/05-village-to-skirmish.wav",
+        "comparison": "output/05-village-entry-ab.wav",
+        "interactive": "output/Tidebell-entry.html"
+      },
+      "hypothesis": "마을의 점4분음표와 전투의 2분음표 길이가 같다. 마을 끝에서 낮은 현이 먼저 들어오고 마지막 큰 박을 전투의 네 개 8분음표로 나누면 첫 레 두 음이 앞 구절의 대답처럼 들릴 수 있다.",
+      "fixed": "마을 v01, 일반전 v01, 보스전 v03 원본과 일반전 첫 음의 위치. 복귀와 필드 전환은 그대로 둔다.",
+      "question": "마을의 마지막 구절이 전투 첫 두 음까지 자연스럽게 이어지나요?",
+      "feedback": [],
+      "choice": null,
+      "status": "pending",
+      "decision": "마을에서 일반 전투로 들어가는 연결구에 대한 반응을 기다린다."
+    },
+    {
+      "id": "r6",
+      "prompt": "그럼 이번에는 전투가 끝나고 다시 마을로 돌아가는 트랜지션도 자연스럽게 해봅시다.",
+      "presented": [
+        "v01",
+        "entry-v01",
+        "return-flute-v01",
+        "return-clarinet-v01"
+      ],
+      "setting": "왕복본은 7.5초에 일반 전투가 시작되고 22.5초에 합주가 맺힌다. 24.375초부터 마을 5마디가 이어진다. 비교본은 바로 복귀 15초와 플루트 연결구 포함 16.875초를 순서대로 붙였다. 둘 다 −17.5 LUFS다. 플레이어에서 다른 구절과 클라리넷을 들을 수 있다. 전투의 64개 큰 박과 복귀 구절 8곳의 합산 피크를 확인했다. 실제 게임의 효과음과 함께 듣는 검증은 미결이다.",
+      "previews": {
+        "return_only": "output/05-skirmish-to-village.wav",
+        "round_trip": "output/05-village-roundtrip-v01.wav",
+        "comparison": "output/05-return-ab.wav",
+        "interactive": "output/Tidebell-roundtrip.html"
+      },
+      "playback": {
+        "sample_rate": 48000,
+        "unit": "frames",
+        "battle_pulse": 45000,
+        "return_start_before_pulse": 11250,
+        "battle_fade_out": [
+          4050,
+          13050
+        ],
+        "village_fade_in": [
+          94050,
+          102450
+        ],
+        "village_downbeat": 101250,
+        "flute_bars": [
+          5,
+          17
+        ],
+        "clarinet_bars": [
+          1,
+          9,
+          13,
+          21,
+          25,
+          29
+        ]
+      },
+      "hypothesis": "전투 저음을 한 번 맺고 기타와 하프가 마을의 큰 박 둘을 짚은 뒤 목관이 다음 선율을 예고하면 장소가 그대로인 채 긴장만 풀리는 느낌을 줄 수 있다.",
+      "fixed": "마을 v01, 일반전 v01, 진입 entry-v01의 악보와 음원. 필드 및 보스전은 그대로 둔다.",
+      "question": "전투를 마치는 한 마디가 끝나고 마을에서 하던 일을 그대로 이어 가는 느낌이 드나요?",
+      "feedback": [],
+      "choice": null,
+      "status": "pending",
+      "decision": "복귀용 두 연결구는 도착할 마을 구절에 따라 나눠 쓴다. 아직 사용자가 복귀 방식이나 악기를 선택하지 않았다."
+    }
+  ],
+  "current": {
+    "accepted": "v01",
+    "resume_from": "return-flute-v01",
+    "scope": "《썰물의 종》 일반 전투 〈한 발 먼저〉 초판에서 마을로 복귀하는 전환. r6의 두 연결구를 도착 구절에 따라 함께 쓴다.",
+    "keep": [
+      "마을 v01과 보스전 v03 원본",
+      "일반 전투 v01의 악보, 음원, 첫 레 두 음과 60초 루프",
+      "기존 진입 entry-v01과 전투 진입 전 마을에서 듣던 위치"
+    ],
+    "avoid": [
+      "전투 시작 때 마을 선율이 갑자기 끊기거나 복귀하면서 첫 마디로 돌아가는 것",
+      "옛스럽다는 반응을 특정 악기의 거부로 단정하는 것",
+      "긴박감을 위해 선율만 촘촘하게 쪼개는 것",
+      "서로 다른 박 분할, 딜레이, 응답 선율을 동시에 쌓아 주선율의 강세를 흐리는 편곡",
+      "선율을 비우면서 킥과 스네어의 규칙적인 교대만 두드러지게 만드는 편곡"
+    ],
+    "next": "왕복 예시는 마을 5마디로 돌아가는 return-flute-v01이다. 복귀 위치가 다르면 r6의 마디별 배정을 확인한다. 본편과 진입은 고정하고 복귀 전환에 대한 청취 반응을 기다린다."
+  }
+}

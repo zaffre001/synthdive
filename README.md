@@ -2,6 +2,10 @@
 
 AI 에이전트가 게임용 효과음과 보컬 없는 배경음악을 설계하고 WAV로 렌더링하는 로컬 Python 엔진입니다. 에이전트가 자연어 요청을 프리셋이나 JSON 악보로 바꾸면 엔진이 음표와 합성 파라미터를 해석합니다. 내장 음원은 네트워크, API 키, 외부 파일 없이 쓸 수 있습니다. [WAV 샘플러](#wav-샘플러)로 로컬 파일이나 직접 녹음한 소리도 사용할 수 있습니다.
 
+게임 음악을 의뢰받았다면 [작곡 에이전트 가이드](docs/composition/README.md)에서 시작하세요. [장면별 음악 관습과 근거](docs/composition/scenes.md)에는 필드·던전·전투 등에서 시도할 편곡과 예외가, [청취 피드백과 작업 기록](docs/composition/feedback.md)에는 다음 작곡에 이어 쓸 예시와 양식이 있습니다.
+
+한 게임의 여러 소리를 만들 때는 [프로젝트별 BGM·효과음 가이드](docs/composition/project-audio.md)를 참고하세요. [《썰물의 종》의 기록](tidebell/audio-context.json)은 채택한 음원, 여러 곡의 공통점, 효과음의 청취 실험을 구분해 둡니다.
+
 ## 빠른 시작
 
 [일렉기타 제작 노트 다운로드](docs/SynthDive-Guitar.docx)와 [풀밴드 세션 재현](#일렉기타-풀밴드-세션-재현)에서 태핑과 다이브밤을 넣은 완성본을 만들 수 있습니다. [페달과 레가토 예제](#일렉기타-페달과-레가토)에는 톤을 바꾸고 음을 이어 연주하는 방법이 있습니다.
@@ -1375,6 +1379,8 @@ Python에서는 `from synthdive import analyze_sample, sample_score, record_samp
 ## 에이전트 연동
 
 [선택형 스킬](AGENTS.md)은 기본 설치에서 비활성 상태입니다. 필요한 연동을 에이전트에게 설치해 달라고 요청하세요. `python3 -m synthdive skill --help`에서 설치와 상태 조회 명령을 확인할 수 있습니다.
+
+작곡을 이어갈 때는 게임 프로젝트에 보관한 [맥락 기록](docs/composition/feedback.md)에서 같은 장면의 최근 결정과 미확인 가설을 먼저 확인합니다. 에이전트가 관리하는 `context.json`과 렌더러에 전달하는 악보 JSON은 별도 파일입니다.
 
 CLI 성공 시 stdout으로 JSON 한 줄을 반환합니다. path, frames, sample_rate, channels, seconds, peak_dbfs, rms_dbfs, boundary_delta, loop를 확인하세요. boundary_delta는 채널별 첫 샘플과 마지막 샘플 차이의 절댓값 중 최댓값입니다. 단독으로 클릭 발생을 판정할 수는 없습니다. 렌더링 실패 시 종료 코드 1과 stderr의 JSON 오류를 확인하세요. 명령행 인자 오류는 종료 코드 2와 사용법을 반환합니다.
 

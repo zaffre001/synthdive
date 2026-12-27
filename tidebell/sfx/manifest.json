@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "project": "썰물의 종",
+  "sample_rate": 48000,
+  "channels": 2,
+  "bits": 16,
+  "events": {
+    "move": {
+      "label": "메뉴 이동",
+      "mode": "round_robin",
+      "loop": false,
+      "files": [
+        "output/move-01.wav",
+        "output/move-02.wav",
+        "output/move-03.wav"
+      ]
+    },
+    "confirm": {
+      "label": "선택",
+      "mode": "single",
+      "loop": false,
+      "files": [
+        "output/confirm.wav"
+      ]
+    },
+    "cancel": {
+      "label": "취소",
+      "mode": "single",
+      "loop": false,
+      "files": [
+        "output/cancel.wav"
+      ]
+    },
+    "item": {
+      "label": "아이템 획득",
+      "mode": "single",
+      "loop": false,
+      "files": [
+        "output/item.wav"
+      ]
+    },
+    "attack": {
+      "label": "공격",
+      "mode": "round_robin",
+      "loop": false,
+      "files": [
+        "output/attack-01.wav",
+        "output/attack-02.wav",
+        "output/attack-03.wav"
+      ]
+    },
+    "hurt": {
+      "label": "피격",
+      "mode": "round_robin",
+      "loop": false,
+      "files": [
+        "output/hurt-01.wav",
+        "output/hurt-02.wav",
+        "output/hurt-03.wav"
+      ]
+    }
+  }
+}

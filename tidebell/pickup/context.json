@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "source": "project",
+  "project": "썰물의 종",
+  "cue": "pickup",
+  "role": "study",
+  "prompt": "그럼이제 효과음이나 bgm의 프로젝트별 일관성에 대해생각해보세요",
+  "scene": {
+    "facts": ["마을과 일반 전투의 초판에 같은 tidebell 파트가 있다."],
+    "assumptions": ["작품의 공통 음색과 행동 식별을 함께 시험하기 위해 작곡자가 동전 획득 상황을 가정했다. 실제 게임의 확정 기능이 아니다."],
+    "goal": "음악의 종소리와 획득 신호를 구별하면서 두 장소에서 같은 행동으로 들리는지 확인한다.",
+    "constraints": ["마을 v01과 일반전 v01을 고정하고 실험용 복사본에서만 합산한다."],
+    "playback": "kind sfx, 0.8초, 단발. BGM과의 관계를 확인하기 위한 미리 듣기다."
+  },
+  "renderer": "SynthDive 0.10.0 · python3 -m tidebell.pickup_study · seed 37 · 두 초판과 마을 악보 필요",
+  "versions": [
+    {
+      "id": "A",
+      "parent": null,
+      "score": "output/pickup-A.json",
+      "wav": "output/pickup-A.wav",
+      "change": "마을 v01 첫 마디의 라와 레를 95ms 간격으로 연주한다. tidebell에서 하프의 release를 0.13초로 줄였다."
+    },
+    {
+      "id": "B",
+      "parent": "A",
+      "score": "output/pickup-B.json",
+      "wav": "output/pickup-B.wav",
+      "change": "A의 시작에 동전 접촉음 하나를 더했다. 내장 foley의 coin 첫 타격을 107ms 사용했다. 녹음 출처는 synthdive/banks/foley.json의 coin 항목이다."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "presented": ["A", "B"],
+      "setting": "A 0~7.5초, B 7.5~15초. 각 구간은 마을 0~3.75초, 전투 12.1875~15.9375초 순서다. 각 시안의 효과음 재생 시각은 구간 시작 후 1.57초와 5.32초다. 단독 효과음의 처음 0.5초 RMS를 −22.5 dBFS로 맞췄다. 각 합산 구간은 −17.1 LUFS다. 실제 게임에서의 체감 음량은 미확인이다.",
+      "previews": {"music_only": "output/music-only.wav", "comparison": "output/pickup-ab.wav"},
+      "hypothesis": "짧은 금속 접촉이 음악의 장식음과 획득 시점을 구분하는 단서가 될 수 있다.",
+      "fixed": "두 장면의 원곡, 발음 시점, 음정과 간격, 하프·마림바·종의 상대 음량.",
+      "question": "마을과 전투에서 같은 획득 행동이 들린 순간은 언제였나요? 음악만 들을 때도 획득으로 느낀 순간이 있었나요?",
+      "feedback": [],
+      "choice": null,
+      "status": "pending",
+      "decision": "작곡자에게는 B의 시작이 더 뚜렷하게 들렸다. 청자 반응이 오기 전까지 두 시안 모두 실험용으로 둔다."
+    }
+  ],
+  "current": {
+    "accepted": null,
+    "resume_from": null,
+    "scope": "《썰물의 종》 동전 획득의 청취 실험",
+    "keep": ["BGM 원본과 대조용 음악 구간"],
+    "avoid": ["이 실험을 모든 효과음에 종을 쓰라는 근거로 해석하는 것"],
+    "next": "두 장면 중 한 곳에서만 묻혔다면 그 구간에서 재생 조건을 바꿔 본다. 반복 획득 검증은 별도로 한다."
+  }
+}

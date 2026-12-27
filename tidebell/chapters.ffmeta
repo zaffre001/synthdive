@@ -1,0 +1,29 @@
+;FFMETADATA1
+title=썰물의 종 · 다섯 장면
+album=썰물의 종 · Tidebell
+genre=Game Soundtrack
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=60000
+title=부표를 매는 아침 · 마을
+[CHAPTER]
+TIMEBASE=1/1000
+START=60000
+END=124000
+title=바다가 길을 내면 · 필드
+[CHAPTER]
+TIMEBASE=1/1000
+START=124000
+END=184000
+title=한 발 먼저 · 일반 전투
+[CHAPTER]
+TIMEBASE=1/1000
+START=184000
+END=248000
+title=잠긴 종루 · 던전
+[CHAPTER]
+TIMEBASE=1/1000
+START=248000
+END=313000
+title=청동 파수꾼 · 보스전

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>썰물의 종 · 마을과 전투</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#081b26;color:#e5f3f4;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{width:min(94vw,770px);margin:32px auto}header,.between,.deck,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 4px 18px}b{font-size:.72rem;letter-spacing:.22em;font-weight:650;color:#8dc6c5}h1{margin:8px 0 0;font-size:clamp(1.65rem,5vw,2.4rem);letter-spacing:-.05em}
+output,footer,small,.time{font-size:13px;color:#9ebcc4;line-height:1.55;font-variant-numeric:tabular-nums}
+article{border:1px solid #29505b;border-radius:24px;overflow:hidden;background:#102c38;box-shadow:0 16px 56px #00141b77}
+svg{display:block;width:100%}.controls{padding:clamp(16px,4vw,29px)}.deck{display:grid;grid-template-columns:1fr 1fr}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid #37535e;background:#15343f;border-radius:14px;text-align:left;padding:15px 18px;transition:background .2s,border .2s}
+button:hover{border-color:#cde1dd}button:focus-visible,input:focus-visible{outline:3px solid #ffe1a9;outline-offset:3px}
+button strong{font-weight:700;font-size:1.15em;display:block;margin:3px 0 5px}
+button[aria-pressed=true]{border-color:#6bdbcc;background:#164447;color:#a7f9e7}
+#fight[aria-pressed=true]{background:#503740;color:#ffd0ae;border-color:#fcab8b}
+button[aria-pressed=true] small{color:inherit}
+#play{font-size:15px;background:#def5ed;color:#10333a;min-width:100px;text-align:center;font-weight:700;border:0;padding:14px}
+.track{margin:20px 0 0}.track div{flex:1}#pos{width:100%;margin:0;cursor:pointer;accent-color:#91dacf}
+footer{margin:16px 3px;align-items:flex-start;flex-wrap:wrap}
+#meter{height:4px;border-radius:3px;overflow:hidden;background:#ff9a7b;margin:10px 0 2px}#blue{height:100%;background:#75decc}p{line-height:1.65;font-size:15px;color:#cee0df;margin:0 0 18px;word-break:keep-all}
+@media(max-width:510px){button{padding:10px 11px}button small{font-size:11px}header{flex-wrap:wrap}.time{font-size:12px}.deck{gap:8px}#play{min-width:76px;padding:13px 5px}}
+</style>
+<main>
+<header><div><b>TIDEBELL　/　SYNTHDIVE</b><h1>썰물의 종</h1></div><output id="status" aria-live="polite">마을에서 시작합니다</output></header>
+<article>
+<svg viewBox="0 0 800 234" role="img" aria-label="종탑이 있는 포구와 썰물에 드러난 돌길">
+<defs>
+ <linearGradient id="mist" x2="0" y2="1"><stop id="sky" stop-color="#66b4c4"/><stop offset="1" stop-color="#ffe5ac"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop id="surf" stop-color="#4697a0"/><stop offset="1" stop-color="#134559"/></linearGradient>
+ <g id="hut"><path d="M0 0h31v-25H0" fill="#ffe3ae"/><path d="M-5-24h41L16-39z" fill="#af5540"/><path d="M6-16h6v8H6zm11 16v-15h8V0" fill="#385762"/></g>
+ <g id="pine"><path d="M0 0V-68L-15-20h6l-11 20h37L9-17h6L0-68" fill="#175260"/></g>
+</defs>
+<path fill="url(#mist)" d="M0 0H800V165H0Z"/><circle cx="554" cy="90" r="45" fill="#ffefbe"/>
+<g fill="#fff1cb" opacity=".53"><path d="M26 45h130l-45-5H52zm356 16h94l-21-6h-43zm253-27h80l-33-4h-31zM220 90h170l-53-7-60 3z"/></g>
+<path d="M0 153V80l92 24 33-6 47 21 74-23 102 45 73-21 50 13 38-11 42 6 96-48 38 7 50-30 65 5v108z" fill="#54909b" opacity=".69"/>
+<path d="M800 90l-55 31-30-7-48 18-31-3-54 28h218M0 140l290-19 75 28 63 8H0" fill="#2c717e"/>
+<path d="M0 157H800V234H0Z" fill="url(#water)"/>
+<path d="M0 153l184-19 115 19 41 10L0 180Zm800 15-141 6 43-22 55-14 43-3z" fill="#1a5363"/>
+<g><use href="#pine" x="76" y="135"/><use href="#pine" x="52" y="130"/><use href="#pine" x="229" y="149"/><use href="#hut" x="87" y="142"/><use href="#hut" x="124" y="140"/>
+<path d="M151 145l5-82h33l5 82" fill="#ffdfa1"/><path d="M148 63h49l-25-40z" fill="#1a4459"/><path d="M172 24V10l17 4-16 5" stroke="#884139" fill="#dc7141"/><path d="M162 91V79a10 10 0 0 1 20 0v12" fill="#244853"/><path d="M165 88l3-9q4-7 8 0l3 9z" fill="#ffd37e"/>
+<use href="#hut" x="194" y="147"/><use href="#hut" x="246" y="154"/>
+<path d="M0 100l76 32 72 4 105 21 27 5-161 13-103 32H0" fill="#123d4f"/>
+<use href="#hut" x="19" y="151"/><use href="#hut" x="61" y="158"/><use href="#hut" x="113" y="162"/></g>
+<path d="M522 160h67m-75 6h31m16 1h50m-76 8h42m-28 7h54m-82 0h11m11 9h22m-55 13h62m-142-32h43m-315 21h46m93-22h43" stroke="#ffdc93" stroke-width="3" stroke-linecap="round" opacity=".73"/>
+<path d="M185 234l155-30 32-2 72-13 140 1 129-22-62 22-78 11-105-1-95 20-26 14" fill="#173c4a"/>
+<path d="M207 231l131-26m8 1 93-16m12-1h72m23 1h37l49-8 79-14" fill="none" stroke="#b39374" stroke-width="5"/>
+<path d="M0 234v-28l55-8 74 20 29 16m642 0v-58l-34 9-68 43-63 6" fill="#0a2d3b"/>
+<path d="M372 65q6-2 10 4 3-8 10-8m14-8q5-1 9 4 4-6 9-6m-97 23q5-1 9 4 4-6 9-6" fill="none" stroke="#345e6b" stroke-width="2"/>
+</svg>
+<div class="controls">
+<p>재생 중에 장면을 골라 보세요. 같은 마디에서 전투가 시작되고, 돌아오면 마을의 선율이 이어집니다.</p>
+<div class="deck">
+<button id="home" aria-pressed="true"><small>01　마을</small><strong>부표를 매는 아침</strong><small>6/8　·　96 BPM</small></button>
+<button id="fight" aria-pressed="false"><small>02　일반 전투</small><strong>한 발 먼저</strong><small>4/4　·　128 BPM</small></button>
+</div>
+<div id="meter"><div id="blue"></div></div>
+<div class="between track"><button id="play">▶ 재생</button><div><input id="pos" aria-label="재생 위치" type="range" min="0" max="59.999" step=".001" value="0"><div class="between time"><span id="time">0:00</span><span id="bar">1 / 32 마디</span><span>1:00</span></div></div></div>
+</div></article>
+<footer><span>전투 진입 1마디　·　마을 복귀 2마디</span><span>60초 반복　/　STEREO</span></footer>
+<details style="font-size:12px;line-height:1.7;color:#9ebcc4"><summary style="cursor:pointer">녹음 출처</summary>
+일렉 기타 · EG-IPT v1 (2025), Marco Fiorini, Nicolas Brochec, Joakim Borg, Riccardo Pasini.
+<a style="color:inherit" href="https://doi.org/10.5281/zenodo.15205644">원본</a> ·
+<a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+SynthDive에서 단음과 팜 뮤트 녹음을 잘라 음높이, 음량, 필터와 앰프 효과를 조절했습니다.
+그 밖의 악기는 VSCO 2 CE, VCSL, FreePats의 악기 뱅크와 Freesound의 타악기 녹음을 사용했습니다.
+</details>
+</main>
+<script id="town-data" type="application/octet-stream">{{VILLAGE_WAV}}</script>
+<script id="battle-data" type="application/octet-stream">{{BATTLE_WAV}}</script>
+<!-- optional-lead -->
+<script>
+const el = id => document.getElementById(id);
+const barSeconds = 60/32;
+const tracks=['town-data','battle-data'];
+if(el('lead-data')){
+  tracks.push('lead-data');
+  document.querySelector('.controls p').textContent='전환 중에는 반주만 이어지고 선율은 한 번에 하나씩 들립니다. 재생 중에 장면을 바꿔 보세요.';
+}
+function volume(i,x) {
+  // v02 has two full mixes. v03 has the town, battle backing and battle lead.
+  const angle=Math.PI/2*(tracks.length===2?x:Math.min(1,2*x));
+  if(i===2) return Math.sin(Math.PI/2*Math.max(0,2*x-1));
+  return i?Math.sin(angle):Math.cos(angle);
+}
+let ctx, buffers, ready, playing=false, target=0, paused=0, origin=0, busy=false;
+let sources=[], gains=[], fade={start:0,from:0,to:0,length:0};
+function value(t) {
+  const x=fade.length ? Math.min(1,Math.max(0,(t-fade.start)/fade.length)) : 1;
+  return fade.from+(fade.to-fade.from)*x*x*(3-2*x);
+}
+function position() {
+  return playing ? Math.max(0,ctx.currentTime-origin)%60 : paused;
+}
+function launch() {
+  const start=ctx.currentTime+.03;
+  for (const src of sources) {
+    src.gain.gain.cancelScheduledValues(ctx.currentTime);
+    src.gain.gain.setTargetAtTime(0,ctx.currentTime,.005);
+    src.node.stop(start);
+  }
+  sources=buffers.map((buf,i)=>{
+    const node=ctx.createBufferSource(), gain=ctx.createGain();
+    node.buffer=buf; node.loop=true;
+    node.connect(gain); gain.connect(ctx.destination);
+    gain.gain.setValueAtTime(0,start);
+    gain.gain.linearRampToValueAtTime(volume(i,target),start+.012);
+    node.start(start,paused);
+    return {node,gain};
+  });
+  gains=sources.map(s=>s.gain.gain);
+  fade={from:target,to:target,start,length:0};
+  origin=start-paused;
+}
+function choose(next) {
+  el('home').setAttribute('aria-pressed',String(next===0));
+  el('fight').setAttribute('aria-pressed',String(next===1));
+  if(playing && target!==next) {
+    const now=ctx.currentTime;
+    const start=Math.max(now+.02,fade.start+.014);
+    const from=value(start);
+    fade={start,from,to:next,length:barSeconds*(next?1:2)};
+    // Linear segments allow a second click to reverse a transition in flight.
+    gains.forEach((gain,i)=>{
+      gain.cancelScheduledValues(start);
+      for(let j=0;j<=128;j++){
+        const t=start+fade.length*j/128;
+        const level=volume(i,value(t));
+        if(j===0) gain.setValueAtTime(level,t);
+        else gain.linearRampToValueAtTime(level,t);
+      }
+    });
+  }
+  target=next;
+  if(!playing && !busy) toggle();
+}
+async function toggle(){
+  if(busy)return;
+  busy=true;
+  try {
+    if(!playing){
+      ctx ??= new AudioContext({sampleRate:48000});
+      await ctx.resume();
+      if(!buffers){
+        el('status').textContent='두 곡을 준비하는 중';
+        ready ??= Promise.all(tracks.map(id=>{
+          const bytes=Uint8Array.from(atob(el(id).textContent.trim()), c=>c.charCodeAt(0));
+          return ctx.decodeAudioData(bytes.buffer);
+        }));
+        buffers=await ready;
+      }
+      launch();
+      playing=true;
+      el('play').textContent='Ⅱ 일시정지';
+    }else{
+      paused=position();
+      playing=false;
+      for(const src of sources) {
+        src.gain.gain.cancelScheduledValues(ctx.currentTime);
+        src.gain.gain.setTargetAtTime(0,ctx.currentTime,.006);
+        src.node.stop(ctx.currentTime+.04);
+      }
+      sources=[];
+      el('play').textContent='▶ 재생';
+      el('status').textContent='일시정지';
+    }
+  }catch(e){
+    el('status').textContent='최신 브라우저에서 파일을 열어 주세요';
+    console.error(e);
+  }finally{busy=false;}
+}
+function paint(){
+  const s=position(), m=playing?value(ctx.currentTime):target;
+  const label=target?'일반 전투':'마을';
+  if(playing){
+    const next=Math.abs(m-target)>.001 ? label+'로 전환 중' : label;
+    if(el('status').textContent!==next) el('status').textContent=next;
+  }
+  el('pos').value=s;
+  el('bar').textContent=(1+Math.floor(s/barSeconds))+' / 32 마디';
+  el('time').textContent='0:'+String(Math.floor(s)).padStart(2,'0');
+  el('blue').style.width=(100-100*m)+'%';
+  el('sky').setAttribute('stop-color','rgb('+(102+105*m)+','+(180-87*m)+','+(196-93*m)+')');
+  el('surf').setAttribute('stop-color','rgb('+(70+95*m)+','+(151-54*m)+','+(160-47*m)+')');
+  requestAnimationFrame(paint);
+}
+el('play').onclick=toggle;
+el('home').onclick=()=>choose(0);
+el('fight').onclick=()=>choose(1);
+el('pos').oninput=e=>{paused=Number(e.target.value); if(playing) launch();};
+paint();
+</script>
+</html>

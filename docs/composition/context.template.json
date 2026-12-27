@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "source": "project",
+  "project": "",
+  "cue": "",
+  "prompt": "",
+  "scene": {
+    "facts": [],
+    "assumptions": [],
+    "goal": "",
+    "constraints": [],
+    "playback": ""
+  },
+  "renderer": "",
+  "versions": [],
+  "rounds": [],
+  "current": {
+    "accepted": null,
+    "resume_from": null,
+    "scope": "",
+    "keep": [],
+    "avoid": [],
+    "next": ""
+  }
+}

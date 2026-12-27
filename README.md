@@ -1,6 +1,6 @@
 # SynthDive
 
-AI 에이전트가 게임용 효과음과 보컬 없는 배경음악을 설계하고 WAV로 렌더링하는 로컬 Python 엔진입니다. 에이전트가 자연어 요청을 프리셋이나 JSON 악보로 바꾸면 엔진이 음표와 합성 파라미터를 해석합니다. 실행 중 네트워크, API 키, 별도 샘플 파일은 필요 없습니다.
+AI 에이전트가 게임용 효과음과 보컬 없는 배경음악을 설계하고 WAV로 렌더링하는 로컬 Python 엔진입니다. 에이전트가 자연어 요청을 프리셋이나 JSON 악보로 바꾸면 엔진이 음표와 합성 파라미터를 해석합니다. 내장 음원은 네트워크, API 키, 외부 파일 없이 쓸 수 있습니다. [WAV 샘플러](#wav-샘플러)로 로컬 파일이나 직접 녹음한 소리도 사용할 수 있습니다.
 
 ## 빠른 시작
 
@@ -18,9 +18,60 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 관악기 주법
+
+금관 4종과 목관 4종에 `articulation`을 지정합니다. 음역은 기존 악기와 같고 음명은 실음입니다. 주법을 생략하면 기존 지속음을 재생합니다.
+
+| articulation | 녹음 구간 | 연주 방식 |
+|---|---:|---|
+| `legato` | 57 | 같은 악기·같은 `line`의 레가토 음표가 맞닿거나 겹치면 다음 어택을 건너뜁니다. 녹음에서 음이 바뀌는 순간을 다음 음표에 맞춥니다. |
+| `staccato` | 303 | 악기별 짧은 발음으로 한 번만 연주합니다. 강약이 있는 음은 velocity 78부터 강음을 사용하고, 같은 음을 반복하면 녹음을 교대합니다. |
+| `vibrato` | 90 | 비브라토 단음을 연주합니다. 기존 오보에 Vib 뱅크의 18개를 포함합니다. |
+| `flutter_tonguing` | 44 | 플러터 텅잉 녹음을 이조해 섞고, 녹음에서 측정한 혀 떨림으로 해당 악기의 지속음 세기를 조절합니다. |
+
+레가토는 기본적으로 반음·온음 상행과 하행을 연결합니다. 클라리넷의 단3도, 호른의 장3도 상행처럼 추가 녹음이 있는 음정도 사용합니다. 해당 음정이 없으면 지속음끼리만 교차합니다. 루프 경계에서도 연결되며 쉼표 뒤에는 새로 발음합니다. 같은 악기에서 여러 성부가 겹치면 성부마다 `line`에 다른 이름을 지정하세요.
+
+| voice | 레가토 전환의 원악기 | 비브라토 원악기 | 플러터 텅잉 원악기 |
+|---|---|---|---|
+| flute | 플루트 | 플루트 | 중국 대나무 플루트 |
+| oboe | 클라리넷 | 오보에 | 중국 대나무 플루트 |
+| clarinet | 클라리넷 | 클라리넷 | 베이스 클라리넷 |
+| bassoon | 클라리넷 | 바순 | 베이스 클라리넷 |
+| horn | 호른 장3도 상행, 그 외 트럼펫 | 트롬본 | 호른 |
+| trumpet | 트럼펫 | 트럼펫 | 트럼펫 |
+| trombone | 트럼펫 | 트롬본 | 트럼펫 |
+| tuba | 트럼펫 | 튜바 | 튜바 |
+
+렌더 결과의 `wind_takes`는 [원본 목록](synthdive/banks/wind_techniques.json)에 있는 녹음 키입니다. 다른 악기 녹음을 섞은 항목은 `wind_adaptations`에 표시합니다. 레가토용 오보에 지속음 18개는 표의 네 주법 녹음 수와 별도입니다. 주법 녹음의 실제 음역을 벗어나면 가까운 녹음을 이조하므로 원음과 음색이 달라질 수 있습니다.
+
+```json
+{
+  "kind":"sfx", "length":3.5, "room":0.1,
+  "events":[
+    {"voice":"flute","articulation":"legato","at":0,"pitch":"E5","duration":0.5},
+    {"voice":"flute","articulation":"legato","at":0.5,"pitch":"F5","duration":0.7},
+    {"voice":"trumpet","articulation":"staccato","at":1.3,"pitch":"D4","duration":0.2},
+    {"voice":"oboe","articulation":"vibrato","at":1.6,"pitch":"A4","duration":1.3},
+    {"voice":"horn","articulation":"flutter_tonguing","at":1.6,"pitch":"F4","duration":1.3}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive sfx wind_legato -o output/wind_legato.wav
+python3 -m synthdive sfx wind_staccato -o output/wind_staccato.wav
+python3 -m synthdive sfx wind_vibrato -o output/wind_vibrato.wav
+python3 -m synthdive sfx wind_flutter_tonguing -o output/wind_flutter_tonguing.wav
+python3 -m synthdive bgm windswept --bars 4 -o output/windswept.wav --score-out output/windswept.json
+```
+
+[VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE) 관악기 단음, [CBFdataset](https://doi.org/10.5281/zenodo.5744336)의 플러터 텅잉 독립 주법 녹음, Freesound의 음계·단음을 사용합니다. 레가토는 음계 실연에서 선별했고, 일부는 연주자가 슬러를 따로 표시하지 않았습니다. PhonosUPF의 트럼펫·베이스 클라리넷 플러터 텅잉과 튜바 비브라토는 가공된 녹음입니다. CC BY 3.0·4.0 자료가 포함되므로 배포 시 [크레딧](synthdive/banks/CREDITS.txt)을 확인하세요.
+
+재빌드하려면 원본 목록에서 기존 오보에 뱅크 참조를 제외한 VSCO WAV 390개, Freesound HQ 미리듣기 12개(`ID.mp3`), CBFdataset 1.2의 `1C_Iso_FT`, `2G_Iso_FT`, `3G_Iso_FT` WAV와 CSV를 같은 폴더에 모읍니다. FFmpeg가 설치된 환경에서 `python3 tools/build_winds.py /path/to/takes`를 실행합니다.
 
 ## 스트링 레가토 · 스타카토 · 트레몰로 · 비브라토
 
@@ -333,7 +384,7 @@ python3 tools/build_band.py /path/to/VCSL /path/to/VSCO-2-CE /path/to/spanish-cl
 | bassoon | A#1–D#5 | 바순 지속음 | 0.2초 |
 | timpani | D2–A3 | 팀파니 5대의 타격. 같은 음 반복 시 두 녹음을 교대합니다. | 1.6초 |
 
-- 관악기는 스트링처럼 velocity 52~102에서 약음과 강음 녹음을 섞습니다. 녹음이 한 강도뿐인 음(플루트 전체, 호른 D5·F5, 트롬본 A#1·C#2, 튜바 F1·D4, 바순 D#5 원음)은 velocity가 낮을수록 고역을 줄입니다. 원음보다 긴 음은 녹음 중간을 겹쳐 반복합니다.
+- 기본 관악기 지속음은 스트링처럼 velocity 52~102에서 약음과 강음 녹음을 섞습니다. 녹음이 한 강도뿐인 음(플루트 전체, 호른 D5·F5, 트롬본 A#1·C#2, 튜바 F1·D4, 바순 D#5 원음)은 velocity가 낮을수록 고역을 줄입니다. 원음보다 긴 음은 녹음 중간을 겹쳐 반복합니다.
 - 호른은 C4와 D5 사이에 원음이 없어 그 사이 음을 최대 7반음 이조합니다.
 - 팀파니는 velocity 84 이상에서 강타 녹음을 쓰고, 가장 낮은 드럼은 한 강도뿐입니다. 드럼의 실제 음을 가까운 평균율 음(F2, B2, D3, E3, G3)으로 맞춰 저장했습니다. 롤 녹음은 없으므로 짧은 타격을 빠르게 반복해 연주합니다. `duration`은 타격 후 손으로 막을 때까지의 시간입니다.
 
@@ -568,6 +619,75 @@ Yamaha MODX는 실제 환경 녹음을 스무 개 남짓만 싣고([Data List](h
 | `bass_piano_split` | Keys | D1–G7 | 없음(분할) | finger_bass (D1–B2), piano (C3–G7) |
 | `timpani_accent` | Percussion | D2–A3 | D2–A3 | timpani, drums (kick, velocity 100 이상) |
 
+## WAV 샘플러
+
+에이전트에 로컬 WAV 파일의 경로와 원하는 음정·길이 또는 키·BPM을 전달하세요. 아래 예시에서는 Git에서 제외한 `samples/` 폴더를 사용합니다. 다른 폴더의 파일도 경로로 지정할 수 있습니다.
+
+### 루프를 곡의 키와 BPM에 맞추기
+
+```sh
+python3 -m synthdive analyze 'samples/loop_120BPM_F#min.wav'
+python3 -m synthdive sample 'samples/loop_120BPM_F#min.wav' --key Am --bpm 100 \
+  -o output/loop.wav --score-out output/loop.json
+python3 -m synthdive render output/loop.json -o output/again.wav
+```
+
+위 예시는 F# 단조 루프를 3반음 올려 A 단조로 맞추고, 길이를 120/100배로 늘립니다. 원본 2초는 2.4초가 됩니다.
+
+- `analyze`는 길이, 채널, 샘플레이트, 피크와 평균 제곱근 레벨을 JSON으로 반환합니다. `filename_hints.key`와 `filename_hints.bpm`은 파일명에서 읽은 값입니다. 키와 템포가 빠졌거나 숫자가 여러 개면 `--source-key 'F#min' --source-bpm 120`으로 지정하세요. 명시한 값이 우선합니다.
+- `--key`는 가까운 방향으로 전체를 이조합니다. 장조·단조를 서로 바꾸는 기능은 없습니다. 드럼 루프는 `--bpm`만 지정하면 음높이를 유지합니다. BPM 범위는 30~300입니다.
+- `--score-out`은 원본 경로와 적용한 설정을 기록합니다. 원본 WAV는 따로 보관하세요. 렌더 결과의 `samples`에 사용한 샘플 정의가 나옵니다. 원본과 같은 경로로 렌더링하면 오류가 납니다.
+
+### 단음 조율과 구간 편집
+
+```sh
+python3 -m synthdive analyze samples/pluck.wav
+python3 -m synthdive sample samples/pluck.wav --pitch D4 --duration 1.5 -o output/pluck.wav
+python3 -m synthdive sample samples/hit.wav --start 0.1 --end 0.6 --reverse --transpose -5 --stretch 2 -o output/hit.wav
+python3 -m synthdive sample samples/pad.wav --mode loop --duration 6 -o output/pad.wav
+```
+
+- `root_hz`, `root_note`, `detune_cents`는 선택 구간의 단음 추정치입니다. `--pitch D4`는 기본적으로 이 주파수를 기준으로 조율합니다. 안정적인 음을 찾지 못하면 분석값은 `null`입니다. 기준음을 알면 `--root C4` 또는 `--root 261.63`처럼 지정하세요. 화음이나 타격음에는 `--transpose`가 적합합니다.
+- `--transpose`는 ±36반음, `--tune-cents`는 ±100센트까지 조절합니다. `--start`, `--end`는 원본 안의 초 단위 위치입니다. 구간을 자른 뒤 `--reverse`를 적용합니다. 모노·스테레오 8~192 kHz의 8/16/24/32비트 정수 PCM WAV를 지원하며 한 구간은 0.005~60초입니다.
+- `--duration`은 목표 초 수, `--stretch`는 원본 구간 길이의 배율(0.1~10), `--bpm`은 목표 템포입니다. 셋 중 하나만 사용하세요. 이 옵션들이나 `--key`를 쓰면 기본 모드는 `stretch`이며 그 외에는 `classic`입니다. 큰 배율에서는 소리가 거칠어질 수 있습니다.
+
+| mode | 동작 |
+| --- | --- |
+| `classic` | 재생 속도로 이조합니다. 한 옥타브 올리면 길이가 절반이 됩니다. 원음이 끝나면 멈춥니다. |
+| `stretch` | 이조와 별개로 선택 구간 전체를 목표 길이에 맞춥니다. CLI에서 길이를 생략하면 원본 구간 길이를 유지합니다. |
+| `loop` | 이조한 구간을 지정한 길이까지 반복합니다. 반복 주기를 유지하며 경계를 짧게 섞습니다. |
+
+### 악보에서 여러 샘플 사용하기
+
+`samples`에 원본을 각각 등록합니다. JSON 파일의 상대 경로는 악보가 있는 폴더 기준이며, 표준 입력과 Python에서는 작업 폴더 기준입니다. Python의 `render(score, path, base_dir=...)`로 기준 폴더를 지정할 수 있습니다.
+
+```json
+{
+  "kind": "bgm", "bpm": 100, "length": 4,
+  "samples": {
+    "beat": {"file": "samples/drums.wav", "mode": "stretch"},
+    "hit": {"file": "samples/hit.wav", "root": "C4"}
+  },
+  "events": [
+    {"voice": "sampler", "sample": "beat", "duration": 4, "gain": 0.7},
+    {"voice": "sampler", "sample": "hit", "at": 2, "pitch": "D4", "velocity": 90}
+  ]
+}
+```
+
+`file`, `start`, `end`, `reverse`, `root`는 샘플 정의에 둡니다. `mode`, `transpose`, `tune_cents`는 이벤트에서 덮어쓸 수 있습니다. `pitch`를 생략하면 기준음 분석 없이 상대 이조만 적용합니다. `duration`은 BGM에서 박 수, 효과음에서 초입니다. `attack`과 `release`는 초 단위이며 기본값은 각각 0.0004와 0입니다. 파트 레이어에도 `voice`와 `sample`을 지정할 수 있습니다.
+
+### 마이크 녹음
+
+```sh
+python3 -m synthdive record --seconds 3 -o samples/take.wav
+python3 -m synthdive sample samples/take.wav --stretch 1.5 -o output/take.wav
+```
+
+마이크 녹음에만 FFmpeg와 마이크 권한이 필요합니다. `record`는 0.05~60초를 음량 보정 없이 48 kHz 모노 16비트 WAV로 저장하고 분석 결과를 반환합니다. 새 출력 경로를 사용하세요. macOS와 Linux에서는 기본 입력을 쓰며 `--device`로 장치를 지정할 수 있습니다. Windows에서는 `--device`로 입력 장치 이름을 지정합니다. 악보를 렌더링할 때 마이크를 켜지 않습니다.
+
+Python에서는 `from synthdive import analyze_sample, sample_score, record_sample, render`로 같은 기능을 사용합니다. 예를 들어 `render(sample_score("samples/take.wav", stretch=1.5), "output/take.wav")`로 길이를 늘립니다.
+
 ## 에이전트 연동
 
 CLI 성공 시 stdout으로 JSON 한 줄을 반환합니다. path, frames, sample_rate, channels, seconds, peak_dbfs, rms_dbfs, boundary_delta, loop를 확인하세요. boundary_delta는 채널별 첫 샘플과 마지막 샘플 차이의 절댓값 중 최댓값입니다. 단독으로 클릭 발생을 판정할 수는 없습니다. 렌더링 실패 시 종료 코드 1과 stderr의 JSON 오류를 확인하세요. 명령행 인자 오류는 종료 코드 2와 사용법을 반환합니다.
@@ -608,7 +728,7 @@ print(render(score, "output/chase.wav"))
 | peak_db | 전체 믹스의 샘플 피크 목표값입니다. 기본 -1, 범위 -60~0 dBFS입니다. |
 | events | 1~4096개의 이벤트 배열입니다. 릴리스를 포함해 모든 이벤트의 길이를 합쳐 최대 1800초입니다. |
 
-각 이벤트에 voice 또는 [part](#파트-프리셋)와 duration이 필요합니다. 드럼 키트는 duration을 생략할 수 있습니다. 같은 at 값으로 여러 음을 겹쳐 화음이나 복합 효과음을 만듭니다.
+각 이벤트에 voice 또는 [part](#파트-프리셋)와 duration이 필요합니다. 드럼 키트와 classic 모드의 sampler는 duration을 생략할 수 있습니다. 같은 at 값으로 여러 음을 겹쳐 화음이나 복합 효과음을 만듭니다.
 
 | 필드 | 의미 |
 | --- | --- |

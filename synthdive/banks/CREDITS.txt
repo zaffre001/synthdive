@@ -124,3 +124,52 @@ HQ previews), filtered, resampled, level adjusted, tuned and crossfaded into
 VSCO section sustains. The legato classification is by SynthDive. The source
 descriptions do not specify bow direction or slurs. See string_techniques.json
 for filenames, sounding keys, pitch offsets and excerpt positions.
+
+Wind articulations — see wind_techniques.json for the exact sources.
+VSCO 2 Community Edition by Versilian Studios, CC0 1.0
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e
+Brass and Woodwinds staccato, sustained and vibrato WAVs. The VSCO Oboe
+Vib recordings are referenced from the existing oboe bank.
+
+Changhong Wang, Emmanouil Benetos and Elaine Chew, CBFdataset: A Dataset
+of Chinese Bamboo Flute Performances, v1.2, Zenodo. CC BY 4.0
+https://doi.org/10.5281/zenodo.5744336
+https://creativecommons.org/licenses/by/4.0/
+Isolated flutter-tongue recordings and annotations only. Players 1, 2
+and 3 (1C_Iso_FT, 2G_Iso_FT and 3G_Iso_FT), excerpted by annotated
+onset and offset, filtered, tuned, level adjusted and resampled.
+
+MTG, Music Technology Group, Universitat Pompeu Fabra, Barcelona.
+Good-sounds, Freesound. CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Flute - C major - bad-tempo-legato
+https://freesound.org/people/MTG/sounds/355028/
+Clarinet - C natural minor - bad-pitch-legato
+https://freesound.org/people/MTG/sounds/357312/
+Trumpet - B major
+https://freesound.org/people/MTG/sounds/357896/
+
+TaranP, Freesound. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+horn_Dmajorscale.wav https://freesound.org/people/TaranP/sounds/361687/
+horn_fluttertongue_tone_F4.wav https://freesound.org/people/TaranP/sounds/361393/
+
+Additional Freesound samples, CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+painted-panda, Full Scale on the Flute
+https://freesound.org/people/painted-panda/sounds/590175/
+samchillian, leonclarinet middle c.wav
+https://freesound.org/people/samchillian/sounds/165832/
+cpita40, Clarinet.wav https://freesound.org/people/cpita40/sounds/447728/
+PhonosUPF, tuba frullato (studio recording)
+https://freesound.org/people/PhonosUPF/sounds/501504/
+PhonosUPF, trumpet frullato, bass clarinet frullato and tuba vibrato
+(processed recordings)
+https://freesound.org/people/PhonosUPF/sounds/503154/
+https://freesound.org/people/PhonosUPF/sounds/497520/
+https://freesound.org/people/PhonosUPF/sounds/501656/
+
+Freesound HQ previews were trimmed to single gestures, high-pass filtered,
+level adjusted and resampled. Scale exercises supply isolated transitions,
+selected by ear and pitch analysis. Not all sources explicitly mark slurs.
+Notes may be transposed, looped, or mixed with another wind instrument.
+Flutter pulses also control the level of the native instrument sustain.
+See wind_takes and wind_adaptations in the render report.

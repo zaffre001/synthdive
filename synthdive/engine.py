@@ -4,14 +4,15 @@ import re
 
 import numpy as np
 
-from . import bass, bowed, electric
+from . import bass, bowed, electric, legato, winds
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
 from .foley import add_clip
 from .frets import string_id, render_phrase
 from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electric_amp, play
 
-VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare", *PROGRAMS, "drums", "foley")
+VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare",
+          *PROGRAMS, "drums", "foley", "sampler")
 TAU = 2 * np.pi
 
 
@@ -81,10 +82,13 @@ def synth(voice, n, start, end, attack, rng):
 
 
 def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None,
-                drum_takes=None, string_takes=None):
+                drum_takes=None, string_takes=None, *, wind_takes=None, wind_adaptations=None,
+                base_dir=".", output=None):
     from .parts import expand
+    from .sampler import Sampler
     project, sources, routes = expand(project)
-    fields(project, "kind bpm length seed peak_db events room reverb_seconds")
+    fields(project, "kind bpm length seed peak_db events room reverb_seconds samples")
+    sampler = Sampler(project.get("samples", {}), base_dir, output)
     room = number(project, "room", 0, 1, 0)
     decay = number(project, "reverb_seconds", .2, 12) if "reverb_seconds" in project else None
     kind = project.get("kind")
@@ -118,7 +122,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if budget < 0:
                     raise ValueError("Exceeded combined voice time")
                 continue
-            fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents bend_semitones flam_ms line")
+            if isinstance(event, dict) and event.get("voice") == "sampler":
+                fields(event, "at duration voice sample mode pitch transpose tune_cents gain pan attack velocity release")
+            else:
+                fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents bend_semitones flam_ms line")
             voice = event.get("voice")
             if voice not in VOICES:
                 raise ValueError(f"voice must be one of {VOICES}")
@@ -132,6 +139,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 raise ValueError("line requires a non-empty name and legato")
             if voice == "strings" and "articulation" in event:
                 bowed.validate(event)
+            elif voice in winds.WINDS and "articulation" in event:
+                winds.validate(event)
             elif isinstance(style, str) and style in bass.ARTICULATIONS:
                 bass.validate(event)
             else:
@@ -166,15 +175,17 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 offsets.add(offset)
             if style == "legato":
                 length = round(number(event, "duration", .001, project["length"])*unit*RATE)
-                line = lines.setdefault(event.get("line"), {})
-                line.setdefault(offset, []).append((index, length, bowed.midi(hz(event["pitch"]))))
+                pitch = hz(event["pitch"])
+                key = bowed.midi(pitch) if voice == "strings" else winds.midi(voice, pitch)
+                line = lines.setdefault((voice, event.get("line")), {})
+                line.setdefault(offset, []).append((index, length, key))
             schedule.append((offset, index, event))
             if voice == "drums" and piece.endswith("_hat"):
                 hats.append(offset)
         except ValueError as exc:
             raise ValueError(f"events[{sources[index]}]: {exc}") from exc
 
-    incoming, outgoing = bowed.links(lines, frames if loop else 0)
+    incoming, outgoing = legato.links(lines, frames if loop else 0)
     takes = {}
     buses = {}
     # Keep the original synth noise sequence for existing scores.
@@ -187,7 +198,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
         try:
             voice = event["voice"]
             kit = voice == "drums"
-            if kit and "duration" not in event:
+            note = sampler.note(event) if voice == "sampler" else None
+            if note and note.mode == "classic" and "duration" not in event:
+                n = min(note.frames, 120*RATE if loop else frames-offset)
+            elif kit and "duration" not in event:
                 # Full uncut snare rolls can ring for over eight seconds.
                 n = round((9 if event["piece"] in ("snare_roll", "roll_build") else 3.8)*RATE)
                 if not loop:
@@ -196,12 +210,12 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 n = round(number(event, "duration", .001, project["length"])*unit*RATE)
             if offset >= frames or (not loop and offset+n > frames+1):
                 raise ValueError("Event outside project")
-            acoustic = voice in PROGRAMS
+            acoustic = voice in PROGRAMS or note is not None
             tail = 0
             if acoustic:
                 if "end_pitch" in event:
                     raise ValueError("end_pitch is not available on sampled instruments")
-                tail = round(RATE * number(event, "release", 0, 12, PROGRAMS[voice][2]))
+                tail = round(RATE * number(event, "release", 0, 12, 0 if note else PROGRAMS[voice][2]))
                 if not loop:
                     tail = max(0, min(tail, frames-offset-n))
             elif not kit and ("velocity" in event or "release" in event):
@@ -247,11 +261,19 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 budget -= outgoing[index].overlap
             if budget < 0:
                 raise ValueError("Exceeded 1800 seconds of combined voices")
-            if voice == "strings" and style == "legato":
+            if note:
+                samples = note.play(n, tail, velocity, attack)
+            elif voice == "strings" and style == "legato":
                 samples = bowed.legato(pitch, velocity, n, tail, attack, incoming.get(index, 0),
                                        outgoing.get(index), string_takes)
             elif voice == "strings" and style in bowed.ARTICULATIONS:
                 samples = bowed.stroke(style, pitch, velocity, n, tail, attack, take, string_takes)
+            elif voice in winds.WINDS and style == "legato":
+                samples = winds.legato(voice, pitch, velocity, n, tail, attack, incoming.get(index, 0),
+                                       outgoing.get(index), wind_takes, wind_adaptations)
+            elif voice in winds.WINDS and style in winds.ARTICULATIONS:
+                samples = winds.stroke(voice, style, pitch, velocity, n, tail, attack, take,
+                                       wind_takes, wind_adaptations)
             elif acoustic and style in bass.ARTICULATIONS:
                 name = choices[take % len(choices)]
                 samples = bass.play_take(name, key, velocity, n, tail, attack)
@@ -303,18 +325,28 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     return mix
 
 
-def render(project, path):
+def render(project, path, *, base_dir="."):
     recorded = set()
     harmonics = set()
     electric_takes = set()
     bass_takes = set()
     drum_takes = set()
     string_takes = set()
-    mix = mix_project(project, recorded, harmonics, electric_takes, bass_takes, drum_takes, string_takes)
+    wind_takes, wind_adaptations = set(), set()
+    mix = mix_project(project, recorded, harmonics, electric_takes, bass_takes, drum_takes, string_takes,
+                      wind_takes=wind_takes, wind_adaptations=wind_adaptations,
+                      base_dir=base_dir, output=path)
     peak = number(project, "peak_db", -60, 0, -1)
     from .parts import expand
     project = expand(project)[0]
     report = {**export(mix, path, peak), "loop": project["kind"] == "bgm"}
+    if project.get("samples"):
+        names = {e["sample"] for e in project["events"] if e["voice"] == "sampler"}
+        report["samples"] = {name: project["samples"][name].copy() for name in sorted(names)}
+    if wind_takes:
+        report["wind_takes"] = sorted(wind_takes)
+        report["wind_adaptations"] = sorted(wind_adaptations)
+        report["credits"] = str(BANKS/"CREDITS.txt")
     if string_takes:
         report["string_takes"] = sorted(string_takes)
         report["credits"] = str(BANKS/"CREDITS.txt")

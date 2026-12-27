@@ -1,11 +1,12 @@
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
-from . import preset, render
+from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed
+from . import bass, bowed, winds
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import VOICES
 from .frets import TUNING, TECHNIQUES
@@ -13,12 +14,51 @@ from .harmonics import PINCH_RANGES
 from .instruments import DRUMS, PROGRAMS
 from .parts import catalog as parts
 from .presets import BGM, SFX
+from .sampler import MODES
+
+
+def pitch_value(value):
+    try:
+        return float(value)
+    except ValueError:
+        return value
+
+
+def sample_commands(commands):
+    record = commands.add_parser("record", help="Record a microphone take with FFmpeg")
+    record.add_argument("--seconds", required=True, type=float)
+    record.add_argument("--device", help="Input device name or index")
+    record.add_argument("-o", "--output", required=True, type=Path)
+    analyze = commands.add_parser("analyze", help="Measure a WAV and estimate its root pitch")
+    sample = commands.add_parser("sample", help="Edit a WAV and optionally write a reusable score")
+    for parser in (analyze, sample):
+        parser.add_argument("path", type=Path)
+        parser.add_argument("--start", type=float, default=0, help="Source start in seconds")
+        parser.add_argument("--end", type=float, help="Source end in seconds")
+    sample.add_argument("--reverse", action="store_true")
+    sample.add_argument("--root", type=pitch_value, default="auto", help="Source pitch (note, Hz or auto)")
+    sample.add_argument("--pitch", type=pitch_value, help="Target pitch (note or Hz)")
+    sample.add_argument("--transpose", type=float, default=0, help="Relative shift in semitones")
+    sample.add_argument("--tune-cents", type=float, default=0)
+    sample.add_argument("--key", help="Target loop key, e.g. F#m (keeps the original scale type)")
+    sample.add_argument("--source-key", help="Original loop key (default from filename)")
+    sample.add_argument("--mode", choices=MODES, help="Default classic, or stretch with key or timing options")
+    timing = sample.add_mutually_exclusive_group()
+    timing.add_argument("--duration", type=float, help="Target length in seconds")
+    timing.add_argument("--stretch", type=float, help="Length multiplier, independent of pitch")
+    timing.add_argument("--bpm", type=float, help="Target tempo for a loop")
+    sample.add_argument("--source-bpm", type=float, help="Original tempo (default from filename)")
+    sample.add_argument("--attack", type=float, default=.0004)
+    sample.add_argument("--release", type=float, default=0)
+    sample.add_argument("--score-out", type=Path)
+    sample.add_argument("-o", "--output", required=True, type=Path)
 
 
 def main():
     parser = argparse.ArgumentParser(prog="synthdive")
     commands = parser.add_subparsers(dest="cmd", required=True)
     commands.add_parser("list")
+    sample_commands(commands)
     for cmd in ("sfx", "bgm", "render"):
         p = commands.add_parser(cmd)
         if cmd == "render":
@@ -33,11 +73,18 @@ def main():
         p.add_argument("-o", "--output", required=True, type=Path)
     args = parser.parse_args()
     try:
-        if args.cmd == "list":
-            result = dict(sfx=SFX, bgm=BGM, voices=VOICES, drum_pieces=list(DRUMS),
+        if args.cmd == "analyze":
+            result = analyze_sample(args.path, start=args.start, end=args.end)
+        elif args.cmd == "record":
+            result = record_sample(args.output, args.seconds, device=args.device)
+        elif args.cmd == "list":
+            ranges = {style: {"strings": limits} for style, limits in bowed.ARTICULATIONS.items()}
+            for style in winds.ARTICULATIONS:
+                ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
+            result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, drum_pieces=list(DRUMS),
                           tunings=TUNING, techniques=TECHNIQUES,
                           articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES,
-                              **{k: {"strings": v} for k, v in bowed.ARTICULATIONS.items()},
+                              **ranges,
                               **{k: {"electric_guitar": v} for k, v in ARTICULATIONS.items()},
                               **{k: dict.fromkeys(bass.VOICES, v) for k, v in bass.ARTICULATIONS.items()}},
                           bend_start_midi_ranges=BEND_RANGES,
@@ -47,19 +94,28 @@ def main():
                                          ambient=v["ambient"], hits=v["hits"])
                                  for k, v in catalog().items()})
         else:
+            base_dir = Path.cwd()
+            score_out = getattr(args, "score_out", None)
+            if score_out and score_out.suffix.lower() != ".json":
+                raise ValueError("Expected .json score")
             if args.cmd == "render":
+                if args.score != "-":
+                    base_dir = Path(args.score).parent
                 score = json.loads(sys.stdin.read() if args.score == "-" else
                                    Path(args.score).read_text(encoding="utf8"))
+            elif args.cmd == "sample":
+                score = sample_score(**{k: v for k, v in vars(args).items()
+                                        if k not in ("cmd", "output", "score_out")})
             else:
                 score = preset(args.name, args.seed, getattr(args, "bpm", None),
                                getattr(args, "bars", 8))
-                if args.score_out and args.score_out.suffix.lower() != ".json":
-                    raise ValueError("Expected .json score")
-            result = render(score, args.output)
-            if getattr(args, "score_out", None):
-                args.score_out.parent.mkdir(parents=True, exist_ok=True)
-                args.score_out.write_text(json.dumps(score, indent=2)+"\n", encoding="utf8")
-                result["score"] = str(args.score_out.resolve())
+            result = render(score, args.output, base_dir=base_dir)
+            if score_out:
+                score_out.parent.mkdir(parents=True, exist_ok=True)
+                if args.cmd == "sample":
+                    score["samples"]["source"]["file"] = os.path.relpath(args.path, score_out.parent)
+                score_out.write_text(json.dumps(score, indent=2)+"\n", encoding="utf8")
+                result["score"] = str(score_out.resolve())
         print(json.dumps(result))
     except (ValueError, OSError) as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)

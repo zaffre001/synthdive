@@ -1,0 +1,4295 @@
+{
+  "clarinet_staccato_58_DCClar_stac_A#2_v1_rr1_sum": {
+    "file": "DCClar_stac_A#2_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_58_DCClar_stac_A#2_v1_rr2_sum": {
+    "file": "DCClar_stac_A#2_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_58_DCClar_stac_A#2_v3_rr1_sum": {
+    "file": "DCClar_stac_A#2_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_58_DCClar_stac_A#2_v3_rr2_sum": {
+    "file": "DCClar_stac_A#2_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_70_DCClar_stac_A#3_v1_rr1_sum": {
+    "file": "DCClar_stac_A#3_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_70_DCClar_stac_A#3_v1_rr2_sum": {
+    "file": "DCClar_stac_A#3_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_70_DCClar_stac_A#3_v3_rr1_sum": {
+    "file": "DCClar_stac_A#3_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_70_DCClar_stac_A#3_v3_rr2_sum": {
+    "file": "DCClar_stac_A#3_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_82_DCClar_stac_A#4_v1_rr1_sum": {
+    "file": "DCClar_stac_A#4_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 82,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_82_DCClar_stac_A#4_v1_rr2_sum": {
+    "file": "DCClar_stac_A#4_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 82,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_82_DCClar_stac_A#4_v3_rr1_sum": {
+    "file": "DCClar_stac_A#4_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 82,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_82_DCClar_stac_A#4_v3_rr2_sum": {
+    "file": "DCClar_stac_A#4_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 82,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_50_DCClar_stac_D2_v1_rr1_sum": {
+    "file": "DCClar_stac_D2_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_50_DCClar_stac_D2_v1_rr2_sum": {
+    "file": "DCClar_stac_D2_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_50_DCClar_stac_D2_v3_rr1_sum": {
+    "file": "DCClar_stac_D2_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_50_DCClar_stac_D2_v3_rr2_sum": {
+    "file": "DCClar_stac_D2_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_62_DCClar_stac_D3_v1_rr1_sum": {
+    "file": "DCClar_stac_D3_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_62_DCClar_stac_D3_v1_rr2_sum": {
+    "file": "DCClar_stac_D3_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_62_DCClar_stac_D3_v3_rr1_sum": {
+    "file": "DCClar_stac_D3_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_62_DCClar_stac_D3_v3_rr2_sum": {
+    "file": "DCClar_stac_D3_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_74_DCClar_stac_D4_v1_rr1_sum": {
+    "file": "DCClar_stac_D4_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_74_DCClar_stac_D4_v1_rr2_sum": {
+    "file": "DCClar_stac_D4_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_74_DCClar_stac_D4_v3_rr1_sum": {
+    "file": "DCClar_stac_D4_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_74_DCClar_stac_D4_v3_rr2_sum": {
+    "file": "DCClar_stac_D4_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_86_DCClar_stac_D5_v2_rr1_sum": {
+    "file": "DCClar_stac_D5_v2_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 86,
+    "layer": 2,
+    "take": 1
+  },
+  "clarinet_staccato_86_DCClar_stac_D5_v2_rr2_sum": {
+    "file": "DCClar_stac_D5_v2_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 86,
+    "layer": 2,
+    "take": 2
+  },
+  "clarinet_staccato_86_DCClar_stac_D5_v3_rr1_sum": {
+    "file": "DCClar_stac_D5_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 86,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_86_DCClar_stac_D5_v3_rr2_sum": {
+    "file": "DCClar_stac_D5_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 86,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_53_DCClar_stac_F2_v1_rr1_sum": {
+    "file": "DCClar_stac_F2_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_53_DCClar_stac_F2_v1_rr2_sum": {
+    "file": "DCClar_stac_F2_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_53_DCClar_stac_F2_v3_rr1_sum": {
+    "file": "DCClar_stac_F2_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_53_DCClar_stac_F2_v3_rr2_sum": {
+    "file": "DCClar_stac_F2_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_65_DCClar_stac_F3_v1_rr1_sum": {
+    "file": "DCClar_stac_F3_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_65_DCClar_stac_F3_v1_rr2_sum": {
+    "file": "DCClar_stac_F3_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_65_DCClar_stac_F3_v3_rr1_sum": {
+    "file": "DCClar_stac_F3_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_65_DCClar_stac_F3_v3_rr2_sum": {
+    "file": "DCClar_stac_F3_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_77_DCClar_stac_F4_v1_rr1_sum": {
+    "file": "DCClar_stac_F4_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_77_DCClar_stac_F4_v1_rr2_sum": {
+    "file": "DCClar_stac_F4_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_77_DCClar_stac_F4_v3_rr1_sum": {
+    "file": "DCClar_stac_F4_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_77_DCClar_stac_F4_v3_rr2_sum": {
+    "file": "DCClar_stac_F4_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 3,
+    "take": 2
+  },
+  "clarinet_staccato_89_DCClar_stac_F5_v1_rr1_sum": {
+    "file": "DCClar_stac_F5_v1_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 89,
+    "layer": 1,
+    "take": 1
+  },
+  "clarinet_staccato_89_DCClar_stac_F5_v1_rr2_sum": {
+    "file": "DCClar_stac_F5_v1_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 89,
+    "layer": 1,
+    "take": 2
+  },
+  "clarinet_staccato_89_DCClar_stac_F5_v3_rr1_sum": {
+    "file": "DCClar_stac_F5_v3_rr1_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 89,
+    "layer": 3,
+    "take": 1
+  },
+  "clarinet_staccato_89_DCClar_stac_F5_v3_rr2_sum": {
+    "file": "DCClar_stac_F5_v3_rr2_sum.wav",
+    "voice": "clarinet",
+    "articulation": "staccato",
+    "root": 89,
+    "layer": 3,
+    "take": 2
+  },
+  "flute_vibrato_69_LDFlute_expvib_A3_v1_1": {
+    "file": "LDFlute_expvib_A3_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 69,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_81_LDFlute_expvib_A4_v1_1": {
+    "file": "LDFlute_expvib_A4_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 81,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_93_LDFlute_expvib_A5_v1_1": {
+    "file": "LDFlute_expvib_A5_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 93,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_60_LDFlute_expvib_C3_v1_1": {
+    "file": "LDFlute_expvib_C3_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 60,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_72_LDFlute_expvib_C4_v1_1": {
+    "file": "LDFlute_expvib_C4_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 72,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_84_LDFlute_expvib_C5_v1_1": {
+    "file": "LDFlute_expvib_C5_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 84,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_84_LDFlute_expvib_C5_v1_2": {
+    "file": "LDFlute_expvib_C5_v1_2.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 84,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_vibrato_96_LDFlute_expvib_C6_v1_1": {
+    "file": "LDFlute_expvib_C6_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 96,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_96_LDFlute_expvib_C6_v1_2": {
+    "file": "LDFlute_expvib_C6_v1_2.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 96,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_vibrato_64_LDFlute_expvib_E3_v1_1": {
+    "file": "LDFlute_expvib_E3_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 64,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_64_LDFlute_expvib_E3_v1_2": {
+    "file": "LDFlute_expvib_E3_v1_2.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 64,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_vibrato_76_LDFlute_expvib_E4_v1_1": {
+    "file": "LDFlute_expvib_E4_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 76,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_88_LDFlute_expvib_E5_v1_1": {
+    "file": "LDFlute_expvib_E5_v1_1.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 88,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_vibrato_88_LDFlute_expvib_E5_v1_2": {
+    "file": "LDFlute_expvib_E5_v1_2.wav",
+    "voice": "flute",
+    "articulation": "vibrato",
+    "root": 88,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_staccato_69_LDFlute_stac_A3_v1_rr1": {
+    "file": "LDFlute_stac_A3_v1_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 69,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_staccato_69_LDFlute_stac_A3_v1_rr2": {
+    "file": "LDFlute_stac_A3_v1_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 69,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_staccato_69_LDFlute_stac_A3_v3_rr1": {
+    "file": "LDFlute_stac_A3_v3_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 69,
+    "layer": 3,
+    "take": 1
+  },
+  "flute_staccato_69_LDFlute_stac_A3_v3_rr2": {
+    "file": "LDFlute_stac_A3_v3_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 69,
+    "layer": 3,
+    "take": 2
+  },
+  "flute_staccato_81_LDFlute_stac_A4_v1_rr1": {
+    "file": "LDFlute_stac_A4_v1_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_staccato_81_LDFlute_stac_A4_v1_rr2": {
+    "file": "LDFlute_stac_A4_v1_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_staccato_81_LDFlute_stac_A4_v3_rr1": {
+    "file": "LDFlute_stac_A4_v3_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 3,
+    "take": 1
+  },
+  "flute_staccato_81_LDFlute_stac_A4_v3_rr2": {
+    "file": "LDFlute_stac_A4_v3_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 3,
+    "take": 2
+  },
+  "flute_staccato_93_LDFlute_stac_A5_v1_rr1": {
+    "file": "LDFlute_stac_A5_v1_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 93,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_staccato_93_LDFlute_stac_A5_v1_rr2": {
+    "file": "LDFlute_stac_A5_v1_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 93,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_staccato_93_LDFlute_stac_A5_v3_rr1": {
+    "file": "LDFlute_stac_A5_v3_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 93,
+    "layer": 3,
+    "take": 1
+  },
+  "flute_staccato_93_LDFlute_stac_A5_v3_rr2": {
+    "file": "LDFlute_stac_A5_v3_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 93,
+    "layer": 3,
+    "take": 2
+  },
+  "flute_staccato_72_LDFlute_stac_C4_v1_rr1": {
+    "file": "LDFlute_stac_C4_v1_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_staccato_72_LDFlute_stac_C4_v1_rr2": {
+    "file": "LDFlute_stac_C4_v1_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_staccato_72_LDFlute_stac_C4_v4_rr1": {
+    "file": "LDFlute_stac_C4_v4_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 4,
+    "take": 1
+  },
+  "flute_staccato_72_LDFlute_stac_C4_v4_rr2": {
+    "file": "LDFlute_stac_C4_v4_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 4,
+    "take": 2
+  },
+  "flute_staccato_84_LDFlute_stac_C5_v1_rr1": {
+    "file": "LDFlute_stac_C5_v1_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_staccato_84_LDFlute_stac_C5_v1_rr2": {
+    "file": "LDFlute_stac_C5_v1_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_staccato_84_LDFlute_stac_C5_v3_rr1": {
+    "file": "LDFlute_stac_C5_v3_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 3,
+    "take": 1
+  },
+  "flute_staccato_84_LDFlute_stac_C5_v3_rr2": {
+    "file": "LDFlute_stac_C5_v3_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 3,
+    "take": 2
+  },
+  "flute_staccato_96_LDFlute_stac_C6_v1_rr1": {
+    "file": "LDFlute_stac_C6_v1_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 96,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_staccato_96_LDFlute_stac_C6_v1_rr2": {
+    "file": "LDFlute_stac_C6_v1_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 96,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_staccato_96_LDFlute_stac_C6_v2_rr1": {
+    "file": "LDFlute_stac_C6_v2_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 96,
+    "layer": 2,
+    "take": 1
+  },
+  "flute_staccato_96_LDFlute_stac_C6_v2_rr2": {
+    "file": "LDFlute_stac_C6_v2_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 96,
+    "layer": 2,
+    "take": 2
+  },
+  "flute_staccato_76_LDFlute_stac_E4_v1_rr1": {
+    "file": "LDFlute_stac_E4_v1_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 76,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_staccato_76_LDFlute_stac_E4_v1_rr2": {
+    "file": "LDFlute_stac_E4_v1_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 76,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_staccato_76_LDFlute_stac_E4_v3_rr1": {
+    "file": "LDFlute_stac_E4_v3_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 76,
+    "layer": 3,
+    "take": 1
+  },
+  "flute_staccato_76_LDFlute_stac_E4_v3_rr2": {
+    "file": "LDFlute_stac_E4_v3_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 76,
+    "layer": 3,
+    "take": 2
+  },
+  "flute_staccato_88_LDFlute_stac_E5_v1_rr1": {
+    "file": "LDFlute_stac_E5_v1_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 88,
+    "layer": 1,
+    "take": 1
+  },
+  "flute_staccato_88_LDFlute_stac_E5_v1_rr2": {
+    "file": "LDFlute_stac_E5_v1_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 88,
+    "layer": 1,
+    "take": 2
+  },
+  "flute_staccato_88_LDFlute_stac_E5_v3_rr1": {
+    "file": "LDFlute_stac_E5_v3_rr1.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 88,
+    "layer": 3,
+    "take": 1
+  },
+  "flute_staccato_88_LDFlute_stac_E5_v3_rr2": {
+    "file": "LDFlute_stac_E5_v3_rr2.wav",
+    "voice": "flute",
+    "articulation": "staccato",
+    "root": 88,
+    "layer": 3,
+    "take": 2
+  },
+  "horn_staccato_46_MOHorn_stac_A#1_v1_rr1": {
+    "file": "MOHorn_stac_A#1_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_46_MOHorn_stac_A#1_v2_rr2": {
+    "file": "MOHorn_stac_A#1_v2_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 2,
+    "take": 2
+  },
+  "horn_staccato_46_MOHorn_stac_A#1_v3_rr1": {
+    "file": "MOHorn_stac_A#1_v3_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 3,
+    "take": 1
+  },
+  "horn_staccato_46_MOHorn_stac_A#1_v3_rr2": {
+    "file": "MOHorn_stac_A#1_v3_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 3,
+    "take": 2
+  },
+  "horn_staccato_33_MOHorn_stac_A0_v1_rr1": {
+    "file": "MOHorn_stac_A0_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 33,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_33_MOHorn_stac_A0_v1_rr2": {
+    "file": "MOHorn_stac_A0_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 33,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_57_MOHorn_stac_A2_v1_rr1": {
+    "file": "MOHorn_stac_A2_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_57_MOHorn_stac_A2_v1_rr2": {
+    "file": "MOHorn_stac_A2_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_57_MOHorn_stac_A2_v3_rr1": {
+    "file": "MOHorn_stac_A2_v3_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 3,
+    "take": 1
+  },
+  "horn_staccato_57_MOHorn_stac_A2_v3_rr2": {
+    "file": "MOHorn_stac_A2_v3_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 3,
+    "take": 2
+  },
+  "horn_staccato_36_MOHorn_stac_C1_v1_rr1": {
+    "file": "MOHorn_stac_C1_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 36,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_36_MOHorn_stac_C1_v1_rr2": {
+    "file": "MOHorn_stac_C1_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 36,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_36_MOHorn_stac_C1_v2_rr1": {
+    "file": "MOHorn_stac_C1_v2_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 36,
+    "layer": 2,
+    "take": 1
+  },
+  "horn_staccato_36_MOHorn_stac_C1_v2_rr2": {
+    "file": "MOHorn_stac_C1_v2_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 36,
+    "layer": 2,
+    "take": 2
+  },
+  "horn_staccato_60_MOHorn_stac_C3_v1_rr1": {
+    "file": "MOHorn_stac_C3_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_60_MOHorn_stac_C3_v1_rr2": {
+    "file": "MOHorn_stac_C3_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_60_MOHorn_stac_C3_v3_rr1": {
+    "file": "MOHorn_stac_C3_v3_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 3,
+    "take": 1
+  },
+  "horn_staccato_60_MOHorn_stac_C3_v3_rr2": {
+    "file": "MOHorn_stac_C3_v3_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 3,
+    "take": 2
+  },
+  "horn_staccato_39_MOHorn_stac_D#1_v1_rr1": {
+    "file": "MOHorn_stac_D#1_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_39_MOHorn_stac_D#1_v1_rr2": {
+    "file": "MOHorn_stac_D#1_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_39_MOHorn_stac_D#1_v2_rr1": {
+    "file": "MOHorn_stac_D#1_v2_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 2,
+    "take": 1
+  },
+  "horn_staccato_39_MOHorn_stac_D#1_v2_rr2": {
+    "file": "MOHorn_stac_D#1_v2_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 2,
+    "take": 2
+  },
+  "horn_staccato_50_MOHorn_stac_D2_v1_rr1": {
+    "file": "MOHorn_stac_D2_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_50_MOHorn_stac_D2_v1_rr2": {
+    "file": "MOHorn_stac_D2_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_50_MOHorn_stac_D2_v3_rr1": {
+    "file": "MOHorn_stac_D2_v3_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 3,
+    "take": 1
+  },
+  "horn_staccato_50_MOHorn_stac_D2_v3_rr2": {
+    "file": "MOHorn_stac_D2_v3_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 3,
+    "take": 2
+  },
+  "horn_staccato_74_MOHorn_stac_D4_v1_rr1": {
+    "file": "MOHorn_stac_D4_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_74_MOHorn_stac_D4_v1_rr2": {
+    "file": "MOHorn_stac_D4_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_74_MOHorn_stac_D4_v3_rr1": {
+    "file": "MOHorn_stac_D4_v3_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 3,
+    "take": 1
+  },
+  "horn_staccato_74_MOHorn_stac_D4_v3_rr2": {
+    "file": "MOHorn_stac_D4_v3_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 3,
+    "take": 2
+  },
+  "horn_staccato_53_MOHorn_stac_F2_v1_rr1": {
+    "file": "MOHorn_stac_F2_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_53_MOHorn_stac_F2_v1_rr2": {
+    "file": "MOHorn_stac_F2_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_53_MOHorn_stac_F2_v3_rr1": {
+    "file": "MOHorn_stac_F2_v3_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 3,
+    "take": 1
+  },
+  "horn_staccato_53_MOHorn_stac_F2_v3_rr2": {
+    "file": "MOHorn_stac_F2_v3_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 3,
+    "take": 2
+  },
+  "horn_staccato_77_MOHorn_stac_F4_v1_rr1": {
+    "file": "MOHorn_stac_F4_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_77_MOHorn_stac_F4_v1_rr2": {
+    "file": "MOHorn_stac_F4_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_77_MOHorn_stac_F4_v2_rr2": {
+    "file": "MOHorn_stac_F4_v2_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 2,
+    "take": 2
+  },
+  "horn_staccato_77_MOHorn_stac_F4_v3_rr1": {
+    "file": "MOHorn_stac_F4_v3_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 3,
+    "take": 1
+  },
+  "horn_staccato_43_MOHorn_stac_G1_v1_rr1": {
+    "file": "MOHorn_stac_G1_v1_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 43,
+    "layer": 1,
+    "take": 1
+  },
+  "horn_staccato_43_MOHorn_stac_G1_v1_rr2": {
+    "file": "MOHorn_stac_G1_v1_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 43,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_staccato_43_MOHorn_stac_G1_v2_rr1": {
+    "file": "MOHorn_stac_G1_v2_rr1.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 43,
+    "layer": 2,
+    "take": 1
+  },
+  "horn_staccato_43_MOHorn_stac_G1_v2_rr2": {
+    "file": "MOHorn_stac_G1_v2_rr2.wav",
+    "voice": "horn",
+    "articulation": "staccato",
+    "root": 43,
+    "layer": 2,
+    "take": 2
+  },
+  "oboe_staccato_58_Oboe_Stacc_A#2_v1_rr1_Main": {
+    "file": "Oboe_Stacc_A#2_v1_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_staccato_58_Oboe_Stacc_A#2_v1_rr2_Main": {
+    "file": "Oboe_Stacc_A#2_v1_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 1,
+    "take": 2
+  },
+  "oboe_staccato_58_Oboe_Stacc_A#2_v3_rr1_Main": {
+    "file": "Oboe_Stacc_A#2_v3_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_staccato_58_Oboe_Stacc_A#2_v3_rr2_Main": {
+    "file": "Oboe_Stacc_A#2_v3_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 3,
+    "take": 2
+  },
+  "oboe_staccato_70_Oboe_Stacc_A#3_v1_rr1_Main": {
+    "file": "Oboe_Stacc_A#3_v1_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_staccato_70_Oboe_Stacc_A#3_v1_rr2_Main": {
+    "file": "Oboe_Stacc_A#3_v1_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 1,
+    "take": 2
+  },
+  "oboe_staccato_70_Oboe_Stacc_A#3_v3_rr1_Main": {
+    "file": "Oboe_Stacc_A#3_v3_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_staccato_70_Oboe_Stacc_A#3_v3_rr2_Main": {
+    "file": "Oboe_Stacc_A#3_v3_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 3,
+    "take": 2
+  },
+  "oboe_staccato_82_Oboe_Stacc_A#4_v1_rr1_Main": {
+    "file": "Oboe_Stacc_A#4_v1_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 82,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_staccato_82_Oboe_Stacc_A#4_v1_rr2_Main": {
+    "file": "Oboe_Stacc_A#4_v1_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 82,
+    "layer": 1,
+    "take": 2
+  },
+  "oboe_staccato_82_Oboe_Stacc_A#4_v3_rr1_Main": {
+    "file": "Oboe_Stacc_A#4_v3_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 82,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_staccato_82_Oboe_Stacc_A#4_v3_rr2_Main": {
+    "file": "Oboe_Stacc_A#4_v3_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 82,
+    "layer": 3,
+    "take": 2
+  },
+  "oboe_staccato_62_Oboe_Stacc_D3_v1_rr1_Main": {
+    "file": "Oboe_Stacc_D3_v1_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_staccato_62_Oboe_Stacc_D3_v1_rr2_Main": {
+    "file": "Oboe_Stacc_D3_v1_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 1,
+    "take": 2
+  },
+  "oboe_staccato_62_Oboe_Stacc_D3_v3_rr1_Main": {
+    "file": "Oboe_Stacc_D3_v3_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_staccato_62_Oboe_Stacc_D3_v3_rr2_Main": {
+    "file": "Oboe_Stacc_D3_v3_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 3,
+    "take": 2
+  },
+  "oboe_staccato_74_Oboe_Stacc_D4_v1_rr1_Main": {
+    "file": "Oboe_Stacc_D4_v1_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_staccato_74_Oboe_Stacc_D4_v1_rr2_Main": {
+    "file": "Oboe_Stacc_D4_v1_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 1,
+    "take": 2
+  },
+  "oboe_staccato_74_Oboe_Stacc_D4_v3_rr1_Main": {
+    "file": "Oboe_Stacc_D4_v3_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_staccato_74_Oboe_Stacc_D4_v3_rr2_Main": {
+    "file": "Oboe_Stacc_D4_v3_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 3,
+    "take": 2
+  },
+  "oboe_staccato_86_Oboe_Stacc_D5_v1_rr1_Main": {
+    "file": "Oboe_Stacc_D5_v1_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 86,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_staccato_86_Oboe_Stacc_D5_v1_rr2_Main": {
+    "file": "Oboe_Stacc_D5_v1_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 86,
+    "layer": 1,
+    "take": 2
+  },
+  "oboe_staccato_86_Oboe_Stacc_D5_v3_rr1_Main": {
+    "file": "Oboe_Stacc_D5_v3_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 86,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_staccato_65_Oboe_Stacc_F3_v1_rr1_Main": {
+    "file": "Oboe_Stacc_F3_v1_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_staccato_65_Oboe_Stacc_F3_v1_rr2_Main": {
+    "file": "Oboe_Stacc_F3_v1_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 1,
+    "take": 2
+  },
+  "oboe_staccato_65_Oboe_Stacc_F3_v3_rr1_Main": {
+    "file": "Oboe_Stacc_F3_v3_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_staccato_65_Oboe_Stacc_F3_v3_rr2_Main": {
+    "file": "Oboe_Stacc_F3_v3_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 3,
+    "take": 2
+  },
+  "oboe_staccato_77_Oboe_Stacc_F4_v1_rr1_Main": {
+    "file": "Oboe_Stacc_F4_v1_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_staccato_77_Oboe_Stacc_F4_v1_rr2_Main": {
+    "file": "Oboe_Stacc_F4_v1_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 1,
+    "take": 2
+  },
+  "oboe_staccato_77_Oboe_Stacc_F4_v3_rr1_Main": {
+    "file": "Oboe_Stacc_F4_v3_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_staccato_77_Oboe_Stacc_F4_v3_rr2_Main": {
+    "file": "Oboe_Stacc_F4_v3_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 3,
+    "take": 2
+  },
+  "oboe_staccato_89_Oboe_Stacc_F5_v1_rr1_Main": {
+    "file": "Oboe_Stacc_F5_v1_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 89,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_staccato_89_Oboe_Stacc_F5_v1_rr2_Main": {
+    "file": "Oboe_Stacc_F5_v1_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 89,
+    "layer": 1,
+    "take": 2
+  },
+  "oboe_staccato_89_Oboe_Stacc_F5_v3_rr1_Main": {
+    "file": "Oboe_Stacc_F5_v3_rr1_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 89,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_staccato_89_Oboe_Stacc_F5_v3_rr2_Main": {
+    "file": "Oboe_Stacc_F5_v3_rr2_Main.wav",
+    "voice": "oboe",
+    "articulation": "staccato",
+    "root": 89,
+    "layer": 3,
+    "take": 2
+  },
+  "oboe_sustain_58_Oboe_Sus_A#2_v1_Main": {
+    "file": "Oboe_Sus_A#2_v1_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 58,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_sustain_58_Oboe_Sus_A#2_v3_Main": {
+    "file": "Oboe_Sus_A#2_v3_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 58,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_sustain_70_Oboe_Sus_A#3_v1_Main": {
+    "file": "Oboe_Sus_A#3_v1_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 70,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_sustain_70_Oboe_Sus_A#3_v3_Main": {
+    "file": "Oboe_Sus_A#3_v3_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 70,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_sustain_82_Oboe_Sus_A#4_v1_Main": {
+    "file": "Oboe_Sus_A#4_v1_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 82,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_sustain_82_Oboe_Sus_A#4_v3_Main": {
+    "file": "Oboe_Sus_A#4_v3_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 82,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_sustain_62_Oboe_Sus_D3_v1_Main": {
+    "file": "Oboe_Sus_D3_v1_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 62,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_sustain_62_Oboe_Sus_D3_v3_Main": {
+    "file": "Oboe_Sus_D3_v3_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 62,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_sustain_74_Oboe_Sus_D4_v1_Main": {
+    "file": "Oboe_Sus_D4_v1_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 74,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_sustain_74_Oboe_Sus_D4_v3_Main": {
+    "file": "Oboe_Sus_D4_v3_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 74,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_sustain_86_Oboe_Sus_D5_v1_Main": {
+    "file": "Oboe_Sus_D5_v1_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 86,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_sustain_86_Oboe_Sus_D5_v3_Main": {
+    "file": "Oboe_Sus_D5_v3_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 86,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_sustain_65_Oboe_Sus_F3_v1_Main": {
+    "file": "Oboe_Sus_F3_v1_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 65,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_sustain_65_Oboe_Sus_F3_v3_Main": {
+    "file": "Oboe_Sus_F3_v3_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 65,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_sustain_77_Oboe_Sus_F4_v1_Main": {
+    "file": "Oboe_Sus_F4_v1_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 77,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_sustain_77_Oboe_Sus_F4_v3_Main": {
+    "file": "Oboe_Sus_F4_v3_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 77,
+    "layer": 3,
+    "take": 1
+  },
+  "oboe_sustain_89_Oboe_Sus_F5_v1_Main": {
+    "file": "Oboe_Sus_F5_v1_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 89,
+    "layer": 1,
+    "take": 1
+  },
+  "oboe_sustain_89_Oboe_Sus_F5_v3_Main": {
+    "file": "Oboe_Sus_F5_v3_Main.wav",
+    "voice": "oboe",
+    "articulation": "sustain",
+    "root": 89,
+    "layer": 3,
+    "take": 1
+  },
+  "bassoon_staccato_34_PSBassoon_A#0_v2_rr1": {
+    "file": "PSBassoon_A#0_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_34_PSBassoon_A#0_v2_rr2": {
+    "file": "PSBassoon_A#0_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_vibrato_45_PSBassoon_A1_v1_1": {
+    "file": "PSBassoon_A1_v1_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 45,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_45_PSBassoon_A1_v1_rr1": {
+    "file": "PSBassoon_A1_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 45,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_45_PSBassoon_A1_v1_rr2": {
+    "file": "PSBassoon_A1_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 45,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_vibrato_45_PSBassoon_A1_v2_1": {
+    "file": "PSBassoon_A1_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 45,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_45_PSBassoon_A1_v2_rr1": {
+    "file": "PSBassoon_A1_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 45,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_45_PSBassoon_A1_v2_rr2": {
+    "file": "PSBassoon_A1_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 45,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_staccato_57_PSBassoon_A2_v1_rr1": {
+    "file": "PSBassoon_A2_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_57_PSBassoon_A2_v1_rr2": {
+    "file": "PSBassoon_A2_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_vibrato_57_PSBassoon_A2_v2_1": {
+    "file": "PSBassoon_A2_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 57,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_57_PSBassoon_A2_v2_rr1": {
+    "file": "PSBassoon_A2_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_57_PSBassoon_A2_v2_rr2": {
+    "file": "PSBassoon_A2_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_vibrato_69_PSBassoon_A3_v1_1": {
+    "file": "PSBassoon_A3_v1_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 69,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_vibrato_69_PSBassoon_A3_v2_1": {
+    "file": "PSBassoon_A3_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 69,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_vibrato_48_PSBassoon_C2_v1_1": {
+    "file": "PSBassoon_C2_v1_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 48,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_48_PSBassoon_C2_v1_rr1": {
+    "file": "PSBassoon_C2_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 48,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_48_PSBassoon_C2_v1_rr2": {
+    "file": "PSBassoon_C2_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 48,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_vibrato_48_PSBassoon_C2_v2_1": {
+    "file": "PSBassoon_C2_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 48,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_48_PSBassoon_C2_v2_rr1": {
+    "file": "PSBassoon_C2_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 48,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_48_PSBassoon_C2_v2_rr2": {
+    "file": "PSBassoon_C2_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 48,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_vibrato_60_PSBassoon_C3_v1_1": {
+    "file": "PSBassoon_C3_v1_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 60,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_60_PSBassoon_C3_v1_rr1": {
+    "file": "PSBassoon_C3_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_60_PSBassoon_C3_v1_rr2": {
+    "file": "PSBassoon_C3_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_vibrato_60_PSBassoon_C3_v2_1": {
+    "file": "PSBassoon_C3_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 60,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_vibrato_60_PSBassoon_C3_v2_2": {
+    "file": "PSBassoon_C3_v2_2.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 60,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_staccato_60_PSBassoon_C3_v2_rr1": {
+    "file": "PSBassoon_C3_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_60_PSBassoon_C3_v2_rr2": {
+    "file": "PSBassoon_C3_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_vibrato_72_PSBassoon_C4_v1_1": {
+    "file": "PSBassoon_C4_v1_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 72,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_72_PSBassoon_C4_v1_rr1": {
+    "file": "PSBassoon_C4_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_72_PSBassoon_C4_v1_rr2": {
+    "file": "PSBassoon_C4_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_vibrato_72_PSBassoon_C4_v2_1": {
+    "file": "PSBassoon_C4_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 72,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_72_PSBassoon_C4_v2_rr1": {
+    "file": "PSBassoon_C4_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_72_PSBassoon_C4_v2_rr2": {
+    "file": "PSBassoon_C4_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 72,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_staccato_51_PSBassoon_D#2_v2_rr1": {
+    "file": "PSBassoon_D#2_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 51,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_51_PSBassoon_D#2_v2_rr2": {
+    "file": "PSBassoon_D#2_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 51,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_staccato_38_PSBassoon_D1_v2_rr1": {
+    "file": "PSBassoon_D1_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 38,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_38_PSBassoon_D1_v2_rr2": {
+    "file": "PSBassoon_D1_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 38,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_staccato_52_PSBassoon_E2_v1_rr1": {
+    "file": "PSBassoon_E2_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 52,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_52_PSBassoon_E2_v1_rr2": {
+    "file": "PSBassoon_E2_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 52,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_staccato_52_PSBassoon_E2_v2_rr1": {
+    "file": "PSBassoon_E2_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 52,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_52_PSBassoon_E2_v2_rr2": {
+    "file": "PSBassoon_E2_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 52,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_vibrato_64_PSBassoon_E3_v1_1": {
+    "file": "PSBassoon_E3_v1_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 64,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_64_PSBassoon_E3_v1_rr1": {
+    "file": "PSBassoon_E3_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 64,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_64_PSBassoon_E3_v1_rr2": {
+    "file": "PSBassoon_E3_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 64,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_vibrato_64_PSBassoon_E3_v2_1": {
+    "file": "PSBassoon_E3_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 64,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_vibrato_64_PSBassoon_E3_v2_2": {
+    "file": "PSBassoon_E3_v2_2.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 64,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_staccato_64_PSBassoon_E3_v2_rr1": {
+    "file": "PSBassoon_E3_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 64,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_64_PSBassoon_E3_v2_rr2": {
+    "file": "PSBassoon_E3_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 64,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_staccato_41_PSBassoon_F1_v1_rr1": {
+    "file": "PSBassoon_F1_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_41_PSBassoon_F1_v1_rr2": {
+    "file": "PSBassoon_F1_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_staccato_41_PSBassoon_F1_v2_rr1": {
+    "file": "PSBassoon_F1_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_41_PSBassoon_F1_v2_rr2": {
+    "file": "PSBassoon_F1_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_vibrato_43_PSBassoon_G1_v1_1": {
+    "file": "PSBassoon_G1_v1_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 43,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_vibrato_43_PSBassoon_G1_v2_1": {
+    "file": "PSBassoon_G1_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 43,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_vibrato_55_PSBassoon_G2_v1_1": {
+    "file": "PSBassoon_G2_v1_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 55,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_55_PSBassoon_G2_v1_rr1": {
+    "file": "PSBassoon_G2_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 55,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_55_PSBassoon_G2_v1_rr2": {
+    "file": "PSBassoon_G2_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 55,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_vibrato_55_PSBassoon_G2_v2_1": {
+    "file": "PSBassoon_G2_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 55,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_55_PSBassoon_G2_v2_rr1": {
+    "file": "PSBassoon_G2_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 55,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_55_PSBassoon_G2_v2_rr2": {
+    "file": "PSBassoon_G2_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 55,
+    "layer": 2,
+    "take": 2
+  },
+  "bassoon_vibrato_67_PSBassoon_G3_v1_1": {
+    "file": "PSBassoon_G3_v1_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 67,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_67_PSBassoon_G3_v1_rr1": {
+    "file": "PSBassoon_G3_v1_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 67,
+    "layer": 1,
+    "take": 1
+  },
+  "bassoon_staccato_67_PSBassoon_G3_v1_rr2": {
+    "file": "PSBassoon_G3_v1_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 67,
+    "layer": 1,
+    "take": 2
+  },
+  "bassoon_vibrato_67_PSBassoon_G3_v2_1": {
+    "file": "PSBassoon_G3_v2_1.wav",
+    "voice": "bassoon",
+    "articulation": "vibrato",
+    "root": 67,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_67_PSBassoon_G3_v2_rr1": {
+    "file": "PSBassoon_G3_v2_rr1.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 67,
+    "layer": 2,
+    "take": 1
+  },
+  "bassoon_staccato_67_PSBassoon_G3_v2_rr2": {
+    "file": "PSBassoon_G3_v2_rr2.wav",
+    "voice": "bassoon",
+    "articulation": "staccato",
+    "root": 67,
+    "layer": 2,
+    "take": 2
+  },
+  "trumpet_staccato_70_Sum_SHTrumpet_stac_A#3_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_A#3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_70_Sum_SHTrumpet_stac_A#3_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_A#3_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_70_Sum_SHTrumpet_stac_A#3_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_A#3_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_70_Sum_SHTrumpet_stac_A#3_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_A#3_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 70,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_57_Sum_SHTrumpet_stac_A2_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_A2_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_57_Sum_SHTrumpet_stac_A2_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_A2_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_57_Sum_SHTrumpet_stac_A2_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_A2_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_57_Sum_SHTrumpet_stac_A2_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_A2_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 57,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_81_Sum_SHTrumpet_stac_A4_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_A4_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_81_Sum_SHTrumpet_stac_A4_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_A4_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_81_Sum_SHTrumpet_stac_A4_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_A4_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_81_Sum_SHTrumpet_stac_A4_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_A4_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 81,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_60_Sum_SHTrumpet_stac_C3_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_60_Sum_SHTrumpet_stac_C3_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_C3_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_60_Sum_SHTrumpet_stac_C3_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_C3_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_60_Sum_SHTrumpet_stac_C3_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_C3_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 60,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_84_Sum_SHTrumpet_stac_C5_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_C5_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_84_Sum_SHTrumpet_stac_C5_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_C5_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_84_Sum_SHTrumpet_stac_C5_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_C5_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_84_Sum_SHTrumpet_stac_C5_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_C5_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 84,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_63_Sum_SHTrumpet_stac_D#3_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_D#3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 63,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_63_Sum_SHTrumpet_stac_D#3_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_D#3_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 63,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_63_Sum_SHTrumpet_stac_D#3_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_D#3_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 63,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_63_Sum_SHTrumpet_stac_D#3_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_D#3_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 63,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_74_Sum_SHTrumpet_stac_D4_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_D4_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_74_Sum_SHTrumpet_stac_D4_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_D4_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_74_Sum_SHTrumpet_stac_D4_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_D4_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_74_Sum_SHTrumpet_stac_D4_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_D4_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 74,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_53_Sum_SHTrumpet_stac_F2_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_F2_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_53_Sum_SHTrumpet_stac_F2_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_F2_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_53_Sum_SHTrumpet_stac_F2_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_F2_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_53_Sum_SHTrumpet_stac_F2_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_F2_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_65_Sum_SHTrumpet_stac_F3_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_F3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_65_Sum_SHTrumpet_stac_F3_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_F3_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_65_Sum_SHTrumpet_stac_F3_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_F3_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_65_Sum_SHTrumpet_stac_F3_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_F3_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_77_Sum_SHTrumpet_stac_F4_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_F4_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_77_Sum_SHTrumpet_stac_F4_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_F4_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_77_Sum_SHTrumpet_stac_F4_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_F4_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_77_Sum_SHTrumpet_stac_F4_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_F4_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 77,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_staccato_67_Sum_SHTrumpet_stac_G3_v1_rr1": {
+    "file": "Sum_SHTrumpet_stac_G3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 67,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_staccato_67_Sum_SHTrumpet_stac_G3_v1_rr2": {
+    "file": "Sum_SHTrumpet_stac_G3_v1_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 67,
+    "layer": 1,
+    "take": 2
+  },
+  "trumpet_staccato_67_Sum_SHTrumpet_stac_G3_v3_rr1": {
+    "file": "Sum_SHTrumpet_stac_G3_v3_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 67,
+    "layer": 3,
+    "take": 1
+  },
+  "trumpet_staccato_67_Sum_SHTrumpet_stac_G3_v3_rr2": {
+    "file": "Sum_SHTrumpet_stac_G3_v3_rr2.wav",
+    "voice": "trumpet",
+    "articulation": "staccato",
+    "root": 67,
+    "layer": 3,
+    "take": 2
+  },
+  "trumpet_vibrato_70_Sum_SHTrumpet_susvib_A#3_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_A#3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 70,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_70_Sum_SHTrumpet_susvib_A#3_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_A#3_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 70,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_57_Sum_SHTrumpet_susvib_A2_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_A2_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 57,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_57_Sum_SHTrumpet_susvib_A2_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_A2_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 57,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_81_Sum_SHTrumpet_susvib_A4_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_A4_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 81,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_81_Sum_SHTrumpet_susvib_A4_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_A4_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 81,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_60_Sum_SHTrumpet_susvib_C3_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_C3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 60,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_60_Sum_SHTrumpet_susvib_C3_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_C3_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 60,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_84_Sum_SHTrumpet_susvib_C5_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_C5_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 84,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_84_Sum_SHTrumpet_susvib_C5_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_C5_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 84,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_63_Sum_SHTrumpet_susvib_D#3_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_D#3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 63,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_63_Sum_SHTrumpet_susvib_D#3_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_D#3_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 63,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_74_Sum_SHTrumpet_susvib_D4_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_D4_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 74,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_74_Sum_SHTrumpet_susvib_D4_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_D4_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 74,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_53_Sum_SHTrumpet_susvib_F2_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_F2_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 53,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_53_Sum_SHTrumpet_susvib_F2_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_F2_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 53,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_65_Sum_SHTrumpet_susvib_F3_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_F3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 65,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_65_Sum_SHTrumpet_susvib_F3_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_F3_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 65,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_77_Sum_SHTrumpet_susvib_F4_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_F4_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 77,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_77_Sum_SHTrumpet_susvib_F4_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_F4_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 77,
+    "layer": 2,
+    "take": 1
+  },
+  "trumpet_vibrato_67_Sum_SHTrumpet_susvib_G3_v1_rr1": {
+    "file": "Sum_SHTrumpet_susvib_G3_v1_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 67,
+    "layer": 1,
+    "take": 1
+  },
+  "trumpet_vibrato_67_Sum_SHTrumpet_susvib_G3_v2_rr1": {
+    "file": "Sum_SHTrumpet_susvib_G3_v2_rr1.wav",
+    "voice": "trumpet",
+    "articulation": "vibrato",
+    "root": 67,
+    "layer": 2,
+    "take": 1
+  },
+  "tuba_staccato_34_Tuba3_stac_A#0_v1_rr1_Sum": {
+    "file": "Tuba3_stac_A#0_v1_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 1,
+    "take": 1
+  },
+  "tuba_staccato_34_Tuba3_stac_A#0_v1_rr2_Sum": {
+    "file": "Tuba3_stac_A#0_v1_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 1,
+    "take": 2
+  },
+  "tuba_staccato_34_Tuba3_stac_A#0_v2_rr1_Sum": {
+    "file": "Tuba3_stac_A#0_v2_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 2,
+    "take": 1
+  },
+  "tuba_staccato_34_Tuba3_stac_A#0_v2_rr2_Sum": {
+    "file": "Tuba3_stac_A#0_v2_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 2,
+    "take": 2
+  },
+  "tuba_staccato_46_Tuba3_stac_A#1_v1_rr1_Sum": {
+    "file": "Tuba3_stac_A#1_v1_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 1,
+    "take": 1
+  },
+  "tuba_staccato_46_Tuba3_stac_A#1_v1_rr2_Sum": {
+    "file": "Tuba3_stac_A#1_v1_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 1,
+    "take": 2
+  },
+  "tuba_staccato_46_Tuba3_stac_A#1_v2_rr1_Sum": {
+    "file": "Tuba3_stac_A#1_v2_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 2,
+    "take": 1
+  },
+  "tuba_staccato_46_Tuba3_stac_A#1_v2_rr2_Sum": {
+    "file": "Tuba3_stac_A#1_v2_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 2,
+    "take": 2
+  },
+  "tuba_staccato_58_Tuba3_stac_A#2_v1_rr1_Sum": {
+    "file": "Tuba3_stac_A#2_v1_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 1,
+    "take": 1
+  },
+  "tuba_staccato_58_Tuba3_stac_A#2_v1_rr2_Sum": {
+    "file": "Tuba3_stac_A#2_v1_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 1,
+    "take": 2
+  },
+  "tuba_staccato_58_Tuba3_stac_A#2_v2_rr1_Sum": {
+    "file": "Tuba3_stac_A#2_v2_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 2,
+    "take": 1
+  },
+  "tuba_staccato_58_Tuba3_stac_A#2_v2_rr2_Sum": {
+    "file": "Tuba3_stac_A#2_v2_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 2,
+    "take": 2
+  },
+  "tuba_staccato_39_Tuba3_stac_D#1_v1_rr1_Sum": {
+    "file": "Tuba3_stac_D#1_v1_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 1,
+    "take": 1
+  },
+  "tuba_staccato_39_Tuba3_stac_D#1_v1_rr2_Sum": {
+    "file": "Tuba3_stac_D#1_v1_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 1,
+    "take": 2
+  },
+  "tuba_staccato_39_Tuba3_stac_D#1_v2_rr1_Sum": {
+    "file": "Tuba3_stac_D#1_v2_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 2,
+    "take": 1
+  },
+  "tuba_staccato_39_Tuba3_stac_D#1_v2_rr2_Sum": {
+    "file": "Tuba3_stac_D#1_v2_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 39,
+    "layer": 2,
+    "take": 2
+  },
+  "tuba_staccato_50_Tuba3_stac_D2_v1_rr1_Sum": {
+    "file": "Tuba3_stac_D2_v1_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 1,
+    "take": 1
+  },
+  "tuba_staccato_50_Tuba3_stac_D2_v1_rr2_Sum": {
+    "file": "Tuba3_stac_D2_v1_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 1,
+    "take": 2
+  },
+  "tuba_staccato_50_Tuba3_stac_D2_v2_rr1_Sum": {
+    "file": "Tuba3_stac_D2_v2_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 2,
+    "take": 1
+  },
+  "tuba_staccato_50_Tuba3_stac_D2_v2_rr2_Sum": {
+    "file": "Tuba3_stac_D2_v2_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 50,
+    "layer": 2,
+    "take": 2
+  },
+  "tuba_staccato_62_Tuba3_stac_D3_v1_rr1_Sum": {
+    "file": "Tuba3_stac_D3_v1_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 1,
+    "take": 1
+  },
+  "tuba_staccato_62_Tuba3_stac_D3_v1_rr2_Sum": {
+    "file": "Tuba3_stac_D3_v1_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 1,
+    "take": 2
+  },
+  "tuba_staccato_62_Tuba3_stac_D3_v2_rr1_Sum": {
+    "file": "Tuba3_stac_D3_v2_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 2,
+    "take": 1
+  },
+  "tuba_staccato_62_Tuba3_stac_D3_v2_rr2_Sum": {
+    "file": "Tuba3_stac_D3_v2_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 2,
+    "take": 2
+  },
+  "tuba_staccato_41_Tuba3_stac_F1_v1_rr1_Sum": {
+    "file": "Tuba3_stac_F1_v1_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 1,
+    "take": 1
+  },
+  "tuba_staccato_41_Tuba3_stac_F1_v1_rr2_Sum": {
+    "file": "Tuba3_stac_F1_v1_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 1,
+    "take": 2
+  },
+  "tuba_staccato_41_Tuba3_stac_F1_v2_rr1_Sum": {
+    "file": "Tuba3_stac_F1_v2_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 2,
+    "take": 1
+  },
+  "tuba_staccato_41_Tuba3_stac_F1_v2_rr2_Sum": {
+    "file": "Tuba3_stac_F1_v2_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 2,
+    "take": 2
+  },
+  "tuba_staccato_53_Tuba3_stac_F2_v1_rr1_Sum": {
+    "file": "Tuba3_stac_F2_v1_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 1
+  },
+  "tuba_staccato_53_Tuba3_stac_F2_v1_rr2_Sum": {
+    "file": "Tuba3_stac_F2_v1_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 2
+  },
+  "tuba_staccato_53_Tuba3_stac_F2_v2_rr1_Sum": {
+    "file": "Tuba3_stac_F2_v2_rr1_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 2,
+    "take": 1
+  },
+  "tuba_staccato_53_Tuba3_stac_F2_v2_rr2_Sum": {
+    "file": "Tuba3_stac_F2_v2_rr2_Sum.wav",
+    "voice": "tuba",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 2,
+    "take": 2
+  },
+  "trombone_staccato_34_tenortbn_stac_A#0_v1_rr1": {
+    "file": "tenortbn_stac_A#0_v1_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_staccato_34_tenortbn_stac_A#0_v1_rr2": {
+    "file": "tenortbn_stac_A#0_v1_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 1,
+    "take": 2
+  },
+  "trombone_staccato_34_tenortbn_stac_A#0_v4_rr1": {
+    "file": "tenortbn_stac_A#0_v4_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 4,
+    "take": 1
+  },
+  "trombone_staccato_34_tenortbn_stac_A#0_v4_rr2": {
+    "file": "tenortbn_stac_A#0_v4_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 34,
+    "layer": 4,
+    "take": 2
+  },
+  "trombone_staccato_46_tenortbn_stac_A#1_v1_rr1": {
+    "file": "tenortbn_stac_A#1_v1_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_staccato_46_tenortbn_stac_A#1_v1_rr2": {
+    "file": "tenortbn_stac_A#1_v1_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 1,
+    "take": 2
+  },
+  "trombone_staccato_46_tenortbn_stac_A#1_v4_rr1": {
+    "file": "tenortbn_stac_A#1_v4_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 4,
+    "take": 1
+  },
+  "trombone_staccato_46_tenortbn_stac_A#1_v4_rr2": {
+    "file": "tenortbn_stac_A#1_v4_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 46,
+    "layer": 4,
+    "take": 2
+  },
+  "trombone_staccato_58_tenortbn_stac_A#2_v1_rr1": {
+    "file": "tenortbn_stac_A#2_v1_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_staccato_58_tenortbn_stac_A#2_v1_rr2": {
+    "file": "tenortbn_stac_A#2_v1_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 1,
+    "take": 2
+  },
+  "trombone_staccato_58_tenortbn_stac_A#2_v4_r2": {
+    "file": "tenortbn_stac_A#2_v4_r2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 4,
+    "take": 2
+  },
+  "trombone_staccato_58_tenortbn_stac_A#2_v4_rr1": {
+    "file": "tenortbn_stac_A#2_v4_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 58,
+    "layer": 4,
+    "take": 1
+  },
+  "trombone_staccato_62_tenortbn_stac_D3_v1_rr1": {
+    "file": "tenortbn_stac_D3_v1_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_staccato_62_tenortbn_stac_D3_v1_rr2": {
+    "file": "tenortbn_stac_D3_v1_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 1,
+    "take": 2
+  },
+  "trombone_staccato_62_tenortbn_stac_D3_v4_rr1": {
+    "file": "tenortbn_stac_D3_v4_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 4,
+    "take": 1
+  },
+  "trombone_staccato_62_tenortbn_stac_D3_v4_rr2": {
+    "file": "tenortbn_stac_D3_v4_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 62,
+    "layer": 4,
+    "take": 2
+  },
+  "trombone_staccato_41_tenortbn_stac_F1_v1_rr1": {
+    "file": "tenortbn_stac_F1_v1_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_staccato_41_tenortbn_stac_F1_v1_rr2": {
+    "file": "tenortbn_stac_F1_v1_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 1,
+    "take": 2
+  },
+  "trombone_staccato_41_tenortbn_stac_F1_v4_rr1": {
+    "file": "tenortbn_stac_F1_v4_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 4,
+    "take": 1
+  },
+  "trombone_staccato_41_tenortbn_stac_F1_v4_rr2": {
+    "file": "tenortbn_stac_F1_v4_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 41,
+    "layer": 4,
+    "take": 2
+  },
+  "trombone_staccato_53_tenortbn_stac_F2_v1_rr1": {
+    "file": "tenortbn_stac_F2_v1_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_staccato_53_tenortbn_stac_F2_v1_rr2": {
+    "file": "tenortbn_stac_F2_v1_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 1,
+    "take": 2
+  },
+  "trombone_staccato_53_tenortbn_stac_F2_v4_rr1": {
+    "file": "tenortbn_stac_F2_v4_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 4,
+    "take": 1
+  },
+  "trombone_staccato_53_tenortbn_stac_F2_v4_rr2": {
+    "file": "tenortbn_stac_F2_v4_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 53,
+    "layer": 4,
+    "take": 2
+  },
+  "trombone_staccato_65_tenortbn_stac_F3_v1_rr1": {
+    "file": "tenortbn_stac_F3_v1_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_staccato_65_tenortbn_stac_F3_v1_rr2": {
+    "file": "tenortbn_stac_F3_v1_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 1,
+    "take": 2
+  },
+  "trombone_staccato_65_tenortbn_stac_F3_v4_rr1": {
+    "file": "tenortbn_stac_F3_v4_rr1.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 4,
+    "take": 1
+  },
+  "trombone_staccato_65_tenortbn_stac_F3_v4_rr2": {
+    "file": "tenortbn_stac_F3_v4_rr2.wav",
+    "voice": "trombone",
+    "articulation": "staccato",
+    "root": 65,
+    "layer": 4,
+    "take": 2
+  },
+  "trombone_vibrato_46_tenortbn_vib_A#1_v1_1": {
+    "file": "tenortbn_vib_A#1_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 46,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_58_tenortbn_vib_A#2_v1_1": {
+    "file": "tenortbn_vib_A#2_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 58,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_48_tenortbn_vib_C2_v1_1": {
+    "file": "tenortbn_vib_C2_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 48,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_60_tenortbn_vib_C3_v1_1": {
+    "file": "tenortbn_vib_C3_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 60,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_51_tenortbn_vib_D#2_v1_1": {
+    "file": "tenortbn_vib_D#2_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 51,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_63_tenortbn_vib_D#3_v1_1": {
+    "file": "tenortbn_vib_D#3_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 63,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_62_tenortbn_vib_D3_v1_1": {
+    "file": "tenortbn_vib_D3_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 62,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_41_tenortbn_vib_F1_v1_1": {
+    "file": "tenortbn_vib_F1_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 41,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_53_tenortbn_vib_F2_v1_1": {
+    "file": "tenortbn_vib_F2_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 53,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_44_tenortbn_vib_G#1_v1_1": {
+    "file": "tenortbn_vib_G#1_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 44,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_56_tenortbn_vib_G#2_v1_1": {
+    "file": "tenortbn_vib_G#2_v1_1.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 56,
+    "layer": 1,
+    "take": 1
+  },
+  "trombone_vibrato_56_tenortbn_vib_G#2_v1_2": {
+    "file": "tenortbn_vib_G#2_v1_2.wav",
+    "voice": "trombone",
+    "articulation": "vibrato",
+    "root": 56,
+    "layer": 1,
+    "take": 2
+  },
+  "horn_flutter_tonguing_65_361393": {
+    "file": "361393.mp3",
+    "voice": "horn",
+    "articulation": "flutter_tonguing",
+    "root": 65,
+    "start_ms": 178,
+    "end_ms": 2670,
+    "cents": -10
+  },
+  "trumpet_flutter_tonguing_52_503154": {
+    "file": "503154.mp3",
+    "voice": "trumpet",
+    "articulation": "flutter_tonguing",
+    "root": 52,
+    "start_ms": 495,
+    "end_ms": 4020,
+    "cents": -33
+  },
+  "tuba_flutter_tonguing_40_501504": {
+    "file": "501504.mp3",
+    "voice": "tuba",
+    "articulation": "flutter_tonguing",
+    "root": 40,
+    "start_ms": 0,
+    "end_ms": 2050,
+    "cents": 8
+  },
+  "bass_clarinet_flutter_tonguing_45_497520": {
+    "file": "497520.mp3",
+    "voice": "bass_clarinet",
+    "articulation": "flutter_tonguing",
+    "root": 45,
+    "start_ms": 0,
+    "end_ms": 1810,
+    "cents": 10
+  },
+  "clarinet_vibrato_60_165832": {
+    "file": "165832.mp3",
+    "voice": "clarinet",
+    "articulation": "vibrato",
+    "root": 60,
+    "start_ms": 0,
+    "end_ms": 2820,
+    "cents": 20
+  },
+  "clarinet_vibrato_53_447728": {
+    "file": "447728.mp3",
+    "voice": "clarinet",
+    "articulation": "vibrato",
+    "root": 53,
+    "start_ms": 270,
+    "end_ms": 3100,
+    "cents": 50
+  },
+  "tuba_vibrato_28_501656": {
+    "file": "501656.mp3",
+    "voice": "tuba",
+    "articulation": "vibrato",
+    "root": 28,
+    "start_ms": 1040,
+    "end_ms": 4580,
+    "cents": -35
+  },
+  "bamboo_flute_flutter_tonguing_67_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 67,
+    "cents": -19,
+    "start_frame": 17833,
+    "end_frame": 55589
+  },
+  "bamboo_flute_flutter_tonguing_69_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 69,
+    "cents": -14,
+    "start_frame": 90558,
+    "end_frame": 129196
+  },
+  "bamboo_flute_flutter_tonguing_71_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 71,
+    "cents": -11,
+    "start_frame": 158871,
+    "end_frame": 193747
+  },
+  "bamboo_flute_flutter_tonguing_72_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 72,
+    "cents": 8,
+    "start_frame": 225419,
+    "end_frame": 261085
+  },
+  "bamboo_flute_flutter_tonguing_74_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 74,
+    "cents": 1,
+    "start_frame": 292293,
+    "end_frame": 324058
+  },
+  "bamboo_flute_flutter_tonguing_76_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 76,
+    "cents": 17,
+    "start_frame": 359584,
+    "end_frame": 390745
+  },
+  "bamboo_flute_flutter_tonguing_77_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 77,
+    "cents": 32,
+    "start_frame": 425947,
+    "end_frame": 457247
+  },
+  "bamboo_flute_flutter_tonguing_79_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 79,
+    "cents": 8,
+    "start_frame": 492681,
+    "end_frame": 523099
+  },
+  "bamboo_flute_flutter_tonguing_81_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 81,
+    "cents": 3,
+    "start_frame": 560762,
+    "end_frame": 589601
+  },
+  "bamboo_flute_flutter_tonguing_83_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 83,
+    "cents": 13,
+    "start_frame": 626799,
+    "end_frame": 653688
+  },
+  "bamboo_flute_flutter_tonguing_84_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 84,
+    "cents": 29,
+    "start_frame": 687589,
+    "end_frame": 716939
+  },
+  "bamboo_flute_flutter_tonguing_86_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 86,
+    "cents": 31,
+    "start_frame": 752605,
+    "end_frame": 777543
+  },
+  "bamboo_flute_flutter_tonguing_88_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 88,
+    "cents": 40,
+    "start_frame": 816785,
+    "end_frame": 843349
+  },
+  "bamboo_flute_flutter_tonguing_90_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 90,
+    "cents": -31,
+    "start_frame": 879061,
+    "end_frame": 906879
+  },
+  "bamboo_flute_flutter_tonguing_91_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 91,
+    "cents": 46,
+    "start_frame": 941383,
+    "end_frame": 969944
+  },
+  "bamboo_flute_flutter_tonguing_93_1C_Iso_FT": {
+    "file": "1C_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 93,
+    "cents": 39,
+    "start_frame": 1004309,
+    "end_frame": 1031709
+  },
+  "bamboo_flute_flutter_tonguing_74_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 74,
+    "cents": -2,
+    "start_frame": 14498,
+    "end_frame": 77061
+  },
+  "bamboo_flute_flutter_tonguing_76_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 76,
+    "cents": 2,
+    "start_frame": 99010,
+    "end_frame": 160311
+  },
+  "bamboo_flute_flutter_tonguing_78_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 78,
+    "cents": -4,
+    "start_frame": 183837,
+    "end_frame": 246503
+  },
+  "bamboo_flute_flutter_tonguing_79_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 79,
+    "cents": 21,
+    "start_frame": 268237,
+    "end_frame": 326101
+  },
+  "bamboo_flute_flutter_tonguing_81_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 81,
+    "cents": 10,
+    "start_frame": 350237,
+    "end_frame": 406008
+  },
+  "bamboo_flute_flutter_tonguing_83_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 83,
+    "cents": 15,
+    "start_frame": 431543,
+    "end_frame": 481953
+  },
+  "bamboo_flute_flutter_tonguing_84_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 84,
+    "cents": 26,
+    "start_frame": 506752,
+    "end_frame": 557743
+  },
+  "bamboo_flute_flutter_tonguing_86_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 86,
+    "cents": 11,
+    "start_frame": 581056,
+    "end_frame": 627310
+  },
+  "bamboo_flute_flutter_tonguing_88_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 88,
+    "cents": -6,
+    "start_frame": 655824,
+    "end_frame": 697806
+  },
+  "bamboo_flute_flutter_tonguing_90_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 90,
+    "cents": -25,
+    "start_frame": 725020,
+    "end_frame": 767559
+  },
+  "bamboo_flute_flutter_tonguing_91_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 91,
+    "cents": 7,
+    "start_frame": 793844,
+    "end_frame": 834897
+  },
+  "bamboo_flute_flutter_tonguing_93_2G_Iso_FT": {
+    "file": "2G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 93,
+    "cents": -6,
+    "start_frame": 863608,
+    "end_frame": 906414
+  },
+  "bamboo_flute_flutter_tonguing_74_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 74,
+    "cents": 23,
+    "start_frame": 10403,
+    "end_frame": 44164
+  },
+  "bamboo_flute_flutter_tonguing_76_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 76,
+    "cents": 42,
+    "start_frame": 54056,
+    "end_frame": 83963
+  },
+  "bamboo_flute_flutter_tonguing_78_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 78,
+    "cents": 39,
+    "start_frame": 95480,
+    "end_frame": 121719
+  },
+  "bamboo_flute_flutter_tonguing_79_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 79,
+    "cents": 54,
+    "start_frame": 135279,
+    "end_frame": 159103
+  },
+  "bamboo_flute_flutter_tonguing_81_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 81,
+    "cents": 58,
+    "start_frame": 175589,
+    "end_frame": 199599
+  },
+  "bamboo_flute_flutter_tonguing_83_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 83,
+    "cents": 61,
+    "start_frame": 211812,
+    "end_frame": 235590
+  },
+  "bamboo_flute_flutter_tonguing_84_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 84,
+    "cents": 63,
+    "start_frame": 248407,
+    "end_frame": 270838
+  },
+  "bamboo_flute_flutter_tonguing_86_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 86,
+    "cents": 38,
+    "start_frame": 287092,
+    "end_frame": 309058
+  },
+  "bamboo_flute_flutter_tonguing_88_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 88,
+    "cents": 26,
+    "start_frame": 320993,
+    "end_frame": 337572
+  },
+  "bamboo_flute_flutter_tonguing_90_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 90,
+    "cents": 26,
+    "start_frame": 354801,
+    "end_frame": 372495
+  },
+  "bamboo_flute_flutter_tonguing_91_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 91,
+    "cents": 40,
+    "start_frame": 386380,
+    "end_frame": 403563
+  },
+  "bamboo_flute_flutter_tonguing_93_3G_Iso_FT": {
+    "file": "3G_Iso_FT.wav",
+    "voice": "bamboo_flute",
+    "articulation": "flutter_tonguing",
+    "root": 93,
+    "cents": 46,
+    "start_frame": 418099,
+    "end_frame": 435560
+  },
+  "flute_legato_60_355028_62": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 60,
+    "target": 62,
+    "cents": 7.5,
+    "center_ms": 1173,
+    "half_ms": 140
+  },
+  "flute_legato_62_355028_64": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 62,
+    "target": 64,
+    "cents": 0.5,
+    "center_ms": 1824,
+    "half_ms": 140
+  },
+  "flute_legato_64_355028_65": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 64,
+    "target": 65,
+    "cents": 1.0,
+    "center_ms": 2576,
+    "half_ms": 140
+  },
+  "flute_legato_65_355028_67": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 65,
+    "target": 67,
+    "cents": -1.0,
+    "center_ms": 2891,
+    "half_ms": 140
+  },
+  "flute_legato_67_355028_69": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 67,
+    "target": 69,
+    "cents": 1.0,
+    "center_ms": 3215,
+    "half_ms": 140
+  },
+  "flute_legato_69_355028_71": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 69,
+    "target": 71,
+    "cents": 6.5,
+    "center_ms": 3591,
+    "half_ms": 140
+  },
+  "flute_legato_71_355028_72": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 71,
+    "target": 72,
+    "cents": 8.0,
+    "center_ms": 4112,
+    "half_ms": 140
+  },
+  "flute_legato_72_355028_71": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 72,
+    "target": 71,
+    "cents": 10.0,
+    "center_ms": 5897,
+    "half_ms": 140
+  },
+  "flute_legato_71_355028_69": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 71,
+    "target": 69,
+    "cents": 5.0,
+    "center_ms": 6249,
+    "half_ms": 140
+  },
+  "flute_legato_69_355028_67": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 69,
+    "target": 67,
+    "cents": 5.5,
+    "center_ms": 6539,
+    "half_ms": 140
+  },
+  "flute_legato_67_355028_65": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 67,
+    "target": 65,
+    "cents": 5.5,
+    "center_ms": 6803,
+    "half_ms": 140
+  },
+  "flute_legato_65_355028_64": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 65,
+    "target": 64,
+    "cents": 3.0,
+    "center_ms": 7079,
+    "half_ms": 140
+  },
+  "flute_legato_64_355028_62": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 64,
+    "target": 62,
+    "cents": 0.0,
+    "center_ms": 7649,
+    "half_ms": 140
+  },
+  "flute_legato_62_355028_60": {
+    "file": "355028.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 62,
+    "target": 60,
+    "cents": 0.5,
+    "center_ms": 8491,
+    "half_ms": 140
+  },
+  "flute_legato_70_590175_72": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 70,
+    "target": 72,
+    "cents": -2.5,
+    "center_ms": 1530,
+    "half_ms": 100
+  },
+  "flute_legato_72_590175_74": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 72,
+    "target": 74,
+    "cents": 7.5,
+    "center_ms": 1706,
+    "half_ms": 100
+  },
+  "flute_legato_74_590175_75": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 74,
+    "target": 75,
+    "cents": 6.0,
+    "center_ms": 1837,
+    "half_ms": 100
+  },
+  "flute_legato_75_590175_77": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 75,
+    "target": 77,
+    "cents": 4.0,
+    "center_ms": 2012,
+    "half_ms": 100
+  },
+  "flute_legato_77_590175_79": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 77,
+    "target": 79,
+    "cents": 13.0,
+    "center_ms": 2170,
+    "half_ms": 100
+  },
+  "flute_legato_79_590175_81": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 79,
+    "target": 81,
+    "cents": 17.5,
+    "center_ms": 2297,
+    "half_ms": 100
+  },
+  "flute_legato_81_590175_82": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 81,
+    "target": 82,
+    "cents": 19.0,
+    "center_ms": 2428,
+    "half_ms": 100
+  },
+  "flute_legato_82_590175_81": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 82,
+    "target": 81,
+    "cents": 10.5,
+    "center_ms": 2582,
+    "half_ms": 100
+  },
+  "flute_legato_81_590175_79": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 81,
+    "target": 79,
+    "cents": 4.5,
+    "center_ms": 2712,
+    "half_ms": 100
+  },
+  "flute_legato_79_590175_77": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 79,
+    "target": 77,
+    "cents": 5.5,
+    "center_ms": 2843,
+    "half_ms": 100
+  },
+  "flute_legato_77_590175_75": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 77,
+    "target": 75,
+    "cents": 8.0,
+    "center_ms": 3019,
+    "half_ms": 100
+  },
+  "flute_legato_75_590175_74": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 75,
+    "target": 74,
+    "cents": 11.5,
+    "center_ms": 3168,
+    "half_ms": 100
+  },
+  "flute_legato_74_590175_72": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 74,
+    "target": 72,
+    "cents": 9.5,
+    "center_ms": 3333,
+    "half_ms": 100
+  },
+  "flute_legato_72_590175_70": {
+    "file": "590175.mp3",
+    "voice": "flute",
+    "articulation": "legato",
+    "root": 72,
+    "target": 70,
+    "cents": -7.5,
+    "center_ms": 3560,
+    "half_ms": 100
+  },
+  "clarinet_legato_60_357312_62": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 60,
+    "target": 62,
+    "cents": 16.0,
+    "center_ms": 812,
+    "half_ms": 140
+  },
+  "clarinet_legato_62_357312_63": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 62,
+    "target": 63,
+    "cents": 5.0,
+    "center_ms": 1324,
+    "half_ms": 140
+  },
+  "clarinet_legato_63_357312_65": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 63,
+    "target": 65,
+    "cents": -1.5,
+    "center_ms": 1839,
+    "half_ms": 140
+  },
+  "clarinet_legato_65_357312_67": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 65,
+    "target": 67,
+    "cents": -15.0,
+    "center_ms": 2333,
+    "half_ms": 140
+  },
+  "clarinet_legato_67_357312_68": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 67,
+    "target": 68,
+    "cents": -25.5,
+    "center_ms": 2873,
+    "half_ms": 140
+  },
+  "clarinet_legato_68_357312_71": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 68,
+    "target": 71,
+    "cents": 5.0,
+    "center_ms": 3346,
+    "half_ms": 140
+  },
+  "clarinet_legato_71_357312_72": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 71,
+    "target": 72,
+    "cents": 11.0,
+    "center_ms": 3830,
+    "half_ms": 140
+  },
+  "clarinet_legato_72_357312_71": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 72,
+    "target": 71,
+    "cents": 5.5,
+    "center_ms": 4376,
+    "half_ms": 140
+  },
+  "clarinet_legato_71_357312_68": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 71,
+    "target": 68,
+    "cents": -5.5,
+    "center_ms": 4806,
+    "half_ms": 140
+  },
+  "clarinet_legato_68_357312_67": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 68,
+    "target": 67,
+    "cents": -26.5,
+    "center_ms": 5324,
+    "half_ms": 140
+  },
+  "clarinet_legato_67_357312_65": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 67,
+    "target": 65,
+    "cents": -3.5,
+    "center_ms": 5824,
+    "half_ms": 140
+  },
+  "clarinet_legato_65_357312_63": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 65,
+    "target": 63,
+    "cents": 3.0,
+    "center_ms": 6343,
+    "half_ms": 140
+  },
+  "clarinet_legato_63_357312_62": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 63,
+    "target": 62,
+    "cents": -1.0,
+    "center_ms": 6867,
+    "half_ms": 140
+  },
+  "clarinet_legato_62_357312_60": {
+    "file": "357312.mp3",
+    "voice": "clarinet",
+    "articulation": "legato",
+    "root": 62,
+    "target": 60,
+    "cents": 4.0,
+    "center_ms": 7373,
+    "half_ms": 140
+  },
+  "trumpet_legato_63_357896_65": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 63,
+    "target": 65,
+    "cents": 16.0,
+    "center_ms": 1205,
+    "half_ms": 140
+  },
+  "trumpet_legato_65_357896_67": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 65,
+    "target": 67,
+    "cents": 13.5,
+    "center_ms": 1923,
+    "half_ms": 140
+  },
+  "trumpet_legato_67_357896_68": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 67,
+    "target": 68,
+    "cents": 12.0,
+    "center_ms": 2664,
+    "half_ms": 140
+  },
+  "trumpet_legato_68_357896_70": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 68,
+    "target": 70,
+    "cents": 13.0,
+    "center_ms": 3412,
+    "half_ms": 140
+  },
+  "trumpet_legato_70_357896_72": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 70,
+    "target": 72,
+    "cents": -5.5,
+    "center_ms": 4102,
+    "half_ms": 140
+  },
+  "trumpet_legato_72_357896_74": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 72,
+    "target": 74,
+    "cents": 8.0,
+    "center_ms": 4888,
+    "half_ms": 140
+  },
+  "trumpet_legato_74_357896_75": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 74,
+    "target": 75,
+    "cents": 15.5,
+    "center_ms": 5633,
+    "half_ms": 140
+  },
+  "trumpet_legato_75_357896_74": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 75,
+    "target": 74,
+    "cents": 22.0,
+    "center_ms": 6388,
+    "half_ms": 140
+  },
+  "trumpet_legato_74_357896_72": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 74,
+    "target": 72,
+    "cents": -1.0,
+    "center_ms": 7136,
+    "half_ms": 140
+  },
+  "trumpet_legato_72_357896_70": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 72,
+    "target": 70,
+    "cents": 1.5,
+    "center_ms": 7921,
+    "half_ms": 140
+  },
+  "trumpet_legato_70_357896_68": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 70,
+    "target": 68,
+    "cents": 3.0,
+    "center_ms": 8633,
+    "half_ms": 140
+  },
+  "trumpet_legato_68_357896_67": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 68,
+    "target": 67,
+    "cents": 10.0,
+    "center_ms": 9379,
+    "half_ms": 140
+  },
+  "trumpet_legato_67_357896_65": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 67,
+    "target": 65,
+    "cents": 8.5,
+    "center_ms": 10158,
+    "half_ms": 140
+  },
+  "trumpet_legato_65_357896_63": {
+    "file": "357896.mp3",
+    "voice": "trumpet",
+    "articulation": "legato",
+    "root": 65,
+    "target": 63,
+    "cents": 5.0,
+    "center_ms": 10885,
+    "half_ms": 140
+  },
+  "horn_legato_74_361687_78": {
+    "file": "361687.mp3",
+    "voice": "horn",
+    "articulation": "legato",
+    "root": 74,
+    "target": 78,
+    "cents": 11.0,
+    "center_ms": 1809,
+    "half_ms": 140
+  },
+  "oboe_vibrato_58_0_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 58,
+    "layer": 0,
+    "take": 0,
+    "file": "Oboe_Vib_A#2_v1_Main.wav",
+    "bank": "oboe",
+    "sample": "58_0_0"
+  },
+  "oboe_vibrato_58_1_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 58,
+    "layer": 1,
+    "take": 0,
+    "file": "Oboe_Vib_A#2_v3_Main.wav",
+    "bank": "oboe",
+    "sample": "58_1_0"
+  },
+  "oboe_vibrato_62_0_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 62,
+    "layer": 0,
+    "take": 0,
+    "file": "Oboe_Vib_D3_v1_Main.wav",
+    "bank": "oboe",
+    "sample": "62_0_0"
+  },
+  "oboe_vibrato_62_1_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 62,
+    "layer": 1,
+    "take": 0,
+    "file": "Oboe_Vib_D3_v3_Main.wav",
+    "bank": "oboe",
+    "sample": "62_1_0"
+  },
+  "oboe_vibrato_65_0_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 65,
+    "layer": 0,
+    "take": 0,
+    "file": "Oboe_Vib_F3_v1_Main.wav",
+    "bank": "oboe",
+    "sample": "65_0_0"
+  },
+  "oboe_vibrato_65_1_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 65,
+    "layer": 1,
+    "take": 0,
+    "file": "Oboe_Vib_F3_v3_Main.wav",
+    "bank": "oboe",
+    "sample": "65_1_0"
+  },
+  "oboe_vibrato_70_0_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 70,
+    "layer": 0,
+    "take": 0,
+    "file": "Oboe_Vib_A#3_v1_Main.wav",
+    "bank": "oboe",
+    "sample": "70_0_0"
+  },
+  "oboe_vibrato_70_1_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 70,
+    "layer": 1,
+    "take": 0,
+    "file": "Oboe_Vib_A#3_v3_Main.wav",
+    "bank": "oboe",
+    "sample": "70_1_0"
+  },
+  "oboe_vibrato_74_0_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 74,
+    "layer": 0,
+    "take": 0,
+    "file": "Oboe_Vib_D4_v1_Main.wav",
+    "bank": "oboe",
+    "sample": "74_0_0"
+  },
+  "oboe_vibrato_74_1_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 74,
+    "layer": 1,
+    "take": 0,
+    "file": "Oboe_Vib_D4_v3_Main.wav",
+    "bank": "oboe",
+    "sample": "74_1_0"
+  },
+  "oboe_vibrato_77_0_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 77,
+    "layer": 0,
+    "take": 0,
+    "file": "Oboe_Vib_F4_v1_Main.wav",
+    "bank": "oboe",
+    "sample": "77_0_0"
+  },
+  "oboe_vibrato_77_1_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 77,
+    "layer": 1,
+    "take": 0,
+    "file": "Oboe_Vib_F4_v3_Main.wav",
+    "bank": "oboe",
+    "sample": "77_1_0"
+  },
+  "oboe_vibrato_82_0_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 82,
+    "layer": 0,
+    "take": 0,
+    "file": "Oboe_Vib_A#4_v1_Main.wav",
+    "bank": "oboe",
+    "sample": "82_0_0"
+  },
+  "oboe_vibrato_82_1_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 82,
+    "layer": 1,
+    "take": 0,
+    "file": "Oboe_Vib_A#4_v3_Main.wav",
+    "bank": "oboe",
+    "sample": "82_1_0"
+  },
+  "oboe_vibrato_86_0_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 86,
+    "layer": 0,
+    "take": 0,
+    "file": "Oboe_Vib_D5_v1_Main.wav",
+    "bank": "oboe",
+    "sample": "86_0_0"
+  },
+  "oboe_vibrato_86_1_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 86,
+    "layer": 1,
+    "take": 0,
+    "file": "Oboe_Vib_D5_v3_Main.wav",
+    "bank": "oboe",
+    "sample": "86_1_0"
+  },
+  "oboe_vibrato_89_0_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 89,
+    "layer": 0,
+    "take": 0,
+    "file": "Oboe_Vib_F5_v1_Main.wav",
+    "bank": "oboe",
+    "sample": "89_0_0"
+  },
+  "oboe_vibrato_89_1_0": {
+    "voice": "oboe",
+    "articulation": "vibrato",
+    "root": 89,
+    "layer": 1,
+    "take": 0,
+    "file": "Oboe_Vib_F5_v3_Main.wav",
+    "bank": "oboe",
+    "sample": "89_1_0"
+  }
+}

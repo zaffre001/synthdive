@@ -267,3 +267,36 @@ def chamber(seed, bpm, bars):
             note("legato", pitch, beat, length, v, 1., -.14)
     return dict(kind="bgm", seed=seed, bpm=92 if bpm is None else bpm, length=bars*4,
                 events=events, room=.2, reverb_seconds=2.25)
+
+
+def windswept(seed, bpm, bars):
+    """Alternating woodwind and brass lines over short double reeds."""
+    rng = random.Random(seed)
+    events = []
+    phrases = [
+        ("D3", "A3", "F4", "flute", "A4 B4 C5 B4 A4"),
+        ("G2", "D3", "B3", "clarinet", "G4 A4 B4 A4 G4"),
+        ("Bb2", "F3", "D4", "trumpet", "F4 G4 A4 Bb4 A4"),
+        ("A2", "E3", "C#4", "flute", "E5 D5 C#5 D5 E5"),
+    ]
+    for bar in range(bars):
+        bass, fifth, third, lead, pitches = phrases[bar % 4]
+
+        def note(voice, style, pitch, beat, duration, v, gain, pan):
+            events.append(dict(voice=voice, articulation=style, pitch=pitch, at=4*bar+beat,
+                               duration=duration, velocity=v+rng.randint(-3, 3), gain=gain, pan=pan))
+
+        for beat, pitch, v in [(0, bass, 96), (.5, fifth, 81), (1.5, bass, 85),
+                               (2.5, fifth, 87), (3, bass, 85), (3.5, fifth, 74)]:
+            note("bassoon", "staccato", pitch, beat, .32, v, .8, .22)
+        note("trombone", "vibrato", fifth, 0, 3.56, 74, .43, .32)
+        note("oboe", "vibrato", third, .5, 2.85, 66, .51, -.33)
+        for pitch, beat, duration, v in zip(pitches.split(), (0, 1, 1.5, 2.5, 3),
+                                            (1, .5, 1, .5, .76), (83, 79, 88, 80, 77)):
+            note(lead, "legato", pitch, beat, duration, v, 1., -.12)
+        if bar % 2 == 0:
+            note("horn", "flutter_tonguing", third, 2.5, 1.26, 79, .42, .18)
+        else:
+            note("flute", "flutter_tonguing", "D5" if bar % 4 == 1 else "A4", 3, .76, 71, .49, -.4)
+    return dict(kind="bgm", seed=seed, length=bars*4, bpm=104 if bpm is None else bpm,
+                events=events, room=.18, reverb_seconds=1.88)

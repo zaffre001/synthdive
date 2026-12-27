@@ -1,5 +1,4 @@
 """Recorded bow strokes and connected string lines."""
-from dataclasses import dataclass
 from functools import lru_cache
 import json
 import math
@@ -7,7 +6,8 @@ import math
 import numpy as np
 
 from .audio import RATE
-from .instruments import (BANK_RATE, BANKS, PROGRAMS, envelope, interpolate, play,
+from .legato import blend, connected
+from .instruments import (BANK_RATE, BANKS, PROGRAMS, envelope, play,
                           resample, sample, sustain)
 
 ARTICULATIONS = dict.fromkeys(("legato", "staccato", "tremolo", "vibrato"), PROGRAMS["strings"][:2])
@@ -61,42 +61,6 @@ def stroke(style, pitch, velocity, held, tail, attack, take, used):
     return envelope(sound, held, tail, velocity, attack)
 
 
-@dataclass(frozen=True)
-class Join:
-    held: int
-    overlap: int
-    target: float
-
-
-def links(lines, loop_frames):
-    """Link only unambiguous neighbours on each line, including the loop seam."""
-    incoming, outgoing = {}, {}
-    for notes in lines.values():
-        times = sorted(notes)
-        if len(times) < 2:
-            continue
-        for i, start in enumerate(times):
-            if i == len(times)-1 and not loop_frames:
-                break
-            stop = times[(i+1) % len(times)]
-            if len(notes[start]) != 1 or len(notes[stop]) != 1:
-                continue
-            index, length, _ = notes[start][0]
-            other, next_length, target = notes[stop][0]
-            distance = stop-start if stop > start else stop+loop_frames-start
-            if length+1 < distance:  # Allow one frame of rounding error.
-                continue
-            if i+2 < len(times) or loop_frames:
-                following = times[(i+2) % len(times)]
-                next_length = min(next_length, (following-stop if following > stop
-                                                else following+loop_frames-stop))
-            overlap = min(round(.075*RATE), distance//3, next_length//3)
-            if overlap >= 2:
-                incoming[other] = overlap
-                outgoing[index] = Join(distance, overlap, target)
-    return incoming, outgoing
-
-
 def transition(sound, key, join, velocity, used):
     delta = round(join.target-key)
     if abs(delta) not in (1, 2) or abs(join.target-key-delta) > .03:
@@ -105,28 +69,16 @@ def transition(sound, key, join, velocity, used):
                if m["articulation"] == "legato" and m["target"]-m["root"] == delta]
     name, root = min(choices, key=lambda item: abs(item[1]-key))
     source = sample("string_techniques", name)
-    correction = catalog()[name]["cents"]/100
-    step = (BANK_RATE/RATE) * 2**((key-root-correction)/12)
-    # Pin the measured change to the next note even when transposing the clip.
-    width = min(join.overlap, int((len(source)//2-1)/step))
-    pos = len(source)//2 + np.arange(-width, width)*step
-    change = interpolate(source, pos) * (velocity/90)**1.55
-    phase = 1.12*np.sin(np.linspace(0, np.pi, 2*width))[:, None]**2
-    x = sound[join.held-width:join.held+width]
-    x[:] = x*np.cos(phase) + change*np.sin(phase)
+    blend(sound, key, join, velocity, source, root, catalog()[name]["cents"], 1.12)
     if used is not None:
         used.add(name)
 
 
 def legato(pitch, velocity, held, tail, attack, incoming, outgoing, used):
-    # Connected notes start inside the sustain, skipping the bow attack.
-    skip = round(.24*RATE) if incoming else 0
-    if outgoing:
-        held, tail = outgoing.held + outgoing.overlap, 0
-    sound = play("strings", pitch, velocity, skip+held, tail, 0 if incoming else attack)[skip:]
-    if incoming:
-        sound[:incoming] *= np.sin(np.linspace(0, math.pi/2, incoming))[:, None]
-    if outgoing:
-        transition(sound, midi(pitch), outgoing, velocity, used)
-        sound[-outgoing.overlap:] *= np.cos(np.linspace(0, math.pi/2, outgoing.overlap))[:, None]
-    return sound
+    def body(length, release, onset):
+        return play("strings", pitch, velocity, length, release, onset)
+
+    def change(sound, join):
+        transition(sound, midi(pitch), join, velocity, used)
+
+    return connected(body, change, held, tail, attack, incoming, outgoing)

@@ -7,8 +7,8 @@ from .instruments import PROGRAMS
 
 NAMES = "C C# D D# E F F# G G# A A# B".split()
 LAYER = ("voice note_limit velocity_limit octave transpose gain pan velocity_offset "
-         "release attack piece articulation muted drive line")
-DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive", "line")
+         "release attack piece articulation muted drive line sample mode")
+DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive", "line", "sample", "mode")
 
 
 def layer(voice, gain=1, pan=0, **more):
@@ -159,11 +159,15 @@ def expand(project):
                 if voice == "drums":
                     for field in ("pitch", "end_pitch", "attack", "release"):
                         new.pop(field, None)
+                elif voice == "sampler" and "pitch" not in event:
+                    # Untuned loops can be layered without triggering root detection.
+                    if one["shift"]:
+                        new["transpose"] = one["shift"]
                 else:
                     new["pitch"] = shifted(pitch, one["shift"])
                     if "end_pitch" in event:
                         new["end_pitch"] = shifted(event["end_pitch"], one["shift"])
-                    if voice not in PROGRAMS:
+                    if voice not in PROGRAMS and voice != "sampler":
                         # Synth voices have no dynamics or release of their own.
                         del new["velocity"]
                         new.pop("release", None)

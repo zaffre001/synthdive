@@ -1,4 +1,4 @@
-"""Recorded orchestral strokes, sustained rolls and beat-aligned crescendos."""
+"""Recorded orchestral and hand percussion, sustained rolls and timed swells."""
 from functools import lru_cache
 import json
 import math
@@ -14,8 +14,16 @@ ARTICULATIONS = {
     "orchestral_cymbal": ("clash", "short_clash", "suspended", "stick", "bell", "roll",
                            "crescendo", "bowed", "scrape"),
 }
-UNPITCHED = ("concert_bass_drum", "orchestral_cymbal")
-RELEASE = {"timpani": 2.2, "concert_bass_drum": 7, "orchestral_cymbal": 10}
+HAND_ARTICULATIONS = {
+    "tambourine": ("hit", "shake", "down", "up", "roll", "slow_roll", "fast_roll", "crescendo"),
+    "orchestral_triangle": ("open", "damped", "muted", "roll"),
+    "shaker": ("shake", "down", "up", "double_down", "double_up", "large_down", "large_up",
+               "hit", "slap", "roll", "crescendo"),
+}
+STYLES = ARTICULATIONS | HAND_ARTICULATIONS
+UNPITCHED = ("concert_bass_drum", "orchestral_cymbal", *HAND_ARTICULATIONS)
+RELEASE = {"timpani": 2.2, "concert_bass_drum": 7, "orchestral_cymbal": 10,
+           "tambourine": 5.5, "orchestral_triangle": 11, "shaker": 4.5}
 
 
 @lru_cache(maxsize=1)
@@ -23,16 +31,32 @@ def catalog():
     return json.loads((BANKS/"orchestral_percussion.json").read_text(encoding="utf8"))
 
 
+@lru_cache(maxsize=1)
+def hand_catalog():
+    return json.loads((BANKS/"hand_percussion.json").read_text(encoding="utf8"))
+
+
+@lru_cache(maxsize=1)
+def recordings():
+    return catalog() | hand_catalog()
+
+
+def triangle_alias(event):
+    # Bare "triangle" is the original pitched oscillator in SFX scores.
+    return event.get("voice") == "triangle" and "articulation" in event
+
+
 def handles(event):
     voice = event.get("voice")
     # Ordinary, gated timpani notes retain the original instrument path.
-    return voice in UNPITCHED or (voice == "timpani" and ("articulation" in event or "duration" not in event))
+    return (voice in UNPITCHED or triangle_alias(event)
+            or (voice == "timpani" and ("articulation" in event or "duration" not in event)))
 
 
 def validate(event):
     from .engine import fields
     voice = event["voice"]
-    styles = ARTICULATIONS[voice]
+    styles = STYLES[voice]
     if event.get("articulation", styles[0]) not in styles:
         raise ValueError(f"{voice} articulation must be one of {styles}")
     fields(event, "voice at articulation velocity gain pan attack duration release"
@@ -43,11 +67,13 @@ def validate(event):
         raise ValueError("release needs a duration to start from")
 
 
-def select(event, pitch, velocity, held):
+def select(event, pitch, velocity, held, shake_index=0):
     """Return interchangeable takes in a single pitch, dynamic and timing zone."""
     voice = event["voice"]
-    style = event.get("articulation", ARTICULATIONS[voice][0])
-    choices = [(k, m) for k, m in catalog().items()
+    style = event.get("articulation", STYLES[voice][0])
+    if voice == "shaker" and style == "shake":
+        style = ("down", "up")[shake_index % 2]
+    choices = [(k, m) for k, m in recordings().items()
                if m["voice"] == voice and m["articulation"] == style and m["dynamic"] <= velocity]
     if voice == "timpani":
         midi = 69+12*math.log2(pitch/440)
@@ -73,7 +99,7 @@ def select(event, pitch, velocity, held):
 
 def limits(name, step, held, tail, timed):
     """Only charge the voice budget for audible material, including the decay."""
-    meta = catalog()[name]
+    meta = recordings()[name]
     total = meta["frames"]+meta.get("release_frames", 0)
     if not timed:
         return min(held, math.ceil(total/step)), 0
@@ -94,11 +120,14 @@ def roll(pcm, name, meta, step, held, tail, used):
             used.add(name+"_rel")
         decay = sample(meta["bank"], name+"_rel")
     else:
-        # The final vibration is part of the same VSCO timpani recording.
+        # The ending is part of the same performance.
         decay = pcm[end:]
     overlap = min(RATE//25, held//3)
+    if meta["voice"] in HAND_ARTICULATIONS:
+        # A short jingle or grain rattle may die away in just a few ms.
+        overlap = min(overlap, RATE//80, int(len(decay)/step)//4)
     ring = resample(decay, step, tail+overlap)
-    if "release_file" not in meta and held*step < end:
+    if meta["voice"] == "timpani" and held*step < end:
         # The player diminuendos over several seconds. For an early stop match
         # that much quieter final resonance to the immediately preceding roll.
         window = RATE//12
@@ -134,7 +163,7 @@ def crescendo(pcm, peak, step, held, tail):
 
 
 def stroke(name, step, velocity, held, tail, attack, timed, used):
-    meta = catalog()[name]
+    meta = recordings()[name]
     if used is not None:
         used.add(name)
     pcm = sample(meta["bank"], meta.get("sample", name))

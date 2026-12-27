@@ -5,6 +5,7 @@ from .foley import hit
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept
 
+HAND_DEMOS = ("tambourine", "orchestral_triangle", "shaker")
 PERCUSSION_DEMOS = ("timpani_techniques", "concert_bass_drum", "orchestral_cymbal")
 MARIMBA_DEMOS = ("marimba_single_stroke", "marimba_double_stroke", "marimba_roll", "marimba_dead_stroke")
 HARP_DEMOS = ("harp_glissando", "harp_arpeggio", "harp_harmonic", "harp_mute")
@@ -13,8 +14,8 @@ WIND_DEMOS = ("wind_legato", "wind_staccato", "wind_vibrato", "wind_flutter_tong
 STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS, *HAND_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -33,6 +34,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in HAND_DEMOS:
+            return hand_demo(name, seed)
         if name in PERCUSSION_DEMOS:
             return percussion_demo(name, seed)
         if name in MARIMBA_DEMOS:
@@ -109,6 +112,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "boardwalk":
+        return boardwalk(seed, bpm, bars)
     if name == "bastion":
         return bastion(seed, bpm, bars)
     if name == "raindrops":
@@ -653,3 +658,81 @@ def bastion(seed, bpm, bars):
             play(1.75, bass, 100, .62, articulation="crescendo", duration=2.25, release=1.6)
     return dict(kind="bgm", bpm=116 if bpm is None else bpm, seed=seed, length=4*bars,
                 events=events, room=.21, reverb_seconds=2.15)
+
+
+def hand_demo(voice, seed):
+    """Dry, isolated strokes, followed by the longer performed gestures."""
+    rng = random.Random(seed)
+    events = []
+
+    def play(at, style, level, **options):
+        events.append(dict(voice=voice, at=at, articulation=style, velocity=level+rng.randint(-2, 2),
+                           **options))
+
+    if voice == "tambourine":
+        play(.08, "hit", 73)
+        play(.65, "hit", 97)
+        play(1.34, "shake", 88)
+        for i in range(4):
+            play(2.08+i*.28, ("down", "up")[i%2], 89 if i%2 == 0 else 77)
+        play(3.49, "slow_roll", 84, duration=1.18)
+        play(5.05, "roll", 79, duration=1.24)
+        play(6.83, "fast_roll", 87, duration=1.34)
+        play(8.83, "crescendo", 92, duration=1.75, release=2.18)
+        length = 13
+    elif voice == "orchestral_triangle":
+        play(.08, "open", 87)
+        play(2.54, "damped", 87)
+        play(3.36, "muted", 87)
+        play(3.76, "muted", 78)
+        play(4.35, "roll", 92, duration=1.77)
+        play(7.71, "damped", 74)
+        play(8.46, "open", 79)
+        length = 14
+    else:
+        for i in range(8):
+            play(.05+i*.19, "shake", (94, 68, 73, 82)[i%4])
+        for i, style in enumerate(("down", "up", "double_down", "double_up")):
+            play(1.94+i*.32, style, 86)
+        play(3.43, "large_down", 86)
+        play(3.91, "large_up", 86)
+        play(4.66, "hit", 88)
+        play(5.22, "slap", 86)
+        play(6.05, "roll", 96, duration=1.37)
+        play(8.15, "crescendo", 96, duration=1.39, release=2.2)
+        length = 12
+    return dict(kind="sfx", seed=seed, length=length, events=events)
+
+
+def boardwalk(seed, bpm, bars):
+    """A light town loop with offbeat tambourine and alternating shaker strokes."""
+    rng = random.Random(seed)
+    events = []
+    figures = [("G2", "D3", "B4 D5 G5 E5 D5"), ("E2", "B2", "B4 G4 E4 G4 A4"),
+               ("C2", "G2", "E4 G4 D5 C5 G4"), ("D2", "A2", "F#4 A4 B4 A4 D5")]
+    for bar in range(bars):
+        def play(at, voice, velocity, gain, pan, **kw):
+            events.append(dict(at=bar*4+at, voice=voice, velocity=velocity+rng.randint(-3, 3),
+                               gain=gain, pan=pan, **kw))
+
+        root, fifth, lead = figures[bar%4]
+        for i in range(8):
+            play(i*.5, "shaker", (91, 70, 75, 80)[i%4], .58, .32)
+        for beat in (1, 3):
+            play(beat, "tambourine", 88, .57, -.24, articulation="hit")
+        if bar%2:
+            play(1.75, "tambourine", 73, .4, -.24, articulation="up")
+            play(2.25, "tambourine", 78, .46, -.24, articulation="down")
+        if bar%4 == 3 or bar == bars-1:
+            play(3.12, "tambourine", 78, .47, -.2, articulation="fast_roll", duration=.88)
+            play(2.5, "orchestral_triangle", 74, .49, .1, articulation="roll", duration=1.5)
+        else:
+            play(.5, "orchestral_triangle", 78, .44, .12, articulation="open")
+            play(2, "orchestral_triangle", 76, .42, .12, articulation="muted")
+        for beat, pitch in [(0, root), (1.5, fifth), (2.75, root)]:
+            play(beat, "pizzicato", 88, .81, -.07, pitch=pitch, duration=.57, release=.34)
+        for i, (beat, pitch) in enumerate(zip((0, .75, 1.5, 2.5, 3.25), lead.split())):
+            play(beat, "marimba", 88 if i in (0, 2) else 74, .77, -.08, pitch=pitch,
+                 articulation="single_stroke", duration=.5, release=.39)
+    return dict(kind="bgm", seed=seed, bpm=112 if bpm is None else bpm,
+                length=4*bars, events=events, room=.126, reverb_seconds=1.22)

@@ -1,0 +1,520 @@
+{
+  "tambourine_hit_1_0": {
+    "voice": "tambourine",
+    "articulation": "hit",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Tamb1-Hit_v1_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 61387
+  },
+  "orchestral_triangle_open_1_0": {
+    "voice": "orchestral_triangle",
+    "articulation": "open",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Triangle3-Hit_v1_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 268949
+  },
+  "orchestral_triangle_damped_1_0": {
+    "voice": "orchestral_triangle",
+    "articulation": "damped",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Triangle3-HitM_v1_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 48294
+  },
+  "orchestral_triangle_muted_1_0": {
+    "voice": "orchestral_triangle",
+    "articulation": "muted",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Triangle3-HitFM_v1_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 26188
+  },
+  "tambourine_hit_1_1": {
+    "voice": "tambourine",
+    "articulation": "hit",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Tamb1-Hit_v1_rr2_Sum.wav",
+    "offset": 0,
+    "frames": 52742
+  },
+  "orchestral_triangle_open_1_1": {
+    "voice": "orchestral_triangle",
+    "articulation": "open",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Triangle3-Hit_v1_rr2_Sum.wav",
+    "offset": 0,
+    "frames": 227000
+  },
+  "orchestral_triangle_damped_1_1": {
+    "voice": "orchestral_triangle",
+    "articulation": "damped",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Triangle3-HitM_v1_rr2_Sum.wav",
+    "offset": 0,
+    "frames": 46596
+  },
+  "orchestral_triangle_muted_1_1": {
+    "voice": "orchestral_triangle",
+    "articulation": "muted",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Triangle3-HitFM_v1_rr2_Sum.wav",
+    "offset": 0,
+    "frames": 27091
+  },
+  "tambourine_hit_84_0": {
+    "voice": "tambourine",
+    "articulation": "hit",
+    "dynamic": 84,
+    "bank": "hand_percussion",
+    "file": "Tamb1-Hit_v2_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 53180
+  },
+  "orchestral_triangle_open_84_0": {
+    "voice": "orchestral_triangle",
+    "articulation": "open",
+    "dynamic": 84,
+    "bank": "hand_percussion",
+    "file": "Triangle3-Hit_v2_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 380691
+  },
+  "orchestral_triangle_damped_84_0": {
+    "voice": "orchestral_triangle",
+    "articulation": "damped",
+    "dynamic": 84,
+    "bank": "hand_percussion",
+    "file": "Triangle3-HitM_v2_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 40533
+  },
+  "orchestral_triangle_muted_84_0": {
+    "voice": "orchestral_triangle",
+    "articulation": "muted",
+    "dynamic": 84,
+    "bank": "hand_percussion",
+    "file": "Triangle3-HitFM_v2_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 27532
+  },
+  "tambourine_hit_84_1": {
+    "voice": "tambourine",
+    "articulation": "hit",
+    "dynamic": 84,
+    "bank": "hand_percussion",
+    "file": "Tamb1-Hit_v2_rr2_Sum.wav",
+    "offset": 0,
+    "frames": 55045
+  },
+  "orchestral_triangle_open_84_1": {
+    "voice": "orchestral_triangle",
+    "articulation": "open",
+    "dynamic": 84,
+    "bank": "hand_percussion",
+    "file": "Triangle3-Hit_v2_rr2_Sum.wav",
+    "offset": 0,
+    "frames": 336997
+  },
+  "orchestral_triangle_damped_84_1": {
+    "voice": "orchestral_triangle",
+    "articulation": "damped",
+    "dynamic": 84,
+    "bank": "hand_percussion",
+    "file": "Triangle3-HitM_v2_rr2_Sum.wav",
+    "offset": 0,
+    "frames": 39601
+  },
+  "orchestral_triangle_muted_84_1": {
+    "voice": "orchestral_triangle",
+    "articulation": "muted",
+    "dynamic": 84,
+    "bank": "hand_percussion",
+    "file": "Triangle3-HitFM_v2_rr2_Sum.wav",
+    "offset": 0,
+    "frames": 38879
+  },
+  "tambourine_shake_1_0": {
+    "voice": "tambourine",
+    "articulation": "shake",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Tamb1-Shake_v1_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 46956
+  },
+  "tambourine_down_1_0": {
+    "voice": "tambourine",
+    "articulation": "down",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "tambourine_down_rr1.wav",
+    "offset": 392,
+    "frames": 18880
+  },
+  "tambourine_up_1_0": {
+    "voice": "tambourine",
+    "articulation": "up",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "tambourine_up_rr1.wav",
+    "offset": 496,
+    "frames": 8144
+  },
+  "tambourine_shake_1_1": {
+    "voice": "tambourine",
+    "articulation": "shake",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Tamb1-Shake_v1_rr2_Sum.wav",
+    "offset": 0,
+    "frames": 43119
+  },
+  "tambourine_down_1_1": {
+    "voice": "tambourine",
+    "articulation": "down",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "tambourine_down_rr2.wav",
+    "offset": 0,
+    "frames": 18608
+  },
+  "tambourine_up_1_1": {
+    "voice": "tambourine",
+    "articulation": "up",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "tambourine_up_rr2.wav",
+    "offset": 19,
+    "frames": 10615
+  },
+  "tambourine_roll_1_0": {
+    "voice": "tambourine",
+    "articulation": "roll",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Tamb1-Roll_v1_rr1_Sum.wav",
+    "offset": 20480,
+    "frames": 315095,
+    "end": 278720
+  },
+  "tambourine_roll_58_0": {
+    "voice": "tambourine",
+    "articulation": "roll",
+    "dynamic": 58,
+    "bank": "hand_percussion",
+    "file": "Tamb1-Roll_v2_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 337020,
+    "end": 284160
+  },
+  "tambourine_roll_98_0": {
+    "voice": "tambourine",
+    "articulation": "roll",
+    "dynamic": 98,
+    "bank": "hand_percussion",
+    "file": "Tamb1-Roll_v3_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 310498,
+    "end": 256960
+  },
+  "tambourine_slow_roll_1_0": {
+    "voice": "tambourine",
+    "articulation": "slow_roll",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "tamb2_rollSlow.wav",
+    "offset": 0,
+    "frames": 92454,
+    "end": 90944
+  },
+  "tambourine_fast_roll_1_0": {
+    "voice": "tambourine",
+    "articulation": "fast_roll",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "tamb2_rollFast.wav",
+    "offset": 0,
+    "frames": 149588,
+    "end": 135680
+  },
+  "orchestral_triangle_roll_1_0": {
+    "voice": "orchestral_triangle",
+    "articulation": "roll",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Triangle3-Roll_v2_rr1_Sum.wav",
+    "offset": 0,
+    "frames": 880000,
+    "end": 541120
+  },
+  "shaker_down_1_0": {
+    "voice": "shaker",
+    "articulation": "down",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerLowFaster_Down_rr1.wav",
+    "offset": 0,
+    "frames": 5419
+  },
+  "shaker_down_80_0": {
+    "voice": "shaker",
+    "articulation": "down",
+    "dynamic": 80,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerHighFaster_Down_rr1.wav",
+    "offset": 0,
+    "frames": 5716
+  },
+  "shaker_double_down_1_0": {
+    "voice": "shaker",
+    "articulation": "double_down",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerDouble_Down_rr1.wav",
+    "offset": 0,
+    "frames": 8490
+  },
+  "shaker_up_1_0": {
+    "voice": "shaker",
+    "articulation": "up",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerLowFaster_Up_rr1.wav",
+    "offset": 236,
+    "frames": 3569
+  },
+  "shaker_up_80_0": {
+    "voice": "shaker",
+    "articulation": "up",
+    "dynamic": 80,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerHighFaster_Up_rr1.wav",
+    "offset": 148,
+    "frames": 5684
+  },
+  "shaker_double_up_1_0": {
+    "voice": "shaker",
+    "articulation": "double_up",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerDouble_Up_rr1.wav",
+    "offset": 168,
+    "frames": 3879
+  },
+  "shaker_slap_1_0": {
+    "voice": "shaker",
+    "articulation": "slap",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_Shaker_Slap_rr1.wav",
+    "offset": 175,
+    "frames": 21643
+  },
+  "shaker_roll_1_0": {
+    "voice": "shaker",
+    "articulation": "roll",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_Shaker_Roll_Fast_rr1.wav",
+    "offset": 0,
+    "frames": 81904,
+    "end": 65280
+  },
+  "shaker_hit_1_0": {
+    "voice": "shaker",
+    "articulation": "hit",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "LShaker_Hit_rr1_Mid.wav",
+    "offset": 0,
+    "frames": 41828
+  },
+  "shaker_down_1_1": {
+    "voice": "shaker",
+    "articulation": "down",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerLowFaster_Down_rr2.wav",
+    "offset": 226,
+    "frames": 3474
+  },
+  "shaker_down_80_1": {
+    "voice": "shaker",
+    "articulation": "down",
+    "dynamic": 80,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerHighFaster_Down_rr2.wav",
+    "offset": 0,
+    "frames": 4348
+  },
+  "shaker_double_down_1_1": {
+    "voice": "shaker",
+    "articulation": "double_down",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerDouble_Down_rr2.wav",
+    "offset": 0,
+    "frames": 8455
+  },
+  "shaker_up_1_1": {
+    "voice": "shaker",
+    "articulation": "up",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerLowFaster_Up_rr2.wav",
+    "offset": 186,
+    "frames": 2458
+  },
+  "shaker_up_80_1": {
+    "voice": "shaker",
+    "articulation": "up",
+    "dynamic": 80,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerHighFaster_Up_rr2.wav",
+    "offset": 148,
+    "frames": 4319
+  },
+  "shaker_double_up_1_1": {
+    "voice": "shaker",
+    "articulation": "double_up",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_ShakerDouble_Up_rr2.wav",
+    "offset": 0,
+    "frames": 5283
+  },
+  "shaker_slap_1_1": {
+    "voice": "shaker",
+    "articulation": "slap",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_Shaker_Slap_rr2.wav",
+    "offset": 176,
+    "frames": 22312
+  },
+  "shaker_roll_1_1": {
+    "voice": "shaker",
+    "articulation": "roll",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "Mid_Shaker_Roll_Fast_rr2.wav",
+    "offset": 0,
+    "frames": 140706,
+    "end": 105280
+  },
+  "shaker_hit_1_1": {
+    "voice": "shaker",
+    "articulation": "hit",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "LShaker_Hit_rr2_Mid.wav",
+    "offset": 0,
+    "frames": 41816
+  },
+  "shaker_large_down_1_0": {
+    "voice": "shaker",
+    "articulation": "large_down",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "LShaker_Shake1D_rr2_Mid.wav",
+    "offset": 1185,
+    "frames": 44597
+  },
+  "shaker_large_down_1_1": {
+    "voice": "shaker",
+    "articulation": "large_down",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "LShaker_Shake1D_rr3_Mid.wav",
+    "offset": 850,
+    "frames": 40157
+  },
+  "shaker_large_up_1_0": {
+    "voice": "shaker",
+    "articulation": "large_up",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "LShaker_Shake1U_rr1_Mid.wav",
+    "offset": 526,
+    "frames": 48561
+  },
+  "shaker_large_up_1_1": {
+    "voice": "shaker",
+    "articulation": "large_up",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "LShaker_Shake1U_rr4_Mid.wav",
+    "offset": 747,
+    "frames": 39662
+  },
+  "tambourine_crescendo_1_0": {
+    "voice": "tambourine",
+    "articulation": "crescendo",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "699895.mp3",
+    "offset": 5120,
+    "frames": 180480,
+    "peak": 29497
+  },
+  "tambourine_crescendo_1_1": {
+    "voice": "tambourine",
+    "articulation": "crescendo",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "699895.mp3",
+    "offset": 445120,
+    "frames": 210240,
+    "peak": 73759
+  },
+  "tambourine_crescendo_1_2": {
+    "voice": "tambourine",
+    "articulation": "crescendo",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "699895.mp3",
+    "offset": 713280,
+    "frames": 228160,
+    "peak": 57097
+  },
+  "shaker_crescendo_1_0": {
+    "voice": "shaker",
+    "articulation": "crescendo",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "249706.mp3",
+    "offset": 5120,
+    "frames": 139520,
+    "peak": 35224
+  },
+  "shaker_crescendo_1_1": {
+    "voice": "shaker",
+    "articulation": "crescendo",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "249706.mp3",
+    "offset": 160000,
+    "frames": 200960,
+    "peak": 59381
+  },
+  "shaker_crescendo_1_2": {
+    "voice": "shaker",
+    "articulation": "crescendo",
+    "dynamic": 1,
+    "bank": "hand_percussion",
+    "file": "249706.mp3",
+    "offset": 380480,
+    "frames": 156480,
+    "peak": 44751
+  }
+}

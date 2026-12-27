@@ -4,7 +4,7 @@ import math
 from .effects import validate
 from .engine import fields, hz, number
 from .instruments import PROGRAMS
-from .orchestral_percussion import UNPITCHED
+from .orchestral_percussion import UNPITCHED, triangle_alias
 
 NAMES = "C C# D D# E F F# G G# A A# B".split()
 LAYER = ("voice note_limit velocity_limit octave transpose gain pan velocity_offset "
@@ -162,7 +162,7 @@ def expand(project):
                 if voice == "drums":
                     for field in ("pitch", "end_pitch", "attack", "release"):
                         new.pop(field, None)
-                elif voice in UNPITCHED:
+                elif voice in UNPITCHED or triangle_alias(new):
                     # A pitch may select a layer, but the percussion is unpitched.
                     new.pop("pitch", None)
                     new.pop("end_pitch", None)

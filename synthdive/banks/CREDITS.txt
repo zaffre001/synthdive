@@ -288,3 +288,34 @@ both channels. See orchestral_percussion.json for source filenames,
 offsets, lengths, peak and release markers in 32 kHz frames, and estimated
 pitches. Playback can transpose timpani, extend rolls, crossfade releases,
 shorten or stretch a crescendo leading into its accent and shape levels.
+
+Tambourine, orchestral triangle and shaker — CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Versilian Studios — VSCO 2 Community Edition, Percussion
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion
+Tamb1-Hit, Shake and Roll, Triangle3-Hit, HitM, HitFM and Roll stereo
+sums. The three triangle attacks map to open, damped and muted in order
+of decreasing ring time. The hand position was not individually labelled.
+
+Versilian Studios — Versilian Community Sample Library, Struck Idiophones
+https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+https://versilian-studios.com/vcsl/
+Tambourine 3 - Legacy up and down, Tambourine 4 - Legacy slow and fast
+rolls, Shaker, Small and Shaker, Large. The small shaker's LowFaster and
+HighFaster groups are mapped to two velocity zones. Double_Down and
+Double_Up each identify one recorded directional gesture.
+
+brunoboselli — Tambourine Shakes or Roll, Freesound 699895
+https://freesound.org/people/brunoboselli/sounds/699895/
+Three excerpts from the five tambourine rolls (first, third and fourth).
+brunoboselli — 3 Egg Shaker Rolls, Freesound 249706
+https://freesound.org/people/brunoboselli/sounds/249706/
+Three rolls on a Jim Dunlop plastic egg shaker.
+
+The 50 WAV files and six excerpts of two Freesound HQ MP3 previews were
+trimmed, high-pass filtered, level adjusted, faded and resampled to stereo
+32 kHz. See hand_percussion.json for filenames, offsets, lengths and
+markers in frames at 32 kHz. Playback may alternate directional strokes,
+crossfade the recorded endings of rolls, extend a roll, adjust the time to
+a swell's peak, damp a ringing triangle, and vary level, pan and reverb.

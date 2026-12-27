@@ -118,6 +118,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     budget = 1800 * RATE
     schedule = []
     hats = []
+    triangle_stops = []
     strings = {}
     lines = {}
     pedals = {}
@@ -129,8 +130,12 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     raise ValueError("Exceeded combined voice time")
                 continue
             if isinstance(event, dict) and percussion.handles(event):
+                if percussion.triangle_alias(event):
+                    event = dict(event, voice="orchestral_triangle")
                 percussion.validate(event)
                 offset = round(number(event, "at", 0, project["length"], 0)*unit*RATE)
+                if event["voice"] == "orchestral_triangle" and event.get("articulation") in ("damped", "muted"):
+                    triangle_stops.append(offset)
                 schedule.append((offset, index, event))
                 continue
             if isinstance(event, dict) and event.get("voice") == "piano":
@@ -209,6 +214,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     piano.prepare_pedals(pedals, frames if loop else 0)
     incoming, outgoing = legato.links(lines, frames if loop else 0)
     takes = {}
+    shake_index = 0
     buses = {}
     # Keep the original synth noise sequence for existing scores.
     if any(percussion.handles(e) or e["voice"] in ("drums", "pizzicato", "spiccato") or
@@ -273,7 +279,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     raise ValueError("velocity must be an integer")
                 style = electric.articulation(event)
                 if orchestral:
-                    choices, step = percussion.select(event, pitch, velocity, n)
+                    choices, step = percussion.select(event, pitch, velocity, n, shake_index)
+                    if voice == "shaker" and style in (None, "shake"):
+                        # Direction follows time, even across velocity layers.
+                        shake_index += 1
                     group = (voice, choices)
                 elif voice == "harp" and style:
                     group = (voice, style, event.get("direction", "up"))
@@ -292,6 +301,12 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             if orchestral:
                 name = choices[take % len(choices)]
                 n, tail = percussion.limits(name, step, n, tail, "duration" in event)
+                if voice == "orchestral_triangle" and triangle_stops and style in (None, "open", "roll"):
+                    # Gripping the triangle stops any earlier ringing, even across a loop.
+                    stop = min((t for t in triangle_stops if t > offset),
+                               default=min(triangle_stops)+frames if loop else frames)
+                    n = min(n, stop-offset)
+                    tail = min(tail, stop-offset-n)
             elif kit:
                 piece = event["piece"]
                 if piece.endswith("_hat"):

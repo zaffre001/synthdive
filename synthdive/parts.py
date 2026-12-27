@@ -13,7 +13,7 @@ NAMES = "C C# D D# E F F# G G# A A# B".split()
 DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive", "line", "sample", "mode",
             "nonghyeon", "pluck_response", "key_release", "pedal_noise", "action", "direction", "speed", "spread",
             "gap_ms", "include_octave", "strum_ms", "formant_shift", "breath")
-LAYER = "voice note_limit velocity_limit octave transpose gain pan velocity_offset " + " ".join(DEFAULTS)
+LAYER = "voice note_limit velocity_limit octave transpose gain pan velocity_offset round_robin " + " ".join(DEFAULTS)
 
 
 def layer(voice, gain=1, pan=0, **more):
@@ -88,6 +88,12 @@ def compile_part(layers):
             voice = source.get("voice")
             if not isinstance(voice, str):
                 raise ValueError("voice is required")
+            rotation = source.get("round_robin")
+            if "round_robin" in source:
+                if (voice != "sampler" or "sample" in source or not isinstance(rotation, list) or
+                        not rotation or not all(isinstance(s, str) and s.strip() for s in rotation) or
+                        len(set(rotation)) != len(rotation)):
+                    raise ValueError("round_robin requires distinct sampler names and replaces sample")
             shift = 12*number(source, "octave", -3, 3, 0) + number(source, "transpose", -11, 11, 0)
             if type(shift) is not int:
                 raise ValueError("octave and transpose must be integers")
@@ -115,7 +121,7 @@ def compile_part(layers):
             if type(offset) is not int:
                 raise ValueError("velocity_offset must be an integer")
             out.append(dict(voice=voice, shift=shift, low=low, high=high, soft=soft, loud=loud, offset=offset,
-                            articulation_ranges=ranges,
+                            articulation_ranges=ranges, rotation=rotation,
                             gain=number(source, "gain", 0, 4, 1), pan=number(source, "pan", -1, 1, 0),
                             defaults={k: source[k] for k in DEFAULTS if k in source}))
         except ValueError as exc:
@@ -154,6 +160,7 @@ def expand(project):
         except ValueError as exc:
             raise ValueError(f"parts.{part}: {exc}") from exc
     out, sources, routes = [], [], []
+    rotations = {}
     for index, event in enumerate(events):
         if not isinstance(event, dict) or "part" not in event:
             out.append(event)
@@ -176,7 +183,7 @@ def expand(project):
             gain = number(event, "gain", 0, 4, 1)
             pan = number(event, "pan", -1, 1, 0)
             count = len(out)
-            for one in compiled[part]:
+            for layer_index, one in enumerate(compiled[part]):
                 voice = one["voice"]
                 library = LIBRARIES.get(voice)
                 written = note
@@ -230,6 +237,11 @@ def expand(project):
                         # Basic synth voices have no dynamics or release of their own.
                         del new["velocity"]
                         new.pop("release", None)
+                if one["rotation"]:
+                    if "sample" in event:
+                        raise ValueError("cannot override sample on a round_robin layer")
+                    group = rotations.setdefault((part, layer_index, written), [])
+                    group.append((number(event, "at", 0, 600, 0), new))
                 out.append(new)
                 sources.append(index)
                 routes.append(effects.get(part))
@@ -237,6 +249,11 @@ def expand(project):
                 raise ValueError(f"no layer of part {part} plays pitch {pitch} at velocity {velocity}")
         except ValueError as exc:
             raise ValueError(f"events[{index}]: {exc}") from exc
+    # Choose takes in playback order, retaining the original event order for routing and errors.
+    for (part, layer_index, _), group in rotations.items():
+        names = compiled[part][layer_index]["rotation"]
+        for i, (_, new) in enumerate(sorted(group, key=lambda pair: pair[0])):
+            new["sample"] = names[i % len(names)]
     return {**{k: v for k, v in project.items() if k != "parts"}, "events": out}, sources, routes
 
 

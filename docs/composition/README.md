@@ -8,6 +8,7 @@
 | 요청을 처음 받았다 | 아래의 맥락 확인 → [장소와 플레이 상태별 작곡 사례](scenes.md) |
 | 새 곡을 쓰거나 멜로디와 진행을 다듬는다 | [선율과 코드 진행 직접 쓰기](melody.md) · [피아노 한 대로 비교하는 악보](../../examples/window_seat/score.py) |
 | 같은 분위기와 악기 구성으로 여러 곡을 쓴다 | [박자·템포·곡 구조를 다르게 설계하기](melody.md#forms) · [세 루프의 전개와 코드표](../../examples/window_seat/forms.md) |
+| OpenAI Sound의 단음이나 짧은 독주를 활용한다 | [샘플 선별부터 장면별 주제 편곡까지](openai-sound.md) |
 | “답답해요”, “너무 급해요” 같은 반응을 받았다 | [청취 비교와 피드백 기록](feedback.md) → 같은 장면의 이전 악보 |
 | 다음 세션에서 이어 쓴다 | 게임 프로젝트의 `context.json` → [재사용 절차](feedback.md#resume) |
 | 악보를 쓴다 | [파트와 효과](../../README.md#파트-프리셋) · [악보 규칙](../../README.md#악보-규칙) · [CLI](../../README.md#에이전트-연동) |

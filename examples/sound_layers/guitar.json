@@ -1,0 +1,9 @@
+{
+  "instrument": "high-gain distorted electric guitar, fourth string through a saturated metal amp, close cabinet mic",
+  "notes": ["D3"],
+  "articulations": ["pick", "palm_mute"],
+  "dynamics": ["medium"],
+  "round_robin": 2,
+  "seconds": 2.0,
+  "seed": 713
+}

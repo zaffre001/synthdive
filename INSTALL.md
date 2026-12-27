@@ -19,15 +19,16 @@ FFmpeg is needed only for `synthdive record` (microphone recording), and LilyPon
 ```sh
 python3 --version
 git --version
+df -h ~
 ```
 
-If Python is older than 3.10 or missing, stop and tell the user. Do not install or upgrade a system Python without asking.
+If Python is older than 3.10 or missing, stop and tell the user. Do not install or upgrade a system Python without asking. If less than 3 GB of disk is free, tell the user before downloading.
 
 ### 2. Choose where to install
 
 Use the folder the user named. If they named none, use `~/synthdive`. The rest of this file writes that folder as `~/synthdive`.
 
-If the folder already holds a SynthDive clone, do not clone again. Update it with `git -C ~/synthdive pull --ff-only` and continue from step 4. If the folder exists and holds something else, stop and ask the user for another location. Never delete a folder you did not create in this run.
+If the folder already holds a SynthDive clone, do not clone again. Update it as described under "Updating and removing" and continue from step 4. If the folder exists and holds something else, stop and ask the user for another location. Never delete a folder you did not create in this run.
 
 ### 3. Download
 
@@ -35,15 +36,24 @@ If the folder already holds a SynthDive clone, do not clone again. Update it wit
 git clone --depth 1 https://github.com/zaffre001/synthdive.git ~/synthdive
 ```
 
-The download is about 1.5 GB and can take several minutes. To install a specific release, add `--branch` with its tag, for example `--branch v0.1.0`.
+This installs the latest version on the `main` branch, which is what to use when the user did not name a version. The download is about 1.5 GB and can take several minutes. `git clone` creates the folder, and its parent folders, if they do not exist.
+
+If the user asked for a specific release, clone its tag instead:
+
+```sh
+git clone --depth 1 --branch v0.1.0 https://github.com/zaffre001/synthdive.git ~/synthdive
+```
+
+Cloning a tag prints a notice about a "detached HEAD". That is expected.
 
 ### 4. Install into a virtual environment
 
 ```sh
-cd ~/synthdive
-python3 -m venv .venv
-.venv/bin/python -m pip install -e .
+python3 -m venv ~/synthdive/.venv
+~/synthdive/.venv/bin/python -m pip install -e ~/synthdive
 ```
+
+The install worked if the output has a line that starts with `Successfully installed` and names `synthdive`. Pip may print a setuptools warning that begins "Please be careful with folders in your working directory". It is harmless.
 
 On Windows, use `.venv\Scripts\python` in place of `.venv/bin/python`, and `.venv\Scripts\synthdive` in place of `.venv/bin/synthdive`.
 
@@ -52,7 +62,7 @@ The virtual environment keeps SynthDive and NumPy out of the system Python. Do n
 ### 5. Check that it works
 
 ```sh
-.venv/bin/synthdive sfx pickup --seed 7 -o output/install-check.wav
+~/synthdive/.venv/bin/synthdive sfx pickup --seed 7 -o ~/synthdive/output/install-check.wav
 ```
 
 The command prints one line of JSON. The install works if that line has a `"path"` ending in `install-check.wav` and a `"seconds"` value above 0, and the WAV file exists. If the command fails, it exits with code 1 and prints a JSON error on standard error. Report that error to the user instead of retrying with different options.
@@ -89,11 +99,26 @@ SynthDive is installed at ~/synthdive. Run it as ~/synthdive/.venv/bin/synthdive
 
 - Do not install the optional Splice skill. It is installed only when the user asks for it.
 - Do not sign in to any service or ask the user for an API key. SynthDive needs neither.
-- Do not change files outside the install folder, other than the output file from step 5.
+- Do not change files outside the install folder.
 
 ## Updating and removing
 
-To update, run `git -C ~/synthdive pull --ff-only`. The install is editable, so no reinstall is needed unless the update notes say so.
+How to update depends on how SynthDive was cloned. `git -C ~/synthdive branch --show-current` prints `main` if `main` was installed, and prints nothing if a release was installed.
+
+If `main` was installed, pull the latest version:
+
+```sh
+git -C ~/synthdive pull --ff-only
+```
+
+If a release was installed, `git pull` reports "Already up to date" and changes nothing. Fetch the new release tag and switch to it, replacing `v0.2.0` with the tag you want:
+
+```sh
+git -C ~/synthdive fetch --depth 1 origin tag v0.2.0
+git -C ~/synthdive checkout v0.2.0
+```
+
+The install is editable, so no reinstall is needed unless the release notes say so.
 
 To remove SynthDive, delete the install folder. Nothing is installed outside it. Ask the user before deleting.
 

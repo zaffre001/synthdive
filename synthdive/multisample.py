@@ -29,8 +29,19 @@ class SampleLibrary:
             layers.setdefault(m["dynamic"], []).append(name)
         return result
 
+    @lru_cache(maxsize=None)
+    def keymap(self, voice, style):
+        """Honor explicit SFZ regions, including keys beyond the outer roots."""
+        regions = {}
+        for root, layers in self.zones()[voice, style].items():
+            m = self.catalog()[next(iter(layers.values()))[0]]
+            if "lokey" in m:
+                for key in range(m["lokey"], m["hikey"]+1):
+                    regions[key] = root
+        return regions
+
     def limits_for(self, voice, style):
-        roots = self.zones()[voice, style]
+        roots = self.keymap(voice, style) or self.zones()[voice, style]
         return min(roots), max(roots)
 
     def validate(self, event):
@@ -57,7 +68,9 @@ class SampleLibrary:
             low, high = self.limits_for(voice, style)
             if not low-.001 <= midi <= high+.001:
                 raise ValueError(f"{voice} {style} pitch outside MIDI range {low}–{high}")
-            root = min(roots, key=lambda r: (abs(midi-r), r))
+            root = self.keymap(voice, style).get(math.floor(midi+.5))
+            if root is None:
+                root = min(roots, key=lambda r: (abs(midi-r), r))
             step *= 2**((midi-root)/12)
         # Some roots have only one recorded dynamic. Stay on the closest bar/key
         # and use its softest recording below its lowest velocity threshold.

@@ -516,3 +516,44 @@ release, or change velocity, envelope, pan and room response. At gate,
 a separate key_off recording starts when the note is released. Otherwise
 release_offset identifies the original end of a held note. Plucked strings,
 FM keys and percussive strikes decay without repeating.
+
+SynthDive — more Yamaha TX81Z recordings and a separate FreePats bass
+
+The 138 samples in fm.json use CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+The manifest gives the original source page, local input filename, SHA-256
+of that input, bank name and offset/length in 32 kHz frames.
+
+Hardware recordings
+
+Anillogic, Freesound — Innit FM-Analog Combo (40) and Dirty Grand Piano (33).
+https://freesound.org/people/Anillogic/packs/7676/
+https://freesound.org/people/Anillogic/packs/7674/
+Yamaha TX81Z through a Korg EA-1, sampled into an MPC. The Init recordings
+also use chorus and distortion. These are the CC0 high-quality MP3 previews
+of individual notes from sound IDs 122442–122481 and 122389–122421.
+Input filenames are ID.mp3. The original names are stored in title.
+Preview URL pattern https://cdn.freesound.org/previews/122/ID_2142830-hq.mp3
+The tx81z_bass part is a SynthDive layer of these two instruments.
+
+Allan Legemaate, Frequency 303 — TX81Z Drums (54).
+https://www.frequency303.com/samples/tx81z-drums/
+https://storage.googleapis.com/www-frequency303-com-data-prod/TX81Z-Drums-AllanLegemaate.zip
+ZIP SHA-256 9a9d2f3c5f20ed1c19ef7260ece02ad34f8cb7f511c76bcfafef018c668c7180
+Standard contains Yamaha TX81Z bank D sounds. Additional contains other
+sounds from the unit. The author used noise removal on most recordings.
+The engine exposes 23 kit hits, 16 percussion sounds and 15 effects.
+
+Software instrument
+
+Yingchun Soul (迎春心情) and FreePats — Lately Bass (11).
+https://freepats.zenvoid.org/Synthesizer/synth-bass.html
+https://github.com/freepats/lately-bass/tree/e27530dec05161ec3b661e86f4feb2065e0675aa
+This is a simulation made with Dexed. The separate lately_bass_dexed voice
+uses the WAV samples and the mapping in LatelyBass 20240409.sfz, including
+the non-looping envelope, 0.2 s release and MIDI 21–103 key range.
+
+Rebuild with python3 tools/build_fm.py /path/to/source. The source folder
+contains the 73 MP3s, TX81Z-Drums-AllanLegemaate/ and lately-bass/.
+SynthDive filtered low-frequency rumble, aligned note starts, adjusted
+levels and added short fades. The banks use 32 kHz stereo 16-bit PCM.

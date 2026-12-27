@@ -45,6 +45,9 @@ PARTS = {
     "tx81z_split": ("Keys", [layer("tx81z_clavisynth", note_limit=["C2", "B2"]),
                              layer("tx81z_fm_piano", .62, -.23, note_limit=["C3", "C7"]),
                              layer("tx81z_piano_1", .76, .23, note_limit=["C3", "C7"])]),
+    # A new bass registration from the two TX81Z through EA-1 recordings.
+    "tx81z_bass": ("Keys", [layer("tx81z_init_ea1", .88, note_limit=["C1", "C4"], release=.13),
+                            layer("tx81z_dirty_grand", .5, note_limit=["C1", "C4"], release=.09)]),
     # The bass drum joins only on accents.
     "timpani_accent": ("Percussion", [layer("timpani", 1, -.1, release=.8),
                                       layer("drums", 1.3, 0, piece="kick", velocity_limit=[100, 127])]),

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, harp, marimba, piano, picking, vcsl, vsco, winds
+from . import bass, bowed, fm, harp, marimba, piano, picking, vcsl, vsco, winds
 from . import orchestral_percussion as percussion
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import LIBRARIES, VOICES
@@ -132,7 +132,8 @@ def main():
                           hand_drum_articulations=percussion.HAND_DRUM_ARTICULATIONS,
                           bright_percussion_articulations=percussion.BRIGHT_ARTICULATIONS,
                           vsco_articulations=vsco.STYLES, vcsl_articulations=vcsl.STYLES,
-                          tx81z_patches=vcsl.TX81Z,
+                          tx81z_patches=(*vcsl.TX81Z, *fm.EA1, *fm.UNPITCHED),
+                          fm_articulations=fm.BANK.styles,
                           tunings=TUNING, techniques=TECHNIQUES, piano_articulations=piano.ARTICULATIONS,
                           harp_articulations=harp.ARTICULATIONS, marimba_articulations=marimba.ARTICULATIONS,
                           articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES, **ranges},

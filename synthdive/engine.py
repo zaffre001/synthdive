@@ -4,7 +4,7 @@ import re
 
 import numpy as np
 
-from . import bass, bowed, electric, harp, legato, marimba, piano, picking, vcsl, vsco, whammy, winds
+from . import bass, bowed, electric, fm, harp, legato, marimba, piano, picking, vcsl, vsco, whammy, winds
 from . import orchestral_percussion as percussion
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
@@ -12,7 +12,7 @@ from .foley import add_clip
 from .frets import string_id, render_phrase
 from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electric_amp, play
 
-LIBRARIES = {voice: bank for bank in (vsco.BANK, vcsl.BANK) for voice in bank.styles}
+LIBRARIES = {voice: bank for bank in (vsco.BANK, vcsl.BANK, fm.BANK) for voice in bank.styles}
 VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare",
           *PROGRAMS, *percussion.UNPITCHED, *LIBRARIES, "drums", "foley", "sampler")
 ONE_SHOTS = {"piano": piano.ONE_SHOTS, "harp": harp.ONE_SHOTS, "marimba": marimba.ONE_SHOTS,
@@ -89,7 +89,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 drum_takes=None, string_takes=None, *, wind_takes=None, wind_adaptations=None,
                 piano_takes=None, harp_takes=None, harp_adaptations=None,
                 marimba_takes=None, marimba_adaptations=None, percussion_takes=None,
-                vsco_takes=None, vcsl_takes=None, picking_takes=None, base_dir=".", output=None):
+                vsco_takes=None, vcsl_takes=None, fm_takes=None, picking_takes=None, base_dir=".", output=None):
     from .parts import expand
     from .sampler import Sampler
     project, sources, routes = expand(project)
@@ -244,6 +244,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     piano.prepare_pedals(pedals, frames if loop else 0)
     incoming, outgoing = legato.links(lines, frames if loop else 0)
     takes = {}
+    library_takes = {vsco.BANK: vsco_takes, vcsl.BANK: vcsl_takes, fm.BANK: fm_takes}
     shake_index = 0
     buses = {}
     # Keep the original synth noise sequence for existing scores.
@@ -393,8 +394,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             if budget < 0:
                 raise ValueError("Exceeded 1800 seconds of combined voices")
             if library:
-                used = vcsl_takes if library is vcsl.BANK else vsco_takes
-                samples = library.stroke(name, step, velocity, n, tail, attack, used)
+                samples = library.stroke(name, step, velocity, n, tail, attack, library_takes[library])
             elif orchestral:
                 samples = percussion.stroke(name, step, velocity, n, tail, attack,
                                              "duration" in event, percussion_takes)
@@ -500,6 +500,7 @@ def render(project, path, *, base_dir="."):
     percussion_takes = set()
     vsco_takes = set()
     vcsl_takes = set()
+    fm_takes = set()
     string_takes = set()
     wind_takes, wind_adaptations = set(), set()
     piano_takes = set()
@@ -510,7 +511,7 @@ def render(project, path, *, base_dir="."):
                       harp_takes=harp_takes, harp_adaptations=harp_adaptations,
                       marimba_takes=marimba_takes, marimba_adaptations=marimba_adaptations,
                       percussion_takes=percussion_takes, vsco_takes=vsco_takes, vcsl_takes=vcsl_takes,
-                      picking_takes=picking_takes,
+                      fm_takes=fm_takes, picking_takes=picking_takes,
                       base_dir=base_dir, output=path)
     peak = number(project, "peak_db", -60, 0, -1)
     from .parts import expand
@@ -521,12 +522,10 @@ def render(project, path, *, base_dir="."):
     if names or project.get("samples"):
         specs = project.get("samples", {})
         report["samples"] = {name: sample_spec(specs, name).copy() for name in sorted(names)}
-    if vcsl_takes:
-        report["vcsl_takes"] = sorted(vcsl_takes)
-        report["credits"] = str(BANKS/"CREDITS.txt")
-    if vsco_takes:
-        report["vsco_takes"] = sorted(vsco_takes)
-        report["credits"] = str(BANKS/"CREDITS.txt")
+    for bank, used in ((vcsl.BANK, vcsl_takes), (vsco.BANK, vsco_takes), (fm.BANK, fm_takes)):
+        if used:
+            report[bank.name+"_takes"] = sorted(used)
+            report["credits"] = str(BANKS/"CREDITS.txt")
     if percussion_takes:
         report["percussion_takes"] = sorted(percussion_takes)
         report["credits"] = str(BANKS/"CREDITS.txt")

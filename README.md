@@ -24,9 +24,49 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 fm_basses, tx81z_bass, lately_bass_dexed, tx81z_init_ea1, tx81z_dirty_grand, tx81z_drums, tx81z_percussion, tx81z_fx, tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## TX81Z 베이스와 드럼, Lately Bass 재현판
+
+`fm_basses`는 두 베이스로 같은 구절을 연주합니다. **0.08초부터** TX81Z·EA-1 실기 녹음을 겹친 `tx81z_bass`가 나오고 **4.58초부터** FreePats의 `lately_bass_dexed`가 나옵니다. `fm_drive`는 120 BPM, 4마디 기준 8초짜리 게임 루프입니다. 드럼과 코드는 그대로 두고 두 마디마다 베이스를 바꿉니다.
+
+```sh
+python3 -m synthdive sfx fm_basses -o output/fm_basses.wav --score-out output/fm_basses.json
+python3 -m synthdive sfx lately_bass_dexed -o output/lately_bass_dexed.wav
+python3 -m synthdive sfx tx81z_bass -o output/tx81z_bass.wav
+python3 -m synthdive bgm fm_drive --bars 4 -o output/fm_drive.wav --score-out output/fm_drive.json
+```
+
+| 악보의 필드 | 이름 | 음역 또는 구성 | 음원 |
+| --- | --- | --- | --- |
+| `part` | `tx81z_bass` | C1–C4 | 아래 두 실기 음색에 짧은 릴리스를 준 SynthDive 베이스 |
+| `voice` | `tx81z_init_ea1` | C1–C6, 40개 | [Innit FM-Analog Combo](https://freesound.org/people/Anillogic/packs/7676/), 코러스와 디스토션 |
+| `voice` | `tx81z_dirty_grand` | C1–C5, 33개 | [Dirty Grand Piano](https://freesound.org/people/Anillogic/packs/7674/), FM 피아노와 아날로그 오실레이터 |
+| `voice` | `tx81z_drums` | 23개 | 킥 3종, 스네어 9종, 하이햇 2종, 탐 9종 |
+| `voice` | `tx81z_percussion` | 16개 | 아고고, 팀발레스, 공, 팀파니, 튜브 벨 등 |
+| `voice` | `tx81z_fx` | 15개 | 알람, 헬리콥터, 레이싱카, 우주 통신 등 |
+| `voice` | `lately_bass_dexed` | A0–G7, 11개 | [Yingchun Soul과 FreePats의 Dexed 재현판](https://freepats.zenvoid.org/Synthesizer/synth-bass.html) |
+
+실기 음색 두 개는 Anillogic이 TX81Z를 Korg EA-1에 통과시켜 MPC에 녹음한 단음입니다. Freesound의 고음질 MP3 미리듣기를 사용했습니다. 같은 건반의 녹음이 여럿이면 순서대로 재생합니다. [Frequency 303의 드럼과 효과음](https://www.frequency303.com/samples/tx81z-drums/)은 TX81Z의 D 뱅크와 추가 패치에서 녹음했습니다. `lately_bass_dexed`는 소프트웨어로 재현한 Lately Bass입니다. 원본 SFZ가 정한 키 구간을 따르며 반복 없이 감쇠하고 기본 릴리스는 0.2초입니다.
+
+```json
+{
+  "kind": "sfx", "length": 2.5,
+  "events": [
+    {"part": "tx81z_bass", "pitch": "E1", "duration": 0.38, "velocity": 100},
+    {"voice": "tx81z_drums", "articulation": "kick_compressed"},
+    {"voice": "tx81z_drums", "articulation": "snare_1_low", "at": 0.5},
+    {"voice": "lately_bass_dexed", "pitch": "E1", "at": 1, "duration": 0.38, "velocity": 100},
+    {"voice": "tx81z_percussion", "articulation": "agogo_c", "at": 1.5}
+  ]
+}
+```
+
+각 표의 이름을 그대로 `sfx` 명령에 넣으면 개별 데모를 들을 수 있습니다. 드럼·타악기·효과음은 `pitch` 없이 `articulation`으로 선택합니다. 긴 효과음은 `duration`을 생략하고 프로젝트 길이를 충분히 주면 끝까지 들립니다. `python3 -m synthdive list`에서 `fm_articulations`와 `midi_ranges`를 확인하세요. `tx81z_patches`에는 VCSL의 세 패치와 실기 녹음 음색 다섯 개만 표시합니다.
+
+렌더 보고서의 `fm_takes`는 [FM 녹음 목록](synthdive/banks/fm.json)의 키입니다. [CC0 출처와 준비 방법](synthdive/banks/CREDITS.txt)에 따라 원본을 모아 `python3 tools/build_fm.py /path/to/source`로 뱅크를 다시 만들 수 있습니다.
 
 ## VCSL 악기와 TX81Z
 
@@ -1280,6 +1320,7 @@ python3 -m synthdive render output/lead.json -o output/edited.wav
 | `tutti_melody` | Ensemble | C2–C7 | B3–D6 | strings, trumpet, flute, horn −1옥타브 |
 | `orchestral_run` | Ensemble | C2–G7 | D4–E6 | strings, flute, clarinet −1옥타브 |
 | `flute_piano` | Keys | A0–G7 | B3–C7 | flute, piano |
+| `tx81z_bass` | Keys | C1–C4 | C1–C4 | tx81z_init_ea1, tx81z_dirty_grand |
 | `tx81z_split` | Keys | C2–C7 | 없음(분할) | tx81z_clavisynth (C2–B2), tx81z_fm_piano와 tx81z_piano_1 (C3–C7) |
 | `bass_piano_split` | Keys | D1–G7 | 없음(분할) | finger_bass (D1–B2), piano (C3–G7) |
 | `timpani_accent` | Percussion | D2–A3 | D2–A3 | timpani, drums (kick, velocity 100 이상) |

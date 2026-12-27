@@ -3,6 +3,7 @@ from functools import lru_cache
 import json
 import math
 
+from . import whammy
 from .audio import RATE
 from .instruments import BANK_RATE, BANKS, envelope, looped_sample, sample
 
@@ -14,7 +15,7 @@ def takes():
     return json.loads((BANKS/"harmonics.json").read_text(encoding="utf8"))
 
 
-def pinch(voice, pitch, velocity, held, tail, attack, take):
+def pinch(voice, pitch, velocity, held, tail, attack, take, event=None, unit=1):
     low, high = PINCH_RANGES[voice]
     midi = 69 + 12*math.log2(pitch/440)
     if not low-.001 <= midi <= high+.001:
@@ -28,5 +29,8 @@ def pinch(voice, pitch, velocity, held, tail, attack, take):
     source = sample("harmonics", name)
     start = bank[name]["loop_start"]
     step = BANK_RATE*pitch/(RATE*root)
-    sound = looped_sample(source, start, step, held+tail, decay=5.5)
+    if event and "whammy" in event:
+        sound = whammy.play(event, unit, source, start, step, held+tail, decay=5.5)
+    else:
+        sound = looped_sample(source, start, step, held+tail, decay=5.5)
     return envelope(sound, held, tail, velocity, attack), name

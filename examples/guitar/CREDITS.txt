@@ -1,0 +1,46 @@
+Pick Band and Pick Solo — Electric guitar sessions — SynthDive sample credits
+
+Lead guitar and palm-muted rhythm guitars
+EG-IPT Dataset (Electric Guitar Instrumental Playing Techniques), Version 1
+Marco Fiorini, Nicolas Brochec, Joakim Borg and Riccardo Pasini (2025)
+https://doi.org/10.5281/zenodo.15205644
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Selected Gibson SG Standard direct-input recordings from the bridge, neck
+and combined pickups. Articulations include ordinary plucks, palm mutes,
+slides, hammer-ons, pull-offs and bends in both directions.
+SynthDive trimmed, filtered, resampled, normalized,
+pitch-shifted, sequenced and processed the notes with amp saturation,
+equalization, panning, room simulation and dynamics. Lead processing also
+includes pitch changes for vibrato and bend release, layered picking,
+phase-tracked harmonic emphasis on a bend, manual wah automation, two stages of overdrive, stereo delay and plate
+reverb. These mixes also model tremolo arm movement on the picked
+string and harmonic, slack-string detuning and fret chatter. Picking-hand taps are modeled by adapting
+hammer-on recordings with a fast impact, fret resonance and transient
+pitch change. The tapped lines use the same plucked string throughout
+each run, with recorded hammer-ons and pull-offs for the fretting hand.
+
+Other instrument sources — CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+davidkyoku — Electric guitar Pinch Harmonic, Freesound
+https://freesound.org/people/davidkyoku/sounds/133998/
+CC0 1.0. Individual notes excerpted, filtered, resampled, tuned,
+level adjusted, blended with the guitar pickup and processed with wah.
+
+Karoryfer Samples, Shinyguitar, played by D. Smolken. Electric pickup
+plucks, muted strokes, and releases. Power chords voiced by SynthDive.
+https://github.com/sfzinstruments/karoryfer.shinyguitar/tree/57243cca85277dbcc120ce17c6178032f93c80f3/Samples/electric
+
+FreePats — Electric Bass YR, Yamaha RBX picked notes
+https://github.com/freepats/electric-bass-YR/tree/8dcb7ea9116f417273ef8c030d15e7b3aa654301
+Karoryfer Samples — Black And Blue Basses, Darkblack ghost notes
+https://github.com/sfzinstruments/karoryfer.black-and-blue-basses/tree/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/ghost
+CVLTIV8R, Charvel electric bass slide up to note abrupt, Freesound
+https://freesound.org/people/CVLTIV8R/sounds/799403/
+
+Versilian Studios — VCSL, Bass Drum 1, Snare Drum Modern 3, Tom 1/2,
+Hi-Hat Cymbal and Suspended Cymbal 1/2
+https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+pjcohen, Ludwig Black Beauty ghost notes, Freesound
+https://freesound.org/people/pjcohen/sounds/46567/

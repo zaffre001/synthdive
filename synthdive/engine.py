@@ -4,7 +4,7 @@ import re
 
 import numpy as np
 
-from . import bass, bowed, electric, harp, legato, marimba, piano, vsco, winds
+from . import bass, bowed, electric, harp, legato, marimba, piano, picking, vsco, whammy, winds
 from . import orchestral_percussion as percussion
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
@@ -14,7 +14,8 @@ from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electr
 
 VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare",
           *PROGRAMS, *percussion.UNPITCHED, *vsco.STYLES, "drums", "foley", "sampler")
-ONE_SHOTS = {"piano": piano.ONE_SHOTS, "harp": harp.ONE_SHOTS, "marimba": marimba.ONE_SHOTS}
+ONE_SHOTS = {"piano": piano.ONE_SHOTS, "harp": harp.ONE_SHOTS, "marimba": marimba.ONE_SHOTS,
+             "electric_guitar": picking.ONE_SHOTS}
 TAU = 2 * np.pi
 
 
@@ -87,7 +88,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 drum_takes=None, string_takes=None, *, wind_takes=None, wind_adaptations=None,
                 piano_takes=None, harp_takes=None, harp_adaptations=None,
                 marimba_takes=None, marimba_adaptations=None, percussion_takes=None,
-                vsco_takes=None, base_dir=".", output=None):
+                vsco_takes=None, picking_takes=None, base_dir=".", output=None):
     from .parts import expand
     from .sampler import Sampler
     project, sources, routes = expand(project)
@@ -120,16 +121,24 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     hats = []
     triangle_stops = []
     strings = {}
+    string_keys = {}
+    voicings = {}
     lines = {}
     pedals = {}
     for index, event in enumerate(events):
         try:
-            if isinstance(event, dict) and event.get("voice") == "foley":
+            if not isinstance(event, dict):
+                raise ValueError("expected an event object")
+            voice = event.get("voice")
+            style = event.get("articulation")
+            if voice not in VOICES:
+                raise ValueError(f"voice must be one of {VOICES}")
+            if voice == "foley":
                 budget -= add_clip(mix, event, project["length"], unit, loop)
                 if budget < 0:
                     raise ValueError("Exceeded combined voice time")
                 continue
-            if isinstance(event, dict) and (percussion.handles(event) or vsco.handles(event)):
+            if percussion.handles(event) or vsco.handles(event):
                 if percussion.triangle_alias(event):
                     event = dict(event, voice="orchestral_triangle")
                 if event["voice"] in vsco.STYLES:
@@ -141,25 +150,39 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     triangle_stops.append(offset)
                 schedule.append((offset, index, event))
                 continue
-            if isinstance(event, dict) and event.get("voice") == "piano":
+            if voice == "piano":
                 piano.validate(event)
-            elif isinstance(event, dict) and event.get("voice") == "harp" and "articulation" in event:
+            elif voice == "electric_guitar" and isinstance(style, str) and style in picking.RANGES:
+                voicings[index] = picking.voicing(event)
+            elif voice == "harp" and "articulation" in event:
                 harp.validate(event)
-            elif isinstance(event, dict) and event.get("voice") == "marimba" and "articulation" in event:
+            elif voice == "marimba" and "articulation" in event:
                 marimba.validate(event)
-            elif isinstance(event, dict) and event.get("voice") == "sampler":
+            elif voice == "sampler":
                 fields(event, "at duration voice sample mode pitch transpose tune_cents gain pan attack velocity "
                               "release nonghyeon pluck_response")
             else:
-                fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents bend_semitones flam_ms line")
-            voice = event.get("voice")
-            if voice not in VOICES:
-                raise ValueError(f"voice must be one of {VOICES}")
+                fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted "
+                       "string fret moves drive articulation vibrato_cents vibrato_hz vibrato_delay_ms "
+                       "bend_semitones bend_release_at pinch_partial whammy flam_ms line")
+            if "whammy" in event:
+                whammy.validate(event)
+            if {"vibrato_hz", "vibrato_delay_ms", "pinch_partial"} & event.keys():
+                if voice != "electric_guitar" or style != "bend":
+                    raise ValueError("vibrato_hz, vibrato_delay_ms and pinch_partial require a guitar bend")
+                if "pinch_partial" in event:
+                    partial = event["pinch_partial"]
+                    if type(partial) is not int or partial not in (2, 3, 4, 5):
+                        raise ValueError("pinch_partial must be an integer from 2 to 5")
+                if "vibrato_hz" in event or "vibrato_delay_ms" in event:
+                    if "vibrato_cents" not in event:
+                        raise ValueError("bend vibrato settings require vibrato_cents")
+                    number(event, "vibrato_hz", 1, 12, 5.65)
+                    number(event, "vibrato_delay_ms", 0, 2000, 0)
             if "vibrato_cents" in event:
                 if "string" not in event or event.get("muted"):
                     raise ValueError("vibrato_cents requires an unmuted string and fret")
                 number(event, "vibrato_cents", 0, 100)
-            style = event.get("articulation")
             if voice != "piano" and "line" in event and (
                     style != "legato" or not isinstance(event["line"], str) or not event["line"].strip()):
                 raise ValueError("line requires a non-empty name and legato")
@@ -167,9 +190,9 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 bowed.validate(event)
             elif voice in winds.WINDS and "articulation" in event:
                 winds.validate(event)
-            elif isinstance(style, str) and style in bass.ARTICULATIONS:
+            elif voice in bass.VOICES and isinstance(style, str) and style in bass.ARTICULATIONS:
                 bass.validate(event)
-            elif voice != "piano" and not (voice in ("harp", "marimba") and "articulation" in event):
+            elif index not in voicings and voice != "piano" and not (voice in ("harp", "marimba") and "articulation" in event):
                 electric.validate(event)
             if event.get("articulation") == "pinch_harmonic":
                 if voice not in PINCH_RANGES:
@@ -194,11 +217,14 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 raise ValueError("muted must be a boolean on a guitar or bass")
             offset = round(number(event, "at", 0, project["length"], 0)*unit*RATE)
             if {"string", "fret", "moves"} & event.keys():
-                key = string_id(event)
-                offsets = strings.setdefault(key, set())
-                if offset in offsets:
-                    raise ValueError("simultaneous attacks on the same string")
-                offsets.add(offset)
+                family, string = string_id(event)
+                count = len(voicings[index]) if index in voicings else 1
+                string_keys[index] = [(family, string-i) for i in range(count)]
+                for key in string_keys[index]:
+                    offsets = strings.setdefault(key, set())
+                    if offset in offsets:
+                        raise ValueError("simultaneous attacks on the same string")
+                    offsets.add(offset)
             if style == "sustain_pedal":
                 length = round(number(event, "duration", .001, project["length"])*unit*RATE)
                 pedals.setdefault(event.get("line"), []).append((offset, offset+length))
@@ -220,7 +246,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     shake_index = 0
     buses = {}
     # Keep the original synth noise sequence for existing scores.
-    if any(percussion.handles(e) or vsco.handles(e) or e["voice"] in ("drums", "pizzicato", "spiccato") or
+    if voicings or any(percussion.handles(e) or vsco.handles(e) or e["voice"] in ("drums", "pizzicato", "spiccato") or
            electric.articulation(e) in electric.ARTICULATIONS or
            e.get("articulation") == "staccato" or
            (e["voice"] in ("piano", "harp") and "articulation" in e) or
@@ -265,12 +291,19 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 tail = round(RATE * number(event, "release", 0, 12, default))
                 if not loop:
                     tail = max(0, min(tail, frames-offset-n))
+                if index in voicings and event["articulation"] == "ghost_note":
+                    limit = shots["ghost_note"]
+                    n = min(n, limit)
+                    tail = min(tail, limit-n)
             elif not kit and ("velocity" in event or "release" in event):
                 raise ValueError("velocity and release require a sampled instrument")
-            if "string" in event:
-                offsets = strings[string_id(event)]
+            for key in string_keys.get(index, ()):
+                offsets = strings[key]
                 following = min((t for t in offsets if t > offset),
                                 default=min(offsets)+frames if loop else frames)
+                if index in voicings and "duration" not in event:
+                    # A dead stroke with no written length gives way to the next pick.
+                    n = min(n, following-offset)
                 if offset+n > following+1:
                     raise ValueError("overlapping notes on the same string, use moves or shorten duration")
                 tail = min(tail, max(0, following-offset-n))
@@ -292,6 +325,9 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                         # Direction follows time, even across velocity layers.
                         shake_index += 1
                     group = (voice, choices)
+                elif index in voicings:
+                    # The picking bank rotates each string's velocity layer separately.
+                    group = None
                 elif voice == "harp" and style:
                     group = (voice, style, event.get("direction", "up"))
                 elif voice == "piano" and style:
@@ -304,8 +340,9 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     group = (voice, style, key, delta, event.get("string"))
                 else:
                     group = (voice, event.get("piece", pitch), style)
-                take = takes.get(group, 0)
-                takes[group] = take+1
+                if group is not None:
+                    take = takes.get(group, 0)
+                    takes[group] = take+1
             if orchestral:
                 name = choices[take % len(choices)]
                 if is_vsco:
@@ -330,6 +367,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 n = len(samples)
             elif voice == "marimba" and style and "duration" not in event:
                 tail = 0
+            elif index in voicings:
+                budget -= (n+tail)*(len(voicings[index])-1)
             elif voice == "harp" and style in harp.ONE_SHOTS:
                 if "pitches" in event:
                     budget -= (n+tail)*(len(event["pitches"])-1)
@@ -362,6 +401,9 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             elif voice == "marimba" and style:
                 samples = marimba.stroke(event, pitch, velocity, n, tail, attack,
                                           marimba_takes, marimba_adaptations)
+            elif index in voicings:
+                samples = picking.play(event, voicings[index], velocity, n, tail, attack, takes,
+                                       picking_takes, unit, recorded)
             elif voice == "harp" and style:
                 samples = harp.gesture(event, pitch, velocity, take, n, tail, attack, unit,
                                        harp_takes, harp_adaptations)
@@ -387,14 +429,20 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if bass_takes is not None:
                     bass_takes.add(name)
             elif acoustic and style in electric.ARTICULATIONS:
-                samples, name = electric.play_take(style, key, delta, event.get("string"),
-                                                   velocity, n, tail, attack, take)
+                release_at = None
+                if "bend_release_at" in event:
+                    release_at = round(number(event, "bend_release_at", 0, event["duration"])*unit*RATE)
+                samples, name = electric.play_take(style, key, delta, event.get("string"), velocity,
+                                                   n, tail, attack, take, event.get("vibrato_cents", 0),
+                                                   release_at, vibrato_hz=event.get("vibrato_hz", 5.65),
+                                                   vibrato_delay_ms=event.get("vibrato_delay_ms"),
+                                                   pinch_partial=event.get("pinch_partial"))
                 if electric_takes is not None:
                     electric_takes.add(name)
             elif "string" in event:
                 samples = render_phrase(event, unit, n, tail, velocity, attack, recorded)
             elif "articulation" in event:
-                samples, name = pinch(voice, pitch, velocity, n, tail, attack, take)
+                samples, name = pinch(voice, pitch, velocity, n, tail, attack, take, event, unit)
                 if harmonics is not None:
                     harmonics.add(name)
             elif acoustic:
@@ -403,12 +451,18 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 end = hz(event.get("end_pitch", pitch))
                 samples = synth(voice, n, pitch, end, attack, rng)[:, None]
             if voice == "electric_guitar":
-                samples = electric_amp(samples, number(event, "drive", 0, 1, 0))
+                drive = number(event, "drive", 0, 1, 0)
+                samples = electric_amp(samples, drive)
+                if index in voicings:
+                    samples = picking.speaker(samples, drive)
             stereo = samples * (gain * np.array([math.cos(pan), math.sin(pan)]))
             out = mix
             if routes[index] is not None:
                 # A part with effects is summed on a bus of its own first.
-                out = buses.setdefault(id(routes[index]), (routes[index], np.zeros_like(mix)))[1]
+                route = id(routes[index])
+                if route not in buses:
+                    buses[route] = routes[index], np.zeros_like(mix)
+                out = buses[route][1]
             # A long release can span several passes through a short loop.
             while len(stereo):
                 count = min(len(stereo), frames-offset)
@@ -438,6 +492,7 @@ def render(project, path, *, base_dir="."):
     recorded = set()
     harmonics = set()
     electric_takes = set()
+    picking_takes = set()
     bass_takes = set()
     drum_takes = set()
     percussion_takes = set()
@@ -451,7 +506,8 @@ def render(project, path, *, base_dir="."):
                       wind_takes=wind_takes, wind_adaptations=wind_adaptations, piano_takes=piano_takes,
                       harp_takes=harp_takes, harp_adaptations=harp_adaptations,
                       marimba_takes=marimba_takes, marimba_adaptations=marimba_adaptations,
-                      percussion_takes=percussion_takes, vsco_takes=vsco_takes, base_dir=base_dir, output=path)
+                      percussion_takes=percussion_takes, vsco_takes=vsco_takes, picking_takes=picking_takes,
+                      base_dir=base_dir, output=path)
     peak = number(project, "peak_db", -60, 0, -1)
     from .parts import expand
     from .sampler import sample_spec
@@ -497,15 +553,20 @@ def render(project, path, *, base_dir="."):
         report["credits"] = str(BANKS/"CREDITS.txt")
     if electric_takes:
         report["electric_takes"] = sorted(electric_takes)
+    if picking_takes:
+        report["picking_takes"] = sorted(picking_takes)
     if harmonics:
         report["harmonic_takes"] = sorted(harmonics)
     if recorded or harmonics or any(e["voice"] == "electric_guitar" for e in project["events"]):
         report["credits"] = str(BANKS/"CREDITS.txt")
         report["transition_takes"] = sorted(recorded)
-        report["adaptations"] = sorted({
+        adaptations = {
             f"{e['voice']}: {m['technique']} from electric_guitar"
             for e in project["events"] for m in e.get("moves", [])
             if e["voice"] == "acoustic_guitar" or
             (e["voice"].endswith("_bass") and m["technique"] == "pull_off")
-        })
+        }
+        if any(m["technique"] == "tap" for e in project["events"] for m in e.get("moves", [])):
+            adaptations.add("electric_guitar: tap from hammer_on with modeled fret contact")
+        report["adaptations"] = sorted(adaptations)
     return report

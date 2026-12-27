@@ -1,0 +1,435 @@
+{
+  "kind": "bgm",
+  "seed": 0,
+  "bpm": 112,
+  "length": 32,
+  "events": [
+    {
+      "part": "lead",
+      "string": 3,
+      "fret": 7,
+      "at": 0.46,
+      "duration": 0.65,
+      "velocity": 95,
+      "vibrato_cents": 19,
+      "moves": [{"at": 0.075, "fret": 9, "technique": "slide", "slide_ms": 98.0}]
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 8,
+      "at": 1.22,
+      "duration": 0.19,
+      "velocity": 83,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 7,
+      "at": 1.49,
+      "duration": 0.18,
+      "velocity": 94,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "articulation": "ghost_note",
+      "pitch": "G3",
+      "velocity": 48,
+      "at": 1.722,
+      "duration": 0.038,
+      "gain": 0.39,
+      "release": 0.017
+    },
+    {
+      "part": "lead",
+      "articulation": "ghost_note",
+      "pitch": "B3",
+      "velocity": 63,
+      "at": 1.745,
+      "duration": 0.038,
+      "gain": 0.39,
+      "release": 0.017
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 10,
+      "at": 1.77,
+      "duration": 1.23,
+      "velocity": 111,
+      "vibrato_cents": 51,
+      "articulation": "bend",
+      "bend_semitones": 2
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 10,
+      "at": 3.2,
+      "duration": 0.46,
+      "velocity": 96,
+      "moves": [{"at": 0.23, "fret": 7, "technique": "pull_off"}]
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 10,
+      "at": 3.74,
+      "duration": 0.43,
+      "velocity": 89,
+      "moves": [{"at": 0.22, "fret": 8, "technique": "pull_off"}]
+    },
+    {"part": "lead", "string": 3, "fret": 9, "at": 4.22, "duration": 0.91, "velocity": 104, "vibrato_cents": 41},
+    {
+      "part": "lead",
+      "string": 3,
+      "fret": 9,
+      "at": 5.47,
+      "duration": 0.15,
+      "velocity": 75,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 8,
+      "at": 5.73,
+      "duration": 0.45,
+      "velocity": 87,
+      "moves": [{"at": 0.09, "fret": 10, "technique": "slide", "slide_ms": 71.0}]
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 10,
+      "at": 6.24,
+      "duration": 1.25,
+      "velocity": 105,
+      "vibrato_cents": 48,
+      "articulation": "bend",
+      "bend_semitones": 2
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 12,
+      "at": 7.74,
+      "duration": 0.64,
+      "velocity": 90,
+      "moves": [{"at": 0.08, "fret": 15, "technique": "slide", "slide_ms": 112.0}]
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 12,
+      "at": 8.46,
+      "duration": 0.69,
+      "velocity": 104,
+      "moves": [{"at": 0.23, "fret": 15, "technique": "hammer_on"}, {"at": 0.44, "fret": 12, "technique": "pull_off"}]
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 15,
+      "at": 9.21,
+      "duration": 0.19,
+      "velocity": 89,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 12,
+      "at": 9.57,
+      "duration": 0.91,
+      "velocity": 100,
+      "vibrato_cents": 32,
+      "articulation": "bend",
+      "bend_semitones": 1
+    },
+    {"part": "lead", "string": 2, "fret": 15, "at": 10.74, "duration": 0.74, "velocity": 107, "vibrato_cents": 38},
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 12,
+      "at": 11.54,
+      "duration": 0.14,
+      "velocity": 80,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 3,
+      "fret": 12,
+      "at": 11.76,
+      "duration": 1.47,
+      "velocity": 96,
+      "vibrato_cents": 46,
+      "moves": [{"at": 0.07, "fret": 14, "technique": "slide", "slide_ms": 78.0}]
+    },
+    {
+      "part": "lead",
+      "string": 3,
+      "fret": 14,
+      "at": 13.49,
+      "duration": 0.43,
+      "velocity": 95,
+      "moves": [{"at": 0.19, "fret": 12, "technique": "pull_off"}]
+    },
+    {
+      "part": "lead",
+      "string": 4,
+      "fret": 14,
+      "at": 13.98,
+      "duration": 0.2,
+      "velocity": 91,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 3,
+      "fret": 12,
+      "at": 14.24,
+      "duration": 0.56,
+      "velocity": 105,
+      "moves": [{"at": 0.25, "fret": 7, "technique": "slide", "slide_ms": 126.0}]
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 15,
+      "at": 16.43,
+      "duration": 0.69,
+      "velocity": 95,
+      "vibrato_cents": 23,
+      "moves": [{"at": 0.085, "fret": 17, "technique": "slide", "slide_ms": 102.0}]
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 15,
+      "at": 17.21,
+      "duration": 0.17,
+      "velocity": 96,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 12,
+      "at": 17.46,
+      "duration": 0.18,
+      "velocity": 90,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "articulation": "ghost_note",
+      "pitch": "G3",
+      "velocity": 48,
+      "at": 17.682,
+      "duration": 0.038,
+      "gain": 0.39,
+      "release": 0.017
+    },
+    {
+      "part": "lead",
+      "articulation": "ghost_note",
+      "pitch": "B3",
+      "velocity": 63,
+      "at": 17.705,
+      "duration": 0.038,
+      "gain": 0.39,
+      "release": 0.017
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 15,
+      "at": 17.73,
+      "duration": 1.31,
+      "velocity": 111,
+      "vibrato_cents": 58,
+      "articulation": "bend",
+      "bend_semitones": 2
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 15,
+      "at": 19.2,
+      "duration": 0.44,
+      "velocity": 97,
+      "moves": [{"at": 0.2, "fret": 12, "technique": "pull_off"}]
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 15,
+      "at": 19.72,
+      "duration": 0.19,
+      "velocity": 88,
+      "articulation": "picking"
+    },
+    {"part": "lead", "string": 1, "fret": 12, "at": 20.015, "duration": 0.55, "velocity": 109, "vibrato_cents": 29},
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 15,
+      "at": 20.72,
+      "duration": 0.44,
+      "velocity": 95,
+      "moves": [{"at": 0.21, "fret": 12, "technique": "pull_off"}]
+    },
+    {
+      "part": "lead",
+      "string": 3,
+      "fret": 14,
+      "at": 21.2,
+      "duration": 0.15,
+      "velocity": 84,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 12,
+      "at": 21.39,
+      "duration": 0.5,
+      "velocity": 101,
+      "moves": [{"at": 0.16, "fret": 15, "technique": "hammer_on"}, {"at": 0.33, "fret": 12, "technique": "pull_off"}]
+    },
+    {
+      "part": "lead",
+      "string": 3,
+      "fret": 15,
+      "at": 21.93,
+      "duration": 0.51,
+      "velocity": 90,
+      "moves": [{"at": 0.16, "fret": 14, "technique": "pull_off"}, {"at": 0.34, "fret": 12, "technique": "pull_off"}]
+    },
+    {"part": "lead", "string": 4, "fret": 14, "at": 22.5, "duration": 0.39, "velocity": 104, "vibrato_cents": 24},
+    {
+      "part": "lead",
+      "string": 3,
+      "fret": 14,
+      "at": 24.03,
+      "duration": 0.89,
+      "velocity": 103,
+      "vibrato_cents": 43,
+      "articulation": "bend",
+      "bend_semitones": 2
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 12,
+      "at": 25.01,
+      "duration": 0.18,
+      "velocity": 90,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 15,
+      "at": 25.26,
+      "duration": 0.46,
+      "velocity": 95,
+      "moves": [{"at": 0.085, "fret": 17, "technique": "slide", "slide_ms": 69.0}]
+    },
+    {"part": "lead", "string": 1, "fret": 15, "at": 25.78, "duration": 0.76, "velocity": 109, "vibrato_cents": 38},
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 14,
+      "at": 26.71,
+      "duration": 0.22,
+      "velocity": 96,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 15,
+      "at": 26.98,
+      "duration": 0.43,
+      "velocity": 102,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 12,
+      "at": 27.51,
+      "duration": 0.18,
+      "velocity": 90,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 15,
+      "at": 28.015,
+      "duration": 1.33,
+      "velocity": 115,
+      "vibrato_cents": 65,
+      "articulation": "bend",
+      "bend_semitones": 2
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 15,
+      "at": 29.46,
+      "duration": 0.81,
+      "velocity": 99,
+      "articulation": "bend",
+      "bend_semitones": -2
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 12,
+      "at": 30.35,
+      "duration": 0.22,
+      "velocity": 92,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 1,
+      "fret": 14,
+      "at": 30.74,
+      "duration": 0.49,
+      "velocity": 104,
+      "articulation": "picking"
+    },
+    {
+      "part": "lead",
+      "string": 2,
+      "fret": 12,
+      "at": 31.49,
+      "duration": 0.43,
+      "velocity": 106,
+      "moves": [{"at": 0.18, "fret": 5, "technique": "slide", "slide_ms": 82.0}]
+    }
+  ],
+  "parts": {
+    "lead": {
+      "layers": [{"voice": "electric_guitar", "drive": 0.79, "gain": 0.93, "release": 0.095}],
+      "effects": {
+        "highpass": 164,
+        "lowpass": 5600,
+        "delay": 0.75,
+        "delay_mix": 0.14,
+        "delay_feedback": 0.23,
+        "reverb_send": 1.42
+      }
+    }
+  },
+  "room": 0,
+  "reverb_seconds": 0.92
+}

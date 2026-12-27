@@ -133,6 +133,79 @@ def legato(seed, bpm, bars):
                 events=events, seed=seed, room=.12)
 
 
+def pick_riff(seed, bpm, bars):
+    """Solo electric in E. Short low-string figures answer ringing fifths."""
+    rng = random.Random(seed)
+    events = []
+
+    def stroke(step, style, velocity, beats, **options):
+        # Sixteenth-note grid, with a slightly late offbeat and a little room to lift.
+        at = bar*4 + step/4 + (.014 if step%2 else 0) + rng.uniform(.001, .013)
+        events.append(dict(voice="electric_guitar", articulation=style, at=round(at, 4),
+                           duration=beats, velocity=velocity+rng.randint(-3, 3),
+                           release=.125, drive=.56, **options))
+
+    def pick(step, pitch, velocity, beats=.20):
+        stroke(step, "picking", velocity, beats, pitch=pitch)
+
+    def ghost(step, velocity, **position):
+        stroke(step, "ghost_note", velocity, .14, gain=.78, **position)
+
+    def chord(step, root, velocity, beats, up=False):
+        stroke(step, "power_chord", velocity, beats, pitch=root, gain=1.16,
+               direction="up" if up else "down", include_octave=not up)
+
+    for bar in range(bars):
+        turn = bar % 4
+        if turn in (0, 2):
+            pick(0, "E2", 109, .37)
+            ghost(2, 58, string=6, fret=0)
+            pick(3, "E2", 76)
+            pick(4, "G2", 100, .31)
+            pick(6, "E2", 87)
+            ghost(7, 69)
+            if turn == 0:
+                chord(8, "A2", 115, .82)
+                ghost(12, 55)
+                chord(13, "G2", 92, .36, up=True)
+                pick(15, "D3" if bar < 4 else "B2", 78)
+            else:
+                chord(8, "C3", 111, .41)
+                chord(11, "D3", 94, .74, up=True)
+                ghost(15, 59)
+        elif turn == 1:
+            chord(0, "E2", 114, .67)
+            ghost(3, 61, pitch="A2")
+            pick(4, "B2", 99, .35)
+            pick(6, "A2", 77)
+            pick(7, "G2", 87)
+            pick(8, "E2", 108, .38)
+            ghost(10, 50, pitch="E2")
+            pick(11, "E2", 72)
+            if bar < 4:
+                chord(12, "G2", 110, .68)
+            else:
+                pick(12, "G2", 102)
+                pick(13, "A2", 84)
+                pick(14, "Bb2", 75)
+                pick(15, "B2", 101)
+        else:
+            chord(0, "A2", 112, 1.28)
+            ghost(6, 80)
+            ghost(7, 48)
+            chord(8, "G2", 107, .58)
+            if bar < 4:
+                pick(11, "B2", 83)
+                pick(12, "A2", 103, .36)
+                pick(14, "G2", 91)
+                pick(15, "F#2", 75)
+            else:
+                chord(11, "F#2", 90, .41, up=True)
+                chord(14, "B2", 114, .32)
+    return dict(kind="bgm", seed=seed, length=4*bars, bpm=112 if bpm is None else bpm,
+                events=events, room=.115, reverb_seconds=.82)
+
+
 def overdrive(seed, bpm, bars):
     """Palm-muted pedal rhythm with a separate lead guitar and a four-bar turnaround."""
     rng = random.Random(seed)

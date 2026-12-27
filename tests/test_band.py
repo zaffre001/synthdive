@@ -2,13 +2,55 @@ import unittest
 
 import numpy as np
 
-from synthdive import strum
+from synthdive import preset, strum
 from synthdive.audio import RATE
 from synthdive.engine import mix_project
 from synthdive.instruments import DRUMS, drum
+from synthdive.parts import expand
 
 
 class BandTests(unittest.TestCase):
+    def test_pick_solo_adds_an_independent_lead(self):
+        score = preset("pick_solo", seed=11)
+        lead = [e for e in score["events"] if e["part"] == "lead"]
+        score["events"] = [e for e in score["events"] if e["part"] != "lead"]
+        del score["parts"]["lead"]
+        self.assertEqual(score, preset("pick_band", seed=11))
+        self.assertEqual({m["technique"] for e in lead for m in e.get("moves", [])},
+                         {"slide", "hammer_on", "pull_off"})
+        bends = [e for e in lead if e.get("articulation") == "bend"]
+        self.assertEqual({e["bend_semitones"] for e in bends}, {1, 2})
+        self.assertTrue(any("bend_release_at" in e for e in bends))
+        self.assertTrue(any(e.get("vibrato_cents") for e in bends))
+        # The third bar ends with a slide that usually sustains into bar four.
+        short = mix_project(preset("pick_solo", bars=3, bpm=300))
+        self.assertEqual(len(short), round(12*RATE*60/300))
+        with self.assertRaisesRegex(ValueError, "bpm"):
+            preset("pick_solo", bpm=0)
+
+    def test_pick_band_keeps_the_riff_and_doubles_each_guitar_part(self):
+        score = preset("pick_band")
+        self.assertEqual((score["length"], score["bpm"]), (32, 112))
+        events = expand(score)[0]["events"]
+        guitars = [e for e in events if e["voice"] == "electric_guitar"]
+        for side in (-1, 1):
+            track = [e for e in guitars if e["pan"]*side > 0]
+            self.assertEqual({e["articulation"] for e in track},
+                             {"power_chord", "picking", "palm_mute", "ghost_note"})
+        lead = {e["at"]: e for e in guitars if e["pan"] < 0}
+        for note in preset("pick_riff")["events"]:
+            event = lead[note["at"]]
+            self.assertEqual(event.get("pitch"), note.get("pitch"))
+            if note["articulation"] != "picking":
+                self.assertEqual(event["articulation"], note["articulation"])
+        drums = {e["piece"] for e in events if e["voice"] == "drums"}
+        self.assertTrue({"kick", "snare", "snare_ghost", "low_tom", "high_tom", "open_hat"} <= drums)
+        slides = [e for e in events if e["voice"] == "pick_bass" and "moves" in e]
+        self.assertEqual(len(slides), 2)
+        for e in slides:
+            self.assertNotIn("pitch", e)
+            self.assertEqual(e["moves"][0]["technique"], "slide")
+
     def test_all_drums_and_takes(self):
         for piece, (_, levels, takes) in DRUMS.items():
             for level in range(levels):

@@ -11,7 +11,7 @@ from synthdive import preset, render
 from synthdive.audio import RATE
 from synthdive.effects import apply, validate
 from synthdive.engine import mix_project
-from synthdive.tones import TONES, set_tone
+from synthdive.tones import GUITAR_TONES, TONES, set_tone
 
 
 def run_fx(audio, *chain, loop=False, unit=1):
@@ -26,6 +26,62 @@ def tone(hz=400, seconds=1, level=.08):
 
 
 class InsertTests(unittest.TestCase):
+    def test_band_cabinets_are_opt_in(self):
+        studio = dict(type="amp")
+        stack = dict(studio, cabinet="closed_4x12")
+        x = tone(120, .25)
+        np.testing.assert_array_equal(run_fx(x, studio), run_fx(x, dict(studio, cabinet="studio")))
+        self.assertGreater(run_fx(x, stack).std(), run_fx(x, studio).std())
+        with self.assertRaisesRegex(ValueError, "cabinet"):
+            run_fx(x, dict(studio, cabinet="other"))
+        self.assertFalse(np.array_equal(run_fx(x, stack), run_fx(x, dict(studio, cabinet="vintage_2x12"))))
+        for name, cab in (("jrock", "closed_4x12"), ("britrock", "vintage_2x12"),
+                          ("britpop", "studio"), ("pick_solo", "studio")):
+            parts = preset(name)["parts"]
+            for part in ("lead", "guitars"):
+                amp = next(x for x in parts[part]["effects"]["chain"] if x["type"] == "amp")
+                self.assertEqual(amp.get("cabinet", "studio"), cab if part == "guitars" else "studio")
+
+    def test_jpop_fx_targets_the_guitar_and_leaves_piano_alone(self):
+        score = preset("jpop")
+        set_tone(score, ["studio_funk"])
+        self.assertEqual(score["parts"]["guitars"]["effects"]["chain"], TONES["studio_funk"])
+        self.assertNotIn("effects", score["parts"]["lead"])
+        with self.assertRaisesRegex(ValueError, "electric guitar"):
+            set_tone(score, ["studio_clean"], "lead")
+
+    def test_preset_guitar_amp_and_override(self):
+        for name in GUITAR_TONES:
+            for bars in (8, None):
+                with self.subTest(name=name, bars=bars):
+                    score = preset(name, bars=bars)
+                    parts = {k: v for k, v in score["parts"].items()
+                             if v["layers"][0]["voice"] == "electric_guitar"}
+                    self.assertTrue(parts)
+                    for part in parts.values():
+                        chain = part["effects"]["chain"]
+                        self.assertEqual(sum(fx["type"] == "amp" for fx in chain), 1)
+                    for e in score["events"]:
+                        self.assertNotEqual(e.get("voice"), "electric_guitar")
+                        self.assertNotIn("drive", e)
+                    set_tone(score, ["dry"])
+                    self.assertEqual(sum(not v["effects"]["chain"] for v in parts.values()), 1)
+        self.assertNotIn("parts", preset("picking"))
+        self.assertFalse(any("parts" in preset(name) for name in ("legato", "trail")))
+
+    def test_studio_amp_cabinet_and_loop_boundary(self):
+        amp = dict(type="amp")
+        mid = run_fx(tone(1300, .1), amp)
+        self.assertGreater(mid.std(), 10*run_fx(tone(10000, .1), amp).std())
+        x = np.zeros((4800, 2))
+        x[-4, 0] = .5
+        wet = run_fx(x, amp, loop=True)
+        np.testing.assert_allclose(np.roll(wet, 80, axis=0),
+                                   run_fx(np.roll(x, 80, axis=0), amp, loop=True), atol=1e-12)
+        self.assertGreater(abs(wet[0, 0]), 1e-5)
+        self.assertLess(abs(run_fx(x, amp)[0, 0]), 1e-6)
+        np.testing.assert_array_equal(wet[:, 1], 0)
+
     def test_bypass_order_and_part_isolation(self):
         x = tone(seconds=.2)
         for chain in TONES.values():

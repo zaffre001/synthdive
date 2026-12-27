@@ -20,6 +20,8 @@ Python 3.10 이상과 NumPy가 필요합니다. 저장소 루트에서 실행하
 python3 -m pip install -e .
 python3 -m synthdive list
 python3 -m examples.window_seat.score
+python3 -m synthdive bgm edm -o output/edm.wav --score-out output/edm.json
+python3 -m synthdive bgm bastion -o output/bastion.wav
 python3 -m synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json
 python3 -m synthdive bgm nocturne --bars 8 -o output/nocturne.wav --score-out output/nocturne.json
 python3 -m synthdive bgm grove --bars 8 -o output/grove.wav
@@ -31,8 +33,35 @@ python3 -m unittest discover -s tests -v
 ```
 
 - 효과음은 choir_satb, choir_vowels, choir_pp, choir_messa, choir_forte, vocal_chop, choir, synth_vocal_chop, synth_choir, dx7_epianos, dx7_basses, dx7_bass, dx7_fx, dx7_epiano_1_hexter, dx7_epiano_bright_hexter, dx7_bass_1_hexter, dx7_brass_7_dexed, fm_basses, tx81z_bass, lately_bass_dexed, tx81z_init_ea1, tx81z_dirty_grand, tx81z_drums, tx81z_percussion, tx81z_fx, tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 sketch(선율과 화성 진행을 생성하는 피아노, 96 BPM), edm(보컬찹·콰이어, 128 BPM), future_bass(하프타임 드럼·보컬찹·콰이어, 150 BPM), blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 배경음악은 sketch(선율과 화성 진행을 생성하는 피아노, 96 BPM), edm(보컬찹·콰이어, 128 BPM), future_bass(하프타임 드럼·보컬찹·콰이어, 150 BPM), blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 재즈·블루스·팝·록과 전곡 편곡은 아래 표에서 고르세요. 모든 프리셋은 4/4박자입니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 전곡과 짧은 연주 비교
+
+아래의 BGM 35종은 마디 수를 생략하면 전곡을 만듭니다. 별도의 피아노 초안 생성기 `sketch`는 기본 8마디이며 1~32마디를 지정할 수 있습니다. [구간별로 들어 보기](../examples/song_form/README.md)에서 비교판을 만들고, [작곡 가이드](composition/README.md#form)에서 전환을 설계하는 방법을 확인하세요.
+
+| 프리셋 | 기본 마디 수 | 전개 |
+| --- | ---: | --- |
+| `edm` | 48 | 도입 4 → 벌스 8 → 빌드 4 → 드롭 8 → 브리지 8 → 빌드 4 → 변형 드롭 8 → 연결 4 |
+| `future_bass` | 48 | 벌스 8 → 빌드 4 → 드롭 8 → 보컬 여운 4 → 브리지 8 → 빌드 4 → 변형 드롭 8 → 연결 4 |
+| `bastion`, `chamber`, `windswept`, `clocktower` | 32 | 주제 → 발전 → 중간부 → 재현, 각 8마디 |
+| `jazz` (132 BPM) | 32 | 색소폰 A → 비브라폰 A′ → 뮤트 트럼펫 B → 합주 A″ |
+| `blues` (96 BPM) | 36 | 12마디 셔플 세 번. 기타 주제 → 피아노 솔로 → 기타와 피아노 |
+| `jpop` (120 BPM) | 40 | 도입 4 → 벌스 8 → 프리코러스 4 → 후렴 8 → 브리지 8 → 후렴 변주 8 |
+| `britpop` (90 BPM) | 40 | 벌스 8 → 프리코러스 4 → 후렴 8 → 중간부 8 → 후렴 변주 8 → 연결 4 |
+| `jrock` (180 BPM) | 64 | 도입 4 → 벌스 8 → 프리코러스 4 → 후렴 8 → 간주 4 → 벌스 4 → 프리코러스 4 → 후렴 8 → 브레이크 4 → 기타 솔로 4 → 마지막 후렴 8 → 연결 4 |
+| `britrock` (128 BPM) | 40 | 리프 4 → 벌스 8 → 후렴 8 → 브레이크 4 → 빌드 4 → 후렴 변주 8 → 연결 4 |
+| `drift`, `waterlily`, `afterglow` | 32 | 도입 4 → 주제 8 → 중간부 8 → 재현 8 → 연결 4 |
+| `nocturne`, `grove`, `piano_study`, `legato`, `electric` | 32 | 주제 → 변주 → 중간부 → 재현, 각 8마디 |
+| `raindrops`, `boardwalk`, `plaza`, `lanterns`, `pocket`, `backbeat` | 32 | 주제 8 → 응답 4 → 브레이크 4 → 브리지 8 → 재현 8 |
+| `pursuit`, `fm_drive`, `overdrive`, `pick_riff`, `pick_band`, `pick_solo` | 32 | 리프 8 → 후렴 8 → 브레이크 4 → 빌드 4 → 복귀 8 |
+| `nightbus`, `blue_hour` | 32 | 주제 → 솔로 → 브리지 → 주제 변형, 각 8마디 |
+| `trail` | 32 | 벌스 → 후렴 → 브리지 → 벌스 변형, 각 8마디 |
+
+- `--bars`로 1마디부터 표의 기본 길이까지 지정합니다. 1~11마디는 짧은 연주입니다. 이전 29종의 8마디 연주는 `--bars 8` 또는 `preset("edm", bars=8)`처럼 선택합니다. 제이팝·브릿팝·제이락·브릿락은 [각 곡의 후렴](../examples/song_form/README.md#band)을 짧은 연주에 사용합니다. 일렉기타는 짧은 연주에도 새 앰프 기본음을 씁니다. **12마디 이상은 같은 길이를 지정해도 이전 악보와 달라집니다.** 기존에 저장한 JSON은 `render`로 그대로 재생할 수 있습니다.
+- 12마디부터는 구간별로 악절을 덜어냅니다. 4마디 단위에 못 미치는 나머지는 앞에 둡니다. 블루스는 12마디 단위로 주제와 솔로를 배치합니다.
+- 전체 시간은 120초까지입니다. 느린 `--bpm`만 지정하면 제한 안에 들어오는 4마디 단위로 줄입니다. 마디 수도 지정하면 그대로 적용하고 한도를 넘을 때 오류를 냅니다.
+- `list`의 `bgm_forms`는 기본 구간별 마디 수이고, 전곡과 축약 편곡을 만든 `bgm` 명령의 `section_bars`는 실제 구간별 마디 수입니다. `--score-out`에는 음표와 파트를 직접 편집할 수 있는 기존 형식의 악보를 저장합니다.
 
 ## 음원 라이선스와 크레딧
 
@@ -78,13 +107,13 @@ python3 -m synthdive credits output -o output/CREDITS-audio.txt
 
 ## EDM과 퓨처베이스의 보컬찹과 콰이어
 
-`edm`은 128 BPM의 매 박 킥과 엇박 베이스, `future_bass`는 150 BPM의 하프타임 스네어와 킥 뒤에 부풀어 오르는 신스 화음을 씁니다. 둘 다 4·8마디에서 신스 화음을 쉬고 콰이어가 앞으로 나옵니다. 보컬만 들어 보려면 `sfx` 뒤에 아래 표의 악기 이름을 넣으세요. 음원은 패키지에 들어 있습니다.
+`edm`은 128 BPM의 매 박 킥과 엇박 베이스, `future_bass`는 150 BPM의 하프타임 스네어와 킥 뒤에 부풀어 오르는 신스 화음을 씁니다. 드롭 안의 4·8마디에서 신스 화음을 쉬고 콰이어가 앞으로 나옵니다. 보컬만 들어 보려면 `sfx` 뒤에 아래 표의 악기 이름을 넣으세요. 음원은 패키지에 들어 있습니다.
 
 ```sh
 python3 -m synthdive sfx vocal_chop -o examples/vocals/output/vocal_chop.wav --score-out examples/vocals/output/vocal_chop.json
 python3 -m synthdive sfx choir -o examples/vocals/output/choir.wav --score-out examples/vocals/output/choir.json
-python3 -m synthdive bgm edm -o examples/vocals/output/edm.wav --score-out examples/vocals/output/edm.json
-python3 -m synthdive bgm future_bass -o examples/vocals/output/future_bass.wav --score-out examples/vocals/output/future_bass.json
+python3 -m synthdive bgm edm --bars 8 -o examples/vocals/output/edm.wav --score-out examples/vocals/output/edm.json
+python3 -m synthdive bgm future_bass --bars 8 -o examples/vocals/output/future_bass.wav --score-out examples/vocals/output/future_bass.json
 ```
 
 | `voice` | `articulation`과 지원 음역 | 쓰임새 |
@@ -267,7 +296,7 @@ python3 -m synthdive sfx tx81z_fm_piano -o output/tx81z_fm_piano.wav
 python3 -m synthdive bgm nightbus --bars 8 -o output/nightbus.wav --score-out output/nightbus.json
 ```
 
-`nightbus`는 102 BPM의 8마디 루프입니다. Clavisynth가 짧은 베이스를, FM Piano가 화음을, Piano 1과 테너 색소폰이 번갈아 선율을 연주합니다. `part`에 `tx81z_split`을 지정하면 C2–B2에는 Clavisynth가, C3–C7에는 좌우로 배치한 두 피아노가 함께 울립니다.
+`nightbus`는 102 BPM의 8마디 주제로 시작합니다. Clavisynth가 짧은 베이스를, FM Piano가 화음을, Piano 1과 테너 색소폰이 번갈아 선율을 연주합니다. `part`에 `tx81z_split`을 지정하면 C2–B2에는 Clavisynth가, C3–C7에는 좌우로 배치한 두 피아노가 함께 울립니다.
 
 ```json
 {
@@ -861,9 +890,9 @@ python3 -m examples.guitar.render --take all
 
 `pick_riff`는 E2 단음을 짧게 반복하다가 고스트 노트와 파워코드를 섞는 112 BPM 기타 독주입니다. `--seed`로 피킹 세기와 박자를 조금씩 바꿀 수 있습니다.
 
-`pick_band`는 같은 리프를 좌우 두 번의 연주로 펼친 8마디 풀밴드 루프입니다. 낮은 단음은 팜뮤트로 끊고 몇몇 강박에서는 옆줄의 5도도 짧게 칩니다. 피크 베이스가 3·7마디에서 C2에서 D2로 슬라이드하고 드럼은 4·8마디에 탐 필인을 넣습니다. 악보의 `parts`에서 `guitars`, `bass`, `kick`, `kit`의 레이어 음량과 잔향을 따로 조절할 수 있습니다. 팜뮤트에는 EG-IPT 녹음(CC BY 4.0)을 쓰므로 배포할 때 [크레딧](../synthdive/banks/CREDITS.txt)을 포함하세요.
+`pick_band`는 같은 리프를 좌우 두 번의 연주로 펼친 풀밴드 편곡입니다. 낮은 단음은 팜뮤트로 끊고 몇몇 강박에서는 옆줄의 5도도 짧게 칩니다. 피크 베이스가 3·7마디에서 C2에서 D2로 슬라이드하고 드럼은 4·8마디에 탐 필인을 넣습니다. 악보의 `parts`에서 `guitars`, `bass`, `kick`, `kit`의 레이어 음량과 잔향을 따로 조절할 수 있습니다. 팜뮤트에는 EG-IPT 녹음(CC BY 4.0)을 쓰므로 배포할 때 [크레딧](../synthdive/banks/CREDITS.txt)을 포함하세요.
 
-`pick_solo`는 `pick_band` 위에 독립된 `lead` 파트를 얹습니다. 1마디에서 D4를 E4까지 밀어 올리는 슬라이드가 5마디에 한 옥타브 위에서 돌아옵니다. 벤딩 직전에는 뮤트한 두 줄을 긁고, 긴 음에는 비브라토를 더합니다. 짧은 구간은 한 번의 피킹에 여러 프렛을 연결하며, 마지막 마디에서는 한 번 당긴 줄을 그대로 풉니다. 리드의 기본 톤은 [singing_lead](#일렉기타-페달과-레가토)입니다.
+`pick_solo`는 `pick_band` 위에 독립된 `lead` 파트를 얹습니다. 1마디에서 D4를 E4까지 밀어 올리는 슬라이드가 5마디에 한 옥타브 위에서 돌아옵니다. 벤딩 직전에는 뮤트한 두 줄을 긁고, 긴 음에는 비브라토를 더합니다. 짧은 구간은 한 번의 피킹에 여러 프렛을 연결하며, 8마디에서는 한 번 당긴 줄을 그대로 풉니다. 리드의 기본 톤은 [studio_lead](#일렉기타-페달과-레가토)입니다.
 
 ```sh
 python3 -m synthdive bgm pick_solo --bars 8 -o output/pick_solo.wav --score-out output/pick_solo.json
@@ -884,7 +913,7 @@ python3 -m synthdive sfx power_chord -o output/power_chord.wav
 
 - `direction`이 `down`(기본)이면 낮은 줄부터, `up`이면 높은 줄부터 칩니다. 첫 줄에서 마지막 줄까지의 시간인 `strum_ms`는 0~80ms이며 `duration`보다 짧아야 합니다. 생략하면 강하게 칠수록 빨라집니다. 다음 줄마다 벨로시티가 5씩 작아지고 모든 줄에서 동시에 손을 뗍니다.
 - 줄·프렛으로 파워코드를 지정할 때는 근음에서 가는 쪽으로 연속된 줄을 씁니다. 각 줄의 프렛은 0~20이며 같은 시간에 그 줄을 다시 칠 수 없습니다. `picking`은 줄·프렛으로 지정하면 `moves`와 `vibrato_cents`를 지원합니다. 이동 중에는 처음 친 줄의 릴리스 샘플을 생략합니다. `ghost_note`와 `power_chord`는 두 필드를 지원하지 않습니다. 세 주법 모두 `muted`와 함께 쓰지 않습니다.
-- `drive`를 올리면 줄을 합친 신호에 한 번에 앰프와 스피커 효과를 겁니다. `drive`와 `room`이 0이면 픽업 소리만 들립니다. 아래 예시는 6번 줄에서 강약을 번갈아 치고, 줄을 막아 긁은 뒤 A5와 G5 파워코드로 이어집니다.
+- `drive`를 올리면 줄을 합친 신호에 한 번에 앰프와 스피커 효과를 겁니다. 파트 이펙트가 없는 악보에서 `drive`와 `room`이 0이면 픽업 소리만 들립니다. 아래 예시는 6번 줄에서 강약을 번갈아 치고, 줄을 막아 긁은 뒤 A5와 G5 파워코드로 이어집니다.
 
 ```json
 {
@@ -910,7 +939,7 @@ python3 -m synthdive sfx tremolo_picking -o output/tremolo_picking.wav --score-o
 python3 -m synthdive bgm overdrive --bars 4 -o output/overdrive.wav --score-out output/overdrive.json
 ```
 
-`electric_guitar`의 `articulation`으로 선택합니다. 음명 또는 줄·프렛으로 연주할 수 있습니다. `moves`는 일반 줄·프렛 이벤트와 줄·프렛을 지정한 `picking`에서 사용합니다. 줄과 프렛으로 지정한 올림 벤딩에는 `vibrato_cents`(0~100)를 넣을 수 있습니다. 녹음의 첫 벤딩을 그대로 살린 뒤, 줄을 조금씩 풀었다가 목표음으로 되돌리는 폭을 센트 단위로 조절합니다. `drive`와 `room`을 0으로 설정하면 앰프와 잔향을 끌 수 있습니다.
+`electric_guitar`의 `articulation`으로 선택합니다. 음명 또는 줄·프렛으로 연주할 수 있습니다. `moves`는 일반 줄·프렛 이벤트와 줄·프렛을 지정한 `picking`에서 사용합니다. 줄과 프렛으로 지정한 올림 벤딩에는 `vibrato_cents`(0~100)를 넣을 수 있습니다. 녹음의 첫 벤딩을 그대로 살린 뒤, 줄을 조금씩 풀었다가 목표음으로 되돌리는 폭을 센트 단위로 조절합니다. 파트 이펙트가 없는 악보에서는 `drive`와 `room`을 0으로 설정하면 앰프와 잔향을 끌 수 있습니다. BGM 프리셋에서 선택한 기타 파트의 앰프와 잔향을 끄려면 `--fx dry`를 사용합니다.
 
 | articulation | 녹음 수 | 연주 방식 |
 | --- | ---: | --- |
@@ -986,7 +1015,10 @@ python3 -m synthdive bgm afterglow --bars 4 -o output/afterglow.wav --score-out 
 - `release`는 각 샘플 악기에서 손을 뗀 뒤 감쇠하는 시간으로 0~12초입니다. 같은 줄을 다시 치면 앞 음의 릴리스는 그 시점까지입니다. 하모닉스는 녹음 중 피킹 이후의 진동을 이어 붙여 지속합니다.
 - `room`은 전체 잔향량이고 `reverb_seconds`는 잔향이 약 60 dB 감쇠하는 시간으로 0.2~12초입니다. 시간을 생략하면 기존 짧은 룸을 사용합니다. 게임 엔진에서 리버브를 따로 걸려면 `room`을 0으로 설정하세요. 효과음은 `length`까지 출력하고 BGM은 남은 울림을 루프 시작에 합산합니다.
 - `pinch_harmonic`의 `pitch`는 **들리는 배음**을 지정합니다. 일렉기타는 E5~A6, 핑거·피크 베이스는 A3~C5입니다. 베이스 두 프로그램은 하모닉스 녹음을 공유합니다. 가까운 녹음을 이조하며 같은 음에 녹음이 두 개 있으면 번갈아 사용합니다. `string`, `fret`, `moves`, `muted`와 함께 쓰지 않습니다.
-- 일반 줄·프렛 이벤트의 `vibrato_cents`는 마지막 도착음에서 비브라토의 최대 폭을 조절합니다. 0~100센트이며 기본 0입니다. 피킹 하모닉스는 녹음의 비브라토를 그대로 사용합니다.
+- 일반 줄·프렛 이벤트의 `vibrato_cents`는 마지막 도착음에서 비브라토의 최대 폭을 조절합니다. 0~100센트이며 기본 0입니다. 일렉기타에서는 일반 줄·프렛 연주와 줄·프렛을 지정한 `picking`에 `vibrato_hz`(1~12 Hz, 기본 5.1)와 `vibrato_delay_ms`(0~2000ms, 기본 150)를 함께 설정할 수 있습니다. 대기 시간은 마지막 음이 시작되는 시점부터 셉니다. 피킹 하모닉스는 녹음의 비브라토를 그대로 사용합니다.
+- 줄·프렛으로 연주하는 일반 일렉기타와 벤딩에서 `pick_contact`(0~1, 기본 0)는 앰프 앞에 피크 접촉음과 손을 뗄 때의 소리를 더합니다. 같은 줄을 다시 치면 이전 음의 릴리스와 접촉음이 함께 끊깁니다. `picking`은 자체 피킹 녹음을 쓰므로 이 옵션을 지원하지 않습니다.
+- 같은 주법에서 `pickup_texture`(0~1, 기본 0)는 줄을 튕긴 직후부터 실연 녹음의 배음과 마찰음을 섞습니다. 배음은 원래 줄의 음높이를 따라가고, 뮤트한 옆줄과 피크가 스치는 소리는 벤딩을 해도 재생 속도가 일정합니다. 한 번 짚은 음에서 이동 범위가 반음 8개를 넘으면 마찰음과 옆줄 소리만 섞습니다. 녹음을 한 번만 재생해 약 1.12초 안에 원래 음색으로 돌아옵니다. `pick_contact`와 따로 조절할 수 있습니다.
+- 줄·프렛을 지정한 일반 일렉기타와 벤딩에서 `sustain_curve`로 음을 끄는 동안의 음높이와 세기를 조절할 수 있습니다. `[시각, 음정 변화(센트), 레벨 변화(dB)]`를 2~64개 지정합니다. 첫 점은 `[0, 0, 0]`이고 시각은 음의 시작부터 BGM은 박, 효과음은 초 단위로 `duration` 안에서 증가해야 합니다. 음정은 ±100센트, 레벨은 −48~+6 dB 범위입니다. 기존 슬라이드와 비브라토 위에 변화를 부드럽게 더한 뒤 앰프를 통과합니다. 예를 들어 두 박 동안 `[[0, 0, 0], [1, 6, -1], [2, -12, -15]]`를 적용하면 첫 박에 음이 살짝 올라가고 다음 박에 음이 낮아지면서 작아집니다.
 
 기타는 [davidkyoku의 실연](https://freesound.org/people/davidkyoku/sounds/133998/) 4구간(CC0), 베이스는 n_audioman의 [D](https://freesound.org/people/n_audioman/sounds/275364/)와 [G](https://freesound.org/people/n_audioman/sounds/275365/) 녹음(CC BY 4.0)을 사용합니다. 배포 시 [크레딧](../synthdive/banks/CREDITS.txt)을 확인하세요. 렌더 결과의 `harmonic_takes`를 [구간 목록](../synthdive/banks/harmonics.json)과 대조할 수 있습니다. 재빌드는 Freesound HQ 미리듣기 파일을 각각 `133998.mp3`, `275364.mp3`, `275365.mp3`로 준비하고 `python3 tools/build_harmonics.py /path/to/takes`를 실행합니다.
 
@@ -1092,7 +1124,7 @@ python3 -m synthdive bgm legato --bars 8 -o output/legato.wav --score-out output
 
 ## 스트링 · 기타 · 베이스 · 드럼
 
-`trail`은 네 파트를 모두 들을 수 있는 8마디 프리셋입니다. 전반의 핑거 베이스와 피치카토가 후반에 피크 베이스와 스피카토로 바뀝니다. `list` 명령은 음역과 드럼 타격 이름도 JSON으로 반환합니다.
+`trail`은 네 파트를 모두 들을 수 있는 프리셋입니다. 첫 8마디에서 전반의 핑거 베이스와 피치카토가 후반에 피크 베이스와 스피카토로 바뀝니다. `list` 명령은 음역과 드럼 타격 이름도 JSON으로 반환합니다.
 
 | voice | 음역 | 연주 방식 | 기본 release |
 | --- | --- | --- | --- |
@@ -1419,17 +1451,39 @@ Yamaha MODX는 실제 환경 녹음을 스무 개 남짓만 싣고([Data List](h
 
 ### 일렉기타 페달과 레가토
 
-`--fx`를 여러 번 쓰면 적은 순서대로 연결합니다. `pick_solo`에서는 리드, `pick_band`에서는 좌우 리듬 기타, `pick_riff`와 기타 효과음에서는 일렉기타에 걸립니다. `sample`로 불러온 WAV에도 쓸 수 있습니다.
+BGM의 일렉기타는 길이와 무관하게 파트별로 줄 소리를 합쳐 [Pick Band 스튜디오](../examples/guitar/studio.py)의 앰프와 스피커 캐비닛을 통과시킵니다. 리듬과 리드가 나뉜 곡에서는 두 파트의 앰프가 독립적으로 작동합니다. [비교판](../examples/song_form/README.md)에서 이전 톤과 비교할 수 있습니다. 기존 JSON 악보, 주법 효과음과 외부 DI 녹음에는 이 기본 설정을 덧붙이지 않습니다.
+
+| 기본 톤 | 사용 파트 | 효과 순서 |
+| --- | --- | --- |
+| `studio_lead` | `electric` 및 `pick_solo`, `overdrive`의 리드 | 오버드라이브 → 앰프 → 핑퐁 딜레이 → 플레이트 |
+| `studio_rhythm` | `pick_solo`, `overdrive`의 리듬 기타와 `pick_riff`, `pick_band` | 오버드라이브 → 앰프 → 짧은 룸 |
+| `jpop_clean` | `jpop`의 엇박 기타 | 낮은 게인의 앰프 → 코러스 → 짧은 룸 |
+| `britpop_lead` | `britpop`의 리드 | 오버드라이브 → 앰프 → 113ms 딜레이 → 플레이트 |
+| `britpop_rhythm` | `britpop`의 리듬 기타 | 앰프 → 느린 코러스 → 룸 |
+| `jrock_solo` | `jrock`의 리드 | 스튜디오 앰프 → 22ms 딜레이 → 점8분음표 핑퐁 딜레이 → 플레이트 |
+| `jrock_stack` | `jrock`의 리듬 기타 | 오버드라이브 → 밀폐형 4×12 → 짧은 룸 |
+| `britrock_lead` | `britrock`의 리드 | 스튜디오 앰프 → 22ms 딜레이 → 점8분음표 핑퐁 딜레이 → 플레이트 |
+| `britrock_rhythm` | `britrock`의 리듬 기타 | 오버드라이브 → 2×12 → 짧은 룸 |
+| `studio_clean` | `afterglow`의 리드 | 낮은 게인의 앰프 → 코러스 → 플레이트 |
+| `studio_blues` | `blues` | 앰프 → 96ms 딜레이 → 룸 |
+| `studio_funk` | `pocket`, `backbeat` | 낮은 게인의 앰프 → 짧은 룸 |
+
+`britrock`과 `jrock`에는 짧은 악절부터 전곡까지 리드 기타의 줄과 프렛을 지정했습니다. [새 곡과 이전 곡 비교](../examples/song_form/README.md#band)에서 합주와 주선율을 전환해 들어 보세요. 브릿락 34마디의 미–파♯–미는 한 번의 벤딩과 릴리스로 잇습니다. 제이락 17마디에서는 첫 줄 2프렛에서 5프렛까지 미끄러지고 7프렛을 해머온으로 짚습니다. 20마디에 온음 벤딩과 풀링오프를 차례로 연주합니다. 기존 제이락의 `jrock_lead`, `jrock_rhythm`도 계속 선택할 수 있습니다. 녹음 출처는 WAV 옆 `.credits.txt`에 기록됩니다.
+
+[록 기타 조정 가이드](composition/rock-guitar.md)에서 피킹과 벤딩, 긴 고음의 질감을 따로 점검하는 방법과 같은 연주에서 음색만 바꿔 듣는 예제를 확인할 수 있습니다.
+
+`--fx`를 여러 번 쓰면 적은 순서대로 연결합니다. `jpop`에서는 클린 기타, `pick_solo`에서는 리드, `pick_band`에서는 좌우 리듬 기타, `pick_riff`와 기타 효과음에서는 일렉기타에 걸립니다. `sample`로 불러온 WAV에도 쓸 수 있습니다.
 
 ```sh
-python3 -m synthdive bgm pick_solo --fx singing_lead -o output/lead.wav --score-out output/lead.json
+python3 -m synthdive bgm pick_solo -o output/lead.wav --score-out output/lead.json
 python3 -m synthdive bgm pick_solo --fx-part guitars --fx phase_crunch -o output/rhythm.wav
-python3 -m synthdive bgm pick_riff --fx wah --fx overdrive --fx delay -o output/funk.wav
+python3 -m synthdive bgm pick_riff --fx wah --fx overdrive --fx amp --fx delay -o output/funk.wav
 python3 -m synthdive sfx bend --fx rotary_clean --tail 3 -o output/rotor.wav
 python3 -m synthdive sample di.wav --fx surf_tremolo --tail 3 -o output/surf.wav
 python3 -m synthdive render output/lead.json -o output/edited.wav
 ```
 
+- `amp`는 입력 EQ, 3배 오버샘플링한 두 단계의 포화 처리, 캐비닛 EQ 순으로 작동합니다. `cabinet`의 기본값은 `studio`입니다. 제이락에서 쓰는 `closed_4x12`는 저음 공진을 살리고 중저역을 덜어 낸 밀폐형 캐비닛을 EQ로 표현합니다. 브릿락의 `vintage_2x12`는 910 Hz 부근을 낮춰 리프의 중음이 튀는 것을 줄입니다. `gain`은 0.1~60(기본 23), `level_db`는 −36~6 dB(기본 −14)입니다.
 - `--fx`는 해당 파트의 기존 `drive`와 `effects`를 교체하고 공통 룸 전송을 끕니다. `--fx dry`는 단독으로 사용합니다. 플래그를 생략하면 프리셋의 원래 설정을 따릅니다. `sfx`와 `sample`의 `--tail`은 메아리가 남을 시간을 초 단위로 덧붙입니다. 전체 길이는 최대 120초입니다.
 - 조합 프리셋은 `singing_lead`(오버드라이브·핑퐁 딜레이·플레이트), `phase_crunch`(페이저·오버드라이브·룸), `touch_funk`(터치 와·오버드라이브·짧은 딜레이), `rotary_clean`(약한 드라이브·빠른 로터리·홀), `surf_tremolo`(드라이브·트레몰로·플레이트)입니다. `python3 -m synthdive list`의 `guitar_fx`에 설정이 나옵니다.
 - 직접 편집하려면 악보의 `parts.파트명.effects.chain`에 최대 12개를 순서대로 넣습니다. 모든 이펙트에 `bypass: true` 또는 `mix: 0`을 주면 해당 단계가 꺼집니다. `mix`는 원음 0부터 효과음 1까지의 선형 혼합비입니다. 기본값은 페이저 0.5, 코러스 0.4, 딜레이 0.25, 리버브 0.2, 나머지 1입니다.

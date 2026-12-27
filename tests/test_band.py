@@ -28,8 +28,20 @@ class BandTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "bpm"):
             preset("pick_solo", bpm=0)
 
+    def test_pick_solo_short_return_leaves_room_for_slide(self):
+        for bars in range(12, 16):
+            score = preset("pick_solo", bars=bars, bpm=300)
+            start = score["length"]-8
+            line = sorted((e["at"], e["duration"]) for e in score["events"]
+                          if e["part"] == "lead" and e.get("string") == 2)
+            last, answer = [note for note in line if start-1 <= note[0] < start+1]
+            self.assertGreater(sum(last), start)
+            self.assertLess(sum(last), answer[0])
+            self.assertEqual(answer[0], start+.75)
+        self.assertEqual(len(mix_project(score)), 12*RATE)
+
     def test_pick_band_keeps_the_riff_and_doubles_each_guitar_part(self):
-        score = preset("pick_band")
+        score = preset("pick_band", bars=8)
         self.assertEqual((score["length"], score["bpm"]), (32, 112))
         events = expand(score)[0]["events"]
         guitars = [e for e in events if e["voice"] == "electric_guitar"]
@@ -38,7 +50,7 @@ class BandTests(unittest.TestCase):
             self.assertEqual({e["articulation"] for e in track},
                              {"power_chord", "picking", "palm_mute", "ghost_note"})
         lead = {e["at"]: e for e in guitars if e["pan"] < 0}
-        for note in preset("pick_riff")["events"]:
+        for note in preset("pick_riff", bars=8)["events"]:
             event = lead[note["at"]]
             self.assertEqual(event.get("pitch"), note.get("pitch"))
             if note["articulation"] != "picking":

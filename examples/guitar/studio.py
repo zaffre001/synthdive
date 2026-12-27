@@ -3,7 +3,9 @@ import wave
 
 import numpy as np
 
-from synthdive import electric, preset
+from synthdive import electric
+from synthdive.pedals import amp_channel as amp
+from synthdive.pick_band import pick_band
 from synthdive.audio import RATE
 from synthdive.engine import mix_project
 from synthdive.frets import fret_pitch
@@ -189,23 +191,6 @@ def lead_di(score):
     return x + .38*contact + .31*lift
 
 
-def amp(x, drive=23):
-    x = mono_eq(x, [(0,-70), (100,-24), (210,-9), (350,-1), (700,0), (1090,2),
-                    (1800,5), (3000,8), (6800,10), (10500,4), (15000,-20)])
-    # Three-times oversampling around the two nonlinear stages.
-    y = np.empty(3*len(x))
-    y[::3] = x
-    y[1::3] = (2*x + np.roll(x, -1))/3
-    y[2::3] = (x + 2*np.roll(x, -1))/3
-    v = np.tanh(drive*y+.19)-np.tanh(.19)
-    v = np.tanh(1.85*v+.33*v*v)
-    kernel = np.hanning(7)
-    x = np.convolve(np.pad(v, (3,3), mode="wrap"), kernel/kernel.sum(), "valid")[::3]
-    return mono_eq(x, [(0,-80), (120,-25), (200,-6), (350,0), (590,0), (760,-1),
-                       (920,-2.5), (1300,.6), (1750,-1.8), (2170,1.8), (2640,-2.2),
-                       (3200,2), (4030,-1.3), (4650,-4), (7800,-25), (10000,-40), (24000,-80)])
-
-
 def lead_fx(x, tempo):
     stereo = np.column_stack([x, x])
     echo = mono_eq(x, [(0,-55), (170,-12), (440,0), (1240,-1), (2600,-3), (4400,-8), (12000,-36)])
@@ -219,7 +204,7 @@ def lead_fx(x, tempo):
 
 
 def band_tracks():
-    score = preset("pick_band", bpm=112, bars=8, seed=0)
+    score = pick_band(bpm=112, bars=8, seed=0)
     tracks = [channel(name, solo(score, name)) for name in TRACKS]
     gain = master_gain(sum(tracks)) * (2**23-1)
     return [np.rint(track*gain).astype(np.int64) for track in tracks]

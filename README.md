@@ -207,7 +207,7 @@ SynthDive comes with instrument recordings and synthesized voices, so you can wr
 
 | Voices | BGM presets | SFX presets | Foley recordings | Built-in parts |
 | :---: | :---: | :---: | :---: | :---: |
-| **154** | **30** | **122** | **46** | **18** |
+| **154** | **36** | **122** | **46** | **18** |
 
 <details>
 <summary><b>See all built-in instruments and articulations</b></summary>

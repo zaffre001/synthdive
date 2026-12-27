@@ -21,6 +21,82 @@ def play(*events):
 
 
 class RecordedElectricTests(unittest.TestCase):
+    def test_pickup_texture_follows_bend_without_looping_or_extending_it(self):
+        event = note(string=1, fret=9, articulation="bend", bend_semitones=3,
+                     bend_release_at=.72, duration=1.4, vibrato_cents=32)
+        dry = play(event)
+        np.testing.assert_array_equal(dry, play(dict(event, pickup_texture=0)))
+        shaped = dict(event, pickup_texture=.9)
+        used = set()
+        x = mix_project(dict(kind="sfx", length=3, events=[shaped]), picking_takes=used)
+        np.testing.assert_array_equal(x, play(shaped))
+        self.assertTrue(any(k.startswith("75_vl") for k in used))
+        self.assertTrue(any(k.startswith("ghost_2_") for k in used))
+        for start, hz in ((.36, 659), (.93, 554)):
+            region = slice(round(start*RATE), round((start+.09)*RATE))
+            self.assertGreater((x[region]-dry[region]).std(), .0001)
+            wave = x[region, 0]
+            peak = np.argmax(abs(np.fft.rfft(wave*np.hanning(len(wave)), RATE)))
+            self.assertAlmostEqual(peak, hz, delta=20)
+        np.testing.assert_array_equal(dry[round(1.13*RATE):], x[round(1.13*RATE):])
+
+    def test_pickup_texture_on_slide_and_incompatible_sources(self):
+        event = note(string=1, fret=9, moves=[dict(technique="slide", at=.2, fret=12)])
+        dry = play(event)
+        x = play(dict(event, pickup_texture=1))
+        self.assertGreater((x-dry)[RATE//2:RATE].std(), .0001)
+        np.testing.assert_array_equal(dry[RATE:], x[RATE:])
+        for opts in (dict(pickup_texture=-.1), dict(pickup_texture=1.1), dict(pickup_texture=True),
+                     dict(voice="acoustic_guitar"), dict(muted=True), dict(articulation="picking")):
+            with self.assertRaises(ValueError):
+                play(note(string=1, fret=9, pickup_texture=.8) | opts)
+
+    def test_sustain_curve_preserves_attack_and_damps_the_held_string(self):
+        curve = [[0, 0, 0], [.3, 0, 0], [.5, -50, -8], [.9, -50, -8]]
+        event = note(string=1, fret=12)
+        dry = play(event)
+        shaped = play(dict(event, sustain_curve=curve))
+        np.testing.assert_array_equal(shaped[:round(.3*RATE)], dry[:round(.3*RATE)])
+        def peak(samples):
+            x = samples[round(.52*RATE):round(.89*RATE), 0]
+            return np.argmax(abs(np.fft.rfft(x*np.hanning(len(x)), RATE)))
+        self.assertAlmostEqual(peak(shaped)/peak(dry), 2**(-50/1200), delta=.005)
+        sustain = slice(round(.5*RATE), round(.9*RATE))
+        ratio = shaped[sustain].std()/dry[sustain].std()
+        self.assertAlmostEqual(20*np.log10(ratio), -8, delta=1)
+        self.assertFalse(shaped[round(1.1*RATE):].any())
+        for bad in ([], [[0, 0, 0]], [[0,0,0],[0,0,0]], [[0,0,0],[.4,120,0]],
+                    [[0,0,0],[.3,0,7]], [[0,0,0],[2,0,0]], [[0,0,0],[1,0]]):
+            with self.assertRaises(ValueError):
+                play(dict(event, sustain_curve=bad))
+        with self.assertRaises(ValueError):
+            play(dict(event, voice="acoustic_guitar", sustain_curve=curve))
+
+    def test_contact_is_only_at_the_pick_and_lift(self):
+        for style in ({}, dict(articulation="bend", bend_semitones=2)):
+            e = note(string=2, fret=12, **style)
+            dry = play(e)
+            x = play(dict(e, pick_contact=1))
+            np.testing.assert_array_equal(dry, play(dict(e, pick_contact=0)))
+            self.assertGreater((x-dry)[:2400].std(), .0001)
+            np.testing.assert_array_equal(dry[RATE//6:RATE], x[RATE//6:RATE])
+            self.assertGreater((x-dry)[RATE:RATE+2400].std(), .0001)
+            np.testing.assert_array_equal(dry[round(1.1*RATE):], x[round(1.1*RATE):])
+        for opts in (dict(pick_contact=-1), dict(pick_contact=1.1), dict(voice="acoustic_guitar"),
+                     dict(articulation="picking"), dict(muted=True)):
+            with self.assertRaises(ValueError):
+                play(note(string=1, fret=8, pick_contact=.8) | opts)
+
+    def test_fretted_vibrato_starts_after_arrival(self):
+        for opts in ({}, dict(articulation="picking")):
+            e = note(string=1, fret=7, moves=[dict(technique="hammer_on", at=.2, fret=10)],
+                     vibrato_cents=48, vibrato_delay_ms=230, **opts)
+            slow, fast = (play(dict(e, vibrato_hz=hz)) for hz in (4.5, 6.2))
+            np.testing.assert_array_equal(slow[:round(.42*RATE)], fast[:round(.42*RATE)])
+            self.assertGreater((slow-fast)[RATE//2:RATE].std(), .001)
+        with self.assertRaises(ValueError):
+            play(note(string=1, fret=10, vibrato_hz=5))
+
     def test_pinched_bend_tracks_the_rise_and_return(self):
         event = note(string=3, fret=14, duration=1.2, articulation="bend", bend_release_at=.48)
         x = play(dict(event, pinch_partial=3))[:, 0]

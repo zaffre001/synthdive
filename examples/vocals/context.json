@@ -12,7 +12,7 @@
     "constraints": ["기존 게임의 음악과 청취 결정에는 적용하지 않는다."],
     "playback": "단독 음색은 한 번, 8마디 BGM은 WAV 전체를 반복한다. 48 kHz, 16비트 스테레오."
   },
-  "renderer": "SynthDive 0.10.0, seed 0. 저장소 루트에서 python3 -m synthdive <kind> <id> -o examples/vocals/output/<id>.wav --score-out examples/vocals/output/<id>.json 으로 재생성한다. 음원 목록은 ../../synthdive/banks/vocal.json에 있다.",
+  "renderer": "SynthDive 0.10.0, seed 0. 저장소 루트에서 python3 -m synthdive <kind> <id> -o examples/vocals/output/<id>.wav --score-out examples/vocals/output/<id>.json 으로 재생성한다. bgm 두 곡은 --bars 8을 붙인다. 음원 목록은 ../../synthdive/banks/vocal.json에 있다.",
   "versions": [
     {
       "id": "vocal_chop", "kind": "sfx", "parent": null,
@@ -65,6 +65,6 @@
     "scope": "SynthDive 보컬 음색과 EDM·퓨처베이스 예제에 한정한다.",
     "keep": [],
     "avoid": [],
-    "next": "사용자가 지정한 장르와 구간의 악보에서 녹음 찹, 합성 응답, 콰이어의 비율을 조절한다."
+    "next": "송폼 검토 요약과 두 곡의 48마디 후속 시안은 ../song_form/context.json의 r1과 r2에 있다. 보컬 음색 자체의 선호는 미결이다."
   }
 }

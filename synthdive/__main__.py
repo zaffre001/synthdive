@@ -4,7 +4,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import analyze_sample, preset, record_sample, render, sample_score
+from . import analyze_sample, engrave, preset, record_sample, render, sample_score
 from .foley import catalog
 from . import bass, bowed, choir, dx7, fm, harp, licenses, marimba, piano, picking, vcsl, vocals, vsco, winds
 from . import orchestral_percussion as percussion
@@ -82,6 +82,17 @@ def main():
     skill.add_argument("action", choices=("status", "install"))
     skill.add_argument("name", choices=("splice", "manage-splice-sounds"))
     sample_commands(commands)
+    notation = commands.add_parser("engrave", help="Write a score as LilyPond notation, or a PDF with LilyPond")
+    notation.add_argument("score", help="JSON path or - for stdin")
+    for field in ("title", "subtitle", "composer"):
+        notation.add_argument("--"+field)
+    notation.add_argument("--time", help="Time signature, e.g. 6/8 (default 4/4)")
+    notation.add_argument("--key", help="Key signature, e.g. Bb or F#m (default C)")
+    notation.add_argument("--tempo", type=float, help="Quarter notes per minute of a score timed in seconds")
+    notation.add_argument("--offset", type=float, help="Where bar 1 starts, in the score's own time unit")
+    notation.add_argument("--grid", type=float, help="Rounding grid in quarter notes: 1, 0.5, 0.25 or 0.125")
+    notation.add_argument("--voices", nargs="+", help="Engrave only these voices")
+    notation.add_argument("-o", "--output", required=True, type=Path, help=".ly, or .pdf to also run LilyPond")
     for cmd in ("sfx", "bgm", "render"):
         p = commands.add_parser(cmd)
         if cmd == "render":
@@ -105,6 +116,11 @@ def main():
         if args.cmd == "skill":
             from .skills import splice_skill
             result = splice_skill(args.action)
+        elif args.cmd == "engrave":
+            score = json.loads(sys.stdin.read() if args.score == "-" else
+                               Path(args.score).read_text(encoding="utf8"))
+            result = engrave(score, args.output, **{k: v for k, v in vars(args).items()
+                                                    if k not in ("cmd", "score", "output")})
         elif args.cmd == "credits":
             result = licenses.combine(args.paths, args.output)
         elif args.cmd == "analyze":

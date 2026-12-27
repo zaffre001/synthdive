@@ -24,6 +24,7 @@ python3 -m synthdive bgm grove --bars 8 -o output/grove.wav
 python3 -m synthdive sfx pickup --seed 7 -o output/item.wav --score-out output/item.json
 python3 -m synthdive bgm drift --bars 4 --bpm 88 -o output/drift.wav --score-out output/drift.json
 python3 -m synthdive render output/drift.json -o output/edit.wav
+python3 -m synthdive engrave output/drift.json -o output/drift.ly
 python3 -m unittest discover -s tests -v
 ```
 
@@ -1649,6 +1650,44 @@ python3 -m synthdive sample samples/take.wav --stretch 1.5 -o output/take.wav
 
 Python에서는 `from synthdive import analyze_sample, sample_score, record_sample, render`로 같은 기능을 사용합니다. 예를 들어 `render(sample_score("samples/take.wav", stretch=1.5), "output/take.wav")`로 길이를 늘립니다.
 
+## 사람이 읽는 악보로 내보내기
+
+악보 JSON을 [GNU LilyPond](https://lilypond.org) 소스로 바꾸고, LilyPond가 설치되어 있으면 PDF까지 만듭니다. 연주자에게 건넬 총보나 편곡을 눈으로 검토할 자료가 필요할 때 씁니다.
+
+```sh
+python3 -m synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.ly
+python3 -m synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
+python3 -m examples.dawn_departure.score
+```
+
+- `.ly`는 LilyPond 없이도 만들어집니다. `.pdf`를 지정하면 같은 이름의 `.ly`를 쓴 뒤 `lilypond`를 실행합니다. LilyPond가 없으면 `.ly`만 남기고 오류로 끝납니다. macOS는 `brew install lilypond`, 그 밖에는 [lilypond.org](https://lilypond.org/download.html)에서 설치합니다. LilyPond 2.26.0에서 확인했습니다.
+- 믹서는 박자표와 조표 없이 소리를 내므로, 표기에 필요한 정보는 악보의 `notation` 객체나 명령 옵션으로 줍니다. 둘 다 있으면 옵션이 우선합니다. `render`는 `notation`을 무시하므로 같은 JSON으로 WAV와 PDF를 모두 만들 수 있습니다.
+- Python에서는 `engrave(score, "score.pdf", key="Bb")`로 파일을 쓰고, `lilypond(score)`로 소스 문자열과 요약을 받습니다.
+
+| notation 필드 | 의미 |
+| --- | --- |
+| title, subtitle, composer | 첫 쪽 머리글입니다. |
+| time | `"6/8"` 같은 박자표입니다. 기본 4/4입니다. 6/8, 9/8, 12/8은 점4분음표 단위로 묶어 적습니다. |
+| key | `"Bb"`, `"F#m"` 같은 조입니다. 기본 C입니다. 전조가 있으면 `[[1, "Bb"], [49, "C"]]`처럼 1부터 센 마디 번호와 함께 적습니다. |
+| tempo | sfx 악보 전용입니다. 초를 박으로 바꿀 분당 4분음표 수이며 기본 60입니다. 마디마다 달라지면 `[[1, 90], [3, 92]]`처럼 적습니다. bgm은 `bpm`을 씁니다. |
+| offset | 첫 마디가 시작하는 위치입니다. 악보와 같은 단위이며 기본 0입니다. |
+| grid | 음의 시작과 길이를 반올림하는 격자입니다. 4분음표 기준 1, 0.5, 0.25, 0.125 중 하나이며 기본 0.25(16분음표)입니다. |
+| marks | `[[1, "Intro"], [5, "Verse 1"]]`처럼 마디 위에 적을 구간 이름입니다. |
+| voices | 이 목록의 voice만 그립니다. |
+
+명령은 `--title`, `--subtitle`, `--composer`, `--time`, `--key`, `--tempo`, `--offset`, `--grid`, `--voices`를 받습니다. 마디별 조와 템포, 구간 이름은 `notation`에만 적을 수 있습니다.
+
+- 보표는 목관, 금관, 타악기, 건반·하프·기타, 합창, 현악기 순으로 놓습니다. 합창은 `_pp`, `_messa`, `_forte` 음색을 성부마다 한 보표에 모으고 모음을 가사 자리에 적습니다. 하프와 건반은 가온 다를 기준으로 큰보표에 나눕니다. 음높이가 없는 타악기와 드럼 키트의 각 `piece`는 한 줄 보표가 됩니다. sampler처럼 한 voice에 음높이가 있는 이벤트와 없는 이벤트가 섞이면 보표를 둘로 나눕니다.
+- 모든 악기를 실음으로 적습니다. 호른과 클라리넷도 이조하지 않습니다. 콘트라베이스, 기타, 테너는 옥타브 음자리표를 씁니다.
+- 음명으로 쓴 음은 그 임시표를 유지하고, Hz로 쓴 음은 그 마디의 조에 맞춰 올림표나 내림표로 적습니다.
+- 같이 시작해 같이 끝나는 음은 화음으로 묶고, 겹치는 선율은 성부를 나눕니다. 하프나 피아노처럼 울림이 남는 악기는 성부를 둘까지만 쓰고 넘치는 음은 다음 음 앞에서 끊어 적습니다.
+- velocity는 49, 64, 79, 94, 109를 경계로 pp부터 ff까지 적습니다. 한 음만 큰 경우는 악센트입니다. 스타카토와 스피카토는 점, 트레몰로와 롤은 기둥의 사선, 현악기 피치카토는 pizz.와 arco로 적습니다.
+- 박보다 조금 앞서 연주한 음과 숨이나 활을 위해 격자 한 칸 일찍 뗀 긴 음은 적힌 음가로 되돌립니다. 셋잇단음, 꾸밈음, 글리산도, `end_pitch`, 벤딩, 프렛 이동은 적지 않습니다. `choir_breath`와 음높이 없는 하프 글리산도처럼 적을 음이 없는 이벤트는 건너뜁니다.
+
+결과 JSON에는 `ly`, `pdf`, 마디 수 `bars`, 보표 이름 `staves`, 적은 음 수 `notes`, 건너뛴 이벤트 수 `skipped`, 끊어 적은 음 수 `cut_short`, 반올림으로 옮긴 평균 박 수 `mean_shift`가 있습니다. `mean_shift`가 격자의 4분의 1에 가까우면 박자표, 템포, offset이 연주와 맞지 않는 것입니다.
+
+[새벽 출항 예제](examples/dawn_departure/score.py)는 초 단위 악보에 6/8박자, 마디별 템포, 전조, 구간 이름을 `notation`으로 붙여 관현악과 합창 22보표, 60마디 총보를 `examples/dawn_departure/output/dawn-departure.ly`로 쓰고, LilyPond가 있으면 A4 다섯 쪽짜리 `dawn-departure.pdf`도 만듭니다.
+
 ## 에이전트 연동
 
 [선택형 스킬](AGENTS.md)은 기본 설치에서 비활성 상태입니다. 필요한 연동을 에이전트에게 설치해 달라고 요청하세요. `python3 -m synthdive skill --help`에서 설치와 상태 조회 명령을 확인할 수 있습니다.
@@ -1692,6 +1731,7 @@ print(render(score, "output/chase.wav"))
 | seed | 0~4294967295 정수입니다. 기본 0이며 프리셋 변주와 노이즈에 사용합니다. |
 | peak_db | 전체 믹스의 샘플 피크 목표값입니다. 기본 -1, 범위 -60~0 dBFS입니다. |
 | soft_clip | 잔향까지 합친 전체 믹스에 `tanh(신호 × soft_clip)`을 적용한 뒤 `peak_db`에 맞춥니다. 값이 클수록 큰 소리의 피크를 부드럽게 누릅니다. 범위는 0~4이며 기본값 0에서는 처리를 건너뜁니다. |
+| notation | [악보 내보내기](#사람이-읽는-악보로-내보내기)에 쓰는 박자표, 조, 템포 표입니다. 소리에는 영향이 없습니다. |
 | events | 1~4096개의 이벤트 배열입니다. 릴리스를 포함해 모든 이벤트의 길이를 합쳐 최대 1800초입니다. |
 
 각 이벤트에 voice 또는 [part](#파트-프리셋)와 duration이 필요합니다. 일렉기타의 고스트 노트, 드럼 키트, classic 모드의 sampler 등은 duration을 생략할 수 있습니다. 같은 at 값으로 여러 음을 겹쳐 화음이나 복합 효과음을 만듭니다.

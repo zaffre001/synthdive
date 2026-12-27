@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from synthdive import render
+from synthdive import engrave, render
 from synthdive.audio import RATE, export
 from synthdive.choir import SECTIONS
 from synthdive.engine import mix_project
@@ -582,7 +582,15 @@ def score():
         section(s)
     length = round(clock(BARS*BAR)+TAIL, 3)
     return dict(kind="sfx", length=length, seed=58, peak_db=-1.5, room=.37, reverb_seconds=3.1,
-                parts=PARTS, events=sorted(s.events, key=lambda e: e["at"]))
+                notation=notation(), parts=PARTS, events=sorted(s.events, key=lambda e: e["at"]))
+
+
+def notation():
+    """What the engraver needs and the mixer does not: the metre, keys, tempi and section names."""
+    tempo = [[bar+1, bpm] for bar, bpm in enumerate(TEMPO) if not bar or bpm != TEMPO[bar-1]]
+    return dict(title="Dawn Departure", subtitle="for orchestra and SATB choir", time="6/8",
+                key=[[1, "Bb"], [49, "C"]], tempo=tempo, offset=LEAD_IN,
+                marks=[[first+1, name.capitalize()] for name, first, _ in FORM])
 
 
 def lead_lines():
@@ -654,3 +662,8 @@ if __name__ == "__main__":
         print({k: report[k] for k in ("path", "seconds", "peak_dbfs", "rms_dbfs", "attribution_required")}, flush=True)
     for name, seconds in timeline():
         print(f"{seconds:7.2f}  {name}")
+    try:
+        print(engrave(score(), OUT/"dawn-departure.pdf"))
+    except ValueError as exc:
+        # The .ly is written either way. The PDF needs LilyPond.
+        print(exc)

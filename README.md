@@ -18,9 +18,64 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 콩가 · 봉고 · 카혼
+
+`pitch` 없이 `voice`와 `articulation`으로 연주합니다. 아래에서 각 행의 첫 주법이 기본값입니다. `python3 -m synthdive list`의 `hand_drum_articulations`에서 전체 목록을 볼 수 있습니다.
+
+| 악기 | 녹음 구간 | 주법 |
+| --- | ---: | --- |
+| 콩가 `conga` | 51 | 오픈·뮤트·탭·슬랩 `open`·`muted`·`tap`·`slap`, 높은 퀸토 `quinto_open`·`quinto_muted`·`quinto_tap`·`quinto_slap`, 낮은 툼바 `tumba_open`·`tumba_muted`·`tumba_tap`, 저음 북을 바닥에 놓거나 들어 올린 타격과 슬랩 `low_open`·`low_lifted`·`low_slap`, 퀸토의 손바닥 아래쪽 타격·손끝 타격·플램 `heel`·`tip`·`flam` |
+| 봉고 `bongo` | 38 | 고음·저음 북의 오픈 `high_open`·`low_open`, 뮤트 `high_muted`·`low_muted`, 지속 롤 `high_roll`·`low_roll`, 슬랩 `open_slap`·`closed_slap`, 엄지와 손끝을 교대하는 마노테오 `manoteo`, 네 손가락 롤 `high_finger_roll`·`low_finger_roll` |
+| 카혼 `cajon` | 24 | 저음·짧은 저음·밝은 톤 `bass`·`short_bass`·`tone`, 둔탁한 타격 두 종류 `thump`·`thud`, 스네어·림샷 `snare`·`rimshot`, 스네어와 저음을 각각 강조한 `slap`·`kick` |
+
+**강약과 반복**
+
+같은 주법과 강도에 녹음이 여러 개면 차례로 교대합니다. `velocity` 1–127 중 아래 값부터 다음 강도의 녹음을 선택합니다.
+
+- 콩가·퀸토의 오픈은 58·94, 뮤트는 80입니다. 툼바의 오픈은 43·73·103, 뮤트는 58·94입니다.
+- 봉고 양쪽 북의 오픈·뮤트와 카혼의 `bass`·`short_bass`·`tone`은 58·94입니다. 봉고의 지속 롤은 88입니다.
+
+**연주 길이**
+
+`duration`을 생략하면 원래 녹음의 타이밍을 유지합니다. 지정하면 효과음은 초, BGM은 4분음표 단위입니다. `release`는 `duration` 이후 남길 울림의 최대 길이(초)로 기본값은 콩가 0.75, 봉고 0.6, 카혼 0.5입니다.
+
+- 봉고의 지속 롤은 지정한 길이에 맞춰 연타를 이어 가고 원래 연주에서 잦아드는 끝소리를 연결합니다.
+- 마노테오와 네 손가락 롤은 녹음 속 두 타격 또는 네 타격의 간격을 균등하게 조절합니다. 각 타격의 음높이와 상대적인 강약은 유지합니다. 한 타격에 최소 20 ms가 필요합니다. 아래 예시의 마지막 박에서는 손가락 네 개가 16분음표 간격으로 들어갑니다.
+
+```json
+{
+  "kind": "bgm", "bpm": 104, "length": 4,
+  "events": [
+    {"voice":"cajon","articulation":"bass","at":0,"velocity":100},
+    {"voice":"conga","articulation":"muted","at":0.5,"velocity":72},
+    {"voice":"cajon","articulation":"snare","at":1},
+    {"voice":"conga","articulation":"open","at":1.5,"velocity":98},
+    {"voice":"bongo","articulation":"manoteo","at":2,"duration":0.75},
+    {"voice":"conga","articulation":"tumba_open","at":2.75},
+    {"voice":"bongo","articulation":"high_finger_roll","at":3,"duration":1}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive sfx conga -o output/conga.wav
+python3 -m synthdive sfx bongo -o output/bongo.wav
+python3 -m synthdive sfx cajon -o output/cajon.wav
+python3 -m synthdive sfx quinto_techniques -o output/quinto_techniques.wav
+python3 -m synthdive bgm plaza --bars 4 -o output/plaza.wav --score-out output/plaza.json
+```
+
+**출처와 저작자 표시**
+
+[녹음 목록](synthdive/banks/hand_drums.json)의 113개 구간 중 108개는 CC0입니다. [VCSL](https://versilian-studios.com/vcsl/)과 [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE)의 WAV 86개, Freesound의 [Sassaby](https://freesound.org/people/Sassaby/packs/28352/), [KJose](https://freesound.org/people/KJose/packs/33631/), [segaface](https://freesound.org/people/segaface/packs/12574/), [bikesnbassboi](https://freesound.org/people/bikesnbassboi/sounds/517522/) 녹음에서 잘라낸 22개 구간입니다. VCSL 카혼의 hit1·2·3은 타격 위치가 명시되지 않아 음색과 감쇠에 따라 각각 `tone`·`short_bass`·`bass`로 분류했습니다. KJose의 봉고 슬랩도 한 파일 안에서 개별 타격의 울림을 듣고 길이를 비교해 오픈과 클로즈를 구분했습니다.
+
+콩가 `heel`·`tip`·`flam`의 5개 녹음은 [ramjac의 Natal Quinto](https://freesound.org/people/ramjac/packs/1302/)로 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. 이 녹음을 쓴 결과물을 배포할 때는 렌더 보고서의 `percussion_attributions`에 나오는 출처와 변경 내역을 크레딧에 넣으세요. 데모 중 `quinto_techniques`에만 이 녹음을 사용합니다.
+
+`percussion_takes`의 키로 녹음 목록에서 원본을 찾을 수 있습니다. `offset`은 원본에서 시작한 위치, `frames`는 추출한 길이, `onsets`는 타격별 시작점, `end`는 롤에서 끝소리로 넘어가는 지점입니다. 단위는 32 kHz 프레임입니다. 재빌드하려면 [출처](synthdive/banks/CREDITS.txt)의 WAV와 Freesound HQ 미리듣기 파일(`<ID>.mp3`)을 모은 뒤 FFmpeg가 설치된 환경에서 `python3 tools/build_hand_drums.py /path/to/takes`를 실행하세요.
 
 ## 탬버린 · 트라이앵글 · 셰이커
 

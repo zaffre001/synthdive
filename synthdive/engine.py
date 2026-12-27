@@ -450,6 +450,10 @@ def render(project, path, *, base_dir="."):
     if percussion_takes:
         report["percussion_takes"] = sorted(percussion_takes)
         report["credits"] = str(BANKS/"CREDITS.txt")
+        attributions = [percussion.recordings().get(key, {}).get("attribution")
+                        for key in report["percussion_takes"]]
+        if any(attributions):
+            report["percussion_attributions"] = [text for text in attributions if text]
     if marimba_takes:
         report["marimba_takes"] = sorted(marimba_takes)
         report["marimba_adaptations"] = sorted(marimba_adaptations)

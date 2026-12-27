@@ -20,10 +20,19 @@ HAND_ARTICULATIONS = {
     "shaker": ("shake", "down", "up", "double_down", "double_up", "large_down", "large_up",
                "hit", "slap", "roll", "crescendo"),
 }
-STYLES = ARTICULATIONS | HAND_ARTICULATIONS
-UNPITCHED = ("concert_bass_drum", "orchestral_cymbal", *HAND_ARTICULATIONS)
+HAND_DRUM_ARTICULATIONS = {
+    "conga": ("open", "muted", "tap", "slap", "quinto_open", "quinto_muted", "quinto_tap",
+              "quinto_slap", "tumba_open", "tumba_muted", "tumba_tap", "low_open", "low_lifted",
+              "low_slap", "heel", "tip", "flam"),
+    "bongo": ("high_open", "low_open", "high_muted", "low_muted", "high_roll", "low_roll",
+              "open_slap", "closed_slap", "manoteo", "high_finger_roll", "low_finger_roll"),
+    "cajon": ("bass", "short_bass", "tone", "thump", "thud", "snare", "rimshot", "slap", "kick"),
+}
+STYLES = ARTICULATIONS | HAND_ARTICULATIONS | HAND_DRUM_ARTICULATIONS
+UNPITCHED = tuple(voice for voice in STYLES if voice != "timpani")
 RELEASE = {"timpani": 2.2, "concert_bass_drum": 7, "orchestral_cymbal": 10,
-           "tambourine": 5.5, "orchestral_triangle": 11, "shaker": 4.5}
+           "tambourine": 5.5, "orchestral_triangle": 11, "shaker": 4.5,
+           "conga": .75, "bongo": .6, "cajon": .5}
 
 
 @lru_cache(maxsize=1)
@@ -37,8 +46,19 @@ def hand_catalog():
 
 
 @lru_cache(maxsize=1)
+def hand_drum_catalog():
+    return json.loads((BANKS/"hand_drums.json").read_text(encoding="utf8"))
+
+
+@lru_cache(maxsize=1)
 def recordings():
-    return catalog() | hand_catalog()
+    return catalog() | hand_catalog() | hand_drum_catalog()
+
+
+@lru_cache(maxsize=None)
+def zone(voice, style):
+    return tuple((k, m) for k, m in recordings().items()
+                 if m["voice"] == voice and m["articulation"] == style)
 
 
 def triangle_alias(event):
@@ -73,8 +93,7 @@ def select(event, pitch, velocity, held, shake_index=0):
     style = event.get("articulation", STYLES[voice][0])
     if voice == "shaker" and style == "shake":
         style = ("down", "up")[shake_index % 2]
-    choices = [(k, m) for k, m in recordings().items()
-               if m["voice"] == voice and m["articulation"] == style and m["dynamic"] <= velocity]
+    choices = [(k, m) for k, m in zone(voice, style) if m["dynamic"] <= velocity]
     if voice == "timpani":
         midi = 69+12*math.log2(pitch/440)
         low, high = PROGRAMS[voice][:2]
@@ -103,6 +122,12 @@ def limits(name, step, held, tail, timed):
     total = meta["frames"]+meta.get("release_frames", 0)
     if not timed:
         return min(held, math.ceil(total/step)), 0
+    if "onsets" in meta:
+        count = len(meta["onsets"])
+        if held < count*RATE//50:
+            raise ValueError(f'{meta["articulation"]} needs at least 20 ms per stroke')
+        remaining = math.ceil((total-meta["onsets"][-1])/step) - held//count
+        return held, min(tail, max(0, remaining))
     pivot = meta.get("end", meta.get("peak"))
     if pivot is None:
         length = math.ceil(total/step)
@@ -123,7 +148,7 @@ def roll(pcm, name, meta, step, held, tail, used):
         # The ending is part of the same performance.
         decay = pcm[end:]
     overlap = min(RATE//25, held//3)
-    if meta["voice"] in HAND_ARTICULATIONS:
+    if meta["voice"] in HAND_ARTICULATIONS or meta["voice"] == "bongo":
         # A short jingle or grain rattle may die away in just a few ms.
         overlap = min(overlap, RATE//80, int(len(decay)/step)//4)
     ring = resample(decay, step, tail+overlap)
@@ -162,6 +187,23 @@ def crescendo(pcm, peak, step, held, tail):
     return sound
 
 
+def timed_gesture(pcm, onsets, step, held, tail):
+    """Space a performed pair or four-finger roll evenly without repitching."""
+    out = np.zeros((held+tail, 2))
+    for i, first in enumerate(onsets):
+        last = onsets[i+1] if i+1 < len(onsets) else len(pcm)
+        at = round(i*held/len(onsets))
+        # Let each finger ring underneath the following attack. Fade the
+        # edges of the source slice so no adjacent stroke leaks through.
+        hit = resample(pcm[first:last], step, len(out)-at)
+        fade = min(RATE//160, len(hit)//3)
+        if i:  # The instrument envelope already fades in the initial attack.
+            hit[:24] *= np.linspace(0, 1, 24)[:, None]
+        hit[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        out[at:at+len(hit)] += hit
+    return out
+
+
 def stroke(name, step, velocity, held, tail, attack, timed, used):
     meta = recordings()[name]
     if used is not None:
@@ -169,7 +211,9 @@ def stroke(name, step, velocity, held, tail, attack, timed, used):
     pcm = sample(meta["bank"], meta.get("sample", name))
     if held+tail < 2:
         return np.zeros((held+tail, 2))
-    if "end" in meta and (timed or "release_file" in meta):
+    if "onsets" in meta and timed:
+        sound = timed_gesture(pcm, meta["onsets"], step, held, tail)
+    elif "end" in meta and (timed or "release_file" in meta):
         if not timed:
             body = min(held, round(meta["end"]/step))
             held, tail = body, held-body

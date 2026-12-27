@@ -319,3 +319,65 @@ trimmed, high-pass filtered, level adjusted, faded and resampled to stereo
 markers in frames at 32 kHz. Playback may alternate directional strokes,
 crossfade the recorded endings of rolls, extend a roll, adjust the time to
 a swell's peak, damp a ringing triangle, and vary level, pan and reverb.
+
+Conga, bongo and cajon — 108 CC0 1.0 takes
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Versilian Studios — Versilian Community Sample Library
+https://versilian-studios.com/vcsl/
+https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+Membranophones/Struck Membranophones/Conga and Bongos (34 and 28 WAVs)
+Idiophones/Struck Idiophones/Cajon (18 WAVs)
+The three numbered cajon hits are mapped to tone, short_bass and bass
+by their sound and decay. The recordings do not specify hand positions.
+
+Versilian Studios — VSCO 2 Community Edition, Percussion
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion
+Conga, Quinto and Tumba Tap1 (six stereo sums).
+
+Sassaby — LP conga and quinto slaps and low drum tones
+https://freesound.org/people/Sassaby/packs/28352/
+https://freesound.org/people/Sassaby/sounds/512065/
+https://freesound.org/people/Sassaby/sounds/512066/
+https://freesound.org/people/Sassaby/sounds/512068/
+https://freesound.org/people/Sassaby/sounds/512073/
+https://freesound.org/people/Sassaby/sounds/512076/
+https://freesound.org/people/Sassaby/sounds/512080/
+
+KJose — bongo manoteo, finger rolls and slaps
+https://freesound.org/people/KJose/packs/33631/
+https://freesound.org/people/KJose/sounds/620242/
+https://freesound.org/people/KJose/sounds/620243/
+https://freesound.org/people/KJose/sounds/620244/
+https://freesound.org/people/KJose/sounds/620245/
+Three manoteo pairs, three four-finger rolls and four isolated slaps.
+The open and closed slaps in the shared recording were identified by ear
+and decay time. The player did not label individual strokes.
+
+segaface — Cajon Thump, Thud, Snare and Rimshot
+https://freesound.org/people/segaface/packs/12574/
+https://freesound.org/people/segaface/sounds/197312/
+https://freesound.org/people/segaface/sounds/197313/
+https://freesound.org/people/segaface/sounds/197314/
+https://freesound.org/people/segaface/sounds/197315/
+
+bikesnbassboi — enhanced cajon snare and bass
+https://freesound.org/people/bikesnbassboi/sounds/517522/
+https://freesound.org/people/bikesnbassboi/sounds/517523/
+
+The bank uses original WAVs and Freesound HQ MP3 previews. SynthDive
+trimmed, high-pass filtered, resampled to stereo 32 kHz, level adjusted
+and faded the recordings. See hand_drums.json for source names, offsets,
+lengths, onset and ending markers in 32 kHz frames. Playback may space
+individual strokes, extend rolls, crossfade endings and mix with effects.
+
+Conga heel, tip and flam — 5 CC BY 4.0 takes
+ramjac — Natal Quinto, Freesound
+https://freesound.org/people/ramjac/packs/1302/
+https://creativecommons.org/licenses/by/4.0/
+
+QuintoHeel1L.aif by ramjac (2006), https://freesound.org/people/ramjac/sounds/21333/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, filtered, resampled, faded and level adjusted by SynthDive.
+QuintoHeel1R.aif by ramjac (2006), https://freesound.org/people/ramjac/sounds/21334/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, filtered, resampled, faded and level adjusted by SynthDive.
+QuintoTip1L.aif by ramjac (2006), https://freesound.org/people/ramjac/sounds/21381/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, filtered, resampled, faded and level adjusted by SynthDive.
+QuintoTip1R.aif by ramjac (2006), https://freesound.org/people/ramjac/sounds/21382/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, filtered, resampled, faded and level adjusted by SynthDive.
+QuintoOFLam.aif by ramjac (2006), https://freesound.org/people/ramjac/sounds/21352/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Excerpted, filtered, resampled, faded and level adjusted by SynthDive.

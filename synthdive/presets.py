@@ -5,6 +5,7 @@ from .foley import hit
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept
 
+HAND_DRUM_DEMOS = ("conga", "quinto_techniques", "bongo", "cajon")
 HAND_DEMOS = ("tambourine", "orchestral_triangle", "shaker")
 PERCUSSION_DEMOS = ("timpani_techniques", "concert_bass_drum", "orchestral_cymbal")
 MARIMBA_DEMOS = ("marimba_single_stroke", "marimba_double_stroke", "marimba_roll", "marimba_dead_stroke")
@@ -14,8 +15,8 @@ WIND_DEMOS = ("wind_legato", "wind_staccato", "wind_vibrato", "wind_flutter_tong
 STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS, *HAND_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS, *HAND_DEMOS, *HAND_DRUM_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion", "boardwalk", "plaza")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -34,6 +35,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in HAND_DRUM_DEMOS:
+            return hand_drum_demo(name, seed)
         if name in HAND_DEMOS:
             return hand_demo(name, seed)
         if name in PERCUSSION_DEMOS:
@@ -112,6 +115,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "plaza":
+        return plaza(seed, bpm, bars)
     if name == "boardwalk":
         return boardwalk(seed, bpm, bars)
     if name == "bastion":
@@ -736,3 +741,89 @@ def boardwalk(seed, bpm, bars):
                  articulation="single_stroke", duration=.5, release=.39)
     return dict(kind="bgm", seed=seed, bpm=112 if bpm is None else bpm,
                 length=4*bars, events=events, room=.126, reverb_seconds=1.22)
+
+
+def hand_drum_demo(name, seed):
+    """Dry comparisons. The three attributed quinto techniques have their own score."""
+    rng = random.Random(seed)
+    events = []
+    voice = "conga" if name == "quinto_techniques" else name
+
+    def hit(at, style, velocity=87, pan=0, **options):
+        events.append(dict(voice=voice, at=round(at, 4), articulation=style, pan=pan,
+                           velocity=velocity+rng.randint(-2, 2), **options))
+
+    if name == "conga":
+        for i, prefix in enumerate(("quinto_", "", "tumba_")):
+            pan = .18*(1-i)
+            hit(i*1.87+.05, prefix+"open", 95, pan)
+            hit(i*1.87+.65, prefix+"muted", 89, pan)
+            hit(i*1.87+1.1, prefix+"tap", 81, pan)
+            hit(i*1.87+1.36, prefix+"tap", 76, pan)
+        hit(5.79, "quinto_slap", 87, .18)
+        hit(6.46, "slap", 90)
+        hit(7.18, "low_slap", 94, -.18)
+        hit(8.05, "low_open", 90, -.18)
+        hit(9.16, "low_lifted", 90, -.18)
+        length = 10.6
+    elif name == "quinto_techniques":
+        for i in range(4):
+            hit(.05+i*.63, "heel", 88, -.09)
+            hit(.35+i*.63, "tip", 85, .09)
+        hit(2.84, "flam", 93)
+        length = 4
+    elif name == "bongo":
+        for i, style in enumerate(("high_open", "low_open", "high_muted", "low_muted",
+                                   "open_slap", "closed_slap")):
+            hit(.06+i*.52, style, 88, .14 if i%2 else -.14)
+        for i in range(3):
+            hit(3.35+i*.47, "manoteo", 77, .12, duration=.45)
+        hit(5.08, "high_finger_roll", 86, -.14, duration=.57)
+        hit(5.98, "low_finger_roll", 86, .14, duration=.57)
+        hit(7.03, "high_roll", 81, -.14, duration=1.08)
+        hit(8.66, "low_roll", 96, .14, duration=1.21)
+        length = 10.8
+    else:
+        for i, style in enumerate(("bass", "short_bass", "tone")):
+            for j, velocity in enumerate((54, 83, 104)):
+                hit(.08+i*1.46+j*.41, style, velocity)
+        for i, style in enumerate(("thump", "thud", "snare", "rimshot", "slap", "kick")):
+            hit(4.61+i*.55, style, 83)
+        length = 8.5
+    return dict(kind="sfx", seed=seed, length=length, events=events)
+
+
+def plaza(seed, bpm, bars):
+    """A four-bar market theme with conga answers, a cajon pulse and bongo fills."""
+    rng = random.Random(seed)
+    events = []
+    shapes = [("D2", "F4 A4 C5 A4"), ("G2", "B4 D5 A4 G4"),
+              ("C2", "E4 G4 C5 D5"), ("A2", "E5 C#5 B4 A4")]
+    for bar in range(bars):
+        def play(beat, voice, velocity, pan, gain, **options):
+            events.append(dict(voice=voice, at=bar*4+beat, velocity=velocity+rng.randint(-3, 3),
+                               pan=pan, gain=gain, **options))
+
+        root, lead = shapes[bar%4]
+        for at, style, velocity in [(0, "bass", 102), (1, "snare", 76), (1.75, "short_bass", 84),
+                                    (2.5, "bass", 91), (3, "rimshot", 82)]:
+            play(at, "cajon", velocity, 0, .72, articulation=style)
+        for at, style, velocity in [(.5, "muted", 78), (1.25, "tap", 77), (1.5, "open", 96),
+                                    (2.25, "quinto_muted", 75), (3.5, "tumba_open", 94)]:
+            play(at, "conga", velocity, -.26, .62, articulation=style)
+        play(.75, "bongo", 72, .22, .46, articulation="high_muted")
+        play(2, "bongo", 85, .25, .54, articulation="low_open")
+        if bar == bars-1 or bar%4 == 3:
+            play(3, "bongo", 84, .18, .52, articulation="high_roll", duration=1, release=.25)
+        elif bar%2:
+            play(3, "bongo", 81, .18, .46, articulation="low_finger_roll", duration=.92)
+        else:
+            play(2.75, "bongo", 76, .18, .45, articulation="manoteo", duration=.78)
+            play(3.75, "bongo", 85, .22, .46, articulation="high_open")
+        for at in (0, 2.5):
+            play(at, "finger_bass", 87, -.05, .69, pitch=root, duration=.82, release=.16)
+        for i, (beat, pitch) in enumerate(zip((.25, 1, 1.75, 3.25), lead.split())):
+            play(beat, "marimba", 83 if i != 2 else 93, .08, .78, pitch=pitch,
+                 duration=.52, release=.44, articulation="single_stroke")
+    return dict(kind="bgm", seed=seed, bpm=104 if bpm is None else bpm,
+                length=4*bars, events=events, room=.14, reverb_seconds=1.35)

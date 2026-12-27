@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, winds
+from . import bass, bowed, piano, winds
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import VOICES
 from .frets import TUNING, TECHNIQUES
@@ -58,6 +58,9 @@ def main():
     parser = argparse.ArgumentParser(prog="synthdive")
     commands = parser.add_subparsers(dest="cmd", required=True)
     commands.add_parser("list")
+    skill = commands.add_parser("skill", help="Check or install an optional Codex skill")
+    skill.add_argument("action", choices=("status", "install"))
+    skill.add_argument("name", choices=("splice", "manage-splice-sounds"))
     sample_commands(commands)
     for cmd in ("sfx", "bgm", "render"):
         p = commands.add_parser(cmd)
@@ -73,16 +76,20 @@ def main():
         p.add_argument("-o", "--output", required=True, type=Path)
     args = parser.parse_args()
     try:
-        if args.cmd == "analyze":
+        if args.cmd == "skill":
+            from .skills import splice_skill
+            result = splice_skill(args.action)
+        elif args.cmd == "analyze":
             result = analyze_sample(args.path, start=args.start, end=args.end)
         elif args.cmd == "record":
             result = record_sample(args.output, args.seconds, device=args.device)
         elif args.cmd == "list":
             ranges = {style: {"strings": limits} for style, limits in bowed.ARTICULATIONS.items()}
+            ranges["key_release"] = {"piano": PROGRAMS["piano"][:2]}
             for style in winds.ARTICULATIONS:
                 ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
             result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, drum_pieces=list(DRUMS),
-                          tunings=TUNING, techniques=TECHNIQUES,
+                          tunings=TUNING, techniques=TECHNIQUES, piano_articulations=piano.ARTICULATIONS,
                           articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES,
                               **ranges,
                               **{k: {"electric_guitar": v} for k, v in ARTICULATIONS.items()},

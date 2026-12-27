@@ -7,8 +7,9 @@ from .instruments import PROGRAMS
 
 NAMES = "C C# D D# E F F# G G# A A# B".split()
 LAYER = ("voice note_limit velocity_limit octave transpose gain pan velocity_offset "
-         "release attack piece articulation muted drive line sample mode")
-DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive", "line", "sample", "mode")
+         "release attack piece articulation muted drive line sample mode key_release pedal_noise action direction speed")
+DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive", "line", "sample", "mode",
+            "key_release", "pedal_noise", "action", "direction", "speed")
 
 
 def layer(voice, gain=1, pan=0, **more):
@@ -164,7 +165,8 @@ def expand(project):
                     if one["shift"]:
                         new["transpose"] = one["shift"]
                 else:
-                    new["pitch"] = shifted(pitch, one["shift"])
+                    if voice != "piano" or "pitch" in event or "articulation" not in new:
+                        new["pitch"] = shifted(pitch, one["shift"])
                     if "end_pitch" in event:
                         new["end_pitch"] = shifted(event["end_pitch"], one["shift"])
                     if voice not in PROGRAMS and voice != "sampler":

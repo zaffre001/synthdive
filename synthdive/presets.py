@@ -5,12 +5,13 @@ from .foley import hit
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept
 
+PIANO_DEMOS = ("piano_sustain_pedal", "piano_key_release", "piano_pedal_noise", "piano_glissando")
 WIND_DEMOS = ("wind_legato", "wind_staccato", "wind_vibrato", "wind_flutter_tonguing")
 STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -29,6 +30,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in PIANO_DEMOS:
+            return piano_demo(name.removeprefix("piano_"), seed)
         if name in WIND_DEMOS:
             return wind_demo(name.removeprefix("wind_"), seed)
         if name in STRING_DEMOS:
@@ -97,6 +100,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "piano_study":
+        return piano_study(seed, bpm, bars)
     if name == "windswept":
         return windswept(seed, bpm, bars)
     if name == "chamber":
@@ -386,3 +391,64 @@ def wind_demo(style, seed):
         note("tuba", "E2", 4.18, 1.38, 87)
         length = 6.45
     return dict(kind="sfx", seed=seed, room=.085, length=length, events=events)
+
+
+def piano_demo(style, seed):
+    rng = random.Random(seed)
+    events = []
+
+    def action(at, velocity, **opts):
+        events.append(dict(voice="piano", articulation=style, at=at,
+                           velocity=velocity+rng.randint(-3, 3), **opts))
+
+    if style == "sustain_pedal":
+        # Identical voicing, velocities and finger lengths, first dry then pedalled.
+        for i, pitch in enumerate(("D3", "A3", "E4", "F4", "C5")):
+            v = rng.randint(71, 82)
+            for start in (.12, 2.32):
+                events.append(dict(voice="piano", at=start+.145*i, pitch=pitch,
+                                   velocity=v, duration=.22, key_release=.55))
+        action(2.22, 80, duration=2.65)
+        length = 6
+    elif style == "key_release":
+        for i, pitch in enumerate(("C2", "A2", "G3", "F4", "D5", "C6", "A6")):
+            action(.01+.47*i, 78+i, pitch=pitch)
+        length = 3.62
+    elif style == "pedal_noise":
+        for i, t in enumerate((.01, .83, 1.48, 2.37, 3.03, 3.64)):
+            action(t, 81, action="down" if i%2 == 0 else "up")
+        length = 5.1
+    else:
+        for i, t in enumerate((.01, 2.08, 4.15, 7.48)):
+            action(t, 85, direction="up" if i%2 == 0 else "down")
+        length = 11.55
+    return dict(kind="sfx", events=events, seed=seed, length=length)
+
+
+def piano_study(seed, bpm, bars):
+    """Pedal changes follow each shift in harmony, leaving a short breathing space."""
+    rng = random.Random(seed)
+    events = []
+    shapes = [
+        ("D2 A2 F3 A3 E4", "A4 C5 E5 D5"),
+        ("Bb1 F2 D3 A3 C4", "F5 E5 D5 A4"),
+        ("F2 C3 F3 G3 A3", "C5 A4 G4 E4"),
+        ("C2 G2 E3 G3 D4", "G4 D5 C5 G4"),
+    ]
+    for bar in range(bars):
+        start = 4*bar
+        chord, lead = shapes[bar%4]
+        events.append(dict(voice="piano", articulation="sustain_pedal", at=start,
+                           duration=3.79, pedal_noise=.64, velocity=rng.randint(67, 76)))
+        for i, pitch in enumerate(chord.split()):
+            events.append(dict(voice="piano", at=start+.06+i*.32, pitch=pitch, duration=.39,
+                               velocity=rng.randint(54, 65), key_release=.6, pan=-.25+i*.045))
+        for i, pitch in enumerate(lead.split()):
+            events.append(dict(voice="piano", at=start+(.52, 1.56, 2.32, 3.02)[i], pitch=pitch,
+                               duration=(.8, .64, .48, .67)[i], velocity=rng.randint(73, 86),
+                               pan=.16, key_release=.62))
+        if bar%4 == 3:
+            events.append(dict(voice="piano", articulation="glissando", direction="down",
+                               at=start+3.38, duration=.8, velocity=68, gain=.22, pan=.3))
+    return dict(kind="bgm", seed=seed, length=4*bars, bpm=84 if bpm is None else bpm,
+                events=events, room=.14, reverb_seconds=2.35)

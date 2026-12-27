@@ -1,0 +1,4 @@
+interface:
+  display_name: "SynthDive · Splice Sounds"
+  short_description: "Splice 샘플과 증명서를 관리하고 SynthDive에 연결합니다"
+  default_prompt: "Use $manage-splice-sounds to verify my registered Splice WAVs and prepare them for SynthDive."

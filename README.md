@@ -18,9 +18,52 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 피아노 페달 · 릴리즈 · 글리산도
+
+`voice`가 `piano`인 이벤트에 아래 주법을 지정합니다. `piano_study`는 네 주법을 함께 들을 수 있는 84 BPM 피아노 루프입니다.
+
+| articulation | 실연 녹음 | 악보에서의 역할 |
+|---|---|---|
+| `sustain_pedal` | 스타인웨이 B 페달 지속음 60개 | `at`에 페달을 밟고 `duration` 후에 뗍니다. 같은 피아노의 화음 전체에 한 번만 지정합니다. |
+| `key_release` | 야마하 C5 건반별 해머 복귀음 83개 | `pitch`로 건반을 지정해 손을 떼는 소리만 냅니다. A0~G7을 반음마다 녹음했습니다. |
+| `pedal_noise` | 나이트 업라이트의 페달 작동음 8개 | `action`을 `down` 또는 `up`으로 지정합니다. 방향별 네 테이크를 교대하며 페달 상태는 바꾸지 않습니다. |
+| `glissando` | 흑건 상행과 에식스 피아노 스윕 등 4개 | `direction`은 `up`(기본) 또는 `down`입니다. 방향마다 두 테이크를 교대합니다. `speed`는 0.6~1.6이며 기본값은 1입니다. |
+
+음표의 `duration`은 손가락이 건반을 누르고 있는 시간입니다. 음표 도중 페달을 밟으면 이미 울리던 음도 이어지고, 손을 뗀 뒤 밟으면 끝난 음을 되살리지 않습니다. 페달을 먼저 떼면 손가락이 누르고 있는 음은 계속 울립니다. 건반과 페달을 모두 놓은 뒤 `release` 시간에 걸쳐 감쇠하고 기존 스타인웨이 댐퍼 릴리즈 녹음 48개를 음역과 강도에 맞게 사용합니다. 페달 지속음은 원음 기준 저음 20초, 중음 15초, 고음 9초 이내에서 자연 감쇠하며 반복하지 않습니다.
+
+- 일반 음표의 `key_release`로 해머 복귀음의 상대 음량을 조절합니다. 0~4이며 페달과 겹치면 기본 0.55, 그 외에는 기존 악보와 동일하게 기본 0입니다. `sustain_pedal` 이벤트의 `pedal_noise`는 0~4이며 기본 1입니다. 0으로 설정해도 페달의 지속 효과는 유지합니다.
+- 독립된 피아노마다 음표와 페달에 같은 `line` 이름을 지정합니다. 생략한 이벤트끼리는 기본 피아노를 공유합니다. 같은 피아노의 페달 구간은 겹칠 수 없습니다. BGM 루프 경계를 넘는 구간도 적용됩니다.
+- 페달 구간에는 `duration`이 필요합니다. 나머지 세 주법에서는 생략하면 녹음 끝까지, 지정하면 해당 길이까지만 재생합니다. SFX는 프로젝트 끝에서 멈춥니다. 글리산도는 연주 전체를 녹음한 고정 음역의 효과음입니다. 시작음과 끝음은 지정하지 않으며 속도 변경 시 음높이를 유지합니다.
+
+```json
+{
+  "kind":"sfx", "length":4, "room":0.1,
+  "events":[
+    {"voice":"piano","articulation":"sustain_pedal","at":0,"duration":2.4,"pedal_noise":0.8},
+    {"voice":"piano","at":0.1,"pitch":"D3","duration":0.3,"velocity":73,"key_release":0.6},
+    {"voice":"piano","at":0.4,"pitch":"A3","duration":0.35,"velocity":70},
+    {"voice":"piano","at":0.7,"pitch":"F4","duration":0.4,"velocity":78}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive sfx piano_sustain_pedal -o output/piano_sustain_pedal.wav
+python3 -m synthdive sfx piano_key_release -o output/piano_key_release.wav
+python3 -m synthdive sfx piano_pedal_noise -o output/piano_pedal_noise.wav
+python3 -m synthdive sfx piano_glissando -o output/piano_glissando.wav
+python3 -m synthdive bgm piano_study --bars 4 -o output/piano_study.wav --score-out output/piano_study.json
+```
+
+페달 비교 시연은 같은 타건을 페달 없이 한 번, 페달을 밟고 한 번 연주합니다. 키 릴리즈와 페달 노이즈 단독 시연에서는 작은 소리를 듣기 쉽게 WAV 전체가 정규화됩니다.
+
+[Versilian VCSL](https://github.com/sgossner/VCSL), [gracebirkita의 흑건 상행](https://freesound.org/people/gracebirkita/sounds/146271/), [Thskk의 에식스 피아노 스윕](https://freesound.org/people/Thskk/sounds/396964/)은 CC0입니다. 에식스 녹음의 방향은 청음과 주파수 분석으로 분류했습니다. 건반 복귀음은 Alexander Holm의 [Salamander Grand Piano v3](https://sfzinstruments.github.io/pianos/salamander/)(CC BY 3.0)입니다. 해당 녹음을 쓴 WAV를 배포할 때는 [크레딧](synthdive/banks/CREDITS.txt)을 포함하세요. 렌더 결과의 `piano_takes`를 [파일별 목록](synthdive/banks/piano_techniques.json)과 대조할 수 있습니다.
+
+재빌드하려면 목록의 VCSL Sus와 Pedal WAV, Salamander의 `rel1.flac`~`rel83.flac`, Freesound HQ 미리듣기 `146271.mp3`와 `396964.mp3`를 한 폴더에 모은 후 FFmpeg가 설치된 환경에서 `python3 tools/build_piano.py /path/to/takes`를 실행합니다. 기존 `piano.npz`는 그대로 사용합니다.
 
 ## 관악기 주법
 
@@ -405,7 +448,7 @@ python3 tools/build_orchestra.py /path/to/VSCO-2-CE
 | marimba | F2–C7 | 1–57, 58–97, 98–127. 최고 두 샘플은 약음과 중음이 같은 녹음을 씁니다. | 0.48초 |
 
 - `velocity`는 1~127 정수이며 기본값은 80입니다. 녹음을 선택하고 상대 음량을 조절합니다. `gain`은 선택한 음색의 음량만 바꿉니다. 단음만 출력하면 전체 피크 정규화가 음량 차이를 줄입니다.
-- `duration`은 건반을 누르는 시간입니다. `release`는 손을 뗀 뒤 감쇠하는 시간으로 0~12초입니다. 피아노는 C6 이하의 원본 건반에 별도 댐퍼 녹음을 더합니다. 실제 녹음이 끝나면 소리는 멈춥니다. 피아노는 최대 6초, 하프는 5초, 마림바는 3초 분량의 원음을 사용하며 이조에 따라 길이가 달라집니다.
+- `duration`은 건반을 누르는 시간입니다. `release`는 손을 뗀 뒤 감쇠하는 시간으로 0~12초입니다. 피아노는 C6 이하의 원본 건반에 별도 댐퍼 녹음을 더합니다. 실제 녹음이 끝나면 소리는 멈춥니다. 페달을 쓰지 않는 피아노는 최대 6초, 하프는 5초, 마림바는 3초 분량의 원음을 사용하며 이조에 따라 길이가 달라집니다.
 - `room`은 프로젝트 전체의 공간 잔향량입니다. 0~1이며 기본값은 0입니다. BGM은 릴리스와 잔향을 다음 반복에 이어 붙입니다. 효과음은 프로젝트 끝에서 잘리므로 length에 여유를 주세요.
 - 샘플 악기는 `end_pitch`를 지원하지 않습니다. 기본 attack은 0.0004초입니다. 신스에는 `velocity`와 `release`를 지정하지 마세요.
 
@@ -689,6 +732,8 @@ python3 -m synthdive sample samples/take.wav --stretch 1.5 -o output/take.wav
 Python에서는 `from synthdive import analyze_sample, sample_score, record_sample, render`로 같은 기능을 사용합니다. 예를 들어 `render(sample_score("samples/take.wav", stretch=1.5), "output/take.wav")`로 길이를 늘립니다.
 
 ## 에이전트 연동
+
+[선택형 스킬](AGENTS.md)은 기본 설치에서 비활성 상태입니다. 필요한 연동을 에이전트에게 설치해 달라고 요청하세요. `python3 -m synthdive skill --help`에서 설치와 상태 조회 명령을 확인할 수 있습니다.
 
 CLI 성공 시 stdout으로 JSON 한 줄을 반환합니다. path, frames, sample_rate, channels, seconds, peak_dbfs, rms_dbfs, boundary_delta, loop를 확인하세요. boundary_delta는 채널별 첫 샘플과 마지막 샘플 차이의 절댓값 중 최댓값입니다. 단독으로 클릭 발생을 판정할 수는 없습니다. 렌더링 실패 시 종료 코드 1과 stderr의 JSON 오류를 확인하세요. 명령행 인자 오류는 종료 코드 2와 사용법을 반환합니다.
 

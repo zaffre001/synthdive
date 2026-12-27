@@ -14,6 +14,14 @@ synthdive = "synthdive.__main__:main"
 
 [tool.setuptools]
 packages = ["synthdive"]
+include-package-data = false
 
 [tool.setuptools.package-data]
-synthdive = ["banks/*.npz", "banks/*.txt", "banks/*.json"]
+synthdive = [
+    "banks/*.npz", "banks/*.txt", "banks/*.json",
+    "optional/manage-splice-sounds/SKILL.md.in",
+    "optional/manage-splice-sounds/agents/*.yaml",
+    "optional/manage-splice-sounds/assets/*.md",
+    "optional/manage-splice-sounds/references/*.md",
+    "optional/manage-splice-sounds/scripts/*.py",
+]

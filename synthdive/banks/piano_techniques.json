@@ -1,0 +1,1336 @@
+{
+  "sustain_24_0": {
+    "file": "JHPiano_Sus_Close_C1_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 24,
+    "layer": 0,
+    "frames": 640000
+  },
+  "damper_24_0": {
+    "file": "JHPiano_NoSusRel_Close_C1_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "24_0_off",
+    "root": 24,
+    "layer": 0
+  },
+  "sustain_28_0": {
+    "file": "JHPiano_Sus_Close_E1_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 28,
+    "layer": 0,
+    "frames": 640000
+  },
+  "damper_28_0": {
+    "file": "JHPiano_NoSusRel_Close_E1_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "28_0_off",
+    "root": 28,
+    "layer": 0
+  },
+  "sustain_32_0": {
+    "file": "JHPiano_Sus_Close_G#1_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 32,
+    "layer": 0,
+    "frames": 640000
+  },
+  "damper_32_0": {
+    "file": "JHPiano_NoSusRel_Close_G#1_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "32_0_off",
+    "root": 32,
+    "layer": 0
+  },
+  "sustain_36_0": {
+    "file": "JHPiano_Sus_Close_C2_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 36,
+    "layer": 0,
+    "frames": 640000
+  },
+  "damper_36_0": {
+    "file": "JHPiano_NoSusRel_Close_C2_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "36_0_off",
+    "root": 36,
+    "layer": 0
+  },
+  "sustain_40_0": {
+    "file": "JHPiano_Sus_Close_E2_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 40,
+    "layer": 0,
+    "frames": 640000
+  },
+  "damper_40_0": {
+    "file": "JHPiano_NoSusRel_Close_E2_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "40_0_off",
+    "root": 40,
+    "layer": 0
+  },
+  "sustain_44_0": {
+    "file": "JHPiano_Sus_Close_G#2_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 44,
+    "layer": 0,
+    "frames": 640000
+  },
+  "damper_44_0": {
+    "file": "JHPiano_NoSusRel_Close_G#2_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "44_0_off",
+    "root": 44,
+    "layer": 0
+  },
+  "sustain_48_0": {
+    "file": "JHPiano_Sus_Close_C3_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 48,
+    "layer": 0,
+    "frames": 640000
+  },
+  "damper_48_0": {
+    "file": "JHPiano_NoSusRel_Close_C3_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "48_0_off",
+    "root": 48,
+    "layer": 0
+  },
+  "sustain_52_0": {
+    "file": "JHPiano_Sus_Close_E3_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 52,
+    "layer": 0,
+    "frames": 640000
+  },
+  "damper_52_0": {
+    "file": "JHPiano_NoSusRel_Close_E3_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "52_0_off",
+    "root": 52,
+    "layer": 0
+  },
+  "sustain_56_0": {
+    "file": "JHPiano_Sus_Close_G#3_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 56,
+    "layer": 0,
+    "frames": 480000
+  },
+  "damper_56_0": {
+    "file": "JHPiano_NoSusRel_Close_G#3_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "56_0_off",
+    "root": 56,
+    "layer": 0
+  },
+  "sustain_60_0": {
+    "file": "JHPiano_Sus_Close_C4_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 60,
+    "layer": 0,
+    "frames": 480000
+  },
+  "damper_60_0": {
+    "file": "JHPiano_NoSusRel_Close_C4_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "60_0_off",
+    "root": 60,
+    "layer": 0
+  },
+  "sustain_64_0": {
+    "file": "JHPiano_Sus_Close_E4_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 64,
+    "layer": 0,
+    "frames": 480000
+  },
+  "damper_64_0": {
+    "file": "JHPiano_NoSusRel_Close_E4_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "64_0_off",
+    "root": 64,
+    "layer": 0
+  },
+  "sustain_68_0": {
+    "file": "JHPiano_Sus_Close_G#4_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 68,
+    "layer": 0,
+    "frames": 480000
+  },
+  "damper_68_0": {
+    "file": "JHPiano_NoSusRel_Close_G#4_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "68_0_off",
+    "root": 68,
+    "layer": 0
+  },
+  "sustain_72_0": {
+    "file": "JHPiano_Sus_Close_C5_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 72,
+    "layer": 0,
+    "frames": 480000
+  },
+  "damper_72_0": {
+    "file": "JHPiano_NoSusRel_Close_C5_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "72_0_off",
+    "root": 72,
+    "layer": 0
+  },
+  "sustain_76_0": {
+    "file": "JHPiano_Sus_Close_E5_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 76,
+    "layer": 0,
+    "frames": 288000
+  },
+  "damper_76_0": {
+    "file": "JHPiano_NoSusRel_Close_E5_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "76_0_off",
+    "root": 76,
+    "layer": 0
+  },
+  "sustain_80_0": {
+    "file": "JHPiano_Sus_Close_G#5_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 80,
+    "layer": 0,
+    "frames": 288000
+  },
+  "damper_80_0": {
+    "file": "JHPiano_NoSusRel_Close_G#5_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "80_0_off",
+    "root": 80,
+    "layer": 0
+  },
+  "sustain_84_0": {
+    "file": "JHPiano_Sus_Close_C6_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 84,
+    "layer": 0,
+    "frames": 288000
+  },
+  "damper_84_0": {
+    "file": "JHPiano_NoSusRel_Close_C6_vl2_rr1.wav",
+    "bank": "piano",
+    "sample": "84_0_off",
+    "root": 84,
+    "layer": 0
+  },
+  "sustain_88_0": {
+    "file": "JHPiano_Sus_Close_E6_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 88,
+    "layer": 0,
+    "frames": 280126
+  },
+  "sustain_92_0": {
+    "file": "JHPiano_Sus_Close_G#6_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 92,
+    "layer": 0,
+    "frames": 277305
+  },
+  "sustain_96_0": {
+    "file": "JHPiano_Sus_Close_C7_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 96,
+    "layer": 0,
+    "frames": 210843
+  },
+  "sustain_100_0": {
+    "file": "JHPiano_Sus_Close_E7_vl2_rr1.wav",
+    "bank": "piano_sustain_0",
+    "root": 100,
+    "layer": 0,
+    "frames": 206478
+  },
+  "sustain_24_1": {
+    "file": "JHPiano_Sus_Close_C1_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 24,
+    "layer": 1,
+    "frames": 640000
+  },
+  "damper_24_1": {
+    "file": "JHPiano_NoSusRel_Close_C1_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "24_1_off",
+    "root": 24,
+    "layer": 1
+  },
+  "sustain_28_1": {
+    "file": "JHPiano_Sus_Close_E1_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 28,
+    "layer": 1,
+    "frames": 640000
+  },
+  "damper_28_1": {
+    "file": "JHPiano_NoSusRel_Close_E1_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "28_1_off",
+    "root": 28,
+    "layer": 1
+  },
+  "sustain_32_1": {
+    "file": "JHPiano_Sus_Close_G#1_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 32,
+    "layer": 1,
+    "frames": 640000
+  },
+  "damper_32_1": {
+    "file": "JHPiano_NoSusRel_Close_G#1_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "32_1_off",
+    "root": 32,
+    "layer": 1
+  },
+  "sustain_36_1": {
+    "file": "JHPiano_Sus_Close_C2_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 36,
+    "layer": 1,
+    "frames": 640000
+  },
+  "damper_36_1": {
+    "file": "JHPiano_NoSusRel_Close_C2_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "36_1_off",
+    "root": 36,
+    "layer": 1
+  },
+  "sustain_40_1": {
+    "file": "JHPiano_Sus_Close_E2_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 40,
+    "layer": 1,
+    "frames": 640000
+  },
+  "damper_40_1": {
+    "file": "JHPiano_NoSusRel_Close_E2_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "40_1_off",
+    "root": 40,
+    "layer": 1
+  },
+  "sustain_44_1": {
+    "file": "JHPiano_Sus_Close_G#2_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 44,
+    "layer": 1,
+    "frames": 640000
+  },
+  "damper_44_1": {
+    "file": "JHPiano_NoSusRel_Close_G#2_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "44_1_off",
+    "root": 44,
+    "layer": 1
+  },
+  "sustain_48_1": {
+    "file": "JHPiano_Sus_Close_C3_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 48,
+    "layer": 1,
+    "frames": 640000
+  },
+  "damper_48_1": {
+    "file": "JHPiano_NoSusRel_Close_C3_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "48_1_off",
+    "root": 48,
+    "layer": 1
+  },
+  "sustain_52_1": {
+    "file": "JHPiano_Sus_Close_E3_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 52,
+    "layer": 1,
+    "frames": 640000
+  },
+  "damper_52_1": {
+    "file": "JHPiano_NoSusRel_Close_E3_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "52_1_off",
+    "root": 52,
+    "layer": 1
+  },
+  "sustain_56_1": {
+    "file": "JHPiano_Sus_Close_G#3_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 56,
+    "layer": 1,
+    "frames": 480000
+  },
+  "damper_56_1": {
+    "file": "JHPiano_NoSusRel_Close_G#3_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "56_1_off",
+    "root": 56,
+    "layer": 1
+  },
+  "sustain_60_1": {
+    "file": "JHPiano_Sus_Close_C4_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 60,
+    "layer": 1,
+    "frames": 480000
+  },
+  "damper_60_1": {
+    "file": "JHPiano_NoSusRel_Close_C4_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "60_1_off",
+    "root": 60,
+    "layer": 1
+  },
+  "sustain_64_1": {
+    "file": "JHPiano_Sus_Close_E4_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 64,
+    "layer": 1,
+    "frames": 480000
+  },
+  "damper_64_1": {
+    "file": "JHPiano_NoSusRel_Close_E4_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "64_1_off",
+    "root": 64,
+    "layer": 1
+  },
+  "sustain_68_1": {
+    "file": "JHPiano_Sus_Close_G#4_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 68,
+    "layer": 1,
+    "frames": 480000
+  },
+  "damper_68_1": {
+    "file": "JHPiano_NoSusRel_Close_G#4_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "68_1_off",
+    "root": 68,
+    "layer": 1
+  },
+  "sustain_72_1": {
+    "file": "JHPiano_Sus_Close_C5_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 72,
+    "layer": 1,
+    "frames": 480000
+  },
+  "damper_72_1": {
+    "file": "JHPiano_NoSusRel_Close_C5_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "72_1_off",
+    "root": 72,
+    "layer": 1
+  },
+  "sustain_76_1": {
+    "file": "JHPiano_Sus_Close_E5_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 76,
+    "layer": 1,
+    "frames": 288000
+  },
+  "damper_76_1": {
+    "file": "JHPiano_NoSusRel_Close_E5_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "76_1_off",
+    "root": 76,
+    "layer": 1
+  },
+  "sustain_80_1": {
+    "file": "JHPiano_Sus_Close_G#5_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 80,
+    "layer": 1,
+    "frames": 288000
+  },
+  "damper_80_1": {
+    "file": "JHPiano_NoSusRel_Close_G#5_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "80_1_off",
+    "root": 80,
+    "layer": 1
+  },
+  "sustain_84_1": {
+    "file": "JHPiano_Sus_Close_C6_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 84,
+    "layer": 1,
+    "frames": 288000
+  },
+  "damper_84_1": {
+    "file": "JHPiano_NoSusRel_Close_C6_vl3_rr1.wav",
+    "bank": "piano",
+    "sample": "84_1_off",
+    "root": 84,
+    "layer": 1
+  },
+  "sustain_88_1": {
+    "file": "JHPiano_Sus_Close_E6_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 88,
+    "layer": 1,
+    "frames": 288000
+  },
+  "sustain_92_1": {
+    "file": "JHPiano_Sus_Close_G#6_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 92,
+    "layer": 1,
+    "frames": 288000
+  },
+  "sustain_96_1": {
+    "file": "JHPiano_Sus_Close_C7_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 96,
+    "layer": 1,
+    "frames": 279077
+  },
+  "sustain_100_1": {
+    "file": "JHPiano_Sus_Close_E7_vl3_rr1.wav",
+    "bank": "piano_sustain_1",
+    "root": 100,
+    "layer": 1,
+    "frames": 210701
+  },
+  "sustain_24_2": {
+    "file": "JHPiano_Sus_Close_C1_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 24,
+    "layer": 2,
+    "frames": 640000
+  },
+  "damper_24_2": {
+    "file": "JHPiano_NoSusRel_Close_C1_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "24_2_off",
+    "root": 24,
+    "layer": 2
+  },
+  "sustain_28_2": {
+    "file": "JHPiano_Sus_Close_E1_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 28,
+    "layer": 2,
+    "frames": 640000
+  },
+  "damper_28_2": {
+    "file": "JHPiano_NoSusRel_Close_E1_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "28_2_off",
+    "root": 28,
+    "layer": 2
+  },
+  "sustain_32_2": {
+    "file": "JHPiano_Sus_Close_G#1_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 32,
+    "layer": 2,
+    "frames": 640000
+  },
+  "damper_32_2": {
+    "file": "JHPiano_NoSusRel_Close_G#1_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "32_2_off",
+    "root": 32,
+    "layer": 2
+  },
+  "sustain_36_2": {
+    "file": "JHPiano_Sus_Close_C2_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 36,
+    "layer": 2,
+    "frames": 640000
+  },
+  "damper_36_2": {
+    "file": "JHPiano_NoSusRel_Close_C2_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "36_2_off",
+    "root": 36,
+    "layer": 2
+  },
+  "sustain_40_2": {
+    "file": "JHPiano_Sus_Close_E2_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 40,
+    "layer": 2,
+    "frames": 640000
+  },
+  "damper_40_2": {
+    "file": "JHPiano_NoSusRel_Close_E2_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "40_2_off",
+    "root": 40,
+    "layer": 2
+  },
+  "sustain_44_2": {
+    "file": "JHPiano_Sus_Close_G#2_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 44,
+    "layer": 2,
+    "frames": 640000
+  },
+  "damper_44_2": {
+    "file": "JHPiano_NoSusRel_Close_G#2_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "44_2_off",
+    "root": 44,
+    "layer": 2
+  },
+  "sustain_48_2": {
+    "file": "JHPiano_Sus_Close_C3_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 48,
+    "layer": 2,
+    "frames": 640000
+  },
+  "damper_48_2": {
+    "file": "JHPiano_NoSusRel_Close_C3_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "48_2_off",
+    "root": 48,
+    "layer": 2
+  },
+  "sustain_52_2": {
+    "file": "JHPiano_Sus_Close_E3_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 52,
+    "layer": 2,
+    "frames": 640000
+  },
+  "damper_52_2": {
+    "file": "JHPiano_NoSusRel_Close_E3_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "52_2_off",
+    "root": 52,
+    "layer": 2
+  },
+  "sustain_56_2": {
+    "file": "JHPiano_Sus_Close_G#3_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 56,
+    "layer": 2,
+    "frames": 480000
+  },
+  "damper_56_2": {
+    "file": "JHPiano_NoSusRel_Close_G#3_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "56_2_off",
+    "root": 56,
+    "layer": 2
+  },
+  "sustain_60_2": {
+    "file": "JHPiano_Sus_Close_C4_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 60,
+    "layer": 2,
+    "frames": 480000
+  },
+  "damper_60_2": {
+    "file": "JHPiano_NoSusRel_Close_C4_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "60_2_off",
+    "root": 60,
+    "layer": 2
+  },
+  "sustain_64_2": {
+    "file": "JHPiano_Sus_Close_E4_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 64,
+    "layer": 2,
+    "frames": 480000
+  },
+  "damper_64_2": {
+    "file": "JHPiano_NoSusRel_Close_E4_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "64_2_off",
+    "root": 64,
+    "layer": 2
+  },
+  "sustain_68_2": {
+    "file": "JHPiano_Sus_Close_G#4_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 68,
+    "layer": 2,
+    "frames": 480000
+  },
+  "damper_68_2": {
+    "file": "JHPiano_NoSusRel_Close_G#4_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "68_2_off",
+    "root": 68,
+    "layer": 2
+  },
+  "sustain_72_2": {
+    "file": "JHPiano_Sus_Close_C5_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 72,
+    "layer": 2,
+    "frames": 480000
+  },
+  "damper_72_2": {
+    "file": "JHPiano_NoSusRel_Close_C5_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "72_2_off",
+    "root": 72,
+    "layer": 2
+  },
+  "sustain_76_2": {
+    "file": "JHPiano_Sus_Close_E5_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 76,
+    "layer": 2,
+    "frames": 288000
+  },
+  "damper_76_2": {
+    "file": "JHPiano_NoSusRel_Close_E5_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "76_2_off",
+    "root": 76,
+    "layer": 2
+  },
+  "sustain_80_2": {
+    "file": "JHPiano_Sus_Close_G#5_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 80,
+    "layer": 2,
+    "frames": 288000
+  },
+  "damper_80_2": {
+    "file": "JHPiano_NoSusRel_Close_G#5_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "80_2_off",
+    "root": 80,
+    "layer": 2
+  },
+  "sustain_84_2": {
+    "file": "JHPiano_Sus_Close_C6_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 84,
+    "layer": 2,
+    "frames": 288000
+  },
+  "damper_84_2": {
+    "file": "JHPiano_NoSusRel_Close_C6_vl4_rr1.wav",
+    "bank": "piano",
+    "sample": "84_2_off",
+    "root": 84,
+    "layer": 2
+  },
+  "sustain_88_2": {
+    "file": "JHPiano_Sus_Close_E6_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 88,
+    "layer": 2,
+    "frames": 288000
+  },
+  "sustain_92_2": {
+    "file": "JHPiano_Sus_Close_G#6_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 92,
+    "layer": 2,
+    "frames": 254594
+  },
+  "sustain_96_2": {
+    "file": "JHPiano_Sus_Close_C7_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 96,
+    "layer": 2,
+    "frames": 246104
+  },
+  "sustain_100_2": {
+    "file": "JHPiano_Sus_Close_E7_vl4_rr1.wav",
+    "bank": "piano_sustain_2",
+    "root": 100,
+    "layer": 2,
+    "frames": 224379
+  },
+  "key_release_21": {
+    "file": "rel1.flac",
+    "root": 21,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_22": {
+    "file": "rel2.flac",
+    "root": 22,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_23": {
+    "file": "rel3.flac",
+    "root": 23,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_24": {
+    "file": "rel4.flac",
+    "root": 24,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_25": {
+    "file": "rel5.flac",
+    "root": 25,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_26": {
+    "file": "rel6.flac",
+    "root": 26,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_27": {
+    "file": "rel7.flac",
+    "root": 27,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_28": {
+    "file": "rel8.flac",
+    "root": 28,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_29": {
+    "file": "rel9.flac",
+    "root": 29,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_30": {
+    "file": "rel10.flac",
+    "root": 30,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_31": {
+    "file": "rel11.flac",
+    "root": 31,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_32": {
+    "file": "rel12.flac",
+    "root": 32,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_33": {
+    "file": "rel13.flac",
+    "root": 33,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_34": {
+    "file": "rel14.flac",
+    "root": 34,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_35": {
+    "file": "rel15.flac",
+    "root": 35,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_36": {
+    "file": "rel16.flac",
+    "root": 36,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_37": {
+    "file": "rel17.flac",
+    "root": 37,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_38": {
+    "file": "rel18.flac",
+    "root": 38,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_39": {
+    "file": "rel19.flac",
+    "root": 39,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_40": {
+    "file": "rel20.flac",
+    "root": 40,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_41": {
+    "file": "rel21.flac",
+    "root": 41,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_42": {
+    "file": "rel22.flac",
+    "root": 42,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_43": {
+    "file": "rel23.flac",
+    "root": 43,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_44": {
+    "file": "rel24.flac",
+    "root": 44,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_45": {
+    "file": "rel25.flac",
+    "root": 45,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_46": {
+    "file": "rel26.flac",
+    "root": 46,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_47": {
+    "file": "rel27.flac",
+    "root": 47,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_48": {
+    "file": "rel28.flac",
+    "root": 48,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_49": {
+    "file": "rel29.flac",
+    "root": 49,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_50": {
+    "file": "rel30.flac",
+    "root": 50,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_51": {
+    "file": "rel31.flac",
+    "root": 51,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_52": {
+    "file": "rel32.flac",
+    "root": 52,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_53": {
+    "file": "rel33.flac",
+    "root": 53,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_54": {
+    "file": "rel34.flac",
+    "root": 54,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_55": {
+    "file": "rel35.flac",
+    "root": 55,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_56": {
+    "file": "rel36.flac",
+    "root": 56,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_57": {
+    "file": "rel37.flac",
+    "root": 57,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_58": {
+    "file": "rel38.flac",
+    "root": 58,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_59": {
+    "file": "rel39.flac",
+    "root": 59,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_60": {
+    "file": "rel40.flac",
+    "root": 60,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_61": {
+    "file": "rel41.flac",
+    "root": 61,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_62": {
+    "file": "rel42.flac",
+    "root": 62,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_63": {
+    "file": "rel43.flac",
+    "root": 63,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_64": {
+    "file": "rel44.flac",
+    "root": 64,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_65": {
+    "file": "rel45.flac",
+    "root": 65,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_66": {
+    "file": "rel46.flac",
+    "root": 66,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_67": {
+    "file": "rel47.flac",
+    "root": 67,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_68": {
+    "file": "rel48.flac",
+    "root": 68,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_69": {
+    "file": "rel49.flac",
+    "root": 69,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_70": {
+    "file": "rel50.flac",
+    "root": 70,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_71": {
+    "file": "rel51.flac",
+    "root": 71,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_72": {
+    "file": "rel52.flac",
+    "root": 72,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_73": {
+    "file": "rel53.flac",
+    "root": 73,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_74": {
+    "file": "rel54.flac",
+    "root": 74,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_75": {
+    "file": "rel55.flac",
+    "root": 75,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_76": {
+    "file": "rel56.flac",
+    "root": 76,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_77": {
+    "file": "rel57.flac",
+    "root": 77,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_78": {
+    "file": "rel58.flac",
+    "root": 78,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_79": {
+    "file": "rel59.flac",
+    "root": 79,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_80": {
+    "file": "rel60.flac",
+    "root": 80,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_81": {
+    "file": "rel61.flac",
+    "root": 81,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_82": {
+    "file": "rel62.flac",
+    "root": 82,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_83": {
+    "file": "rel63.flac",
+    "root": 83,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_84": {
+    "file": "rel64.flac",
+    "root": 84,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_85": {
+    "file": "rel65.flac",
+    "root": 85,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_86": {
+    "file": "rel66.flac",
+    "root": 86,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_87": {
+    "file": "rel67.flac",
+    "root": 87,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_88": {
+    "file": "rel68.flac",
+    "root": 88,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_89": {
+    "file": "rel69.flac",
+    "root": 89,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_90": {
+    "file": "rel70.flac",
+    "root": 90,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_91": {
+    "file": "rel71.flac",
+    "root": 91,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_92": {
+    "file": "rel72.flac",
+    "root": 92,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_93": {
+    "file": "rel73.flac",
+    "root": 93,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_94": {
+    "file": "rel74.flac",
+    "root": 94,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_95": {
+    "file": "rel75.flac",
+    "root": 95,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_96": {
+    "file": "rel76.flac",
+    "root": 96,
+    "bank": "piano_actions",
+    "frames": 12819
+  },
+  "key_release_97": {
+    "file": "rel77.flac",
+    "root": 97,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_98": {
+    "file": "rel78.flac",
+    "root": 98,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_99": {
+    "file": "rel79.flac",
+    "root": 99,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "key_release_100": {
+    "file": "rel80.flac",
+    "root": 100,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_101": {
+    "file": "rel81.flac",
+    "root": 101,
+    "bank": "piano_actions",
+    "frames": 13126
+  },
+  "key_release_102": {
+    "file": "rel82.flac",
+    "root": 102,
+    "bank": "piano_actions",
+    "frames": 14601
+  },
+  "key_release_103": {
+    "file": "rel83.flac",
+    "root": 103,
+    "bank": "piano_actions",
+    "frames": 14600
+  },
+  "pedal_down_0": {
+    "file": "Player_PedOn_000.wav",
+    "action": "down",
+    "bank": "piano_actions",
+    "frames": 60800
+  },
+  "pedal_down_1": {
+    "file": "Player_PedOn_001.wav",
+    "action": "down",
+    "bank": "piano_actions",
+    "frames": 60800
+  },
+  "pedal_down_2": {
+    "file": "Player_PedOn_002.wav",
+    "action": "down",
+    "bank": "piano_actions",
+    "frames": 60800
+  },
+  "pedal_down_3": {
+    "file": "Player_PedOn_003.wav",
+    "action": "down",
+    "bank": "piano_actions",
+    "frames": 60800
+  },
+  "pedal_up_0": {
+    "file": "Player_PedOff_000.wav",
+    "action": "up",
+    "bank": "piano_actions",
+    "frames": 60800
+  },
+  "pedal_up_1": {
+    "file": "Player_PedOff_001.wav",
+    "action": "up",
+    "bank": "piano_actions",
+    "frames": 56946
+  },
+  "pedal_up_2": {
+    "file": "Player_PedOff_002.wav",
+    "action": "up",
+    "bank": "piano_actions",
+    "frames": 60800
+  },
+  "pedal_up_3": {
+    "file": "Player_PedOff_003.wav",
+    "action": "up",
+    "bank": "piano_actions",
+    "frames": 51357
+  },
+  "glissando_up_146271_2100": {
+    "file": "146271.mp3",
+    "direction": "up",
+    "start_ms": 2100,
+    "end_ms": 3910,
+    "bank": "piano_actions",
+    "frames": 57920
+  },
+  "glissando_up_396964_57515": {
+    "file": "396964.mp3",
+    "direction": "up",
+    "start_ms": 57515,
+    "end_ms": 61100,
+    "bank": "piano_actions",
+    "frames": 114720
+  },
+  "glissando_down_396964_113555": {
+    "file": "396964.mp3",
+    "direction": "down",
+    "start_ms": 113555,
+    "end_ms": 115320,
+    "bank": "piano_actions",
+    "frames": 56480
+  },
+  "glissando_down_396964_128505": {
+    "file": "396964.mp3",
+    "direction": "down",
+    "start_ms": 128505,
+    "end_ms": 132350,
+    "bank": "piano_actions",
+    "frames": 123040
+  }
+}

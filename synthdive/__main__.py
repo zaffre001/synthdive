@@ -39,6 +39,14 @@ def effect_options(parser, *, loop=False):
 
 
 def sample_commands(commands):
+    sound = commands.add_parser("sound", help="Plan OpenAI Sound generations or map the resulting WAVs")
+    stages = sound.add_subparsers(dest="stage", required=True)
+    plan = stages.add_parser("plan", help="Write one request per take for the Codex Sound plugin (offline)")
+    plan.add_argument("recipe", type=Path)
+    plan.add_argument("-o", "--output", required=True, type=Path)
+    build = stages.add_parser("build", help="Analyze local takes and write a playable sampler score")
+    build.add_argument("plan", type=Path)
+    build.add_argument("-o", "--output", required=True, type=Path)
     record = commands.add_parser("record", help="Record a microphone take with FFmpeg")
     record.add_argument("--seconds", required=True, type=float)
     record.add_argument("--device", help="Input device name or index")
@@ -107,6 +115,13 @@ def main():
             result = splice_skill(args.action)
         elif args.cmd == "credits":
             result = licenses.combine(args.paths, args.output)
+        elif args.cmd == "sound":
+            from .sound import write_plan
+            from .sample_bank import write_bank
+            if args.stage == "plan":
+                result = write_plan(args.recipe, args.output)
+            else:
+                result = write_bank(args.plan, args.output)
         elif args.cmd == "analyze":
             result = analyze_sample(args.path, start=args.start, end=args.end)
         elif args.cmd == "record":

@@ -1551,6 +1551,12 @@ python3 -m synthdive render examples/house.json -o output/house.wav
 
 에이전트에 로컬 WAV 파일의 경로와 원하는 음정·길이 또는 키·BPM을 전달하세요. 아래 예시에서는 Git에서 제외한 `samples/` 폴더를 사용합니다. 다른 폴더의 파일도 경로로 지정할 수 있습니다.
 
+### OpenAI Sound 멀티샘플
+
+[OpenAI Sound와 SynthDive로 게임 음악 만들기](composition/openai-sound.md)에서 칼림바 음색 비교, 하이게인 기타의 옥타브 판별, 마림바 독주를 네 장면의 주제로 편곡한 과정을 확인할 수 있습니다. [오프라인 청취판](composition/openai-sound.html)을 브라우저에서 열면 19개 음원을 비교하며 읽을 수 있습니다.
+
+Sound가 연결된 Codex에 “칼림바 E4를 약·중·강으로 두 번씩 따로 생성해서 SynthDive로 연주해 줘”라고 요청하세요. 에이전트가 강약과 주법을 지정해 Sound에서 각각 다른 연주를 받고, SynthDive가 음정과 음량을 보정해 건반에 배정합니다. 같은 음을 반복하면 같은 강약 구간의 녹음이 돌아가며 재생됩니다. [칼림바, 팜뮤트 기타, 피치카토 첼로 예제와 연동 절차](../examples/sound_layers/README.md)를 참고하세요.
+
 ### 루프를 곡의 키와 BPM에 맞추기
 
 ```sh

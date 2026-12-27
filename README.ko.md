@@ -221,19 +221,27 @@ DAW에서 하던 일을 같은 악보 안에서 합니다.
 
 ## Codex와 OpenAI Sound
 
-Codex에서 SynthDive를 쓰면 생성형 음원과 악보 기반 제작을 한 작업 안에서 섞을 수 있습니다. Codex가 OpenAI Sound로 효과음이나 앰비언스를 생성하고, SynthDive가 그 소리를 재료로 받아 곡에 맞춥니다.
+Sound가 연결된 Codex에서는 SynthDive가 생성한 녹음을 연주할 수 있는 악기로 만듭니다. 말로 요청하면 됩니다.
 
-```sh
-# Codex가 OpenAI Sound로 만든 음원을 samples/에 WAV로 저장한 뒤
-synthdive analyze samples/harbor-rain.wav
-synthdive sample samples/harbor-rain.wav --mode loop --duration 6 -o output/rain-bed.wav
-synthdive sample samples/gen-riff.wav --source-key 'F#min' --source-bpm 120 \
-  --key Am --bpm 100 -o output/riff.wav --score-out output/riff.json
+```text
+OpenAI Sound로 칼림바 E4를 약·중·강으로 두 번씩 따로 생성해서 SynthDive로 연주해 줘.
 ```
 
-- **역할 분담**: 내장 음원으로 내기 어려운 질감은 OpenAI Sound로 만들고, 조율, 구간 편집, 루프, 믹스는 SynthDive 악보에서 합니다.
-- **필요한 것**: OpenAI Sound는 Codex의 기능이며 OpenAI 계정과 요금제가 필요합니다. SynthDive는 OpenAI API를 호출하지 않고, 저장된 WAV 파일만 읽습니다.
+에이전트가 테이크 계획을 세우고, Sound로 하나씩 생성한 뒤, 저장한 WAV로 샘플러 악보를 만듭니다.
+
+```sh
+synthdive sound plan examples/sound_layers/kalimba.json -o output/kalimba/plan.json
+# Codex가 계획의 테이크를 Sound로 하나씩 생성해 WAV로 저장
+synthdive sound build output/kalimba/plan.json -o output/kalimba/score.json > output/kalimba/report.json
+synthdive render output/kalimba/score.json -o output/kalimba/preview.wav
+```
+
+- **멀티샘플**: 벨로시티 레이어, 라운드 로빈, 주법을 각각 따로 생성한 테이크로 구성합니다. SynthDive가 테이크마다 음정을 실측해 조율과 음량을 보정하고, 무음이거나 음정이 불안정하거나 중복된 테이크를 제외한 뒤 건반에 배정합니다.
+- **선율 시드**: 짧은 생성 독주에서 음과 타이밍을 뽑아 다른 악기로 주제를 이어 갑니다. [언덕 위 간이역 예제](examples/sound_seed/README.md)를 참고하세요.
+- **필요한 것**: Sound는 Codex의 기능이며 OpenAI 계정과 요금제가 필요합니다. `synthdive sound` 명령은 오프라인으로 실행됩니다. 요청 목록을 쓰고 저장된 WAV를 읽을 뿐, Sound에 직접 접속하지 않습니다.
 - **권리 확인**: 생성한 음원의 이용 조건은 OpenAI의 약관을 따릅니다. [직접 불러온 파일의 라이선스](docs/reference.md#음원-라이선스와-크레딧)는 SynthDive가 판별하지 않습니다.
+
+전체 절차는 [OpenAI Sound와 SynthDive로 게임 음악 만들기](docs/composition/openai-sound.md)와 [칼림바, 팜뮤트 기타, 피치카토 첼로 예제](examples/sound_layers/README.md)에 있습니다.
 
 Splice Sounds의 샘플을 프로젝트별로 등록하고 검증하는 Codex 스킬도 선택해서 설치할 수 있습니다.
 

@@ -223,19 +223,27 @@ Usage and demo commands for each instrument are in the [reference](docs/referenc
 
 ## Codex and OpenAI Sound
 
-In Codex, you can mix generated audio and score-based production in one task. Codex generates a sound effect or an ambience with OpenAI Sound, and SynthDive takes that sound as material and fits it to the piece.
+In Codex with Sound connected, SynthDive turns generated recordings into a playable instrument. Ask in plain words.
 
-```sh
-# After Codex saves audio made with OpenAI Sound as WAV under samples/
-synthdive analyze samples/harbor-rain.wav
-synthdive sample samples/harbor-rain.wav --mode loop --duration 6 -o output/rain-bed.wav
-synthdive sample samples/gen-riff.wav --source-key 'F#min' --source-bpm 120 \
-  --key Am --bpm 100 -o output/riff.wav --score-out output/riff.json
+```text
+Generate a kalimba E4 with OpenAI Sound, soft, medium and hard, twice each, and play it with SynthDive.
 ```
 
-- **Division of work**: make textures the built-in sounds cannot produce with OpenAI Sound, then tune, slice, loop and mix them in a SynthDive score.
-- **Requirements**: OpenAI Sound is a Codex feature and needs an OpenAI account and plan. SynthDive does not call the OpenAI API. It only reads the saved WAV files.
+The agent plans the takes, generates each one with Sound, and builds a sampler score from the saved WAVs.
+
+```sh
+synthdive sound plan examples/sound_layers/kalimba.json -o output/kalimba/plan.json
+# Codex generates each take in the plan with Sound and saves the WAVs
+synthdive sound build output/kalimba/plan.json -o output/kalimba/score.json > output/kalimba/report.json
+synthdive render output/kalimba/score.json -o output/kalimba/preview.wav
+```
+
+- **Multisampling**: velocity layers, round robin and articulations, each from its own generated take. SynthDive measures the pitch of every take, corrects tuning and level, rejects silent, unstable or duplicate takes, and assigns the rest across the keyboard.
+- **Melody seeds**: pull the notes and timing out of a short generated solo, then carry the theme to other instruments. See the [hilltop station example](examples/sound_seed/README.md).
+- **Requirements**: Sound is a Codex feature and needs an OpenAI account and plan. The `synthdive sound` commands run offline. They write the requests and read the saved WAV files, and never connect to Sound themselves.
 - **Rights**: generated audio is subject to OpenAI's terms. SynthDive does not determine the [license of files you load yourself](docs/reference.md#음원-라이선스와-크레딧).
+
+The full procedure is in [Making game music with OpenAI Sound and SynthDive](docs/composition/openai-sound.md) and the [kalimba, palm-muted guitar and pizzicato cello examples](examples/sound_layers/README.md).
 
 There is also an optional Codex skill that registers and verifies Splice Sounds samples per project.
 

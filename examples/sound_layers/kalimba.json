@@ -1,0 +1,9 @@
+{
+  "instrument": "one acoustic wooden box kalimba with steel tines, warm resonant bell tone",
+  "notes": ["E4"],
+  "articulations": ["pluck"],
+  "dynamics": ["soft", "medium", "hard"],
+  "round_robin": 2,
+  "seconds": 2.5,
+  "seed": 5173
+}

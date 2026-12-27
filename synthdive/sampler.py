@@ -245,6 +245,7 @@ class Note:
     pitch: float = 440
     nonghyeon: Nonghyeon | None = None
     pluck_response: bool = False
+    gain: float = 1
 
     @property
     def frames(self):
@@ -278,6 +279,8 @@ class Note:
         if positions is not None:
             sound = bend(sound, positions)
         sound = envelope(sound, held, tail, velocity, attack)
+        if self.gain != 1:
+            sound *= self.gain
         if self.nonghyeon and self.mode == "classic":
             # In classic mode the one-shot's decay follows the speed of the string.
             sound = bend(sound, self.nonghyeon.positions(len(sound), self.pitch))
@@ -313,7 +316,7 @@ class Sampler:
         self.output = Path(output).resolve() if output is not None else None
         for name, spec in specs.items():
             try:
-                fields(spec, "file builtin root transpose tune_cents mode start end reverse nonghyeon pluck_response")
+                fields(spec, "file builtin root transpose tune_cents gain_db mode start end reverse nonghyeon pluck_response")
                 if not isinstance(name, str) or not name.strip():
                     raise ValueError("Expected a sample name")
                 if "builtin" in spec:
@@ -331,6 +334,7 @@ class Sampler:
                     hz(spec["root"])
                 number(spec, "transpose", -36, 36, 0)
                 number(spec, "tune_cents", -100, 100, 0)
+                number(spec, "gain_db", -30, 30, 0)
                 self.nonghyeon[name] = Nonghyeon.parse(spec.get("nonghyeon", "off"))
                 if type(spec.get("pluck_response", False)) is not bool:
                     raise ValueError("pluck_response must be a boolean")
@@ -383,7 +387,8 @@ class Sampler:
         else:
             # Without a target, never require pitch detection for relative playback.
             pitch = 440 if root == "auto" else hz(root)
-        note = Note(sound, rate/RATE * ratio, mode, pitch*2**(semitones/12), gesture, pluck)
+        note = Note(sound, rate/RATE * ratio, mode, pitch*2**(semitones/12), gesture, pluck,
+                    gain=10**(spec.get("gain_db", 0)/20))
         if note.frames < 6 or (mode == "stretch" and note.frames > RATE*120):
             raise ValueError("Sample at this pitch is too short or too long to process")
         return note

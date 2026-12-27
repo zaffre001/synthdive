@@ -223,19 +223,27 @@ print(render(score, "output/chase.wav"))
 
 ## Codex 与 OpenAI Sound
 
-在 Codex 中使用 SynthDive，可以在一次任务里把生成式音源和基于乐谱的制作结合起来。Codex 用 OpenAI Sound 生成音效或环境声，SynthDive 把这些声音当作素材，使其与曲子相匹配。
+在连接了 Sound 的 Codex 中，SynthDive 可以把生成的录音做成能演奏的乐器。直接用自然语言提出需求即可。
 
-```sh
-# Codex 把用 OpenAI Sound 生成的音源以 WAV 保存到 samples/ 之后
-synthdive analyze samples/harbor-rain.wav
-synthdive sample samples/harbor-rain.wav --mode loop --duration 6 -o output/rain-bed.wav
-synthdive sample samples/gen-riff.wav --source-key 'F#min' --source-bpm 120 \
-  --key Am --bpm 100 -o output/riff.wav --score-out output/riff.json
+```text
+用 OpenAI Sound 分别生成卡林巴 E4 的弱、中、强三种力度，各两次，然后用 SynthDive 演奏。
 ```
 
-- **分工**：内置音源难以做出的质感交给 OpenAI Sound，调音、切片、循环和混音在 SynthDive 的乐谱里完成。
-- **前提**：OpenAI Sound 是 Codex 的功能，需要 OpenAI 账号和订阅方案。SynthDive 不调用 OpenAI API，只读取已保存的 WAV 文件。
+智能体会先列出录制计划，用 Sound 逐个生成，再用保存下来的 WAV 生成采样器乐谱。
+
+```sh
+synthdive sound plan examples/sound_layers/kalimba.json -o output/kalimba/plan.json
+# Codex 用 Sound 逐个生成计划中的录音并保存为 WAV
+synthdive sound build output/kalimba/plan.json -o output/kalimba/score.json > output/kalimba/report.json
+synthdive render output/kalimba/score.json -o output/kalimba/preview.wav
+```
+
+- **多重采样**：力度分层、轮换采样和演奏法都来自各自单独生成的录音。SynthDive 会实测每条录音的音高，校正音准和音量，剔除无声、音高不稳或重复的录音，再把其余的分配到键盘上。
+- **旋律种子**：从一段生成的短独奏中提取音符和时值，再把主题交给其他乐器发展。参见[山坡小站示例](examples/sound_seed/README.md)。
+- **前提**：Sound 是 Codex 的功能，需要 OpenAI 账号和订阅方案。`synthdive sound` 命令离线运行，只负责写出请求列表、读取已保存的 WAV，自身不会连接 Sound。
 - **权利确认**：生成音源的使用条件以 OpenAI 的条款为准。SynthDive 不判断[自行载入文件的许可](docs/reference.md#음원-라이선스와-크레딧)。
+
+完整流程见[用 OpenAI Sound 和 SynthDive 制作游戏音乐](docs/composition/openai-sound.md)，以及[卡林巴、闷音吉他和拨奏大提琴的示例](examples/sound_layers/README.md)。
 
 另外还有一个可选安装的 Codex 技能，用于按项目登记并核对 Splice Sounds 的采样。
 

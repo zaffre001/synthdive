@@ -223,19 +223,27 @@ DAW でしていた作業を、同じ楽譜の中で行います。
 
 ## Codex と OpenAI Sound
 
-Codex で SynthDive を使うと、生成した音源と楽譜ベースの制作を 1 つの作業の中で組み合わせられます。Codex が OpenAI Sound で効果音やアンビエンスを生成し、SynthDive がその音を素材として受け取って曲に合わせます。
+Sound を接続した Codex では、SynthDive が生成された録音を演奏できる楽器に仕立てます。言葉で依頼するだけです。
 
-```sh
-# Codex が OpenAI Sound で作った音源を samples/ に WAV で保存したあと
-synthdive analyze samples/harbor-rain.wav
-synthdive sample samples/harbor-rain.wav --mode loop --duration 6 -o output/rain-bed.wav
-synthdive sample samples/gen-riff.wav --source-key 'F#min' --source-bpm 120 \
-  --key Am --bpm 100 -o output/riff.wav --score-out output/riff.json
+```text
+OpenAI Sound でカリンバの E4 を弱・中・強それぞれ 2 回ずつ生成して、SynthDive で演奏してください。
 ```
 
-- **役割分担**: 内蔵音源では出しにくい質感は OpenAI Sound で作り、チューニング、切り出し、ループ、ミックスは SynthDive の楽譜で行います。
-- **必要なもの**: OpenAI Sound は Codex の機能で、OpenAI のアカウントとプランが必要です。SynthDive は OpenAI API を呼び出さず、保存された WAV ファイルを読み込むだけです。
+エージェントがテイクの計画を立て、Sound で 1 つずつ生成し、保存した WAV からサンプラー用の楽譜を作ります。
+
+```sh
+synthdive sound plan examples/sound_layers/kalimba.json -o output/kalimba/plan.json
+# Codex が計画の各テイクを Sound で生成し、WAV で保存
+synthdive sound build output/kalimba/plan.json -o output/kalimba/score.json > output/kalimba/report.json
+synthdive render output/kalimba/score.json -o output/kalimba/preview.wav
+```
+
+- **マルチサンプル**: ベロシティレイヤー、ラウンドロビン、奏法を、それぞれ別に生成したテイクで構成します。SynthDive がテイクごとに音程を実測してチューニングと音量を補正し、無音のもの、音程が不安定なもの、重複したものを除いたうえで鍵盤に割り当てます。
+- **旋律のシード**: 生成した短いソロから音とタイミングを取り出し、主題を別の楽器へ引き継ぎます。[丘の上の小駅のサンプル](examples/sound_seed/README.md)を参照してください。
+- **必要なもの**: Sound は Codex の機能で、OpenAI のアカウントとプランが必要です。`synthdive sound` コマンドはオフラインで動きます。リクエストの一覧を書き出し、保存された WAV を読み込むだけで、Sound には接続しません。
 - **権利の確認**: 生成した音源の利用条件は OpenAI の規約に従います。[自分で読み込んだファイルのライセンス](docs/reference.md#음원-라이선스와-크레딧)は SynthDive では判定しません。
+
+手順の全体は [OpenAI Sound と SynthDive でゲーム音楽を作る](docs/composition/openai-sound.md)と、[カリンバ、パームミュートのギター、ピチカートのチェロのサンプル](examples/sound_layers/README.md)にあります。
 
 Splice Sounds のサンプルをプロジェクトごとに登録・検証する Codex スキルも、必要に応じてインストールできます。
 

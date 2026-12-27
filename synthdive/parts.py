@@ -3,13 +3,14 @@ import math
 
 from .effects import validate
 from .engine import fields, hz, number
-from .instruments import PROGRAMS
+from .frets import fret_pitch, string_id
+from .harmonics import PINCH_RANGES
+from .instruments import FRETTED, PROGRAMS
 
 NAMES = "C C# D D# E F F# G G# A A# B".split()
-LAYER = ("voice note_limit velocity_limit octave transpose gain pan velocity_offset "
-         "release attack piece articulation muted drive line sample mode key_release pedal_noise action direction speed spread")
 DEFAULTS = ("release", "attack", "piece", "articulation", "muted", "drive", "line", "sample", "mode",
-            "key_release", "pedal_noise", "action", "direction", "speed", "spread")
+            "key_release", "pedal_noise", "action", "direction", "speed", "spread", "include_octave", "strum_ms")
+LAYER = "voice note_limit velocity_limit octave transpose gain pan velocity_offset " + " ".join(DEFAULTS)
 
 
 def layer(voice, gain=1, pan=0, **more):
@@ -86,12 +87,19 @@ def compile_part(layers):
             if low > high or soft > loud:
                 raise ValueError("a limit must be [low, high] with low <= high")
             # A layer never plays outside its instrument's range.
+            ranges = {}
+            if voice in PINCH_RANGES:
+                # Pinches specify the audible partial, which can be above the
+                # highest fretted note. Still respect the written split.
+                bottom, top = PINCH_RANGES[voice]
+                ranges["pinch_harmonic"] = (max(low, bottom-shift), min(high, top-shift))
             if voice in PROGRAMS:
                 low, high = max(low, PROGRAMS[voice][0] - shift), min(high, PROGRAMS[voice][1] - shift)
             offset = number(source, "velocity_offset", -126, 126, 0)
             if type(offset) is not int:
                 raise ValueError("velocity_offset must be an integer")
             out.append(dict(voice=voice, shift=shift, low=low, high=high, soft=soft, loud=loud, offset=offset,
+                            articulation_ranges=ranges,
                             gain=number(source, "gain", 0, 4, 1), pan=number(source, "pan", -1, 1, 0),
                             defaults={k: source[k] for k in DEFAULTS if k in source}))
         except ValueError as exc:
@@ -120,9 +128,11 @@ def expand(project):
             # A built-in part may be named with effects alone; it keeps its layers.
             layers = definition["layers"] if "layers" in definition or part not in PARTS else PARTS[part][1]
             compiled[part] = compile_part(layers)
-            if definition.get("effects"):
+            if "effects" in definition and definition["effects"] != {}:
                 try:
-                    effects[part] = validate(definition["effects"])
+                    # The engine keys buses by identity. Two parts may reuse the
+                    # same Python settings without sharing a nonlinear insert.
+                    effects[part] = validate(definition["effects"]).copy()
                 except ValueError as exc:
                     raise ValueError(f"effects: {exc}") from exc
         except ValueError as exc:
@@ -151,9 +161,18 @@ def expand(project):
             pan = number(event, "pan", -1, 1, 0)
             count = len(out)
             for one in compiled[part]:
-                if not (one["low"] <= note <= one["high"] and one["soft"] <= velocity <= one["loud"]):
-                    continue
                 voice = one["voice"]
+                written = note
+                if voice in FRETTED and "string" in event:
+                    fretted = dict(event, voice=voice)
+                    string_id(fretted)
+                    written = fret_pitch(fretted, event.get("fret"))
+                low, high = one["low"], one["high"]
+                style = event.get("articulation", one["defaults"].get("articulation"))
+                if isinstance(style, str):
+                    low, high = one["articulation_ranges"].get(style, (low, high))
+                if not (low <= written <= high and one["soft"] <= velocity <= one["loud"]):
+                    continue
                 new = {**one["defaults"], **{k: v for k, v in event.items() if k != "part"}, "voice": voice,
                        "gain": gain*one["gain"], "pan": max(-1, min(1, pan + one["pan"])),
                        "velocity": max(1, min(127, velocity + one["offset"]))}
@@ -164,6 +183,10 @@ def expand(project):
                     # Untuned loops can be layered without triggering root detection.
                     if one["shift"]:
                         new["transpose"] = one["shift"]
+                elif voice in FRETTED and "pitch" not in event and (
+                        "string" in event or new.get("articulation") in ("picking", "ghost_note", "power_chord")):
+                    if one["shift"]:
+                        raise ValueError("transposing a fretted layer requires pitch")
                 else:
                     if voice == "harp" and isinstance(event.get("pitches"), list):
                         new["pitches"] = [shifted(p, one["shift"]) for p in event["pitches"]]

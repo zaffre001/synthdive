@@ -1,14 +1,17 @@
-"""Effects on the summed sound of one part: filters, chorus, echo and its share of the reverb."""
+"""Filters, ordered inserts, chorus, echo and reverb send on a summed stereo part."""
 import numpy as np
 
+from . import pedals
 from .audio import RATE
 from .engine import fields, number
 
-FIELDS = "reverb_send lowpass highpass chorus delay delay_feedback delay_mix"
+FIELDS = "reverb_send lowpass highpass chain chorus delay delay_feedback delay_mix"
 
 
 def validate(effects):
     fields(effects, FIELDS)
+    if "chain" in effects:
+        pedals.validate(effects["chain"])
     number(effects, "reverb_send", 0, 4, 1)
     for name in ("lowpass", "highpass"):
         if name in effects:
@@ -36,6 +39,8 @@ def apply(bus, effects, unit, loop):
         if "highpass" in effects:
             shape /= np.sqrt(1 + (effects["highpass"]/np.maximum(f, 1e-9))**4)
         bus[:] = np.fft.irfft(np.fft.rfft(bus, n=size, axis=0)*shape[:, None], n=size, axis=0)[:frames]
+    if effects.get("chain"):
+        pedals.process(bus, effects["chain"], unit, loop)
     if effects.get("chorus"):
         # One copy per side, 12 to 20 ms late, swept about every 1.7 s. A loop gets whole sweeps.
         sweeps = .6*frames/RATE

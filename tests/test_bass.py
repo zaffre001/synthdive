@@ -76,7 +76,8 @@ class BassTests(unittest.TestCase):
                              {"slap", "pop", "ghost_note"})
             self.assertTrue(Path(report["credits"]).exists())
         for invalid in (event("slap"), event("pop", pitch="G4"),
-                        event("ghost_note", voice="electric_guitar", pitch="E3"),
+                        event("ghost_note", voice="acoustic_guitar", pitch="E3"),
+                        event("slap", voice="electric_guitar", pitch="E2"),
                         event("slap", pitch="A1", bend_semitones=2),
                         event("pop", pitch="E2", muted=True),
                         event("pop", string=1, fret=4, moves=[dict(at=.2, technique="slide", fret=6)])):

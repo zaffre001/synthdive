@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, harp, piano, winds
+from . import bass, bowed, harp, piano, picking, winds
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import VOICES
 from .frets import TUNING, TECHNIQUES
@@ -15,6 +15,7 @@ from .instruments import DRUMS, PROGRAMS
 from .parts import catalog as parts
 from .presets import BGM, SFX
 from .sampler import MODES
+from .tones import TONES, set_tone
 
 
 def pitch_value(value):
@@ -22,6 +23,15 @@ def pitch_value(value):
         return float(value)
     except ValueError:
         return value
+
+
+def effect_options(parser, *, loop=False):
+    parser.add_argument("--fx", action="append", choices=TONES,
+                        help="Replace guitar tone or process a sample. Repeat in signal order.")
+    if loop:
+        parser.add_argument("--fx-part", help="Select lead or guitars on a band preset")
+    else:
+        parser.add_argument("--tail", type=float, default=0, help="Extra seconds for echo and reverb")
 
 
 def sample_commands(commands):
@@ -51,6 +61,7 @@ def sample_commands(commands):
     sample.add_argument("--attack", type=float, default=.0004)
     sample.add_argument("--release", type=float, default=0)
     sample.add_argument("--score-out", type=Path)
+    effect_options(sample)
     sample.add_argument("-o", "--output", required=True, type=Path)
 
 
@@ -70,6 +81,7 @@ def main():
             p.add_argument("name", choices=SFX if cmd == "sfx" else BGM)
             p.add_argument("--seed", type=int, default=0)
             p.add_argument("--score-out", type=Path)
+            effect_options(p, loop=cmd == "bgm")
         if cmd == "bgm":
             p.add_argument("--bpm", type=float)
             p.add_argument("--bars", type=int, default=8)
@@ -90,16 +102,17 @@ def main():
                 ranges[style] = {"harp": limits}
             for style in winds.ARTICULATIONS:
                 ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
+            for style, limits in (ARTICULATIONS | picking.RANGES).items():
+                ranges[style] = {"electric_guitar": limits}
+            for style, limits in bass.ARTICULATIONS.items():
+                ranges.setdefault(style, {}).update(dict.fromkeys(bass.VOICES, limits))
             result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, drum_pieces=list(DRUMS),
                           tunings=TUNING, techniques=TECHNIQUES, piano_articulations=piano.ARTICULATIONS,
                           harp_articulations=harp.ARTICULATIONS,
-                          articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES,
-                              **ranges,
-                              **{k: {"electric_guitar": v} for k, v in ARTICULATIONS.items()},
-                              **{k: dict.fromkeys(bass.VOICES, v) for k, v in bass.ARTICULATIONS.items()}},
+                          articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES, **ranges},
                           bend_start_midi_ranges=BEND_RANGES,
                           midi_ranges={k: v[:2] for k, v in PROGRAMS.items()},
-                          parts=parts(),
+                          parts=parts(), guitar_fx=TONES,
                           foley={k: dict(category=v["category"], seconds=v["seconds"],
                                          ambient=v["ambient"], hits=v["hits"])
                                  for k, v in catalog().items()})
@@ -115,10 +128,16 @@ def main():
                                    Path(args.score).read_text(encoding="utf8"))
             elif args.cmd == "sample":
                 score = sample_score(**{k: v for k, v in vars(args).items()
-                                        if k not in ("cmd", "output", "score_out")})
+                                        if k not in ("cmd", "output", "score_out", "fx", "tail")})
             else:
                 score = preset(args.name, args.seed, getattr(args, "bpm", None),
                                getattr(args, "bars", 8))
+            if args.cmd != "render":
+                set_tone(score, args.fx, getattr(args, "fx_part", None), sample=args.cmd == "sample")
+                tail = getattr(args, "tail", 0)
+                if not 0 <= tail <= 120:
+                    raise ValueError("tail must be 0–120 seconds")
+                score["length"] += tail
             result = render(score, args.output, base_dir=base_dir)
             if score_out:
                 score_out.parent.mkdir(parents=True, exist_ok=True)

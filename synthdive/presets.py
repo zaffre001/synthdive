@@ -2,17 +2,19 @@
 import random
 
 from .foley import hit
+from .pick_band import pick_band, pick_solo
 
-from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept
+from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept, pick_riff
 
 HARP_DEMOS = ("harp_glissando", "harp_arpeggio", "harp_harmonic", "harp_mute")
+PICK_DEMOS = ("picking", "guitar_ghost", "power_chord")
 PIANO_DEMOS = ("piano_sustain_pedal", "piano_key_release", "piano_pedal_noise", "piano_glissando")
 WIND_DEMOS = ("wind_legato", "wind_staccato", "wind_vibrato", "wind_flutter_tonguing")
 STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *PICK_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "pick_riff", "pick_band", "pick_solo")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -33,6 +35,8 @@ def preset(name, seed=0, bpm=None, bars=8):
             raise ValueError("bpm only applies to bgm")
         if name in HARP_DEMOS:
             return harp_demo(name.removeprefix("harp_"), seed)
+        if name in PICK_DEMOS:
+            return pick_demo(name, seed)
         if name in PIANO_DEMOS:
             return piano_demo(name.removeprefix("piano_"), seed)
         if name in WIND_DEMOS:
@@ -105,6 +109,12 @@ def preset(name, seed=0, bpm=None, bars=8):
         raise ValueError("Expected a known preset and 1 to 32 bars")
     if name == "waterlily":
         return waterlily(seed, bpm, bars)
+    if name == "pick_riff":
+        return pick_riff(seed, bpm, bars)
+    if name == "pick_band":
+        return pick_band(seed, bpm, bars)
+    if name == "pick_solo":
+        return pick_solo(seed, bpm, bars)
     if name == "piano_study":
         return piano_study(seed, bpm, bars)
     if name == "windswept":
@@ -253,6 +263,37 @@ def afterglow(seed, bpm, bars):
                                velocity=78, release=4.2, gain=.23, pan=-.24))
     return dict(kind="bgm", bpm=82 if bpm is None else bpm, length=4*bars, seed=seed,
                 room=.24, reverb_seconds=5.6, events=events)
+
+
+def pick_demo(name, seed):
+    rng = random.Random(seed)
+    events = []
+
+    def hit(at, length, velocity, style, **options):
+        events.append(dict(voice="electric_guitar", articulation=style, at=at,
+                           velocity=velocity+rng.randint(-2, 2), duration=length,
+                           release=.095, drive=.57 if name == "power_chord" else .14, **options))
+
+    if name == "picking":
+        for i, v in enumerate((30, 52, 79, 110, 89, 73, 87, 76)):
+            hit(.02+.25*i, .19, v, name, string=6, fret=0)
+        for i, (pitch, v) in enumerate(zip("G2 A2 B2 D3 E3".split(), (97, 73, 103, 80, 111))):
+            hit(2.02+.25*i, .98 if i == 4 else .21, v, name, pitch=pitch)
+        length = 4.6
+    elif name == "guitar_ghost":
+        for i, v in enumerate((74, 47, 60, 89, 54, 81, 98, 67, 103, 49, 76, 100)):
+            position = dict(string=6 if i < 3 else 5, fret=3) if i < 6 else {}
+            hit(.02+.165*i, .115, v, "ghost_note", **position)
+        length = 2.4
+    else:
+        hit(.02, .68, 112, name, pitch="E2")
+        hit(.82, .12, 71, "ghost_note")
+        hit(.97, .32, 91, name, pitch="G2", direction="up", include_octave=False)
+        hit(1.42, .52, 106, name, pitch="A2", strum_ms=18)
+        hit(2.02, .12, 68, "ghost_note")
+        hit(2.32, 1.84, 115, name, string=6, fret=0, strum_ms=24)
+        length = 4.8
+    return dict(kind="sfx", seed=seed, length=length, room=.085, events=events)
 
 
 def electric_demo(name, seed):

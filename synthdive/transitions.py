@@ -15,12 +15,35 @@ def zones():
 
 
 def select_take(voice, kind, origin, target):
+    # Reuse the contact of a hammer-on for a picking-hand tap. Match the
+    # sounding fret even when the hands are a full octave apart.
+    if kind == "tap":
+        return min((z for z in zones() if z[1:3] == ("guitar", "hammer_on")),
+                   key=lambda z: (abs(z[4]-target), abs(z[3]-origin)))
     # Bass pull-offs currently use the lowest guitar take transposed down.
     family = "bass" if voice.endswith("_bass") and kind != "pull_off" else "guitar"
     choices = [row for row in zones() if row[1:3] == (family, kind)
                and (row[4]-row[3])*(target-origin) > 0]
     return min(choices, key=lambda z: abs(z[4]-target) + abs(z[3]-origin)
                + 2*abs(z[4]-z[3]-(target-origin)))
+
+
+def tap_contact(sound, move, origin, limit):
+    """Add the short finger/fret impact and the resonance between the hands."""
+    bed = sound[move.start:min(limit, move.start+round(.036*RATE))]
+    t = np.arange(len(bed))/RATE
+    pulse = (1-np.exp(-t/.00018))*np.exp(-t/.0034)
+    body = .73*np.sin(2*np.pi*168*t) + .58*np.sin(2*np.pi*415*t+.9)
+    click = (.55*np.sin(2*np.pi*2073*t) + .48*np.sin(2*np.pi*3516*t)
+             + .3*np.sin(2*np.pi*5172*t+.8))
+    impact = pulse*(body+click)
+    # The string behind the tap has the difference of the two speaking lengths.
+    hz = 440*2**((move.target-69)/12)
+    behind = hz/(2**((move.target-origin)/12)-1)
+    if behind < 5000:
+        impact += .24*np.sin(2*np.pi*behind*t)*(1-np.exp(-t/.0006))*np.exp(-t/.0085)
+    impact *= np.minimum(1, (len(t)-1-np.arange(len(t)))/(.004*RATE))
+    bed += (.23*move.strength*impact)[:, None]
 
 
 def insert_take(sound, voice, move, origin, limit, path):
@@ -36,6 +59,10 @@ def insert_take(sound, voice, move, origin, limit, path):
     if slide:
         desired = np.interp(t+center-move.start, np.arange(len(path)), path) + origin
         span = .16 if family == "bass" else .055
+    elif move.technique == "tap":
+        # The hard landing briefly pulls the string sharp, then settles.
+        desired = move.target + .24*move.strength*np.exp(-t/(.013*RATE))
+        span = .006
     else:
         desired = np.full(len(t), move.target)
         span = .006
@@ -65,4 +92,6 @@ def insert_take(sound, voice, move, origin, limit, path):
         depth = .48
     wet = (depth*np.sin(fade*np.pi/2)**2)[:, None]
     bed[:] = bed*np.sqrt(1-wet**2) + take*wet
+    if move.technique == "tap":
+        tap_contact(sound, move, origin, limit)
     return name

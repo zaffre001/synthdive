@@ -4,6 +4,8 @@ AI 에이전트가 게임용 효과음과 보컬 없는 배경음악을 설계�
 
 ## 빠른 시작
 
+[일렉기타 제작 노트 다운로드](docs/SynthDive-Guitar.docx)와 [풀밴드 세션 재현](#일렉기타-풀밴드-세션-재현)에서 태핑과 다이브밤을 넣은 완성본을 만들 수 있습니다. [페달과 레가토 예제](#일렉기타-페달과-레가토)에는 톤을 바꾸고 음을 이어 연주하는 방법이 있습니다.
+
 Python 3.10 이상과 NumPy가 필요합니다. 저장소 루트에서 실행하세요. 설치하면 `python3 -m synthdive` 대신 `synthdive`도 쓸 수 있습니다.
 
 ```sh
@@ -18,8 +20,8 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
 
 ## 하프 글리산도 · 아르페지오 · 하모닉스 · 뮤트
@@ -231,6 +233,72 @@ python3 -m synthdive bgm pocket --bars 4 -o output/pocket.wav --score-out output
 
 재빌드하려면 원본 목록의 Darkblack WAV와 Freesound HQ 미리듣기 MP3(파일명은 소리 ID.mp3)를 한 폴더에 모으고 `python3 tools/build_bass.py /path/to/takes`를 실행합니다. 렌더링에는 원본이나 FFmpeg가 필요 없습니다.
 
+## 일렉기타 풀밴드 세션 재현
+
+저장소 루트에서 실행하면 내장 샘플과 [세션 악보](examples/guitar)로 E단조, 112 BPM, 8마디 연주를 재현합니다. 기본 명령은 `output/guitar/tap_master.wav`를 만듭니다. 기존 작업 파일은 필요 없습니다. `-o`로 출력 폴더를 바꿀 수 있습니다.
+
+```sh
+python3 -m examples.guitar.render
+python3 -m examples.guitar.render --take tap_long
+python3 -m examples.guitar.render --take all
+```
+
+| `--take` | 들어 볼 부분 |
+|---|---|
+| `legato` | 한 번 피킹한 뒤 같은 줄에서 이어지는 해머온, 풀오프와 슬라이드 |
+| `wah`, `pinch` | 벤딩을 따라 열리는 와 페달과 피킹 하모닉스, 폭이 커진 비브라토 |
+| `dive`, `dive_alt` | 7.05초의 다이브밤. 후자는 16.26초에 한 번 더 내려갔다가 루프 첫 박에 복귀 |
+| `tap` (기본), `tap_long` | [기본 악보](examples/guitar/tap.json)는 5.75초부터 18음, [긴 버전](examples/guitar/tap_long.json)은 4.53초부터 34음. 두 버전의 [프렛과 시각](examples/guitar/TAB.txt)을 비교할 수 있습니다. |
+| `all` | 위 버전 전체와 초기 더블트래킹 리프(`double.wav`), 반주 7개 스템(`rhythm/`), 초기 솔로와 8개 스템(`first/`) |
+
+각 버전의 `_master.wav`는 공통 반주 `band.wav`와 `_lead.wav`를 0 dB로 합친 48 kHz, 24비트 스테레오 루프입니다. 초기 반주와 초기 솔로는 각 폴더의 스템끼리 합칩니다. `_DI.wav`에는 페달을 걸기 전의 연주가 담겨 있습니다. `_controls.mid`는 노트 없이 와(CC4)와 해당 버전의 암 동작(피치 벤드 ±36반음)을 담습니다. DI에는 이미 암이 적용됐으므로 와만 연결하세요.
+
+다이브밤을 바꾸려면 같은 시각의 `picking`과 `pinch_harmonic` 두 이벤트에서 `whammy`를 함께 수정합니다. 태핑은 `moves`의 `tap`과 `strength`로 조정합니다. 음을 옮겼다면 와의 `position`도 확인하세요. [세션 크레딧](examples/guitar/CREDITS.txt)에 녹음 출처와 변경 내역이 있습니다.
+
+## 일렉기타 단음 피킹 · 고스트 노트 · 파워코드
+
+`pick_riff`는 E2 단음을 짧게 반복하다가 고스트 노트와 파워코드를 섞는 112 BPM 기타 독주입니다. `--seed`로 피킹 세기와 박자를 조금씩 바꿀 수 있습니다.
+
+`pick_band`는 같은 리프를 좌우 두 번의 연주로 펼친 8마디 풀밴드 루프입니다. 낮은 단음은 팜뮤트로 끊고 몇몇 강박에서는 옆줄의 5도도 짧게 칩니다. 피크 베이스가 3·7마디에서 C2에서 D2로 슬라이드하고 드럼은 4·8마디에 탐 필인을 넣습니다. 악보의 `parts`에서 `guitars`, `bass`, `kick`, `kit`의 레이어 음량과 잔향을 따로 조절할 수 있습니다. 팜뮤트에는 EG-IPT 녹음(CC BY 4.0)을 쓰므로 배포할 때 [크레딧](synthdive/banks/CREDITS.txt)을 포함하세요.
+
+`pick_solo`는 `pick_band` 위에 독립된 `lead` 파트를 얹습니다. 1마디에서 D4를 E4까지 밀어 올리는 슬라이드가 5마디에 한 옥타브 위에서 돌아옵니다. 벤딩 직전에는 뮤트한 두 줄을 긁고, 긴 음에는 비브라토를 더합니다. 짧은 구간은 한 번의 피킹에 여러 프렛을 연결하며, 마지막 마디에서는 한 번 당긴 줄을 그대로 풉니다. 리드의 기본 톤은 [singing_lead](#일렉기타-페달과-레가토)입니다.
+
+```sh
+python3 -m synthdive bgm pick_solo --bars 8 -o output/pick_solo.wav --score-out output/pick_solo.json
+python3 -m synthdive bgm pick_band --bars 8 -o output/pick_band.wav --score-out output/pick_band.json
+python3 -m synthdive bgm pick_riff --bars 8 -o output/pick_riff.wav --score-out output/pick_riff.json
+python3 -m synthdive sfx picking -o output/picking.wav
+python3 -m synthdive sfx guitar_ghost -o output/guitar_ghost.wav
+python3 -m synthdive sfx power_chord -o output/power_chord.wav
+```
+
+`voice`는 `electric_guitar`로 설정합니다. 주법을 생략하면 기존 Gibson SG 단음을 사용합니다.
+
+| `articulation` | 연주 방법 |
+|---|---|
+| `picking` | E2–C6 단음입니다. `velocity` 1~32, 33~64, 65~96, 97~127에 서로 다른 실연을 씁니다. 같은 음역과 강도 안에서 연주 순서대로 녹음 4개를 돌려 쓰고, `release`가 있으면 손을 뗄 때의 소리를 섞습니다. |
+| `ghost_note` | `string`과 `fret`으로 한 줄을 지정합니다. `pitch`만 쓰면 해당 음을 가장 낮은 프렛에서 낼 수 있는 줄을 고릅니다. 둘 다 생략하면 여러 줄을 긁는 소리가 납니다. 이때 1~64, 65~96, 97~127에 각각 다른 그룹을 쓰며 각 그룹과 개별 줄에 녹음이 5개씩 있습니다. 원래 속도로 최대 160ms 재생하며 `duration`을 생략할 수 있습니다. 베이스 시연 프리셋 이름은 그대로 `ghost_note`입니다. |
+| `power_chord` | 근음, 완전5도, 옥타브를 한 번에 긁습니다. 예를 들어 E5 파워코드는 `pitch: "E2"`로 E2·B2·E3를 냅니다. 근음 범위는 E2–C5입니다. `include_octave: false`로 두 줄만 치면 근음을 F5까지 올릴 수 있습니다. |
+
+- `direction`이 `down`(기본)이면 낮은 줄부터, `up`이면 높은 줄부터 칩니다. 첫 줄에서 마지막 줄까지의 시간인 `strum_ms`는 0~80ms이며 `duration`보다 짧아야 합니다. 생략하면 강하게 칠수록 빨라집니다. 다음 줄마다 벨로시티가 5씩 작아지고 모든 줄에서 동시에 손을 뗍니다.
+- 줄·프렛으로 파워코드를 지정할 때는 근음에서 가는 쪽으로 연속된 줄을 씁니다. 각 줄의 프렛은 0~20이며 같은 시간에 그 줄을 다시 칠 수 없습니다. `picking`은 줄·프렛으로 지정하면 `moves`와 `vibrato_cents`를 지원합니다. 이동 중에는 처음 친 줄의 릴리스 샘플을 생략합니다. `ghost_note`와 `power_chord`는 두 필드를 지원하지 않습니다. 세 주법 모두 `muted`와 함께 쓰지 않습니다.
+- `drive`를 올리면 줄을 합친 신호에 한 번에 앰프와 스피커 효과를 겁니다. `drive`와 `room`이 0이면 픽업 소리만 들립니다. 아래 예시는 6번 줄에서 강약을 번갈아 치고, 줄을 막아 긁은 뒤 A5와 G5 파워코드로 이어집니다.
+
+```json
+{
+  "kind": "bgm", "length": 4, "bpm": 112, "room": 0.1,
+  "events": [
+    {"voice":"electric_guitar","articulation":"picking","string":6,"fret":0,"at":0,"duration":0.38,"velocity":108,"drive":0.56},
+    {"voice":"electric_guitar","articulation":"picking","string":6,"fret":0,"at":0.5,"duration":0.18,"velocity":60,"drive":0.56},
+    {"voice":"electric_guitar","articulation":"ghost_note","at":0.75,"velocity":66,"drive":0.56,"duration":0.18},
+    {"voice":"electric_guitar","articulation":"power_chord","pitch":"A2","at":1,"duration":1.25,"velocity":114,"strum_ms":12,"drive":0.56},
+    {"voice":"electric_guitar","articulation":"power_chord","pitch":"G2","at":2.5,"duration":1.2,"velocity":91,"direction":"up","include_octave":false,"drive":0.56}
+  ]
+}
+```
+
+[Karoryfer Shinyguitar](https://github.com/sfzinstruments/karoryfer.shinyguitar/tree/57243cca85277dbcc120ce17c6178032f93c80f3)의 일렉기타 픽업 녹음(CC0)을 사용합니다. 단음은 16개 기준음 중 가까운 녹음을 이조하며, 안정된 구간의 음정을 기준으로 보정해 피킹 직후의 변화를 살립니다. 렌더 결과의 `picking_takes`를 [원본 파일 목록](synthdive/banks/picking.json)과 대조할 수 있습니다. 재빌드할 때만 FFmpeg와 원본 저장소가 필요합니다. `python3 tools/build_picking.py /path/to/karoryfer.shinyguitar`를 실행하세요.
+
 ## 일렉기타 벤딩 · 팜뮤트 · 트레몰로 피킹
 
 ```sh
@@ -240,7 +308,7 @@ python3 -m synthdive sfx tremolo_picking -o output/tremolo_picking.wav --score-o
 python3 -m synthdive bgm overdrive --bars 4 -o output/overdrive.wav --score-out output/overdrive.json
 ```
 
-`electric_guitar`의 `articulation`으로 선택합니다. 음명 또는 줄·프렛으로 연주할 수 있습니다. 각 이벤트는 한 주법을 담으며 `moves`와 `vibrato_cents`는 별도의 일반 연주 이벤트에서 사용합니다. `drive`와 `room`을 0으로 설정하면 앰프와 잔향을 끌 수 있습니다.
+`electric_guitar`의 `articulation`으로 선택합니다. 음명 또는 줄·프렛으로 연주할 수 있습니다. `moves`는 일반 줄·프렛 이벤트와 줄·프렛을 지정한 `picking`에서 사용합니다. 줄과 프렛으로 지정한 올림 벤딩에는 `vibrato_cents`(0~100)를 넣을 수 있습니다. 녹음의 첫 벤딩을 그대로 살린 뒤, 줄을 조금씩 풀었다가 목표음으로 되돌리는 폭을 센트 단위로 조절합니다. `drive`와 `room`을 0으로 설정하면 앰프와 잔향을 끌 수 있습니다.
 
 | articulation | 녹음 수 | 연주 방식 |
 | --- | ---: | --- |
@@ -253,7 +321,7 @@ python3 -m synthdive bgm overdrive --bars 4 -o output/overdrive.wav --score-out 
   "kind": "sfx", "length": 5, "room": 0.15,
   "events": [
     {"voice":"electric_guitar", "articulation":"palm_mute", "at":0, "duration":0.18, "pitch":"E2"},
-    {"voice":"electric_guitar", "articulation":"bend", "at":0.35, "duration":1, "pitch":"D4", "bend_semitones":2},
+    {"voice":"electric_guitar", "articulation":"bend", "at":0.35, "duration":1, "string":3, "fret":7, "bend_semitones":2, "vibrato_cents":45},
     {"voice":"electric_guitar", "articulation":"bend", "at":1.55, "duration":1, "string":3, "fret":7, "bend_semitones":-2},
     {"voice":"electric_guitar", "articulation":"tremolo_picking", "at":2.8, "duration":1.5, "pitch":"E4"}
   ]
@@ -261,6 +329,23 @@ python3 -m synthdive bgm overdrive --bars 4 -o output/overdrive.wav --score-out 
 ```
 
 `pitch`는 실제로 들리는 출발음입니다. 줄·프렛은 줄을 당기기 전 손가락 위치입니다. 예를 들어 3번 줄 7프렛(D4)에서 `-2`를 주면 처음에 미리 당겨 둔 E4가 들리고 D4로 내려옵니다. 개방현 벤딩은 지원하지 않습니다.
+
+올림 벤딩에 `bend_release_at`을 넣으면 같은 줄의 울림을 유지한 채 원음으로 내려옵니다. 음 시작부터의 상대 시각으로 BGM은 박, 효과음은 초입니다. 녹음의 초기 벤딩이 끝난 뒤로 설정하고 음이 끝날 때까지 65ms 이상을 남겨 두세요. 다시 피킹하며 내리려면 별도의 프리벤드 이벤트를 씁니다.
+
+줄과 프렛으로 지정한 올림 벤딩에서 `vibrato_cents`와 함께 `vibrato_hz`(1~12 Hz, 기본 5.65)와 `vibrato_delay_ms`(피킹 후 0~2000ms)를 조절할 수 있습니다. 대기 시간을 생략하면 녹음의 이조 비율에 따라 약 275ms 뒤부터 비브라토가 시작됩니다.
+
+벤딩에 `pinch_partial`(정수 2~5)을 넣으면 피킹 직후 지정한 배음이 두드러졌다가 줄의 원래 소리로 돌아옵니다. 녹음에서 기본음의 위상을 추적하므로 음을 올리고 흔들고 다시 풀 때도 배음이 함께 움직입니다. 아래 예제에서는 A4를 B4로 당길 때 3배음을 강조합니다.
+
+```json
+{
+  "kind": "sfx", "length": 2,
+  "events": [
+    {"voice":"electric_guitar", "articulation":"bend", "string":3, "fret":14,
+     "duration":1.45, "velocity":105, "bend_semitones":2, "pinch_partial":3,
+     "vibrato_cents":76, "vibrato_hz":6.4, "vibrato_delay_ms":176, "bend_release_at":0.96}
+  ]
+}
+```
 
 | bend_semitones | -2 | -1 | 1 | 2 (기본) | 3 |
 | --- | --- | --- | --- | --- | --- |
@@ -302,6 +387,26 @@ python3 -m synthdive bgm afterglow --bars 4 -o output/afterglow.wav --score-out 
 - 일반 줄·프렛 이벤트의 `vibrato_cents`는 마지막 도착음에서 비브라토의 최대 폭을 조절합니다. 0~100센트이며 기본 0입니다. 피킹 하모닉스는 녹음의 비브라토를 그대로 사용합니다.
 
 기타는 [davidkyoku의 실연](https://freesound.org/people/davidkyoku/sounds/133998/) 4구간(CC0), 베이스는 n_audioman의 [D](https://freesound.org/people/n_audioman/sounds/275364/)와 [G](https://freesound.org/people/n_audioman/sounds/275365/) 녹음(CC BY 4.0)을 사용합니다. 배포 시 [크레딧](synthdive/banks/CREDITS.txt)을 확인하세요. 렌더 결과의 `harmonic_takes`를 [구간 목록](synthdive/banks/harmonics.json)과 대조할 수 있습니다. 재빌드는 Freesound HQ 미리듣기 파일을 각각 `133998.mp3`, `275364.mp3`, `275365.mp3`로 준비하고 `python3 tools/build_harmonics.py /path/to/takes`를 실행합니다.
+
+### 트레몰로 암과 다이브밤
+
+일렉기타 단음(`picking`)이나 피킹 하모닉스(`pinch_harmonic`)에 `whammy`를 넣으면 한 번 피킹한 음을 이어서 내리고 올릴 수 있습니다. 아래 예시는 배음이 먼저 들린 뒤 두 옥타브 떨어졌다가 원음 위로 살짝 올라가고, 암을 놓으면서 짧게 떨립니다.
+
+```json
+{
+  "kind": "sfx", "length": 2,
+  "events": [{
+    "voice": "electric_guitar", "articulation": "pinch_harmonic",
+    "pitch": "A5", "duration": 1.7, "release": 0.18, "velocity": 98,
+    "whammy": [[0, 0], [0.17, 0], [0.44, -5], [0.8, -24], [0.91, -23],
+               [1.29, 2], [1.43, -0.6], [1.5, 0.3], [1.59, 0]]
+  }]
+}
+```
+
+- 각 점은 `[피킹 후 경과 시간, 원음 대비 반음 수]`입니다. 효과음은 초, BGM은 박 단위입니다. `[0, 0]`으로 시작해 `duration` 안에서 시간이 증가하도록 2~512개를 지정합니다. 음정 범위는 −36~+7반음입니다.
+- 마지막 점의 높이가 릴리스까지 유지됩니다. 원음으로 복귀하려면 마지막 높이를 0으로 두세요. 깊이 누르면 줄 장력이 약해질 때의 음정 흔들림과 프렛 잡음도 더해집니다.
+- 원음과 배음을 겹칠 때는 두 이벤트의 시작 시각과 `whammy`를 맞추세요. `moves`, `vibrato_cents`와는 한 이벤트에서 같이 쓸 수 없습니다. 암으로 만드는 비브라토는 곡선에 직접 그립니다.
 
 ## 일렉기타와 실연 전환음
 
@@ -356,8 +461,32 @@ python3 -m synthdive bgm legato --bars 8 -o output/legato.wav --score-out output
 - 표준 튜닝에서 1번 줄이 가장 가늡니다. 기타는 1번부터 E4, B3, G3, D3, A2, E2입니다. `finger_bass`와 `pick_bass`는 G2, D2, A1, E1입니다. 프렛은 0(개방현)부터 20까지이며 악기 음역 상한도 적용됩니다.
 - 이벤트의 `at`은 곡 시작 기준입니다. 각 이동의 `at`은 첫 피킹 기준으로 초(sfx) 또는 박(bgm) 단위입니다. `duration`은 이동까지 포함합니다. 이동은 시간순으로 최대 64개이며 각 전환 전후에는 12ms 이상을 남깁니다. `strength`는 전환 강도이며 0.1~1.5, 기본 1입니다.
 - `slide`는 양쪽 모두 프렛을 누른 상태에서 위아래로 이동합니다. `slide_ms`는 15~1500ms이며 생략하면 이동 거리에 따라 정합니다. `hammer_on`은 더 높은 프렛으로, `pull_off`는 개방현을 포함해 더 낮은 프렛으로만 이동합니다.
+- 일렉기타의 `tap`은 피킹하는 손으로 같은 줄의 더 높은 프렛을 찍습니다. 해머온 실연 샘플에 프렛 충격음과 두 손 사이의 짧은 공명, 처음에 살짝 높아졌다 내려오는 음정을 더합니다. `strength`로 타격 강도를 조절하고, 손가락을 뗄 때는 `pull_off`로 돌아갈 프렛을 지정합니다.
 - 다른 줄을 함께 연주할 때는 이벤트를 나눕니다. 같은 줄에 지정한 두 이벤트는 겹칠 수 없으며 앞 음의 릴리스는 다음 타격 전에 끝납니다. 두 베이스 음색은 같은 줄을 공유합니다. 기존 `pitch` 이벤트는 줄을 점유하지 않습니다. `muted` 스트로크에는 이동을 넣을 수 없습니다.
 - [MODX M Data List의 기타 파형 목록](https://data.yamaha.com/files/download/other_assets/9/2574209/MODX-M_data_list_En_B0.pdf#page=68)을 참고했습니다. 단음의 어택과 지속 구간을 분리하고 실제 전환음을 연결합니다. MODX 파형은 포함하지 않습니다.
+
+### 투핸드 태핑
+
+아래 예시는 2번 줄 10프렛을 한 번만 피킹합니다. 왼손으로 13프렛을 해머온한 다음 오른손으로 17프렛과 20프렛을 번갈아 찍습니다. 각 태핑 뒤에 풀링오프로 낮은 음을 다시 울립니다. 끝의 두 음을 왼손으로 연주하는 동안 오른손은 다음 피킹을 준비할 수 있습니다.
+
+```json
+{
+  "kind": "sfx", "length": 1.2,
+  "events": [{
+    "voice": "electric_guitar", "articulation": "picking",
+    "string": 2, "fret": 10, "duration": 1, "release": 0.12, "velocity": 98,
+    "moves": [
+      {"at": 0.14, "technique": "hammer_on", "fret": 13},
+      {"at": 0.26, "technique": "tap", "fret": 17, "strength": 1.1},
+      {"at": 0.38, "technique": "pull_off", "fret": 10, "strength": 0.8},
+      {"at": 0.47, "technique": "hammer_on", "fret": 13},
+      {"at": 0.56, "technique": "tap", "fret": 20, "strength": 1.2},
+      {"at": 0.67, "technique": "pull_off", "fret": 13},
+      {"at": 0.75, "technique": "pull_off", "fret": 10}
+    ]
+  }]
+}
+```
 
 ## 스트링 · 기타 · 베이스 · 드럼
 
@@ -648,7 +777,7 @@ Yamaha MODX는 실제 환경 녹음을 스무 개 남짓만 싣고([Data List](h
 | octave, transpose | 옥타브 -3~3, 반음 -11~11만큼 옮겨 연주합니다. |
 | gain, pan | 이벤트의 gain에 곱하고 pan에 더합니다. |
 | velocity_offset | 이벤트의 velocity에 더합니다. 결과는 1~127로 제한됩니다. |
-| release, attack, articulation, line, muted, drive, piece | 이벤트가 같은 필드를 적지 않았을 때의 기본값입니다. |
+| release, attack, articulation, line, muted, drive, piece, direction, strum_ms, include_octave | 이벤트가 같은 필드를 적지 않았을 때의 기본값입니다. |
 
 - 레이어는 악기의 실제 음역 밖에서는 연주하지 않습니다. 한 옥타브 위 플루트 겹침은 플루트 최고음을 넘으면 빠지고 나머지 레이어만 남습니다. 어떤 레이어도 연주하지 않는 음은 오류입니다.
 - 이벤트의 나머지 필드는 모든 레이어에 그대로 전달됩니다. 신스 음색 레이어에는 velocity와 release를, 드럼 레이어에는 pitch, attack, release를 전달하지 않습니다.
@@ -682,9 +811,70 @@ Yamaha MODX는 실제 환경 녹음을 스무 개 남짓만 싣고([Data List](h
 | delay_mix | 첫 메아리의 크기입니다. 0~1이며 기본 0.3입니다. |
 | delay_feedback | 메아리마다 줄어드는 비율입니다. 0~0.9이며 기본 0이면 메아리는 한 번입니다. |
 
-- 처리 순서는 필터, 코러스, 메아리, 잔향입니다.
+- 처리 순서는 필터, [페달 체인](#일렉기타-페달과-레가토), 기존 코러스, 메아리, 공통 잔향입니다.
 - BGM에서는 메아리와 필터의 꼬리가 다음 반복의 처음으로 이어집니다. 효과음은 프로젝트 끝에서 잘리므로 `length`에 메아리가 들어갈 시간을 더하세요.
 - 이펙트가 있는 파트마다 프로젝트 길이만큼의 버퍼를 하나 더 씁니다. 60초 프로젝트에서 파트당 약 46 MB입니다.
+
+### 일렉기타 페달과 레가토
+
+`--fx`를 여러 번 쓰면 적은 순서대로 연결합니다. `pick_solo`에서는 리드, `pick_band`에서는 좌우 리듬 기타, `pick_riff`와 기타 효과음에서는 일렉기타에 걸립니다. `sample`로 불러온 WAV에도 쓸 수 있습니다.
+
+```sh
+python3 -m synthdive bgm pick_solo --fx singing_lead -o output/lead.wav --score-out output/lead.json
+python3 -m synthdive bgm pick_solo --fx-part guitars --fx phase_crunch -o output/rhythm.wav
+python3 -m synthdive bgm pick_riff --fx wah --fx overdrive --fx delay -o output/funk.wav
+python3 -m synthdive sfx bend --fx rotary_clean --tail 3 -o output/rotor.wav
+python3 -m synthdive sample di.wav --fx surf_tremolo --tail 3 -o output/surf.wav
+python3 -m synthdive render output/lead.json -o output/edited.wav
+```
+
+- `--fx`는 해당 파트의 기존 `drive`와 `effects`를 교체하고 공통 룸 전송을 끕니다. `--fx dry`는 단독으로 사용합니다. 플래그를 생략하면 프리셋의 원래 설정을 따릅니다. `sfx`와 `sample`의 `--tail`은 메아리가 남을 시간을 초 단위로 덧붙입니다. 전체 길이는 최대 120초입니다.
+- 조합 프리셋은 `singing_lead`(오버드라이브·핑퐁 딜레이·플레이트), `phase_crunch`(페이저·오버드라이브·룸), `touch_funk`(터치 와·오버드라이브·짧은 딜레이), `rotary_clean`(약한 드라이브·빠른 로터리·홀), `surf_tremolo`(드라이브·트레몰로·플레이트)입니다. `python3 -m synthdive list`의 `guitar_fx`에 설정이 나옵니다.
+- 직접 편집하려면 악보의 `parts.파트명.effects.chain`에 최대 12개를 순서대로 넣습니다. 모든 이펙트에 `bypass: true` 또는 `mix: 0`을 주면 해당 단계가 꺼집니다. `mix`는 원음 0부터 효과음 1까지의 선형 혼합비입니다. 기본값은 페이저 0.5, 코러스 0.4, 딜레이 0.25, 리버브 0.2, 나머지 1입니다.
+- 아래 악보의 첫 구절은 한 번만 피킹합니다. 2번 줄에서 12→15→12프렛을 해머온과 풀오프로 연결하고 17프렛으로 미끄러진 뒤 비브라토를 넣습니다. 다음 벤딩은 오른손으로 다시 치지 않고 줄을 풀어 원음으로 돌아옵니다.
+
+```json
+{
+  "kind": "bgm", "length": 8, "bpm": 112,
+  "parts": {
+    "lead": {
+      "layers": [{"voice":"electric_guitar", "release":0.08}],
+      "effects": {"chain":[
+        {"type":"wah", "mode":"pedal", "position":[[0,0.2],[1.5,0.9],[3,0.4],[5.5,1],[8,0.2]]},
+        {"type":"overdrive", "drive":0.66, "tone":0.6},
+        {"type":"phaser", "period":8, "mix":0.28},
+        {"type":"delay", "time":0.75, "mode":"ping_pong", "feedback":0.32, "mix":0.19},
+        {"type":"reverb", "style":"plate", "decay":1.9, "mix":0.14}
+      ]}
+    }
+  },
+  "events":[
+    {"part":"lead", "at":0, "duration":3.54, "articulation":"picking", "string":2, "fret":12,
+     "velocity":101, "vibrato_cents":32, "moves":[
+       {"technique":"hammer_on", "at":0.45, "fret":15},
+       {"technique":"pull_off", "at":0.77, "fret":12},
+       {"technique":"slide", "at":1.12, "fret":17, "slide_ms":125}
+     ]},
+    {"part":"lead", "at":3.52, "duration":2.82, "articulation":"bend", "string":1, "fret":15,
+     "velocity":108, "bend_semitones":2, "vibrato_cents":48, "bend_release_at":1.8}
+  ]
+}
+```
+
+| `type` | 조절 항목과 기본 동작 |
+|---|---|
+| `overdrive` | 비대칭 포화와 스피커 필터. `drive` 0~1, `tone` 0~1, `level_db` −24~12 dB. |
+| `phaser` | 4단 올패스 필터. `center_hz` 160~1600 Hz, `feedback` −0.85~0.85. 기본 0.48 Hz. |
+| `rotary` | 저음 드럼과 고음 혼을 다른 속도로 반대 방향으로 돌립니다. `speed`는 `slow` 또는 `fast`, `width`와 `depth`는 0~1입니다. |
+| `wah` | `mode`는 피킹 세기를 따르는 `touch`(기본, `sensitivity` 0.1~30), 주기적으로 움직이는 `auto`(기본 1.6 Hz), `pedal`입니다. 페달은 `position`을 0~1의 값이나 시간순인 `[시각, 위치]` 배열로 지정합니다. `direction`은 `up` 또는 `down`, `q`는 0.5~12, `low_hz`는 100~2000, `high_hz`는 400~6000입니다. |
+| `tremolo` | 피킹을 반복하지 않고 음량을 바꿉니다. `wave`는 `sine`, `triangle`, `square` 중 하나이며 기본 4.5 Hz입니다. |
+| `chorus` | 좌우에 각각 지연 시간이 변하는 신호를 섞습니다. 기본 0.75 Hz입니다. |
+| `delay` | `time` 0.01~600(기본 0.75) 또는 `ms` 1~4000. `feedback`은 0~0.9입니다. `mode`는 양 채널을 유지하는 `stereo` 또는 모노로 합쳐 왼쪽부터 번갈아 울리는 `ping_pong`입니다. |
+| `reverb` | 공통 `room`과 독립된 스테레오 잔향입니다. `style`은 `plate`, `room`, `hall`입니다. `decay` 0.2~12초, `predelay_ms` 0~250ms, `tone` 0~1입니다. |
+
+`phaser`, `tremolo`, `chorus`는 변조 깊이 `depth`와 좌우 위상차 `spread`(0~1)를 지원합니다. 세 효과와 오토 와의 속도는 `rate_hz`(0.05~16 Hz) 또는 한 주기 길이 `period`(0.05~64)로 정합니다. `period`, 딜레이 `time`, 페달 시각은 BGM에서 박, 효과음에서 초입니다. 루프에서는 변조가 정수 주기로 맞춰집니다. 페달 자동화는 처음과 끝 위치를 같게 맞추면 매끄럽습니다.
+
+[Yamaha MODX Reference Manual의 파트별 라우팅](https://data.yamaha.com/files/download/other_assets/2/1192582/modx_en_rm_c0.pdf#page=76)과 [로터리 속도 및 와 페달 제어 예시](https://data.yamaha.com/files/download/other_assets/2/1192582/modx_en_rm_c0.pdf#page=101)를 참고했습니다. 음향 처리는 NumPy로 자체 구현했으며 MODX의 음원, 프리셋 데이터, DSP 코드를 포함하지 않습니다.
 
 ### 내장 파트
 
@@ -819,7 +1009,7 @@ print(render(score, "output/chase.wav"))
 | peak_db | 전체 믹스의 샘플 피크 목표값입니다. 기본 -1, 범위 -60~0 dBFS입니다. |
 | events | 1~4096개의 이벤트 배열입니다. 릴리스를 포함해 모든 이벤트의 길이를 합쳐 최대 1800초입니다. |
 
-각 이벤트에 voice 또는 [part](#파트-프리셋)와 duration이 필요합니다. 드럼 키트와 classic 모드의 sampler는 duration을 생략할 수 있습니다. 같은 at 값으로 여러 음을 겹쳐 화음이나 복합 효과음을 만듭니다.
+각 이벤트에 voice 또는 [part](#파트-프리셋)와 duration이 필요합니다. 일렉기타의 고스트 노트, 드럼 키트, classic 모드의 sampler 등은 duration을 생략할 수 있습니다. 같은 at 값으로 여러 음을 겹쳐 화음이나 복합 효과음을 만듭니다.
 
 | 필드 | 의미 |
 | --- | --- |

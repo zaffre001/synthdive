@@ -13,7 +13,7 @@ from .instruments import (BANK_RATE, FRETTED, PROGRAMS, envelope, interpolate,
 GUITAR = (64, 59, 55, 50, 45, 40)
 TUNING = {"acoustic_guitar": GUITAR, "electric_guitar": GUITAR,
           "finger_bass": (43, 38, 33, 28), "pick_bass": (43, 38, 33, 28)}
-TECHNIQUES = ("slide", "hammer_on", "pull_off")
+TECHNIQUES = ("slide", "hammer_on", "pull_off", "tap")
 
 
 @dataclass(frozen=True)
@@ -35,17 +35,18 @@ def string_id(event):
     return ("bass" if voice.endswith("_bass") else voice, string)
 
 
-def parse_phrase(event, unit, held, max_key=None):
+def fret_pitch(event, fret, max_key=None):
     voice = event["voice"]
     base = TUNING[voice][event["string"]-1]
     highest = min(20, (max_key if max_key is not None else PROGRAMS[voice][1])-base)
+    if type(fret) is not int or not 0 <= fret <= highest:
+        raise ValueError(f"fret on string {event['string']} must be 0–{highest}")
+    return base+fret
 
-    def note(fret):
-        if type(fret) is not int or not 0 <= fret <= highest:
-            raise ValueError(f"fret on string {event['string']} must be 0–{highest}")
-        return base+fret
 
-    initial = previous = note(event.get("fret"))
+def parse_phrase(event, unit, held, max_key=None):
+    base = TUNING[event["voice"]][event["string"]-1]
+    initial = previous = fret_pitch(event, event.get("fret"), max_key)
     moves = event.get("moves", [])
     if not isinstance(moves, list) or len(moves) > 64:
         raise ValueError("moves must be a list of up to 64 transitions")
@@ -58,7 +59,7 @@ def parse_phrase(event, unit, held, max_key=None):
             if not isinstance(move, dict) or move.keys()-{"at", "fret", "technique", "slide_ms", "strength"}:
                 raise ValueError("expected at, fret, technique and optional strength or slide_ms")
             kind = move.get("technique")
-            target = note(move.get("fret"))
+            target = fret_pitch(event, move.get("fret"), max_key)
             delta = target-previous
             if kind not in TECHNIQUES or not delta:
                 raise ValueError(f"change fret with one of {TECHNIQUES}")
@@ -71,9 +72,11 @@ def parse_phrase(event, unit, held, max_key=None):
             else:
                 if "slide_ms" in move:
                     raise ValueError("slide_ms only applies to slides")
-                if (kind == "hammer_on") != (delta > 0):
-                    raise ValueError("hammer_on must ascend and pull_off must descend")
-                ms = 7 if kind == "hammer_on" else 10
+                if kind == "tap" and event["voice"] != "electric_guitar":
+                    raise ValueError("tap requires electric_guitar")
+                if (kind == "pull_off") != (delta < 0):
+                    raise ValueError("hammer_on and tap must ascend, pull_off must descend")
+                ms = {"tap": 4, "hammer_on": 7, "pull_off": 10}[kind]
             strength = move.get("strength", 1.)
             if type(strength) not in (int, float) or not .1 <= strength <= 1.5:
                 raise ValueError("strength must be 0.1–1.5")
@@ -98,6 +101,20 @@ def slide_path(interval, frames):
     return distance - .78*np.sin(2*np.pi*distance)/(2*np.pi)
 
 
+def string_motion(length, travel, vibrato):
+    pos = np.arange(length, dtype=float)
+    if vibrato:
+        # Let the finger settle, then ease into a slightly irregular vibrato.
+        t = np.maximum(0, pos/RATE-.15)
+        depth = vibrato * (1-np.exp(-5*t)) * np.exp(-.24*t)
+        cents = depth*np.sin(2*np.pi*5.1*t + .36*np.sin(2*np.pi*1.3*t))
+        pos = np.cumsum(np.exp2(cents/1200))-1
+    if travel is not None:
+        count = len(travel)
+        pos[-count:] = length-count + np.cumsum(np.exp2(travel/12))-1
+    return pos
+
+
 def stroke(voice, midi, length, offset, travel=None, match=None, ring=0, vibrato=0):
     root = min(roots(voice), key=lambda k: abs(k-midi))
     source = sample(voice, f"{root}_0")
@@ -118,16 +135,7 @@ def stroke(voice, midi, length, offset, travel=None, match=None, ring=0, vibrato
         sound[:limit] = stroke(voice, midi, limit, offset, ring=ring, vibrato=vibrato)
         sound[limit-RATE:limit] *= np.linspace(1, 0, RATE)[:, None]
         return sound
-    pos = np.arange(length, dtype=float)
-    if vibrato:
-        # Let the finger settle, then ease into a slightly irregular vibrato.
-        t = np.maximum(0, pos/RATE-.15)
-        depth = vibrato * (1-np.exp(-5*t)) * np.exp(-.24*t)
-        cents = depth*np.sin(2*np.pi*5.1*t + .36*np.sin(2*np.pi*1.3*t))
-        pos = np.cumsum(np.exp2(cents/1200))-1
-    if travel is not None:
-        count = len(travel)
-        pos[-count:] = length-count + np.cumsum(np.exp2(travel/12))-1
+    pos = string_motion(length, travel, vibrato)
     pos = offset*BANK_RATE + step*pos
     # Long held notes reuse the decaying body, never the pick transient.
     if pos[-1] >= .62*len(source):
@@ -145,7 +153,7 @@ def stroke(voice, midi, length, offset, travel=None, match=None, ring=0, vibrato
     return interpolate(source, pos)
 
 
-def render_phrase(event, unit, held, tail, velocity, attack, takes=None):
+def render_phrase(event, unit, held, tail, velocity, attack, takes=None, picked=None):
     voice = event["voice"]
     bass = voice.endswith("_bass")
     midi, moves = parse_phrase(event, unit, held)
@@ -163,10 +171,14 @@ def render_phrase(event, unit, held, tail, velocity, attack, takes=None):
         if prev and prev.technique == "slide":
             start = prev.end-min(round(.011*RATE), (prev.end-prev.start)//3)
             match = sound[start:prev.end]
-        skip = 0 if not prev else {"slide": .105, "hammer_on": .069, "pull_off": .034}[prev.technique]
+        skip = 0 if not prev else {"slide": .105, "hammer_on": .069, "pull_off": .034,
+                                   "tap": .047}[prev.technique]
         ring = min(1., max(0., (tail/RATE-3)/2)) if not nxt else 0
-        body = stroke(voice, midi, end-start, skip, travel, match, ring,
-                      event.get("vibrato_cents", 0) if not nxt else 0)
+        vibrato = event.get("vibrato_cents", 0) if not nxt else 0
+        if i == 0 and picked is not None:
+            body = picked(end, string_motion(end, travel, vibrato))
+        else:
+            body = stroke(voice, midi, end-start, skip, travel, match, ring, vibrato)
         if prev:
             n = prev.end-start
             ref = sound[max(0, prev.start-round(.055*RATE)):prev.start]
@@ -175,8 +187,8 @@ def render_phrase(event, unit, held, tail, velocity, attack, takes=None):
             if prev.technique == "slide":
                 target = .90*level*prev.strength
             else:
-                # A hammer adds a dull impact. A pull plucks the lower note again.
-                energy = .054 if prev.technique == "hammer_on" else .072
+                # The tapping hand strikes more directly than a fretting finger.
+                energy = {"hammer_on": .054, "pull_off": .072, "tap": .089}[prev.technique]
                 target = math.hypot(.46*level, energy*prev.strength)
             body *= min(2., target/max(.001, body_level))
             phase = np.linspace(0, np.pi/2, n)[:, None]
@@ -198,6 +210,9 @@ def render_phrase(event, unit, held, tail, velocity, attack, takes=None):
         if takes is not None:
             takes.add(source)
         midi = move.target
+    if picked is not None:
+        # The recorded velocity layer already carries the pick dynamics.
+        return envelope(sound, held, tail, velocity, attack)
     if voice == "electric_guitar":
         # Median early/late RMS ratios from 720 isolated Ample SC practice notes.
         db = (3.12, 2.11, 1.65, 1.65, 1.23, 1.09)[event["string"]-1]

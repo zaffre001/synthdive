@@ -18,6 +18,21 @@ def voices(events, **more):
 
 
 class PartTests(unittest.TestCase):
+    def test_harmonics_use_sounding_range_with_layer_limits(self):
+        event = dict(part="lead", pitch="E6", articulation="pinch_harmonic", duration=.3)
+        layer = dict(voice="electric_guitar")
+        parts = {"lead": {"layers": [layer]}}
+        reference = mix_project(project([dict(layer, pitch="E6", articulation="pinch_harmonic",
+                                              duration=.3)]))
+        np.testing.assert_array_equal(mix_project(project([event], parts=parts)), reference)
+        with self.assertRaisesRegex(ValueError, "no layer"):
+            voices([dict(event, articulation="picking")], parts=parts)
+        layer.update(octave=1, note_limit=["D5", "E5"], articulation="pinch_harmonic")
+        shifted = dict(part="lead", pitch="E5", duration=.3)
+        np.testing.assert_array_equal(mix_project(project([shifted], parts=parts)), reference)
+        with self.assertRaisesRegex(ValueError, "no layer"):
+            voices([dict(shifted, pitch="F5")], parts=parts)
+
     def test_every_built_in_part_sounds(self):
         listed = json.loads(subprocess.run([sys.executable, "-m", "synthdive", "list"], capture_output=True,
                                            check=True, text=True).stdout)["parts"]

@@ -1,5 +1,15 @@
 SynthDive — guitar and bass articulation recordings
 
+Karoryfer Samples — Shinyguitar, played by D. Smolken
+https://github.com/sfzinstruments/karoryfer.shinyguitar/tree/57243cca85277dbcc120ce17c6178032f93c80f3/Samples/electric
+CC0 1.0 Universal https://creativecommons.org/publicdomain/zero/1.0/
+256 picked notes, 64 releases, 30 muted single strings and 15 muted
+multi-string strokes from the electric pickup. Filtered, shortened,
+resampled, level adjusted and looped for sustain. SynthDive groups the
+multi-string strokes by intensity, tunes and transposes pitched notes,
+and builds power chords from individual notes before optional amp and
+speaker processing. Source filenames and tuning are in picking.json.
+
 EG-IPT Dataset (Electric Guitar Instrumental Playing Techniques), Version 1,
 Marco Fiorini, Nicolas Brochec, Joakim Borg and Riccardo Pasini (2025).
 https://doi.org/10.5281/zenodo.15205644

@@ -442,3 +442,37 @@ for 125 source excerpts with offsets, lengths and sweep end markers in
 rather than the written octave in the filename. Playback may transpose
 single notes, alternate takes, retime sweeps independently of their
 decay, change release, gain and pan, and add room sound.
+
+SynthDive — Additional VSCO 2 CE instruments
+
+Versilian Studios — VSCO 2 Community Edition, CC0 1.0 Universal
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e
+https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The 1,207 recordings in vsco.json come from this revision, including the
+legacy VSCO 1 Percussion directory distributed in the same repository.
+Paths are relative to that repository root.
+
+Strings (744) — Solo Violin, Solo Contrabass, Violin Section, Viola
+Section and Cello Section. Arco Vib, SusVib, SusNV, Trem, Pizz, pizzT
+and Spic recordings, including the original alternate takes.
+Brass (49) — F Horn/mute, Trumpet/harmonM-sus and Trumpet/straightM-sus.
+Woodwinds (10) — Piccolo/Sus and Piccolo/Stac.
+Keys (211) — Organ/Loud and Quiet manuals and pedals, Upright Nr1 and
+Upright Piano (Player). The blower noise and the first pianissimo G7
+take of Upright Nr1 are omitted.
+Percussion (51) — Xylo, TB, anvil, bell tree, brake drum, gong, guiro,
+log drums, ratchet and sleigh bells.
+VSCO 1 Percussion (142) — tenor drums, giant drum, agogo, bell tree,
+cabasa, finger cymbals, flexatone, sleigh bells, guiro, maracas,
+slapstick and vibraslap.
+
+SynthDive trimmed and filtered the sources, resampled to 32 kHz stereo,
+adjusted levels and added fades. Octave labelling differs across folders.
+The manifest records the source path, MIDI root, small tuning correction
+in cents and the velocity threshold for each take. Offsets and lengths are
+32 kHz frames. For held instruments, gate separates the attack and sustain
+from the recorded release at release_offset. Playback can transpose, loop
+the sustain with a crossfade, blend the real note-off, alternate takes
+and adjust dynamics, pan, envelope and room sound.

@@ -1,6 +1,7 @@
 """Parts: an event names a stack of voices, each with its own range, shift, level and position."""
 import math
 
+from . import vsco
 from .effects import validate
 from .engine import fields, hz, number
 from .instruments import PROGRAMS
@@ -162,7 +163,7 @@ def expand(project):
                 if voice == "drums":
                     for field in ("pitch", "end_pitch", "attack", "release"):
                         new.pop(field, None)
-                elif voice in UNPITCHED or triangle_alias(new) or glock_sweep(new):
+                elif voice in UNPITCHED or voice in vsco.UNPITCHED or triangle_alias(new) or glock_sweep(new):
                     # A pitch may select a layer, but the percussion is unpitched.
                     new.pop("pitch", None)
                     new.pop("end_pitch", None)
@@ -171,6 +172,12 @@ def expand(project):
                     if one["shift"]:
                         new["transpose"] = one["shift"]
                 else:
+                    if voice in vsco.PITCHED:
+                        vsco.validate(new)
+                        style = new.get("articulation", vsco.PITCHED[voice][0])
+                        low, high = vsco.limits_for(voice, style)
+                        if not low <= note+one["shift"] <= high:
+                            continue
                     # Event overrides can switch a glock layer between pitched bars and a sweep.
                     if voice == "glockenspiel":
                         low, high = GLOCK_RANGES[new.get("articulation", "hit")]
@@ -182,7 +189,7 @@ def expand(project):
                         new["pitch"] = shifted(pitch, one["shift"])
                     if "end_pitch" in event:
                         new["end_pitch"] = shifted(event["end_pitch"], one["shift"])
-                    if voice not in PROGRAMS and voice != "sampler":
+                    if voice not in PROGRAMS and voice not in vsco.PITCHED and voice != "sampler":
                         # Synth voices have no dynamics or release of their own.
                         del new["velocity"]
                         new.pop("release", None)

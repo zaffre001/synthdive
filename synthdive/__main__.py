@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, harp, marimba, piano, winds
+from . import bass, bowed, harp, marimba, piano, vsco, winds
 from . import orchestral_percussion as percussion
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import VOICES
@@ -101,12 +101,18 @@ def main():
                 ranges.setdefault(style, {})["glockenspiel"] = limits
             for style in winds.ARTICULATIONS:
                 ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
+            midi_ranges = {k: v[:2] for k, v in PROGRAMS.items()}
+            for voice, styles in vsco.PITCHED.items():
+                for style in styles:
+                    ranges.setdefault(style, {})[voice] = vsco.limits_for(voice, style)
+                midi_ranges[voice] = ranges[styles[0]][voice]
             result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
                           sampler_patches=PATCHES,
                           drum_pieces=list(DRUMS), orchestral_percussion_articulations=percussion.ARTICULATIONS,
                           hand_percussion_articulations=percussion.HAND_ARTICULATIONS,
                           hand_drum_articulations=percussion.HAND_DRUM_ARTICULATIONS,
                           bright_percussion_articulations=percussion.BRIGHT_ARTICULATIONS,
+                          vsco_articulations=vsco.STYLES,
                           tunings=TUNING, techniques=TECHNIQUES, piano_articulations=piano.ARTICULATIONS,
                           harp_articulations=harp.ARTICULATIONS, marimba_articulations=marimba.ARTICULATIONS,
                           articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES,
@@ -114,7 +120,7 @@ def main():
                               **{k: {"electric_guitar": v} for k, v in ARTICULATIONS.items()},
                               **{k: dict.fromkeys(bass.VOICES, v) for k, v in bass.ARTICULATIONS.items()}},
                           bend_start_midi_ranges=BEND_RANGES,
-                          midi_ranges={k: v[:2] for k, v in PROGRAMS.items()},
+                          midi_ranges=midi_ranges,
                           parts=parts(),
                           foley={k: dict(category=v["category"], seconds=v["seconds"],
                                          ambient=v["ambient"], hits=v["hits"])

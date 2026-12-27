@@ -18,9 +18,99 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## VSCO 2 CE 추가 악기
+
+[Versilian Studios의 VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e)에서 실연 WAV 1,207개를 골라 30개 음색과 77개 주법으로 구성했습니다. 같은 저장소의 `VSCO 1 Percussion` 폴더도 포함합니다. 새 뱅크는 합계 약 278 MB로 설치 후 오프라인에서 사용할 수 있습니다.
+
+### 데모 듣기
+
+| 효과음 프리셋 | 연주 순서 | 녹음 수 |
+| --- | --- | ---: |
+| `vsco_strings` | 독주 바이올린, 바이올린·비올라·첼로 섹션, 독주 콘트라베이스 | 744 |
+| `vsco_winds` | 피콜로, 뮤트 호른, 스트레이트·하먼 뮤트 트럼펫 | 59 |
+| `vsco_keys` | 업라이트 피아노 두 대, 파이프 오르간의 두 음색과 페달 건반 | 211 |
+| `vsco_bells` | 실로폰, 튜블러 벨, 핑거 심벌, 벨 트리, 슬레이 벨, 아고고 | 45 |
+| `vsco_rhythm` | 테너 드럼, 대형 북, 로그 드럼, 귀로, 마라카스, 카바사 | 115 |
+| `vsco_effects` | 슬랩스틱, 비브라슬랩, 플렉사톤, 래칫, 모루, 브레이크 드럼, 공 | 33 |
+
+```sh
+python3 -m synthdive bgm clocktower --bars 8 -o output/clocktower.wav --score-out output/clocktower.json
+python3 -m synthdive sfx vsco_strings -o output/vsco_strings.wav
+python3 -m synthdive sfx vsco_winds -o output/vsco_winds.wav
+python3 -m synthdive sfx vsco_keys -o output/vsco_keys.wav
+python3 -m synthdive sfx vsco_bells -o output/vsco_bells.wav
+python3 -m synthdive sfx vsco_rhythm -o output/vsco_rhythm.wav
+python3 -m synthdive sfx vsco_effects -o output/vsco_effects.wav
+```
+
+### 음높이가 있는 악기
+
+`voice`와 `pitch`를 함께 적고, 원하는 주법을 `articulation`으로 선택합니다. 각 행의 첫 주법이 기본값입니다. 아래 음역은 엔진에서 입력 가능한 범위입니다.
+
+| 악기 | 음역 | 주법 |
+| --- | --- | --- |
+| 독주 바이올린 `solo_violin` | G3–C7 | `vibrato`, `pizzicato`, `spiccato`, `tremolo` |
+| 바이올린 섹션 `violin_section` | G3–D6 | `vibrato`, `pizzicato`, `spiccato`, `tremolo` |
+| 비올라 섹션 `viola_section` | C3–D6 | `vibrato`, `pizzicato`, `spiccato`, `tremolo` |
+| 첼로 섹션 `cello_section` | C2–F5 | `vibrato`, `pizzicato`, `spiccato`, `tremolo` |
+| 독주 콘트라베이스 `solo_contrabass` | E1–B3, 비브라토는 F#1부터 | `sustain`, `vibrato`, `pizzicato`, `spiccato`, `tremolo` |
+| 피콜로 `piccolo` | G5–G7, 스타카토는 A#5–A#7 | `sustain`, `staccato` |
+| 뮤트 호른 `muted_horn` | A#2–F5 | `mute` |
+| 뮤트 트럼펫 `muted_trumpet` | A#3–A5 | `straight`, `harmon` |
+| 파이프 오르간 `pipe_organ` | 손건반 C2–C7, 발건반 C2–F#4 | `quiet`, `full`, `pedal_quiet`, `pedal_full` |
+| 업라이트 Nr. 1 `upright_piano` | C1–G7 | `hit` |
+| 업라이트 Player `player_piano` | A0–C8 | `hit` |
+| 실로폰 `xylophone` | G4–C8 | `hit` |
+| 튜블러 벨 `tubular_bells` | C5–F6 | `hit` |
+
+- 현악기는 독주와 섹션의 서로 다른 연주를 사용합니다. `sustain`은 콘트라베이스의 논 비브라토, `vibrato`는 비브라토를 넣어 활로 켠 녹음입니다. 각 음색의 음역 안에서 가까운 녹음을 찾아 음정을 맞춥니다.
+- 같은 건반을 두 피아노로 비교할 수 있습니다. 두 피아노 모두 `velocity` 54와 95에서 강도별 녹음을 바꿉니다. 피아노 페달이나 별도 키 릴리즈 이벤트는 기존 `piano` 음색에서 지원합니다.
+- 오르간은 건반과 음색 조합을 주법으로 선택합니다. `pedal_quiet`과 `pedal_full`은 발로 연주하는 저음 건반입니다. 손건반과 별도 이벤트로 겹쳐 쓸 수 있습니다.
+
+### 음높이를 지정하지 않는 타악기
+
+| 악기 | 주법 |
+| --- | --- |
+| 핑거 심벌 `finger_cymbals`, 모루 `anvil`, 비브라슬랩 `vibraslap` | `hit` |
+| 브레이크 드럼 `brake_drum`, 슬랩스틱 `slapstick` | 각각 `hammer`, `snap` |
+| 공 `gong` | `hit`, `scrape` |
+| 벨 트리 `bell_tree` | `stroke`, `scrape`, `metal`, `wood` |
+| 슬레이 벨 `sleigh_bells` | `hit`, `jingle`, `shake` |
+| 아고고 `agogo` | `bell_1`, `bell_2`, `bell_3` |
+| 플렉사톤 `flexatone` | `shake`, `fast`, `long`, `slap` |
+| 테너 드럼 `tenor_drum`, 로그 드럼 `log_drum` | `low`, `high` |
+| 대형 북 `large_drum` | `mallet`, `hand`, `sticks`, `brush`, `rimshot` |
+| 귀로 `guiro` | `scrape`, `fast`, `slow`, `hit`, `short`, `long` |
+| 래칫 `ratchet` | `crank`, `fast`, `slow` |
+| 마라카스 `maracas` | `hit`, `shake` |
+| 카바사 `cabasa` | `shake`, `roll` |
+
+### 연주와 출처
+
+`velocity`는 1–127입니다. 같은 음과 강도에 여러 테이크가 있으면 시간순으로 교대합니다. `duration`은 효과음에서 초, BGM에서 4분음표 단위입니다. 지정하면 `release`로 뒤에 남길 최대 울림을 초 단위로 설정할 수 있습니다. 생략하면 내장 녹음 구간을 재생합니다. 피치카토와 타격은 길게 입력해도 한 번만 연주합니다. 활로 켜는 지속음과 트레몰로, 관악기 지속음, 오르간은 긴 음을 유지한 뒤 그 테이크에서 연주자가 음을 끊는 부분을 이어 붙입니다.
+
+```json
+{
+  "kind": "bgm", "bpm": 114, "length": 4,
+  "events": [
+    {"voice":"solo_contrabass","pitch":"D2","articulation":"pizzicato","at":0},
+    {"voice":"solo_violin","pitch":"A4","articulation":"vibrato","at":0,"duration":1.5},
+    {"voice":"viola_section","pitch":"F4","articulation":"spiccato","at":0.5},
+    {"voice":"log_drum","articulation":"high","at":1,"velocity":70},
+    {"voice":"solo_violin","pitch":"D5","at":1.5,"duration":1.8},
+    {"voice":"xylophone","pitch":"F5","at":2,"velocity":65},
+    {"voice":"piccolo","pitch":"D6","articulation":"staccato","at":3,"velocity":68}
+  ]
+}
+```
+
+`python3 -m synthdive list`의 `vsco_articulations`와 `articulation_midi_ranges`에 주법과 음역이 표시됩니다. 렌더 보고서의 `vsco_takes`를 [녹음 목록](synthdive/banks/vsco.json)에서 찾으면 원본 경로, 기준 음, 강도, 보정값과 길이를 확인할 수 있습니다. `offset`과 `release_offset`은 원본을 32 kHz로 변환한 뒤의 위치이며 `gate`는 뱅크 안에서 지속음과 끝소리가 나뉘는 지점입니다.
+
+[음원 출처와 편집 내역](synthdive/banks/CREDITS.txt)에 기재한 CC0 원본을 폴더 구조 그대로 준비한 뒤, FFmpeg가 설치된 환경에서 `python3 tools/build_vsco.py /path/to/VSCO-2-CE`로 재빌드할 수 있습니다.
 
 ## 팀발레스 · 카우벨 · 클라베스 · 글로켄슈필 · 윈드차임
 

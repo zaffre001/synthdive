@@ -114,13 +114,26 @@ def let_go(sound, voice, key, layer, step, held):
     return True
 
 
-def sustain(sound, length):
+def sustain(sound, length, *, align=False):
     """Overlap the interior of a held bow stroke, leaving its attack intact."""
     if length <= len(sound):
         return sound
     start = len(sound)//4
     end = len(sound)*9//10
     overlap = len(sound)//7
+    if align:
+        # Match the phase where the two sides have equal gain. A fixed loop
+        # offset can cancel a nearly sinusoidal pipe or piccolo at every join.
+        overlap = min(overlap, RATE//16)
+        width = overlap//2
+        search = min(start, RATE//40)
+        center = (overlap-width)//2
+        ref = sound[end-overlap+center:end-overlap+center+width]
+        channel = np.argmax(np.sum(ref**2, axis=0))
+        trial = sound[start+center:start+center+width+search, channel]
+        corr = np.correlate(trial, ref[:, channel], mode="valid")
+        power = np.cumsum(np.r_[0., trial**2])
+        start += int(np.argmax(corr / np.sqrt(power[width:]-power[:-width]+1e-12)))
     hop = end-start-overlap
     phase = np.linspace(0, math.pi/2, overlap)[:, None]
     out = np.empty((length, 2))

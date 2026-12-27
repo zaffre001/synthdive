@@ -4,7 +4,7 @@ import re
 
 import numpy as np
 
-from . import bass, bowed, electric, harp, legato, marimba, piano, winds
+from . import bass, bowed, electric, harp, legato, marimba, piano, vsco, winds
 from . import orchestral_percussion as percussion
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
@@ -13,7 +13,7 @@ from .frets import string_id, render_phrase
 from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electric_amp, play
 
 VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare",
-          *PROGRAMS, *percussion.UNPITCHED, "drums", "foley", "sampler")
+          *PROGRAMS, *percussion.UNPITCHED, *vsco.STYLES, "drums", "foley", "sampler")
 ONE_SHOTS = {"piano": piano.ONE_SHOTS, "harp": harp.ONE_SHOTS, "marimba": marimba.ONE_SHOTS}
 TAU = 2 * np.pi
 
@@ -87,7 +87,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 drum_takes=None, string_takes=None, *, wind_takes=None, wind_adaptations=None,
                 piano_takes=None, harp_takes=None, harp_adaptations=None,
                 marimba_takes=None, marimba_adaptations=None, percussion_takes=None,
-                base_dir=".", output=None):
+                vsco_takes=None, base_dir=".", output=None):
     from .parts import expand
     from .sampler import Sampler
     project, sources, routes = expand(project)
@@ -129,10 +129,13 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if budget < 0:
                     raise ValueError("Exceeded combined voice time")
                 continue
-            if isinstance(event, dict) and percussion.handles(event):
+            if isinstance(event, dict) and (percussion.handles(event) or vsco.handles(event)):
                 if percussion.triangle_alias(event):
                     event = dict(event, voice="orchestral_triangle")
-                percussion.validate(event)
+                if event["voice"] in vsco.STYLES:
+                    vsco.validate(event)
+                else:
+                    percussion.validate(event)
                 offset = round(number(event, "at", 0, project["length"], 0)*unit*RATE)
                 if event["voice"] == "orchestral_triangle" and event.get("articulation") in ("damped", "muted"):
                     triangle_stops.append(offset)
@@ -217,7 +220,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     shake_index = 0
     buses = {}
     # Keep the original synth noise sequence for existing scores.
-    if any(percussion.handles(e) or e["voice"] in ("drums", "pizzicato", "spiccato") or
+    if any(percussion.handles(e) or vsco.handles(e) or e["voice"] in ("drums", "pizzicato", "spiccato") or
            electric.articulation(e) in electric.ARTICULATIONS or
            e.get("articulation") == "staccato" or
            (e["voice"] in ("piano", "harp") and "articulation" in e) or
@@ -227,7 +230,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
         try:
             voice = event["voice"]
             kit = voice == "drums"
-            orchestral = percussion.handles(event)
+            is_vsco = voice in vsco.STYLES
+            orchestral = is_vsco or percussion.handles(event)
             note = sampler.note(event) if voice == "sampler" else None
             shots = ONE_SHOTS.get(voice, {})
             if orchestral and "duration" not in event:
@@ -254,7 +258,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if "end_pitch" in event:
                     raise ValueError("end_pitch is not available on sampled instruments")
                 if orchestral:
-                    default = percussion.RELEASE[voice] if "duration" in event else 0
+                    releases = vsco.RELEASE if is_vsco else percussion.RELEASE
+                    default = releases[voice] if "duration" in event else 0
                 else:
                     default = 0 if note else PROGRAMS[voice][2]
                 tail = round(RATE * number(event, "release", 0, 12, default))
@@ -278,7 +283,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if type(velocity) is not int:
                     raise ValueError("velocity must be an integer")
                 style = electric.articulation(event)
-                if orchestral:
+                if is_vsco:
+                    choices, step = vsco.select(event, pitch, velocity)
+                    group = (voice, choices)
+                elif orchestral:
                     choices, step = percussion.select(event, pitch, velocity, n, shake_index)
                     if voice == "shaker" and style in (None, "shake"):
                         # Direction follows time, even across velocity layers.
@@ -300,7 +308,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 takes[group] = take+1
             if orchestral:
                 name = choices[take % len(choices)]
-                n, tail = percussion.limits(name, step, n, tail, "duration" in event)
+                if is_vsco:
+                    step, n, tail = vsco.plan(name, step, n, tail, "duration" in event)
+                else:
+                    n, tail = percussion.limits(name, step, n, tail, "duration" in event)
                 if voice == "orchestral_triangle" and triangle_stops and style in (None, "open", "roll"):
                     # Gripping the triangle stops any earlier ringing, even across a loop.
                     stop = min((t for t in triangle_stops if t > offset),
@@ -341,7 +352,9 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 budget -= outgoing[index].overlap
             if budget < 0:
                 raise ValueError("Exceeded 1800 seconds of combined voices")
-            if orchestral:
+            if is_vsco:
+                samples = vsco.stroke(name, step, velocity, n, tail, attack, vsco_takes)
+            elif orchestral:
                 samples = percussion.stroke(name, step, velocity, n, tail, attack,
                                              "duration" in event, percussion_takes)
             elif note:
@@ -428,6 +441,7 @@ def render(project, path, *, base_dir="."):
     bass_takes = set()
     drum_takes = set()
     percussion_takes = set()
+    vsco_takes = set()
     string_takes = set()
     wind_takes, wind_adaptations = set(), set()
     piano_takes = set()
@@ -437,7 +451,7 @@ def render(project, path, *, base_dir="."):
                       wind_takes=wind_takes, wind_adaptations=wind_adaptations, piano_takes=piano_takes,
                       harp_takes=harp_takes, harp_adaptations=harp_adaptations,
                       marimba_takes=marimba_takes, marimba_adaptations=marimba_adaptations,
-                      percussion_takes=percussion_takes, base_dir=base_dir, output=path)
+                      percussion_takes=percussion_takes, vsco_takes=vsco_takes, base_dir=base_dir, output=path)
     peak = number(project, "peak_db", -60, 0, -1)
     from .parts import expand
     from .sampler import sample_spec
@@ -447,6 +461,9 @@ def render(project, path, *, base_dir="."):
     if names or project.get("samples"):
         specs = project.get("samples", {})
         report["samples"] = {name: sample_spec(specs, name).copy() for name in sorted(names)}
+    if vsco_takes:
+        report["vsco_takes"] = sorted(vsco_takes)
+        report["credits"] = str(BANKS/"CREDITS.txt")
     if percussion_takes:
         report["percussion_takes"] = sorted(percussion_takes)
         report["credits"] = str(BANKS/"CREDITS.txt")

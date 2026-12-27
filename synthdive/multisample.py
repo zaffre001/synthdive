@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from .audio import RATE
-from .instruments import BANK_RATE, BANKS, envelope, resample, sample, sustain
+from .instruments import BANK_RATE, BANKS, envelope, looped_sample, resample, sample, sustain
 
 
 class SampleLibrary:
@@ -81,6 +81,8 @@ class SampleLibrary:
     def plan(self, name, step, held, tail, timed):
         m = self.catalog()[name]
         step *= 2**(-m.get("cents", 0)/1200)
+        if "loop_start" in m and timed:
+            return step, held, tail
         if "gate" in m:
             if not timed:
                 natural = round(m["gate"]/step)
@@ -96,7 +98,10 @@ class SampleLibrary:
             used.add(name)
         m = self.catalog()[name]
         pcm = sample(m["bank"], name)
-        if m.get("key_off"):
+        if "loop_start" in m:
+            sound = np.column_stack([looped_sample(channel, m["loop_start"], step, held+tail)
+                                     for channel in pcm.T])
+        elif m.get("key_off"):
             sound = key_off(pcm, m["gate"], step, held, tail, m["loop"])
         elif "gate" in m:
             sound = held_note(pcm, m["gate"], step, held, tail)

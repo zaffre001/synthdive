@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "source": "project",
+  "project": "SynthDive 효과음 스타일 비교",
+  "cue": "sfx-styles",
+  "role": "study",
+  "prompt": "효과음도 카툰풍, 실사풍, sf풍 게임장르마다 달라야하는데요",
+  "scene": {
+    "facts": [
+      "게임의 성격에 따라 효과음이 달라져야 한다는 피드백을 받았다."
+    ],
+    "assumptions": [
+      "이전 여섯 동작을 세 가상 게임에서 비교한다.",
+      "카툰풍 액션, 실사풍 근접전, SF 장비 전투를 가정한다. 공격은 무기 사용, 피격은 플레이어가 피해를 받는 순간으로 잡았다."
+    ],
+    "goal": "같은 행동의 의미를 유지하면서 각 게임의 소재와 움직임을 귀로 구별한다.",
+    "constraints": [
+      "《썰물의 종》의 음원과 선택 기록은 유지한다.",
+      "사용자 선택 전까지 세 시안을 개별 게임의 기본값으로 채택하지 않는다."
+    ],
+    "playback": "48 kHz 16비트 스테레오. 단독 비교용으로 각 악보에 peak_db를 기록했다. BGM은 섞지 않았다."
+  },
+  "renderer": "SynthDive · python3 -m examples.sfx_styles.render · seed 7",
+  "versions": [
+    {
+      "id": "cartoon-move",
+      "parent": null,
+      "style": "cartoon",
+      "action": "move",
+      "score": "output/cartoon/move.json",
+      "wav": "output/cartoon/move.wav",
+      "change": "짧게 튀는 방울에 나무와 마림바의 첫 타격을 붙였다."
+    },
+    {
+      "id": "cartoon-confirm",
+      "parent": null,
+      "style": "cartoon",
+      "action": "confirm",
+      "score": "output/cartoon/confirm.json",
+      "wav": "output/cartoon/confirm.wav",
+      "change": "두 번 튀며 마림바가 위로 도약한다."
+    },
+    {
+      "id": "cartoon-cancel",
+      "parent": null,
+      "style": "cartoon",
+      "action": "cancel",
+      "score": "output/cartoon/cancel.json",
+      "wav": "output/cartoon/cancel.wav",
+      "change": "음높이가 미끄러져 내려와 뜯은 현 위에서 멎는다."
+    },
+    {
+      "id": "cartoon-pickup",
+      "parent": null,
+      "style": "cartoon",
+      "action": "pickup",
+      "score": "output/cartoon/pickup.json",
+      "wav": "output/cartoon/pickup.wav",
+      "change": "마림바 네 음이 올라간 뒤 종이 남는다."
+    },
+    {
+      "id": "cartoon-attack",
+      "parent": null,
+      "style": "cartoon",
+      "action": "attack",
+      "score": "output/cartoon/attack.json",
+      "wav": "output/cartoon/attack.wav",
+      "change": "휘파람이 위로 휘었다가 종이와 바람 소리를 따라 떨어진다."
+    },
+    {
+      "id": "cartoon-hurt",
+      "parent": null,
+      "style": "cartoon",
+      "action": "hurt",
+      "score": "output/cartoon/hurt.json",
+      "wav": "output/cartoon/hurt.wav",
+      "change": "첫 타격 뒤 용수철의 반동이 다섯 번 작아진다."
+    },
+    {
+      "id": "realistic-move",
+      "parent": null,
+      "style": "realistic",
+      "action": "move",
+      "score": "output/realistic/move.json",
+      "wav": "output/realistic/move.wav",
+      "change": "키와 마우스의 짧은 접촉에 종이 마찰을 섞었다."
+    },
+    {
+      "id": "realistic-confirm",
+      "parent": null,
+      "style": "realistic",
+      "action": "confirm",
+      "score": "output/realistic/confirm.json",
+      "wav": "output/realistic/confirm.wav",
+      "change": "버튼을 누르고 걸쇠가 걸리면서 두 단계로 멎는다."
+    },
+    {
+      "id": "realistic-cancel",
+      "parent": null,
+      "style": "realistic",
+      "action": "cancel",
+      "score": "output/realistic/cancel.json",
+      "wav": "output/realistic/cancel.wav",
+      "change": "종이 마찰의 고역을 닫고 서랍이 멎는 소리를 붙였다."
+    },
+    {
+      "id": "realistic-pickup",
+      "parent": null,
+      "style": "realistic",
+      "action": "pickup",
+      "score": "output/realistic/pickup.json",
+      "wav": "output/realistic/pickup.wav",
+      "change": "주머니 마찰에 동전과 열쇠가 시차를 두고 부딪힌다."
+    },
+    {
+      "id": "realistic-attack",
+      "parent": null,
+      "style": "realistic",
+      "action": "attack",
+      "score": "output/realistic/attack.json",
+      "wav": "output/realistic/attack.wav",
+      "change": "칼이 지나가는 바람을 노이즈로 만들고 금속 떨림을 약하게 붙였다."
+    },
+    {
+      "id": "realistic-hurt",
+      "parent": null,
+      "style": "realistic",
+      "action": "hurt",
+      "score": "output/realistic/hurt.json",
+      "wav": "output/realistic/hurt.wav",
+      "change": "낮은 충격 뒤 천이 쓸리고 장비가 덜그럭거린다."
+    },
+    {
+      "id": "sci-fi-move",
+      "parent": null,
+      "style": "sci-fi",
+      "action": "move",
+      "score": "output/sci-fi/move.json",
+      "wav": "output/sci-fi/move.wav",
+      "change": "센서가 짧은 고음과 잡음으로 반응한다."
+    },
+    {
+      "id": "sci-fi-confirm",
+      "parent": null,
+      "style": "sci-fi",
+      "action": "confirm",
+      "score": "output/sci-fi/confirm.json",
+      "wav": "output/sci-fi/confirm.wav",
+      "change": "두 단계 신호가 겹쳐 안정된 수신음을 만든다."
+    },
+    {
+      "id": "sci-fi-cancel",
+      "parent": null,
+      "style": "sci-fi",
+      "action": "cancel",
+      "score": "output/sci-fi/cancel.json",
+      "wav": "output/sci-fi/cancel.wav",
+      "change": "떨리는 두 펄스가 낮아지며 끊긴다."
+    },
+    {
+      "id": "sci-fi-pickup",
+      "parent": null,
+      "style": "sci-fi",
+      "action": "pickup",
+      "score": "output/sci-fi/pickup.json",
+      "wav": "output/sci-fi/pickup.wav",
+      "change": "네 번의 스캔 뒤 길게 수신 신호가 남는다."
+    },
+    {
+      "id": "sci-fi-attack",
+      "parent": null,
+      "style": "sci-fi",
+      "action": "attack",
+      "score": "output/sci-fi/attack.json",
+      "wav": "output/sci-fi/attack.wav",
+      "change": "스위치와 짧은 충전 뒤 방전음이 급격히 하강한다."
+    },
+    {
+      "id": "sci-fi-hurt",
+      "parent": null,
+      "style": "sci-fi",
+      "action": "hurt",
+      "score": "output/sci-fi/hurt.json",
+      "wav": "output/sci-fi/hurt.wav",
+      "change": "충격과 유리 파편 뒤 끊어진 신호가 점점 낮아진다."
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "presented": [
+        "cartoon-move",
+        "realistic-move",
+        "sci-fi-move",
+        "cartoon-confirm",
+        "realistic-confirm",
+        "sci-fi-confirm",
+        "cartoon-cancel",
+        "realistic-cancel",
+        "sci-fi-cancel",
+        "cartoon-pickup",
+        "realistic-pickup",
+        "sci-fi-pickup",
+        "cartoon-attack",
+        "realistic-attack",
+        "sci-fi-attack",
+        "cartoon-hurt",
+        "realistic-hurt",
+        "sci-fi-hurt"
+      ],
+      "setting": "이동, 선택, 취소, 획득, 공격, 피격 순이다. 동작마다 카툰풍, 실사풍, SF풍을 0.8초 간격으로 들려준다.",
+      "previews": {
+        "comparison": "output/compare.wav",
+        "interactive": "output/SynthDive-SFX.html",
+        "cartoon": "output/cartoon/preview.wav",
+        "realistic": "output/realistic/preview.wav",
+        "sci-fi": "output/sci-fi/preview.wav"
+      },
+      "fixed": "여섯 동작의 의미, 제시 순서, 각 모음 안의 재생 간격, 시드.",
+      "hypothesis": "탄성, 물체의 마찰, 장치의 상태 변화로 각 게임의 성격을 드러낼 수 있다. 여러 요소가 함께 바뀌므로 한 요소의 선호로 해석하지 않는다.",
+      "question": "한 스타일에서 메뉴부터 피격까지 이어 들었을 때 다른 게임처럼 느껴지는 동작이 있나요?",
+      "feedback": [],
+      "choice": null,
+      "status": "pending",
+      "decision": "비교 시안으로 보관하고 게임별 적용 범위는 사용자 선택까지 미결로 둔다."
+    }
+  ],
+  "current": {
+    "accepted": null,
+    "resume_from": null,
+    "scope": "세 가상 게임의 여섯 동작 비교",
+    "keep": [
+      "동작별 발음 순서와 각 악보 원본"
+    ],
+    "avoid": [
+      "스타일 이름만으로 게임 전체의 선호를 정하는 것"
+    ],
+    "next": "지목한 스타일과 동작의 악보를 복사해 한 요소씩 바꾼다. 해당 게임의 BGM과 실제 입력 간격에서 다시 듣고 선택 범위를 기록한다."
+  }
+}

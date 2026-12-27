@@ -24,8 +24,8 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 fm_basses, tx81z_bass, lately_bass_dexed, tx81z_init_ea1, tx81z_dirty_grand, tx81z_drums, tx81z_percussion, tx81z_fx, tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 dx7_epianos, dx7_basses, dx7_bass, dx7_fx, dx7_epiano_1_hexter, dx7_epiano_bright_hexter, dx7_bass_1_hexter, dx7_brass_7_dexed, fm_basses, tx81z_bass, lately_bass_dexed, tx81z_init_ea1, tx81z_dirty_grand, tx81z_drums, tx81z_percussion, tx81z_fx, tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
 
 ## 음원 라이선스와 크레딧
@@ -57,6 +57,59 @@ python3 -m synthdive render output/drift.json --cc0-only -o output/edit.wav
 ```
 
 `python3 -m synthdive list`의 `attribution_sources`에서 출처별 라이선스와 해당 주법을 확인할 수 있습니다. 판별 대상은 내장 음원입니다. [WAV 샘플러](#wav-샘플러)로 불러온 파일의 라이선스는 직접 확인하세요. 전체 출처와 편집 내역은 [CREDITS.txt](synthdive/banks/CREDITS.txt)에 있으며 렌더 보고서의 `credits`가 그 경로입니다.
+## 게임 스타일별 효과음
+
+[같은 여섯 동작을 세 스타일로 비교](examples/sfx_styles/README.md)할 수 있습니다. 저장소 루트에서 다음 명령을 실행하면 마지막 줄이 오프라인 비교판 `examples/sfx_styles/output/SynthDive-SFX.html`과 전체 음원 묶음을 만듭니다.
+
+```sh
+python3 -m synthdive sfx attack --style cartoon --seed 7 -o output/swing.wav
+python3 -m synthdive sfx attack --style realistic --seed 7 -o output/blade.wav
+python3 -m synthdive sfx attack --style sci-fi --seed 7 -o output/blast.wav
+python3 -m examples.sfx_styles.render
+```
+
+`--style`은 메뉴 이동 `move`, 선택 `confirm`, 취소 `cancel`, 아이템 획득 `pickup`, 공격 `attack`, 피격 `hurt`에 적용합니다. `confirm`과 `pickup`은 생략하면 기존 소리를 냅니다. 나머지 네 동작에는 스타일을 지정하세요. `list`의 `sfx_styles`에서 조합을 확인할 수 있습니다. Python에서는 `preset("attack", seed=7, style="sci-fi")`로 편집 가능한 악보를 받습니다.
+
+[《궤도 7호》](examples/orbit7/README.md)에서 같은 SF 장비의 카툰풍과 실사풍을 들어 볼 수 있습니다. `python3 -m examples.orbit7.render`로 비교판과 음원을 만든 뒤 `examples/orbit7/output/Orbit7-Helmet.html`을 여세요.
+
+## Yamaha DX7 베이스와 일렉피아노
+
+`dx7_epianos`는 같은 건반을 약·중·강으로 치고 아르페지오와 화음을 들려줍니다. 0초에 E. Piano 1, 약 7초에 밝은 변형이 나옵니다. 두 음색 모두 [FreePats의 Hexter 재현판](https://freepats.zenvoid.org/ElectricPiano/synthesized-piano.html)입니다. 일렉피아노의 CC0 실기 단음은 확인하지 못했습니다.
+
+`dx7_basses`는 [oceansonmars가 DX7으로 표기한 단음](https://freesound.org/people/oceansonmars/packs/39764/)을 먼저 재생하고, 약 5.2초에 [Hexter의 BASS 1 재현판](https://freepats.zenvoid.org/Synthesizer/synth-bass.html)으로 같은 리프를 반복합니다. `blue_hour`는 두 일렉피아노와 Freesound 베이스, 짧은 브라스, TX81Z 드럼이 함께 연주하는 96 BPM 루프입니다.
+
+| voice 또는 개별 sfx 프리셋 | 출처 | 음역 또는 주법 | 샘플 수 |
+| --- | --- | --- | ---: |
+| `dx7_bass` | Freesound, DX7Bass | C1–G3 | 11 |
+| `dx7_fx` | Freesound, DX7 가공 녹음 | [flange](https://freesound.org/people/9voltplasma/sounds/721535/), [echo](https://freesound.org/people/cottager/sounds/90059/) | 2 |
+| `dx7_epiano_1_hexter` | Hexter, E. Piano 1 | E♭1–D7 | 36 |
+| `dx7_epiano_bright_hexter` | Hexter, 밝은 일렉피아노 | D1–G7 | 12 |
+| `dx7_bass_1_hexter` | Hexter, BASS 1 | E1–E6 | 9 |
+| `dx7_brass_7_dexed` | [Dexed, BRASS 7](https://freepats.zenvoid.org/Synthesizer/synth-brass.html) | C2–E7 | 10 |
+
+`dx7_bass`의 원본은 B♭1–A♭2 구간의 반음별 녹음입니다. 저음의 움직임은 유지하면서 기준음을 보정하고 바깥 음역은 가장 가까운 샘플로 연주합니다. 제작자는 구체적인 패치 번호나 녹음 경로를 명시하지 않았습니다. `dx7_fx`는 고정된 효과음이라 `pitch` 없이 `articulation`으로 선택합니다.
+
+`dx7_epiano_1_hexter`는 원본 SFZ에 따라 `velocity` 1–69, 70–109, 110–127에서 각각 다른 녹음을 고릅니다. 기본 릴리스는 0.4초이며 밝은 일렉피아노는 1.9초입니다. 일렉피아노와 베이스는 녹음 길이만큼 자연스럽게 감쇠합니다. 브라스는 `duration`이 길면 음의 중간 구간만 반복하고 건반을 놓으면 음역에 따라 0.2–0.5초 동안 감쇠합니다. `release`로 이 시간을 직접 지정할 수 있습니다.
+
+```sh
+python3 -m synthdive sfx dx7_epianos -o output/dx7_epianos.wav --score-out output/dx7_epianos.json
+python3 -m synthdive sfx dx7_basses -o output/dx7_basses.wav --score-out output/dx7_basses.json
+python3 -m synthdive bgm blue_hour --bars 8 -o output/blue_hour.wav --score-out output/blue_hour.json
+```
+
+```json
+{
+  "kind": "sfx", "length": 3,
+  "events": [
+    {"voice": "dx7_bass", "pitch": "C2", "duration": 0.64, "velocity": 98},
+    {"voice": "dx7_epiano_1_hexter", "pitch": "E4", "duration": 0.8, "velocity": 64},
+    {"voice": "dx7_epiano_1_hexter", "pitch": "G4", "at": 0.16, "duration": 0.64, "velocity": 85},
+    {"voice": "dx7_epiano_bright_hexter", "pitch": "D5", "at": 0.5, "duration": 0.6, "velocity": 82}
+  ]
+}
+```
+
+`python3 -m synthdive list`는 Freesound 녹음을 `dx7_patches`에, 소프트웨어 재현판을 `dx7_recreations`에 구분해 보여 줍니다. `dx7_articulations`와 `midi_ranges`에 주법과 음역이 나옵니다. 렌더 보고서의 `dx7_takes`로 [녹음 목록](synthdive/banks/dx7.json)에서 원본 경로와 제작 방식을 찾을 수 있습니다. [CC0 출처와 준비 방법](synthdive/banks/CREDITS.txt)에 맞춰 원본을 모은 다음 `python3 tools/build_dx7.py /path/to/source`로 다시 빌드하세요.
 
 ## TX81Z 베이스와 드럼, Lately Bass 재현판
 

@@ -5,7 +5,8 @@ import re
 
 import numpy as np
 
-from . import bass, bowed, electric, fm, harp, legato, licenses, marimba, piano, picking, vcsl, vsco, whammy, winds
+from . import (bass, bowed, dx7, electric, fm, harp, legato, licenses, marimba, piano, picking, vcsl, vsco,
+               whammy, winds)
 from . import orchestral_percussion as percussion
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
@@ -13,7 +14,8 @@ from .foley import add_clip
 from .frets import string_id, render_phrase
 from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electric_amp, play
 
-LIBRARIES = {voice: bank for bank in (vsco.BANK, vcsl.BANK, fm.BANK) for voice in bank.styles}
+SAMPLE_BANKS = (vsco.BANK, vcsl.BANK, fm.BANK, dx7.BANK)
+LIBRARIES = {voice: bank for bank in SAMPLE_BANKS for voice in bank.styles}
 VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare",
           *PROGRAMS, *percussion.UNPITCHED, *LIBRARIES, "drums", "foley", "sampler")
 ONE_SHOTS = {"piano": piano.ONE_SHOTS, "harp": harp.ONE_SHOTS, "marimba": marimba.ONE_SHOTS,
@@ -90,7 +92,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 drum_takes=None, string_takes=None, *, wind_takes=None, wind_adaptations=None,
                 piano_takes=None, harp_takes=None, harp_adaptations=None,
                 marimba_takes=None, marimba_adaptations=None, percussion_takes=None,
-                vsco_takes=None, vcsl_takes=None, fm_takes=None, picking_takes=None, sampled=None,
+                vsco_takes=None, vcsl_takes=None, fm_takes=None, dx7_takes=None, picking_takes=None,
+                sampled=None,
                 base_dir=".", output=None):
     from .parts import expand
     from .sampler import Sampler
@@ -246,7 +249,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     piano.prepare_pedals(pedals, frames if loop else 0)
     incoming, outgoing = legato.links(lines, frames if loop else 0)
     takes = {}
-    library_takes = {vsco.BANK: vsco_takes, vcsl.BANK: vcsl_takes, fm.BANK: fm_takes}
+    library_takes = {vsco.BANK: vsco_takes, vcsl.BANK: vcsl_takes, fm.BANK: fm_takes, dx7.BANK: dx7_takes}
     shake_index = 0
     buses = {}
     # Keep the original synth noise sequence for existing scores.
@@ -350,6 +353,9 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             if orchestral:
                 name = choices[take % len(choices)]
                 if library:
+                    # Some SFZ regions shorten the voice's default release.
+                    if "release" not in event and "release" in library.catalog()[name]:
+                        tail = min(tail, round(RATE*library.catalog()[name]["release"]))
                     step, n, tail = library.plan(name, step, n, tail, "duration" in event)
                 else:
                     n, tail = percussion.limits(name, step, n, tail, "duration" in event)
@@ -511,9 +517,7 @@ def render(project, path, *, base_dir=".", cc0_only=False):
     bass_takes = set()
     drum_takes = set()
     percussion_takes = set()
-    vsco_takes = set()
-    vcsl_takes = set()
-    fm_takes = set()
+    library_takes = {bank.name+"_takes": set() for bank in SAMPLE_BANKS}
     string_takes = set()
     wind_takes, wind_adaptations = set(), set()
     piano_takes = set()
@@ -523,8 +527,8 @@ def render(project, path, *, base_dir=".", cc0_only=False):
                       wind_takes=wind_takes, wind_adaptations=wind_adaptations, piano_takes=piano_takes,
                       harp_takes=harp_takes, harp_adaptations=harp_adaptations,
                       marimba_takes=marimba_takes, marimba_adaptations=marimba_adaptations,
-                      percussion_takes=percussion_takes, vsco_takes=vsco_takes, vcsl_takes=vcsl_takes,
-                      fm_takes=fm_takes, picking_takes=picking_takes, sampled=sampled,
+                      percussion_takes=percussion_takes, picking_takes=picking_takes, sampled=sampled,
+                      **library_takes,
                       base_dir=base_dir, output=path)
     peak = number(project, "peak_db", -60, 0, -1)
     from .parts import expand
@@ -535,9 +539,9 @@ def render(project, path, *, base_dir=".", cc0_only=False):
     if names or project.get("samples"):
         specs = project.get("samples", {})
         report["samples"] = {name: sample_spec(specs, name).copy() for name in sorted(names)}
-    for bank, used in ((vcsl.BANK, vcsl_takes), (vsco.BANK, vsco_takes), (fm.BANK, fm_takes)):
+    for field, used in library_takes.items():
         if used:
-            report[bank.name+"_takes"] = sorted(used)
+            report[field] = sorted(used)
             report["credits"] = str(BANKS/"CREDITS.txt")
     if percussion_takes:
         report["percussion_takes"] = sorted(percussion_takes)

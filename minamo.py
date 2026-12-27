@@ -13,6 +13,8 @@ in the research document:
 Winds stay within the genre's palette: a flute joins the tune in phrase five and leads
 the middle, a clarinet holds one inner note per chord, and a soft horn doubles the
 drone at the peak. Trumpet, trombone and timpani are left out on purpose.
+The flute is slurred (legato) and breathes every two bars; each breath ends on the
+recorded stop of the note.
 The tempo is fixed: phrase endings breathe through rests, not through slowing down.
 Run from the repository root:
     python3 minamo.py output/minamo.wav output/minamo.json
@@ -106,8 +108,11 @@ def compose(seed=5):
     events = []
     ROLES.clear()
 
-    def note(role, voice, beat, length, pitch, v, gain, pan=0, release=None, late=0):
+    def note(role, voice, beat, length, pitch, v, gain, pan=0, release=None, late=0, legato=False):
         e = dict(at=round(max(0, beat + late), 4), duration=round(length, 4), voice=voice, pitch=name(pitch + KEY), gain=gain, pan=pan)
+        if legato:
+            # notes that touch on one line are slurred: the next one starts without a new attack
+            e["articulation"] = "legato"
         if voice not in ("pad", "sine", "triangle", "bell"):
             e["velocity"] = max(1, min(127, int(round(v + rng.uniform(-3, 3)))))
         if release is not None:
@@ -127,14 +132,21 @@ def compose(seed=5):
                 v = soft - 14 + (8 if j == 0 else 0) - (3 if j in (2, 5) else 0)
                 note("left hand", "piano", b + j*.5, BAR - j*.5 - .04, left[idx], v, .48, -.12, 1.4, rng.uniform(-.008, .01))
             if tune:
-                for at, length, pitch in tune[i]:
+                for k, (at, length, pitch) in enumerate(tune[i]):
                     m = midi(pitch)
+                    after = tune[i][k+1:k+2] or (tune[i+1][:1] if i < 3 else [])
                     hold = max(length, BAR - at - .04) if length >= 1.5 else length + .2
                     # the flute doubles the piano quietly in its first phrase, then leads
                     lead = "f" in layers and p >= 5
                     note("melody", "piano", b + at, hold, m, mv + (4 if length >= 1.5 else 0) - 16*lead, .95, .1, 1.6, .02)
                     if "f" in layers:
-                        note("flute", "flute", b + at, length*.96, m, mv - (6 if lead else 16), .78 if lead else .42, -.2, .35, .03)
+                        # held to the next note so the phrase is slurred, with a breath every two bars;
+                        # the same note twice is tongued again. A note before a rest ends with the recorded stop.
+                        if second and k == len(tune[i]) - 1:
+                            sung = length - min(.4, max(.3, .3*length), .5*length)
+                        else:
+                            sung = length*(.88 if after and after[0][2] == pitch else 1)
+                        note("flute", "flute", b + at, sung, m, mv - (6 if lead else 16), .78 if lead else .42, -.2, .45, .03, legato=True)
                     if "o" in layers:
                         note("melody octave", "piano", b + at, hold, m - 12, mv - 14, .7, .02, 1.6, .02)
             if "p" in layers and not second:
@@ -163,4 +175,4 @@ if __name__ == "__main__":
     result = render(score, wav)
     if len(sys.argv) > 2:
         Path(sys.argv[2]).write_text(json.dumps(score, indent=2) + "\n", encoding="utf8")
-    print(json.dumps({k: v for k, v in result.items() if not k.endswith("takes") and k != "adaptations"} | {"events": len(score["events"])}))
+    print(json.dumps({k: v for k, v in result.items() if not k.endswith("takes") and not k.endswith("adaptations")} | {"events": len(score["events"])}))

@@ -6,6 +6,8 @@ AI 에이전트가 게임용 효과음과 배경음악을 설계하고 WAV로 �
 
 한 게임의 여러 소리를 만들 때는 [프로젝트별 BGM·효과음 가이드](docs/composition/project-audio.md)를 참고하세요. [《썰물의 종》의 기록](tidebell/audio-context.json)은 채택한 음원, 여러 곡의 공통점, 효과음의 청취 실험을 구분해 둡니다.
 
+새 곡을 쓸 때는 [선율과 코드 진행 직접 쓰기](docs/composition/melody.md)를 참고하세요. [《창가 한 자리》의 악보](examples/window_seat/score.py)에는 같은 네 음이 처음과 두 번째에 다르게 들리도록 쓴 과정이 담겨 있습니다. 선율만 고친 판과 화성만 고친 판을 따로 들을 수 있습니다.
+
 ## 빠른 시작
 
 [일렉기타 제작 노트 다운로드](docs/SynthDive-Guitar.docx)와 [풀밴드 세션 재현](#일렉기타-풀밴드-세션-재현)에서 태핑과 다이브밤을 넣은 완성본을 만들 수 있습니다. [페달과 레가토 예제](#일렉기타-페달과-레가토)에는 톤을 바꾸고 음을 이어 연주하는 방법이 있습니다.
@@ -15,6 +17,7 @@ Python 3.10 이상과 NumPy가 필요합니다. 저장소 루트에서 실행하
 ```sh
 python3 -m pip install -e .
 python3 -m synthdive list
+python3 -m examples.window_seat.score
 python3 -m synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json
 python3 -m synthdive bgm nocturne --bars 8 -o output/nocturne.wav --score-out output/nocturne.json
 python3 -m synthdive bgm grove --bars 8 -o output/grove.wav
@@ -25,7 +28,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 - 효과음은 choir_satb, choir_vowels, choir_pp, choir_messa, choir_forte, vocal_chop, choir, synth_vocal_chop, synth_choir, dx7_epianos, dx7_basses, dx7_bass, dx7_fx, dx7_epiano_1_hexter, dx7_epiano_bright_hexter, dx7_bass_1_hexter, dx7_brass_7_dexed, fm_basses, tx81z_bass, lately_bass_dexed, tx81z_init_ea1, tx81z_dirty_grand, tx81z_drums, tx81z_percussion, tx81z_fx, tx81z, tx81z_clavisynth, tx81z_fm_piano, tx81z_piano_1, vcsl_reeds, vcsl_flutes, vcsl_keys, vcsl_strings, vcsl_mbiras, vcsl_mallets, vcsl_drums, vcsl_effects, vsco_strings, vsco_winds, vsco_keys, vsco_bells, vsco_rhythm, vsco_effects, timbales, cowbell, claves, glockenspiel, wind_chimes, conga, quinto_techniques, bongo, cajon, tambourine, orchestral_triangle, shaker, timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, picking, guitar_ghost, power_chord, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 edm(보컬찹·콰이어, 128 BPM), future_bass(하프타임 드럼·보컬찹·콰이어, 150 BPM), blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 배경음악은 sketch(선율과 화성 진행을 생성하는 피아노, 96 BPM), edm(보컬찹·콰이어, 128 BPM), future_bass(하프타임 드럼·보컬찹·콰이어, 150 BPM), blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
 
 ## 음원 라이선스와 크레딧
@@ -1690,7 +1693,7 @@ print(render(score, "output/chase.wav"))
 | attack | 소리가 커지는 시간이며 박자와 무관하게 초 단위입니다. 기본 0.002초, 최대 10초이며 음 길이의 절반 이내로 제한됩니다. |
 | gain, pan | 상대 음량은 0~4(기본 1), 좌우 위치는 -1~1(기본 0)입니다. 전체 음량은 peak_db로 바꿉니다. |
 
-같은 실행 환경에서 악보와 시드를 고정하면 같은 PCM을 얻습니다. 시드만 변경해도 이미 저장된 악보의 음표는 그대로 유지됩니다. 음표 변주가 필요하면 새 시드로 프리셋을 다시 만드세요.
+같은 실행 환경에서 악보와 시드를 고정하면 같은 PCM을 얻습니다. 이미 저장된 악보의 `seed`를 바꿔도 음표는 그대로 유지됩니다. 프리셋을 다시 만들 때도 `nocturne`과 `grove`처럼 연주 타이밍과 세기만 달라지는 곡이 있습니다. [시드별 초안 비교 예제](examples/sketch/README.md)는 `bgm sketch`의 동작을 보여 줍니다.
 
 ## 라이선스
 

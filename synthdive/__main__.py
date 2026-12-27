@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
-from . import bass, bowed, harp, piano, winds
+from . import bass, bowed, harp, marimba, piano, winds
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import VOICES
 from .frets import TUNING, TECHNIQUES
@@ -15,6 +15,7 @@ from .instruments import DRUMS, PROGRAMS
 from .parts import catalog as parts
 from .presets import BGM, SFX
 from .sampler import MODES
+from .nonghyeon import SHAPES
 
 
 def pitch_value(value):
@@ -40,6 +41,8 @@ def sample_commands(commands):
     sample.add_argument("--pitch", type=pitch_value, help="Target pitch (note or Hz)")
     sample.add_argument("--transpose", type=float, default=0, help="Relative shift in semitones")
     sample.add_argument("--tune-cents", type=float, default=0)
+    sample.add_argument("--nonghyeon", choices=SHAPES, help="String pressure gesture")
+    sample.add_argument("--pluck-response", action="store_true", help="Soften light plucks and lift their tails")
     sample.add_argument("--key", help="Target loop key, e.g. F#m (keeps the original scale type)")
     sample.add_argument("--source-key", help="Original loop key (default from filename)")
     sample.add_argument("--mode", choices=MODES, help="Default classic, or stretch with key or timing options")
@@ -88,11 +91,14 @@ def main():
             ranges["key_release"] = {"piano": PROGRAMS["piano"][:2]}
             for style, limits in harp.RANGES.items():
                 ranges[style] = {"harp": limits}
+            for style in marimba.ARTICULATIONS:
+                ranges[style] = {"marimba": PROGRAMS["marimba"][:2]}
             for style in winds.ARTICULATIONS:
                 ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
-            result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, drum_pieces=list(DRUMS),
+            result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
+                          drum_pieces=list(DRUMS),
                           tunings=TUNING, techniques=TECHNIQUES, piano_articulations=piano.ARTICULATIONS,
-                          harp_articulations=harp.ARTICULATIONS,
+                          harp_articulations=harp.ARTICULATIONS, marimba_articulations=marimba.ARTICULATIONS,
                           articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES,
                               **ranges,
                               **{k: {"electric_guitar": v} for k, v in ARTICULATIONS.items()},

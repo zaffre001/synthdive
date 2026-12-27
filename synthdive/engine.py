@@ -4,7 +4,7 @@ import re
 
 import numpy as np
 
-from . import bass, bowed, electric, harp, legato, piano, winds
+from . import bass, bowed, electric, harp, legato, marimba, piano, winds
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
 from .foley import add_clip
@@ -13,6 +13,7 @@ from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electr
 
 VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare",
           *PROGRAMS, "drums", "foley", "sampler")
+ONE_SHOTS = {"piano": piano.ONE_SHOTS, "harp": harp.ONE_SHOTS, "marimba": marimba.ONE_SHOTS}
 TAU = 2 * np.pi
 
 
@@ -84,13 +85,14 @@ def synth(voice, n, start, end, attack, rng):
 def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None,
                 drum_takes=None, string_takes=None, *, wind_takes=None, wind_adaptations=None,
                 piano_takes=None, harp_takes=None, harp_adaptations=None,
-                base_dir=".", output=None):
+                marimba_takes=None, marimba_adaptations=None, base_dir=".", output=None):
     from .parts import expand
     from .sampler import Sampler
     project, sources, routes = expand(project)
-    fields(project, "kind bpm length seed peak_db events room reverb_seconds samples")
+    fields(project, "kind bpm length seed peak_db events room reverb_seconds samples soft_clip")
     sampler = Sampler(project.get("samples", {}), base_dir, output)
     room = number(project, "room", 0, 1, 0)
+    soft_clip = number(project, "soft_clip", 0, 4, 0)
     decay = number(project, "reverb_seconds", .2, 12) if "reverb_seconds" in project else None
     kind = project.get("kind")
     if kind not in ("sfx", "bgm"):
@@ -128,8 +130,11 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 piano.validate(event)
             elif isinstance(event, dict) and event.get("voice") == "harp" and "articulation" in event:
                 harp.validate(event)
+            elif isinstance(event, dict) and event.get("voice") == "marimba" and "articulation" in event:
+                marimba.validate(event)
             elif isinstance(event, dict) and event.get("voice") == "sampler":
-                fields(event, "at duration voice sample mode pitch transpose tune_cents gain pan attack velocity release")
+                fields(event, "at duration voice sample mode pitch transpose tune_cents gain pan attack velocity "
+                              "release nonghyeon pluck_response")
             else:
                 fields(event, "at duration voice pitch end_pitch gain pan attack velocity release piece muted string fret moves drive articulation vibrato_cents bend_semitones flam_ms line")
             voice = event.get("voice")
@@ -149,7 +154,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 winds.validate(event)
             elif isinstance(style, str) and style in bass.ARTICULATIONS:
                 bass.validate(event)
-            elif voice != "piano" and not (voice == "harp" and "articulation" in event):
+            elif voice != "piano" and not (voice in ("harp", "marimba") and "articulation" in event):
                 electric.validate(event)
             if event.get("articulation") == "pinch_harmonic":
                 if voice not in PINCH_RANGES:
@@ -210,7 +215,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             voice = event["voice"]
             kit = voice == "drums"
             note = sampler.note(event) if voice == "sampler" else None
-            shots = piano.ONE_SHOTS if voice == "piano" else harp.ONE_SHOTS if voice == "harp" else {}
+            shots = ONE_SHOTS.get(voice, {})
             if event.get("articulation") in shots and "duration" not in event:
                 n = shots[event["articulation"]]
                 if not loop:
@@ -276,6 +281,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 samples = drum(piece, velocity, take, n, flam_ms=event.get("flam_ms"),
                                extend="duration" in event, used=drum_takes)
                 n = len(samples)
+            elif voice == "marimba" and style and "duration" not in event:
+                tail = 0
             elif voice == "harp" and style in harp.ONE_SHOTS:
                 if "pitches" in event:
                     budget -= (n+tail)*(len(event["pitches"])-1)
@@ -300,6 +307,9 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 raise ValueError("Exceeded 1800 seconds of combined voices")
             if note:
                 samples = note.play(n, tail, velocity, attack)
+            elif voice == "marimba" and style:
+                samples = marimba.stroke(event, pitch, velocity, n, tail, attack,
+                                          marimba_takes, marimba_adaptations)
             elif voice == "harp" and style:
                 samples = harp.gesture(event, pitch, velocity, take, n, tail, attack, unit,
                                        harp_takes, harp_adaptations)
@@ -367,6 +377,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             send += bus*effects.get("reverb_send", 1)
     if room:
         add_room(mix, room, loop, decay, send)
+    if soft_clip:
+        np.tanh(mix*soft_clip, out=mix)
     return mix
 
 
@@ -380,9 +392,11 @@ def render(project, path, *, base_dir="."):
     wind_takes, wind_adaptations = set(), set()
     piano_takes = set()
     harp_takes, harp_adaptations = set(), set()
+    marimba_takes, marimba_adaptations = set(), set()
     mix = mix_project(project, recorded, harmonics, electric_takes, bass_takes, drum_takes, string_takes,
                       wind_takes=wind_takes, wind_adaptations=wind_adaptations, piano_takes=piano_takes,
                       harp_takes=harp_takes, harp_adaptations=harp_adaptations,
+                      marimba_takes=marimba_takes, marimba_adaptations=marimba_adaptations,
                       base_dir=base_dir, output=path)
     peak = number(project, "peak_db", -60, 0, -1)
     from .parts import expand
@@ -391,6 +405,10 @@ def render(project, path, *, base_dir="."):
     if project.get("samples"):
         names = {e["sample"] for e in project["events"] if e["voice"] == "sampler"}
         report["samples"] = {name: project["samples"][name].copy() for name in sorted(names)}
+    if marimba_takes:
+        report["marimba_takes"] = sorted(marimba_takes)
+        report["marimba_adaptations"] = sorted(marimba_adaptations)
+        report["credits"] = str(BANKS/"CREDITS.txt")
     if harp_takes:
         report["harp_takes"] = sorted(harp_takes)
         report["harp_adaptations"] = sorted(harp_adaptations)

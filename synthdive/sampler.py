@@ -12,6 +12,7 @@ import numpy as np
 from .audio import RATE, measure
 from .engine import fields, hz, number
 from .instruments import envelope, interpolate
+from .nonghyeon import Nonghyeon, bend, shape_pluck
 
 MODES = ("classic", "loop", "stretch")
 KEY = re.compile(r"([A-G])([#b]?)(maj(?:or)?|min(?:or)?|m)?", re.I)
@@ -235,6 +236,9 @@ class Note:
     sound: np.ndarray
     step: float
     mode: str
+    pitch: float = 440
+    nonghyeon: Nonghyeon | None = None
+    pluck_response: bool = False
 
     @property
     def frames(self):
@@ -242,6 +246,11 @@ class Note:
 
     def play(self, held, tail, velocity, attack):
         length = held + tail
+        positions = None
+        if self.nonghyeon and self.mode != "classic":
+            # Read enough of the source for a faster bend before looping or stretching.
+            positions = self.nonghyeon.positions(length, self.pitch)
+            length = math.ceil(positions[-1])+1
         count = self.frames if self.mode == "stretch" else min(length, self.frames)
         if self.step == 1:
             sound = self.sound[:count].astype(float)/32768
@@ -260,7 +269,20 @@ class Note:
             sound = repeat(sound, length)
         elif self.mode == "stretch":
             sound = stretch(sound, length)
-        return envelope(sound, held, tail, velocity, attack)
+        if positions is not None:
+            sound = bend(sound, positions)
+        sound = envelope(sound, held, tail, velocity, attack)
+        if self.nonghyeon and self.mode == "classic":
+            # In classic mode the one-shot's decay follows the speed of the string.
+            sound = bend(sound, self.nonghyeon.positions(len(sound), self.pitch))
+        if self.pluck_response:
+            shape_pluck(sound, velocity)
+        if self.nonghyeon or self.pluck_response:
+            # A falling bend may end before reaching the source's own fade.
+            fade = min(len(sound)//2, round(.0049*RATE))
+            if fade:
+                sound[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        return sound
 
 
 class Sampler:
@@ -270,11 +292,12 @@ class Sampler:
         self.specs = specs
         self.loaded = {}
         self.roots = {}
+        self.nonghyeon = {}
         self.base = Path(base_dir)
         self.output = Path(output).resolve() if output is not None else None
         for name, spec in specs.items():
             try:
-                fields(spec, "file root transpose tune_cents mode start end reverse")
+                fields(spec, "file root transpose tune_cents mode start end reverse nonghyeon pluck_response")
                 if not isinstance(name, str) or not name.strip():
                     raise ValueError("Expected a sample name")
                 if not isinstance(spec.get("file"), str) or not spec["file"].strip():
@@ -287,6 +310,9 @@ class Sampler:
                     hz(spec["root"])
                 number(spec, "transpose", -36, 36, 0)
                 number(spec, "tune_cents", -100, 100, 0)
+                self.nonghyeon[name] = Nonghyeon.parse(spec.get("nonghyeon", "off"))
+                if type(spec.get("pluck_response", False)) is not bool:
+                    raise ValueError("pluck_response must be a boolean")
                 if self.output is not None:
                     path = self.base/spec["file"]
                     if path.resolve() == self.output or (self.output.exists() and path.exists()
@@ -303,6 +329,10 @@ class Sampler:
         mode = event.get("mode", spec.get("mode", "classic"))
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
+        gesture = Nonghyeon.parse(event["nonghyeon"]) if "nonghyeon" in event else self.nonghyeon[name]
+        pluck = event.get("pluck_response", spec.get("pluck_response", False))
+        if type(pluck) is not bool:
+            raise ValueError("pluck_response must be a boolean")
         if name not in self.loaded:
             try:
                 self.loaded[name] = read_region(self.base/spec["file"], spec)
@@ -314,16 +344,20 @@ class Sampler:
         semitones = number(event, "transpose", -36, 36, spec.get("transpose", 0))
         cents = number(event, "tune_cents", -100, 100, spec.get("tune_cents", 0))
         ratio = 2**((semitones + cents/100)/12)
+        root = spec.get("root", "auto")
         if "pitch" in event:
-            root = spec.get("root", "auto")
             if root == "auto":
                 if name not in self.roots:
                     self.roots[name] = detect_pitch(sound, rate)
                 root = self.roots[name]
                 if root is None:
                     raise ValueError(f"samples.{name}: no stable pitch, specify root or use transpose")
-            ratio *= hz(event["pitch"])/hz(root)
-        note = Note(sound, rate/RATE * ratio, mode)
+            pitch = hz(event["pitch"])
+            ratio *= pitch/hz(root)
+        else:
+            # Without a target, never require pitch detection for relative playback.
+            pitch = 440 if root == "auto" else hz(root)
+        note = Note(sound, rate/RATE * ratio, mode, pitch*2**(semitones/12), gesture, pluck)
         if note.frames < 6 or (mode == "stretch" and note.frames > RATE*120):
             raise ValueError("Sample at this pitch is too short or too long to process")
         return note
@@ -331,7 +365,8 @@ class Sampler:
 
 def sample_score(path, *, start=0, end=None, reverse=False, root="auto", pitch=None,
                  transpose=0, tune_cents=0, mode=None, duration=None, stretch=None,
-                 source_bpm=None, bpm=None, source_key=None, key=None, attack=.0004, release=0):
+                 source_bpm=None, bpm=None, source_key=None, key=None, attack=.0004, release=0,
+                 nonghyeon=None, pluck_response=False):
     """Build an editable, single-event score with an absolute source path."""
     path = Path(path).resolve()
     if key is not None:
@@ -359,6 +394,12 @@ def sample_score(path, *, start=0, end=None, reverse=False, root="auto", pitch=N
         raise ValueError("loop requires duration")
     spec["mode"] = mode
     event = dict(voice="sampler", sample="source", attack=attack, release=release)
+    if nonghyeon is not None:
+        event["nonghyeon"] = nonghyeon
+    if type(pluck_response) is not bool:
+        raise ValueError("pluck_response must be a boolean")
+    if pluck_response:
+        event["pluck_response"] = True
     if pitch is not None:
         event["pitch"] = pitch
     sampler = Sampler({"source": spec}, ".", None)

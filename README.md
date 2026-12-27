@@ -18,9 +18,48 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 마림바 싱글 스트로크 · 더블 스트로크 · 롤 · 데드 스트로크
+
+`voice`를 `marimba`로 지정하고 `pitch`에 F2–C7의 음을 입력합니다. 주법을 생략하면 기존 VCSL 단음을 사용합니다. `raindrops`는 네 주법을 섞은 108 BPM 마림바 독주 루프입니다.
+
+| `articulation` | 음원 | `velocity`에 따라 선택하는 강약 |
+|---|---|---|
+| `single_stroke` | 양모 말렛 단음 30개 | 1–57 pp, 58–97 mf, 98–127 ff |
+| `double_stroke` | 실제 롤의 마지막 두 타격 25구간 | 1–97 mf, 98–127 ff |
+| `roll` | 말렛으로 연타한 롤 30개 | 1–57 pp, 58–97 mf, 98–127 ff |
+| `dead_stroke` | 말렛으로 음판의 울림을 막은 타격 25개 | 1–75 pp, 76–127 ff |
+
+- 한 강약 안에서 가장 가까운 녹음을 고르고 측정된 주파수에 맞춰 이조합니다. 원본 85개에 더블 스트로크용 구간 25개를 표시했습니다. 같은 손으로 두 번 친 전용 녹음인지는 확인되지 않았습니다.
+- 더블 스트로크는 두 음 사이의 울림과 마지막 타격의 감쇠까지 이어서 재생합니다. 기본 간격은 원본의 84~142 ms를 이조 비율에 따라 조정한 값입니다. 원하는 간격이 있으면 `gap_ms`를 60~180으로 지정합니다.
+- `duration`을 생략하면 해당 녹음을 끝까지 재생합니다. 지정하면 그 길이 뒤에 `release`(기본 0.48초)가 시작됩니다. 더블 스트로크의 둘째 타격까지 들으려면 충분한 길이를 확보하세요. 롤은 긴 음에 중간 연타 구간을 겹쳐 이어 붙이고 끝에는 실제 음판의 감쇠음을 붙입니다.
+
+```json
+{
+  "kind": "sfx", "length": 5, "room": 0.12,
+  "events": [
+    {"voice":"marimba","articulation":"single_stroke","at":0.05,"pitch":"C4","velocity":85},
+    {"voice":"marimba","articulation":"dead_stroke","at":0.9,"pitch":"C4","velocity":85},
+    {"voice":"marimba","articulation":"double_stroke","at":1.6,"pitch":"G4","gap_ms":115},
+    {"voice":"marimba","articulation":"roll","at":2.35,"pitch":"C5","duration":1.7,"release":0.6}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive sfx marimba_single_stroke -o output/marimba_single_stroke.wav
+python3 -m synthdive sfx marimba_double_stroke -o output/marimba_double_stroke.wav
+python3 -m synthdive sfx marimba_roll -o output/marimba_roll.wav
+python3 -m synthdive sfx marimba_dead_stroke -o output/marimba_dead_stroke.wav
+python3 -m synthdive bgm raindrops --bars 4 -o output/raindrops.wav --score-out output/raindrops.json
+```
+
+[아이오와 대학교의 마림바 녹음](https://theremin.music.uiowa.edu/Mismarimba.html)은 Andrew Thierauf가 연주했습니다. [대학의 사용 안내](https://theremin.music.uiowa.edu/MIS.html)에 따라 프로젝트에 사용할 수 있습니다. [출처](synthdive/banks/CREDITS.txt)와 [녹음별 음높이 및 위치](synthdive/banks/marimba_techniques.json)는 뱅크에 포함됩니다. 렌더 결과의 `marimba_takes`로 사용한 항목을 찾고 `marimba_adaptations`에서 롤을 활용한 더블 스트로크를 확인할 수 있습니다.
+
+재빌드할 때는 위 목록의 pp·mf 옥타브 AIFF와 [개별 ff 스테레오 AIFF](https://theremin.music.uiowa.edu/MIS-Pitches-2012/MISmarimba2012.html)를 같은 폴더에 모은 뒤 FFmpeg가 설치된 환경에서 `python3 tools/build_marimba.py /path/to/takes`를 실행하세요.
 
 ## 하프 글리산도 · 아르페지오 · 하모닉스 · 뮤트
 
@@ -766,6 +805,41 @@ python3 -m synthdive sample samples/pad.wav --mode loop --duration 6 -o output/p
 
 `file`, `start`, `end`, `reverse`, `root`는 샘플 정의에 둡니다. `mode`, `transpose`, `tune_cents`는 이벤트에서 덮어쓸 수 있습니다. `pitch`를 생략하면 기준음 분석 없이 상대 이조만 적용합니다. `duration`은 BGM에서 박 수, 효과음에서 초입니다. `attack`과 `release`는 초 단위이며 기본값은 각각 0.0004와 0입니다. 파트 레이어에도 `voice`와 `sample`을 지정할 수 있습니다.
 
+### 샘플러로 농현 연주하기
+
+줄을 뜯은 뒤 음높이가 변하는 모양을 `nonghyeon`으로 정합니다. 다음 악보를 프로젝트 루트에 `nonghyeon.json`으로 저장하고 `samples/pluck.wav`에 단음 WAV를 준비하세요.
+
+```json
+{
+  "kind": "sfx", "length": 4, "room": 0.18, "soft_clip": 1.7,
+  "samples": {
+    "string": {"file": "samples/pluck.wav", "root": "auto", "pluck_response": true}
+  },
+  "events": [
+    {"voice": "sampler", "sample": "string", "pitch": "D4", "duration": 0.8, "nonghyeon": "light"},
+    {"voice": "sampler", "sample": "string", "pitch": "E4", "at": 0.8, "duration": 0.6, "nonghyeon": "push"},
+    {"voice": "sampler", "sample": "string", "pitch": "G4", "at": 1.4, "duration": 1.7, "release": 0.4,
+     "nonghyeon": {"shape": "sing", "depth": 0.8, "speed": 1.1}}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive render nonghyeon.json -o output/nonghyeon.wav
+```
+
+| `shape` | 연주 방식 |
+| --- | --- |
+| `light`, `sing` | 처음 뜯는 소리를 살린 뒤 가볍게 또는 깊게 떱니다. |
+| `lean`, `settle` | 살짝 낮게 시작해 떨거나, 떨다가 끝음을 살짝 내립니다. |
+| `push`, `rise` | 줄을 눌러 143센트 올렸다가 놓거나, 61센트 아래에서 시작해 목표음으로 올라갑니다. |
+| `soft`, `fall` | 소리를 낸 뒤 각각 23센트, 62센트 내립니다. |
+| `off` | 농현을 끕니다. 기본값입니다. |
+
+- 이름만 지정하거나 객체로 `shape`와 함께 음높이 변화 폭 `depth`(0~2배), 동작 속도 `speed`(0.25~4배)를 지정합니다. 두 배율은 기본 1이며 `depth`가 0이면 농현을 끕니다. 속도는 음표의 시작 위치와 길이에 영향을 주지 않습니다.
+- `pluck_response: true`는 약하게 뜯은 음의 날카로운 소리를 줄이고 줄의 여운을 키웁니다. 기본값은 `false`입니다. `nonghyeon`과 `pluck_response`는 각각 샘플 정의, 파트 레이어, 이벤트 순으로 뒤의 설정이 우선합니다.
+- 한 음을 미리 들으려면 `python3 -m synthdive sample samples/pluck.wav --pitch G4 --nonghyeon sing --pluck-response -o output/note.wav`를 실행하세요. `python3 -m synthdive list`의 `sampler_nonghyeon`에 지원하는 이름이 나옵니다.
+
 ### 마이크 녹음
 
 ```sh
@@ -817,6 +891,7 @@ print(render(score, "output/chase.wav"))
 | bpm | bgm에서 필수이며 30~300입니다. |
 | seed | 0~4294967295 정수입니다. 기본 0이며 프리셋 변주와 노이즈에 사용합니다. |
 | peak_db | 전체 믹스의 샘플 피크 목표값입니다. 기본 -1, 범위 -60~0 dBFS입니다. |
+| soft_clip | 잔향까지 합친 전체 믹스에 `tanh(신호 × soft_clip)`을 적용한 뒤 `peak_db`에 맞춥니다. 값이 클수록 큰 소리의 피크를 부드럽게 누릅니다. 범위는 0~4이며 기본값 0에서는 처리를 건너뜁니다. |
 | events | 1~4096개의 이벤트 배열입니다. 릴리스를 포함해 모든 이벤트의 길이를 합쳐 최대 1800초입니다. |
 
 각 이벤트에 voice 또는 [part](#파트-프리셋)와 duration이 필요합니다. 드럼 키트와 classic 모드의 sampler는 duration을 생략할 수 있습니다. 같은 at 값으로 여러 음을 겹쳐 화음이나 복합 효과음을 만듭니다.

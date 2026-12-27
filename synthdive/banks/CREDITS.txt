@@ -232,3 +232,25 @@ time stretching, panning and reverb. See harp_techniques.json for exact
 source files and intervals. Custom arpeggios use individual Concert Harp
 notes from Versilian Studios VCSL (CC0 1.0), referenced as harp/key_layer.
 https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+
+SynthDive — marimba articulations
+
+University of Iowa Electronic Music Studios, Musical Instrument Samples
+(MIS), created by Lawrence Fritts. Marimba performed by Andrew Thierauf,
+recorded March 20, 2013 in an anechoic chamber by Daniel Frantz and Will Huff.
+The University permits use of these recordings in any project without
+restrictions. Collection and usage terms
+https://theremin.music.uiowa.edu/MIS.html
+Octave recordings, including yarn mallet strikes, rolls and dead strokes
+https://theremin.music.uiowa.edu/Mismarimba.html
+Individually edited ff stereo recordings
+https://theremin.music.uiowa.edu/MIS-Pitches-2012/MISmarimba2012.html
+
+85 selected recordings. Trimmed, high-pass filtered, noise-reduced on
+quiet takes, normalized, faded and resampled to stereo 32 kHz. The 25
+double_stroke regions reference the final two consecutive hits of recorded
+rolls, including the release of the bar. The source does not identify the
+hand or sticking pattern. They are not dedicated double-stroke recordings.
+See marimba_techniques.json for source names, dynamics, pitch, timing and
+offsets. Playback may transpose, retime the gap, extend the roll or vary
+the level, panning and room response.

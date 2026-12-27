@@ -5,14 +5,15 @@ from .foley import hit
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept
 
+MARIMBA_DEMOS = ("marimba_single_stroke", "marimba_double_stroke", "marimba_roll", "marimba_dead_stroke")
 HARP_DEMOS = ("harp_glissando", "harp_arpeggio", "harp_harmonic", "harp_mute")
 PIANO_DEMOS = ("piano_sustain_pedal", "piano_key_release", "piano_pedal_noise", "piano_glissando")
 WIND_DEMOS = ("wind_legato", "wind_staccato", "wind_vibrato", "wind_flutter_tonguing")
 STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -31,6 +32,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in MARIMBA_DEMOS:
+            return marimba_demo(name.removeprefix("marimba_"), seed)
         if name in HARP_DEMOS:
             return harp_demo(name.removeprefix("harp_"), seed)
         if name in PIANO_DEMOS:
@@ -103,6 +106,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "raindrops":
+        return raindrops(seed, bpm, bars)
     if name == "waterlily":
         return waterlily(seed, bpm, bars)
     if name == "piano_study":
@@ -513,3 +518,55 @@ def waterlily(seed, bpm, bars):
                                direction="up", duration=1.54, velocity=73, gain=.32))
     return dict(kind="bgm", seed=seed, length=4*bars, bpm=86 if bpm is None else bpm,
                 events=events, room=.24, reverb_seconds=2.8)
+
+
+def marimba_demo(style, seed):
+    rng = random.Random(seed)
+    events = []
+
+    def strike(at, pitch, level, pan, **options):
+        events.append(dict(voice="marimba", articulation=style, at=at, pitch=pitch,
+                           velocity=level+rng.randint(-3, 3), pan=pan, **options))
+
+    if style == "roll":
+        strike(.06, "C4", 75, -.13, duration=1.65, release=.55)
+        strike(2.18, "G4", 90, .12, duration=1.36, release=.57)
+        strike(4.03, "C5", 104, .18, duration=2.22, release=.7)
+        length = 7.9
+    elif style == "double_stroke":
+        for i, pitch in enumerate(("G3", "C4", "E4", "G4", "C5")):
+            strike(.06+.8*i, pitch, (83, 93, 104, 89, 100)[i], .095*(i-2))
+        length = 5.6
+    else:
+        # Same pitches and dynamics for an easy open-versus-stopped comparison.
+        for i, pitch in enumerate(("C3", "G3", "C4", "E4", "G4", "C5", "C5")):
+            strike(.06+i*.52, pitch, (80, 69, 91, 104, 92, 53, 102)[i], .075*(i-3))
+        length = 4.5 if style == "dead_stroke" else 5.45
+    return dict(kind="sfx", seed=seed, length=length, events=events, room=.075)
+
+
+def raindrops(seed, bpm, bars):
+    """A syncopated two-register marimba loop with a roll across each bar line."""
+    rng = random.Random(seed)
+    events = []
+    shapes = (("G3 D4", "B4 A4 D5 G4"), ("E3 B3", "G4 B4 E5 D5"),
+              ("C3 G3", "E5 D5 G4 B4"), ("D3 A3", "A4 F#4 E4 A4"))
+    for bar in range(bars):
+        base = bar*4
+        bass, lead = (s.split() for s in shapes[bar%4])
+
+        def hit(style, beat, pitch, level, pan, **options):
+            events.append(dict(voice="marimba", articulation=style, at=base+beat,
+                               velocity=level+rng.randint(-4, 4), pitch=pitch, pan=pan, **options))
+
+        hit("single_stroke", 0, bass[0], 91, -.23, duration=1.12)
+        hit("dead_stroke", .75, bass[1], 80, -.12)
+        hit("single_stroke", 1.5, bass[1], 73, -.17, duration=.58)
+        hit("dead_stroke", 2.25, bass[0], 85, -.28)
+        hit("dead_stroke", 3.25, bass[1], 65, -.09)
+        hit("single_stroke", .25, lead[0], 93, .14)
+        hit("double_stroke", 1, lead[1], 89, .07)
+        hit("single_stroke", 1.88, lead[2], 100, .24)
+        hit("roll", 2.75, lead[3], 71, .18, duration=1.29, release=.39, gain=.72)
+    return dict(kind="bgm", bpm=108 if bpm is None else bpm, seed=seed, length=4*bars,
+                room=.18, reverb_seconds=1.76, events=events)

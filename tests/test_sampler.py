@@ -157,6 +157,106 @@ class SamplerTests(unittest.TestCase):
             self.assertEqual(abs(sound[RATE//2:]).max(), 0)
             self.assertAlmostEqual(frequency(sound[:, ::-1]), pitch, delta=.5)
 
+    def test_nonghyeon_vibrato_follows_the_pluck(self):
+        for shape, pitches in (("light", [440, 442.5, 439, 442.5]), ("sing", [440, 449, 437, 449.5])):
+            sound = mix_project(sample_score(self.source, pitch="A4", nonghyeon=shape))
+            for t, pitch in zip((.02, .15, .22, .32), pitches):
+                window = sound[round((t-.018)*RATE):round((t+.018)*RATE)]
+                self.assertAlmostEqual(frequency(window), pitch, delta=.75)
+
+    def test_nonghyeon_push_is_a_timed_pitch_change(self):
+        score = sample_score(self.source, mode="loop", duration=.9, nonghyeon="push")
+        sound = mix_project(score)
+        for t, cents in [(.04, 0), (.285, 143), (.8, 0)]:
+            window = sound[round((t-.03)*RATE):round((t+.03)*RATE)]
+            self.assertAlmostEqual(frequency(window), 440*2**(cents/1200), delta=.5)
+        score["events"][0]["nonghyeon"] = dict(shape="push", speed=2, depth=.5)
+        faster = mix_project(score)
+        self.assertAlmostEqual(frequency(faster[round(.129*RATE):round(.159*RATE)]),
+                               440*2**(71.5/1200), delta=.5)
+        self.assertEqual(faster.shape, sound.shape)
+
+    def test_nonghyeon_preserves_loop_and_stretch_note_off(self):
+        for mode in ("loop", "stretch"):
+            with self.subTest(mode=mode):
+                score = sample_score(self.source, mode=mode, duration=.9, nonghyeon="push")
+                sound = mix_project(score)
+                self.assertEqual(len(sound), round(.9*RATE))
+                self.assertGreater(sound[-RATE//50:].std(), .1)
+                self.assertEqual(sound[-1, 0], 0)
+        # The bend reads past .45 s. Use the real tail before looping back to the start.
+        x = tone(440)
+        x[:round(.45*RATE)] = 0
+        write_wav(self.source, x)
+        loop = mix_project(sample_score(self.source, mode="loop", duration=.45, nonghyeon="push"))
+        self.assertGreater(loop[-RATE//50:].std(), .1)
+
+    def test_nonghyeon_stereo_continuity_and_short_notes(self):
+        x = tone(440, seconds=1.5)
+        write_wav(self.source, np.column_stack([x, -x]))
+        dry = mix_project(sample_score(self.source))
+        shapes = json.loads(self.cli("list").stdout)["sampler_nonghyeon"]
+        self.assertEqual(set(shapes), {"off", "light", "lean", "sing", "settle", "push", "rise", "soft", "fall"})
+        for shape in shapes:
+            with self.subTest(shape=shape):
+                score = sample_score(self.source, nonghyeon=shape)
+                sound = mix_project(score)
+                self.assertEqual(sound.shape, dry.shape)
+                self.assertEqual(np.array_equal(sound, dry), shape == "off")
+                np.testing.assert_allclose(sound[:, 0], -sound[:, 1], atol=.0001)
+                self.assertLess(np.abs(np.diff(sound[:, 0])).max(), .035)
+                self.assertEqual(sound[-1, 0], 0)
+                score["events"][0].update(duration=.001, pluck_response=True)
+                short = mix_project(score)
+                self.assertGreater(short.std(), 0)
+                self.assertEqual(abs(short[47:]).max(), 0)
+
+    def test_nonghyeon_defaults_overrides_and_summed_effects(self):
+        score = sample_score(self.source, pitch="A4", duration=.7)
+        plain = mix_project(score)
+        spec, event = score["samples"]["source"], score["events"][0]
+        spec.update(nonghyeon="light", pluck_response=True)
+        played = mix_project(score)
+        self.assertGreater(played[12000:18000].std(), plain[12000:18000].std()*1.8)
+        event.update(nonghyeon="off", pluck_response=False)
+        np.testing.assert_array_equal(mix_project(score), plain)
+        event.update(nonghyeon=dict(shape="sing", depth=0))
+        np.testing.assert_array_equal(mix_project(score), plain)
+        layer = dict(voice="sampler", sample="source", nonghyeon="sing", pluck_response=False)
+        score.update(parts={"lead": {"layers": [layer]}}, events=[dict(part="lead", pitch="A4", duration=.7)])
+        np.testing.assert_array_equal(mix_project(score), mix_project(sample_score(
+            self.source, pitch="A4", duration=.7, nonghyeon="sing")))
+        score["events"][0].update(nonghyeon="light", pluck_response=True)
+        np.testing.assert_array_equal(mix_project(score), played)
+        wet = mix_project(dict(score, room=.2))
+        np.testing.assert_allclose(mix_project(dict(score, room=.2, soft_clip=1.7)), np.tanh(1.7*wet))
+
+    def test_nonghyeon_validation(self):
+        score = sample_score(self.source)
+        for value in (True, None, [], "bad", {}, {"shape": []}, {"shape": "light", "depth": True},
+                      {"shape": "sing", "speed": 0}, {"shape": "push", "depth": 2.1},
+                      {"shape": "rise", "extra": 2}):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, r"events\[0\]: nonghyeon"):
+                mix_project(dict(score, events=[dict(score["events"][0], nonghyeon=value)]))
+        for invalid in ({"nonghyeon": "bad"}, {"pluck_response": 1}):
+            with self.assertRaisesRegex(ValueError, "samples.source"):
+                mix_project(dict(score, samples={"source": dict(score["samples"]["source"], **invalid)}))
+        with self.assertRaisesRegex(ValueError, "soft_clip"):
+            mix_project(dict(score, soft_clip=5))
+        with self.assertRaisesRegex(ValueError, r"events\[0\]"):
+            mix_project(dict(score, events=[dict(voice="sine", duration=.2, nonghyeon="sing")]))
+
+    def test_nonghyeon_cli_score_replays_without_script(self):
+        score = self.folder/"voice.json"
+        out, again = self.folder/"voice.wav", self.folder/"again.wav"
+        self.cli("sample", self.source, "--pitch", "G4", "--nonghyeon", "settle",
+                 "--pluck-response", "--score-out", score, "-o", out)
+        event = json.loads(score.read_text())["events"][0]
+        self.assertEqual(event["nonghyeon"], "settle")
+        self.assertIs(event["pluck_response"], True)
+        self.cli("render", score, "-o", again)
+        self.assertEqual(out.read_bytes(), again.read_bytes())
+
     def test_cli_relative_path_round_trip_and_stdin(self):
         score = self.folder/"new"/"take.json"
         out = self.folder/"output.wav"

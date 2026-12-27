@@ -108,7 +108,15 @@ https://github.com/user-attachments/assets/8360156d-6c25-43dd-a288-665c0fe32788
 
 ## クイックスタート
 
-SynthDive は Python 3.10 以上で動作し、必要なパッケージは NumPy だけです。楽器の録音が同梱されているため、リポジトリの容量は約 1.4 GB あります。まずリポジトリを取得してインストールします。
+いちばん早い方法は、エージェントにインストールを任せることです。Codex や Claude Code のようにシェルを実行できるエージェントに、次の 1 行を貼り付けてください。
+
+```text
+https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md を読んで、その手順どおりに SynthDive をインストールしてください。
+```
+
+エージェントは [INSTALL.md](INSTALL.md) の手順に沿ってリポジトリを取得し、仮想環境にインストールし、効果音を 1 つレンダリングしてインストールを確認したあと、インストール先と使い方を知らせます。
+
+自分でインストールする場合は、以下の手順に従ってください。SynthDive は Python 3.10 以上で動作し、必要なパッケージは NumPy だけです。楽器の録音が同梱されているため、ダウンロードは約 1.5 GB で、インストール後は約 3 GB のディスクを使用します。まずリポジトリを取得してインストールします。
 
 ```sh
 git clone https://github.com/zaffre001/synthdive.git

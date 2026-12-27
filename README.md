@@ -108,7 +108,15 @@ There are broadly three ways to make game audio with an agent. You can have it o
 
 ## Quick start
 
-SynthDive runs on Python 3.10 or later, and NumPy is the only package it needs. The repository is about 1.4 GB because the instrument recordings come with it. First, clone the repository and install it.
+The fastest way is to let your agent install it. Paste the line below into an agent that can run a shell, such as Codex or Claude Code.
+
+```text
+Read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it to install SynthDive.
+```
+
+The agent follows [INSTALL.md](INSTALL.md). It clones the repository, installs it into a virtual environment, renders one sound effect to confirm the install, and then tells you where it is installed and how to use it.
+
+To install it by hand, follow the steps below. SynthDive runs on Python 3.10 or later, and NumPy is the only package it needs. The instrument recordings come with it, so the download is about 1.5 GB and the install uses about 3 GB of disk. First, clone the repository and install it.
 
 ```sh
 git clone https://github.com/zaffre001/synthdive.git

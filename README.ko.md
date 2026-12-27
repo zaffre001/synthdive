@@ -108,7 +108,15 @@ https://github.com/user-attachments/assets/8360156d-6c25-43dd-a288-665c0fe32788
 
 ## 빠른 시작
 
-SynthDive는 Python 3.10 이상에서 실행되며, 필요한 패키지는 NumPy뿐입니다. 악기 녹음이 함께 들어 있어 저장소 용량은 약 1.4GB입니다. 먼저 저장소를 받아 설치합니다.
+가장 빠른 방법은 에이전트에게 설치를 맡기는 것입니다. Codex나 Claude Code처럼 셸을 실행할 수 있는 에이전트에 아래 한 줄을 붙여 넣으세요.
+
+```text
+https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md 를 읽고 그대로 따라서 SynthDive를 설치해 줘.
+```
+
+에이전트는 [INSTALL.md](INSTALL.md)의 절차에 따라 저장소를 받고, 가상 환경에 설치하고, 효과음 하나를 렌더해 설치를 확인한 뒤 설치 위치와 사용법을 알려 줍니다.
+
+직접 설치하려면 아래 순서를 따르세요. SynthDive는 Python 3.10 이상에서 실행되며, 필요한 패키지는 NumPy뿐입니다. 악기 녹음이 함께 들어 있어 약 1.5GB를 내려받으며, 설치 후에는 디스크를 약 3GB 사용합니다. 먼저 저장소를 받아 설치합니다.
 
 ```sh
 git clone https://github.com/zaffre001/synthdive.git

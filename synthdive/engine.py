@@ -1,10 +1,11 @@
 """Render time in seconds for one-shots and quarter notes for loops."""
 import math
+from pathlib import Path
 import re
 
 import numpy as np
 
-from . import bass, bowed, electric, fm, harp, legato, marimba, piano, picking, vcsl, vsco, whammy, winds
+from . import bass, bowed, electric, fm, harp, legato, licenses, marimba, piano, picking, vcsl, vsco, whammy, winds
 from . import orchestral_percussion as percussion
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
@@ -89,7 +90,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 drum_takes=None, string_takes=None, *, wind_takes=None, wind_adaptations=None,
                 piano_takes=None, harp_takes=None, harp_adaptations=None,
                 marimba_takes=None, marimba_adaptations=None, percussion_takes=None,
-                vsco_takes=None, vcsl_takes=None, fm_takes=None, picking_takes=None, base_dir=".", output=None):
+                vsco_takes=None, vcsl_takes=None, fm_takes=None, picking_takes=None, sampled=None,
+                base_dir=".", output=None):
     from .parts import expand
     from .sampler import Sampler
     project, sources, routes = expand(project)
@@ -443,12 +445,16 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     electric_takes.add(name)
             elif "string" in event:
                 samples = render_phrase(event, unit, n, tail, velocity, attack, recorded)
+                if sampled is not None:
+                    sampled.add(voice)
             elif "articulation" in event:
                 samples, name = pinch(voice, pitch, velocity, n, tail, attack, take, event, unit)
                 if harmonics is not None:
                     harmonics.add(name)
             elif acoustic:
                 samples = play(voice, pitch, velocity, n, tail, attack, take, event.get("muted", False))
+                if sampled is not None:
+                    sampled.add(voice)
             elif not kit:
                 end = hz(event.get("end_pitch", pitch))
                 samples = synth(voice, n, pitch, end, attack, rng)[:, None]
@@ -490,8 +496,15 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     return mix
 
 
-def render(project, path, *, base_dir="."):
+def render(project, path, *, base_dir=".", cc0_only=False):
+    """Write the WAV and report what it contains.
+
+    Recordings that require attribution are listed in the report and in a
+    credits file beside the WAV. With cc0_only such a score is refused and
+    nothing is written.
+    """
     recorded = set()
+    sampled = set()
     harmonics = set()
     electric_takes = set()
     picking_takes = set()
@@ -511,13 +524,13 @@ def render(project, path, *, base_dir="."):
                       harp_takes=harp_takes, harp_adaptations=harp_adaptations,
                       marimba_takes=marimba_takes, marimba_adaptations=marimba_adaptations,
                       percussion_takes=percussion_takes, vsco_takes=vsco_takes, vcsl_takes=vcsl_takes,
-                      fm_takes=fm_takes, picking_takes=picking_takes,
+                      fm_takes=fm_takes, picking_takes=picking_takes, sampled=sampled,
                       base_dir=base_dir, output=path)
     peak = number(project, "peak_db", -60, 0, -1)
     from .parts import expand
     from .sampler import sample_spec
     project = expand(project)[0]
-    report = {**export(mix, path, peak), "loop": project["kind"] == "bgm"}
+    report = {"loop": project["kind"] == "bgm"}
     names = {e["sample"] for e in project["events"] if e["voice"] == "sampler"}
     if names or project.get("samples"):
         specs = project.get("samples", {})
@@ -575,4 +588,22 @@ def render(project, path, *, base_dir="."):
         if any(m["technique"] == "tap" for e in project["events"] for m in e.get("moves", [])):
             adaptations.add("electric_guitar: tap from hammer_on with modeled fret contact")
         report["adaptations"] = sorted(adaptations)
+    credits = licenses.attributions(report, sampled)
+    if credits and cc0_only:
+        raise ValueError(licenses.refusal(credits))
+    report = {**export(mix, path, peak), **report, "attribution_required": bool(credits)}
+    sidecar = credits_path(path)
+    if credits:
+        report["attributions"] = [item["text"] for item in credits]
+        report["licenses"] = sorted({item["license"] for item in credits})
+        sidecar.write_text(licenses.credits_text(Path(path).name, credits), encoding="utf8")
+        report["credits_file"] = str(sidecar.resolve())
+    elif sidecar.is_file() and sidecar.read_text(encoding="utf8", errors="replace").startswith(licenses.HEADER):
+        # The same output no longer contains the recordings an earlier render credited.
+        sidecar.unlink()
     return report
+
+
+def credits_path(path):
+    path = Path(path)
+    return path.with_name(path.stem+".credits.txt")

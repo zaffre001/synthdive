@@ -11,6 +11,7 @@ the research document; the other battle devices below are common practice, not f
 - a chromatic run and drum rolls lead back to the start.
 Sections: theme 8, theme with new colours 8, B 8, theme in F 8, return 8.
 Melody notes are written once and played on parts (stacks of voices, see the README).
+Part effects put the accompanying brass and the timpani further back than the melody.
 Orchestration: trumpet has the theme first, then violins with flute and oboe; trombones
 and tuba play the syncopated chords; horns hold the chords and double the theme below;
 timpani mark the 3+3+2 accents.
@@ -105,6 +106,11 @@ PARTS = {
     "violins_flute_horn": {"layers": [VIOLINS, dict(voice="flute", gain=.45, pan=-.1),
                                       dict(voice="horn", gain=.73, pan=-.15, octave=-1)]},
 }
+# The accompanying brass and the timpani sit at the back of the hall: more of them reaches
+# the reverb and their top end is rolled off. Melody parts stay in front.
+BACK_ROW = ("horn", "trumpet", "trombone", "tuba", "timpani")
+BACK = dict(reverb_send=1.8, lowpass=6000)
+PARTS.update({voice + "_back": {"layers": [dict(voice=voice)], "effects": BACK} for voice in BACK_ROW})
 ROLES = []
 
 
@@ -119,8 +125,12 @@ class Score:
         return max(1, min(127, int(round(v + self.rng.uniform(-3, 3)))))
 
     def note(self, role, voice, beat, length, pitch, v, gain, pan=0, release=None):
-        e = dict(at=round(beat*self.unit, 4), duration=round(length*self.unit, 4), voice=voice, pitch=name(pitch),
+        e = dict(at=round(beat*self.unit, 4), duration=round(length*self.unit, 4), pitch=name(pitch),
                  velocity=self.vel(v), gain=gain, pan=pan)
+        if voice in BACK_ROW:
+            e["part"] = voice + "_back"
+        else:
+            e["voice"] = voice
         if release is not None:
             e["release"] = release
         self.events.append(e)
@@ -261,7 +271,7 @@ def intro(seed=4):
     s.roll(4, 4, CHORDS["A7"][0], 50, 116)
     s.snare_roll(6, 2, 50, 112)
     # 2.5 s after the last beat for the tail; the loop starts at INTRO_SECONDS
-    return dict(kind="sfx", length=INTRO_SECONDS + 2.5, seed=seed, room=.28, reverb_seconds=2.2, events=s.events)
+    return dict(kind="sfx", length=INTRO_SECONDS + 2.5, seed=seed, parts=PARTS, room=.28, reverb_seconds=2.2, events=s.events)
 
 
 def read(path):
@@ -289,7 +299,12 @@ if __name__ == "__main__":
         out[:len(first)] += first
         out[start:start + len(loop)] += loop
         out[start + len(loop):] += loop
+        # Where the intro's tail overlaps the loop the sum can pass full scale: turn the preview down.
+        over = 20*math.log10(abs(out).max()/10**(-1/20))
+        if over > 0:
+            out /= 10**(over/20)
+            print(json.dumps({"preview_lowered_db": round(over, 2)}))
         with wave.open(sys.argv[4], "wb") as f:
             f.setnchannels(2), f.setsampwidth(2), f.setframerate(RATE)
-            f.writeframes((np.clip(out, -1, 1)*32767).astype("<i2").tobytes())
+            f.writeframes((out*32767).astype("<i2").tobytes())
     print(json.dumps({k: v for k, v in result.items() if not k.endswith("takes") and k != "adaptations"} | {"events": len(score["events"])}))

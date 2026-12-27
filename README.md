@@ -12,8 +12,8 @@
 <h3 align="center">A game audio engine that AI can operate directly, and a programmable DAW</h3>
 
 <p align="center">
-  Write notes and timbres as JSON and get a WAV back.<br>
-  No GUI, no API key, no network.
+  The agent writes a score as JSON and SynthDive renders it to WAV.<br>
+  It runs locally and offline, with no API key.
 </p>
 
 <p align="center">
@@ -25,18 +25,20 @@
 
 <p align="center">
   <a href="#listen">Listen</a> ·
-  <a href="#sound-in-30-seconds">Quick start</a> ·
+  <a href="#quick-start">Quick start</a> ·
   <a href="#hand-it-to-your-agent">Hand it to your agent</a> ·
-  <a href="#whats-inside">Built-in sounds</a> ·
+  <a href="#built-in-sounds">Built-in sounds</a> ·
   <a href="#codex-and-openai-sound">Codex + OpenAI Sound</a> ·
   <a href="docs/reference.md">Reference</a>
 </p>
 
 ---
 
+SynthDive is a DAW that AI uses. If you ask a coding agent for music with a prompt alone, you get low-quality audio. If you use a generative audio model, parts of the result drift off tempo and it is hard to fix individual notes. SynthDive was built to solve this problem. It is a game audio engine for agents and a programmable DAW, in which the agent writes the score itself, analyzes the result in numbers and changes only the part it wants.
+
 ## Listen
 
-Every clip was rendered by SynthDive from a score in this repository. Press play and turn the sound on. GitHub starts its players muted.
+Start by listening to music and sound effects made with SynthDive. Every clip below was rendered as is from a score in this repository. GitHub starts its players muted, so turn the sound on after you press play.
 
 <table>
   <tr>
@@ -45,14 +47,14 @@ Every clip was rendered by SynthDive from a score in this repository. Press play
 https://github.com/user-attachments/assets/4aff3c6f-c8bb-4d6b-87ab-b0a4cfab6790
 
 <b>Tidebell</b><br>
-Village, field, dungeon and battle themes for one game. <a href="tidebell/README.md">Docs</a>
+The village, field, dungeon and battle themes of one game, played in sequence. <a href="tidebell/README.md">Read the production notes</a>
     </td>
     <td width="50%" valign="top">
 
 https://github.com/user-attachments/assets/9f0ed749-6df7-4172-8bbb-b27f67a50016
 
 <b>The Black Gate</b><br>
-A boss battle for SATB choir and orchestra. <a href="examples/choir/BATTLE.md">Docs</a>
+Boss battle music written for SATB choir and orchestra. <a href="examples/choir/BATTLE.md">Read the production notes</a>
     </td>
   </tr>
   <tr>
@@ -61,14 +63,14 @@ A boss battle for SATB choir and orchestra. <a href="examples/choir/BATTLE.md">D
 https://github.com/user-attachments/assets/2c8b691c-5f08-4fcc-b2b3-c5ede4e24e37
 
 <b>Window Seat</b><br>
-One piano phrase, revised as melody and as harmony. <a href="examples/window_seat/score.py">Score</a>
+A piano piece finished by revising the melody and the harmony of one phrase separately. <a href="examples/window_seat/score.py">See the score</a>
     </td>
     <td width="50%" valign="top">
 
 https://github.com/user-attachments/assets/bb31e6bc-06cd-447c-bbd8-aa3de1dde346
 
 <b>SFX styles</b><br>
-Six actions in cartoon, realistic and sci-fi. <a href="examples/sfx_styles/README.md">Docs</a>
+The same six actions, each made in a cartoon, a realistic and a sci-fi texture. <a href="examples/sfx_styles/README.md">Read the production notes</a>
     </td>
   </tr>
   <tr>
@@ -77,36 +79,36 @@ Six actions in cartoon, realistic and sci-fi. <a href="examples/sfx_styles/READM
 https://github.com/user-attachments/assets/3145615f-bd09-46b6-86e2-1a4a781bf32f
 
 <b>Orbit 7</b><br>
-The same sci-fi equipment in two treatments. <a href="examples/orbit7/README.md">Docs</a>
+The sounds of the same sci-fi equipment, made in two treatments for comparison. <a href="examples/orbit7/README.md">Read the production notes</a>
     </td>
     <td width="50%" valign="top">
 
 https://github.com/user-attachments/assets/8360156d-6c25-43dd-a288-665c0fe32788
 
 <b>Electric guitar session</b><br>
-Tapping, dive bombs and a full band. <a href="examples/guitar">Scores and TAB</a>
+A guitar solo with tapping and whammy bar techniques, played over a full band. <a href="examples/guitar">See the scores and TAB</a>
     </td>
   </tr>
 </table>
 
-Recordings used in these clips are credited in [CREDITS.md](docs/assets/demos/CREDITS.md).
+The sources of the recordings used in these clips are listed in [CREDITS.md](docs/assets/demos/CREDITS.md).
 
-## Why SynthDive
+## How it differs from existing options
 
-Coding agents read and write text. A DAW is driven with a mouse, and a generative audio model gives you a result you cannot edit note by note. SynthDive treats a whole piece as one text score, so an agent can write it, check the result in numbers instead of by ear, change a single note in bar three and render again.
+There are broadly three ways to make game audio with an agent. You can have it operate a GUI DAW, leave the work to a generative audio model, or have it write scores for SynthDive. The three differ as follows.
 
 | | GUI DAW | Generative audio model | SynthDive |
 | --- | :---: | :---: | :---: |
-| Operated directly by an agent | Hard | Prompt only | Score JSON and CLI |
-| Change one note | Yes | Regenerate | Yes |
-| Same input, same output | Depends on the project | Not guaranteed | Fixed down to the seed |
-| Track changes in git | Binary project file | Prompt only | Score diff |
-| Source attribution | Tracked by hand | Per the service's terms | Detected on every render |
+| How the agent works with it | Needs screen control | Prompt only | Score JSON and CLI |
+| Changing a single note | Possible | Regenerates everything | Possible |
+| Same input, same output | Depends on project settings | Not guaranteed | Always, for the same seed |
+| Tracking changes in git | Project file is binary | Only the prompt remains | Shown as a score diff |
+| Source attribution | Tracked by hand | Follows the service's terms | Detected on every render |
 | Where it runs | Desktop app | Cloud | Local, offline |
 
-## Sound in 30 seconds
+## Quick start
 
-You need Python 3.10 or later. The repository is about 1.4 GB because of the built-in recordings.
+SynthDive runs on Python 3.10 or later, and NumPy is the only package it needs. The repository is about 1.4 GB because the instrument recordings come with it. First, clone the repository and install it.
 
 ```sh
 git clone https://github.com/zaffre001/synthdive.git
@@ -114,21 +116,21 @@ cd synthdive
 python3 -m pip install -e .
 ```
 
-Render one sound effect and eight bars of background music.
+Once it is installed, make one sound effect and eight bars of background music.
 
 ```sh
 synthdive sfx pickup --seed 7 -o output/item.wav
 synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json
 ```
 
-Each command returns one line of JSON. An agent uses it to check the length, level, loop boundary and whether attribution is required. Only some of the fields are shown here.
+When a render finishes, SynthDive prints information about the result as one line of JSON. The agent reads this output to check that the length and level are right, that the loop joins smoothly and whether attribution is required. Below are the main fields from the output of the `trail` render.
 
 ```json
 {"path": "output/trail.wav", "seconds": 19.2, "peak_dbfs": -1.0, "rms_dbfs": -18.191,
  "boundary_delta": 0.0086, "loop": true, "attribution_required": false, "score": "output/trail.json"}
 ```
 
-Edit the score saved by `--score-out` and render it again. Only what you changed sounds different.
+With the `--score-out` option, the score used for the render is saved as a JSON file. If you change only the notes you want in that file and render it again, you get audio in which only those parts differ.
 
 ```sh
 synthdive render output/trail.json -o output/trail-v2.wav
@@ -136,27 +138,27 @@ synthdive render output/trail.json -o output/trail-v2.wav
 
 ## Hand it to your agent
 
-Open the repository in any agent that can use a shell, such as Codex or Claude Code, and ask. The agent reads [AGENTS.md](AGENTS.md) and the [composition guide](docs/composition/README.md), then writes the score itself.
+SynthDive is made to be handed to an agent rather than driven by typing commands yourself. Open this repository in an agent that can run a shell, such as Codex or Claude Code, and describe the sound you want in words. For example:
 
 ```text
 Read AGENTS.md in this repository and work with SynthDive.
-Write a 16-bar field BGM loop for a rainy harbor town, and three
-sound effects (item pickup, menu select, cancel) built from the same materials.
-Keep the scores and a record of your decisions under audio/.
+Write a 16-bar field BGM loop that suits a rainy harbor town.
+Also make one sound effect each for item pickup, menu select and cancel, in timbres that fit the BGM.
+Keep the scores and your working notes in the audio/ folder.
 ```
 
-What is there for agents:
+The agent then reads [AGENTS.md](AGENTS.md) and the [composition guide](docs/composition/README.md) and writes the score itself. The material it needs for the work is included in the repository.
 
-- **Composition guides**: [writing melodies and chord progressions directly](docs/composition/melody.md), [musical conventions by scene](docs/composition/scenes.md), and the [per-project audio guide](docs/composition/project-audio.md)
-- **Feedback records**: a [procedure](docs/composition/feedback.md) for keeping what was heard and changed next to the score, so the next task can build on it
-- **Machine-readable output**: one line of JSON on stdout on success, and exit code 1 with a JSON error on stderr on failure
-- **Catalog**: `synthdive list` returns the voices, presets, articulations, ranges and sources as JSON
+- **Composition guides**: these explain [how to write melodies and chord progressions directly](docs/composition/melody.md), the [musical conventions of each kind of scene](docs/composition/scenes.md), and [how to keep the sound of one game consistent](docs/composition/project-audio.md).
+- **Feedback records**: when what was heard and changed is kept next to the score, the next task can pick up from it. The [feedback procedure](docs/composition/feedback.md) explains how to record it.
+- **JSON output**: when a command succeeds it prints the result as one line of JSON on standard output, and when it fails it exits with code 1 and prints a JSON error on standard error. This lets the agent read the result right away and decide what to do next.
+- **Catalog**: running `synthdive list` shows the available voices, presets, articulations, ranges and sources as JSON.
 
 The guides and the reference are currently written in Korean.
 
-## A score is the project file
+## Working with scores
 
-A score is an array of events. You can render one straight from standard input.
+In SynthDive, the score is the project file. A score is JSON that lists, as events, which note to play in which voice and when. You can also pass one on standard input and render it straight away without creating a file, as below.
 
 ```sh
 synthdive render - -o output/spark.wav <<'JSON'
@@ -170,7 +172,7 @@ synthdive render - -o output/spark.wav <<'JSON'
 JSON
 ```
 
-In Python, load a preset and change only the events you want.
+You can do the same work from Python. The following example loads the `pursuit` preset, halves only the hi-hat and renders the result.
 
 ```python
 from synthdive import preset, render
@@ -182,27 +184,27 @@ for event in score["events"]:
 print(render(score, "output/chase.wav"))
 ```
 
-What you used to do in a DAW happens inside the same score.
+Work that you would do with a mouse in a DAW is done in SynthDive with score fields or commands. Common tasks map as follows.
 
-| In a DAW | In SynthDive |
+| Task in a DAW | How to do it in SynthDive |
 | --- | --- |
-| Layering instruments on a track, keyboard splits | Layers, note ranges and velocity ranges in [part presets](docs/reference.md#파트-프리셋) |
-| Insert effects | [Part effects](docs/reference.md#파트-이펙트) and 14 guitar pedals |
-| Slicing, tuning and time-stretching samples | The `classic`, `loop` and `stretch` modes of the [WAV sampler](docs/reference.md#wav-샘플러) |
-| Fitting a loop to the song's key and BPM | `synthdive sample loop.wav --key Am --bpm 100` |
-| Recording from a microphone | `synthdive record --seconds 3` (needs FFmpeg) |
-| Master level | `peak_db`, `soft_clip`, `room` |
+| Layering several instruments on one track, or splitting the keyboard | Set a note range and a velocity range for each layer in a [part preset](docs/reference.md#파트-프리셋) |
+| Adding effects | Use [part effects](docs/reference.md#파트-이펙트) and the 14 guitar pedals |
+| Slicing, tuning and stretching a sample | Use the `classic`, `loop` and `stretch` modes of the [WAV sampler](docs/reference.md#wav-샘플러) |
+| Fitting a loop to the song's key and BPM | Run `synthdive sample loop.wav --key Am --bpm 100` |
+| Recording from a microphone | Run `synthdive record --seconds 3`. This needs FFmpeg |
+| Adjusting overall level and reverb | Change `peak_db`, `soft_clip` and `room` in the score |
 
-## What's inside
+## Built-in sounds
 
-Counts are from `synthdive list`. Everything works right after installation.
+SynthDive comes with instrument recordings and synthesized voices, so you can write a piece right after installation without any other sound library. The counts below are from `synthdive list`.
 
 | Voices | BGM presets | SFX presets | Foley recordings | Built-in parts |
 | :---: | :---: | :---: | :---: | :---: |
 | **154** | **30** | **122** | **46** | **18** |
 
 <details>
-<summary><b>Browse instruments and articulations</b></summary>
+<summary><b>See all built-in instruments and articulations</b></summary>
 
 | Group | Contents |
 | --- | --- |
@@ -215,37 +217,39 @@ Counts are from `synthdive list`. Everything works right after installation.
 | FM synths | Yamaha DX7 bass, electric piano and brass; TX81Z bass and drums; a Lately Bass recreation |
 | Percussion | A 19-piece drum kit, timpani, concert bass drum, conga, bongo, cajon, timbales, tambourine, shaker, wind chimes |
 | Foley | 46 [everyday recordings](docs/reference.md#생활-녹음-foley) such as doors, switches, keys and drawers, plus wind and waves made from noise |
-| SFX styles | The same action in three textures: cartoon, realistic and sci-fi |
+| SFX styles | Presets that make the same action in three textures: cartoon, realistic and sci-fi |
 
-Usage and demo commands for each instrument are in the [reference](docs/reference.md).
+How to use each instrument, with demo commands, is in the [reference](docs/reference.md).
 
 </details>
 
 ## Codex and OpenAI Sound
 
-In Codex with Sound connected, SynthDive turns generated recordings into a playable instrument. Ask in plain words.
+When OpenAI Sound is connected to Codex, recordings generated with Sound can be made into an instrument that SynthDive plays. This is useful when you need an instrument that is not among the built-in sounds. Ask Codex like this.
 
 ```text
 Generate a kalimba E4 with OpenAI Sound, soft, medium and hard, twice each, and play it with SynthDive.
 ```
 
-The agent plans the takes, generates each one with Sound, and builds a sampler score from the saved WAVs.
+The agent then works in three steps. It first plans which notes to generate and how many times, then generates the recordings one by one with Sound according to the plan, and finally analyzes the saved WAVs and turns them into a score that can be played.
 
 ```sh
 synthdive sound plan examples/sound_layers/kalimba.json -o output/kalimba/plan.json
-# Codex generates each take in the plan with Sound and saves the WAVs
+# At this step Codex generates each recording in the plan with Sound and saves it as WAV
 synthdive sound build output/kalimba/plan.json -o output/kalimba/score.json > output/kalimba/report.json
 synthdive render output/kalimba/score.json -o output/kalimba/preview.wav
 ```
 
-- **Multisampling**: velocity layers, round robin and articulations, each from its own generated take. SynthDive measures the pitch of every take, corrects tuning and level, rejects silent, unstable or duplicate takes, and assigns the rest across the keyboard.
-- **Melody seeds**: pull the notes and timing out of a short generated solo, then carry the theme to other instruments. See the [hilltop station example](examples/sound_seed/README.md).
-- **Requirements**: Sound is a Codex feature and needs an OpenAI account and plan. The `synthdive sound` commands run offline. They write the requests and read the saved WAV files, and never connect to Sound themselves.
-- **Rights**: generated audio is subject to OpenAI's terms. SynthDive does not determine the [license of files you load yourself](docs/reference.md#음원-라이선스와-크레딧).
+Here is what you can do this way, and what to keep in mind.
 
-The full procedure is in [Making game music with OpenAI Sound and SynthDive](docs/composition/openai-sound.md) and the [kalimba, palm-muted guitar and pizzicato cello examples](examples/sound_layers/README.md).
+- **Building a multisampled instrument**: if the same note is generated several times with different dynamics and articulations, the recording that matches the velocity is chosen during playback, and repeated notes alternate between recordings. SynthDive measures the pitch of each recording to correct its tuning and level, and leaves out recordings that are silent, unstable in pitch or duplicated.
+- **Arranging a generated melody**: once the notes and rhythm are extracted from a short solo made by Sound, that melody can be arranged for other instruments. The [hilltop station example](examples/sound_seed/README.md) shows the process.
+- **Account needed**: Sound is a Codex feature, so it needs an OpenAI account and plan. The `synthdive sound` commands themselves run offline. They only write the list of requests and read the saved WAVs, and never connect to Sound.
+- **Terms of use**: audio generated with Sound must be used under OpenAI's terms. SynthDive identifies the sources of its built-in sounds only, so the [license of files you load yourself](docs/reference.md#음원-라이선스와-크레딧) is yours to check.
 
-There is also an optional Codex skill that registers and verifies Splice Sounds samples per project.
+The detailed procedure is in the guide [Making game music with OpenAI Sound and SynthDive](docs/composition/openai-sound.md), and you can follow along with the [kalimba, palm-muted guitar and pizzicato cello examples](examples/sound_layers/README.md).
+
+If you use samples from Splice Sounds, you can also install a Codex skill that registers and verifies the samples and their license certificates for each project.
 
 ```sh
 synthdive skill install splice
@@ -253,19 +257,24 @@ synthdive skill install splice
 
 ## License and credits
 
-- **Code and docs**: [MIT](LICENSE)
-- **Output**: the WAVs you render and the scores you write are yours. You can ship them in a commercial game.
-- **Built-in recordings**: under their original authors' CC0 or CC BY licenses. None carries a non-commercial, share-alike or no-derivatives condition.
+The code and documentation of SynthDive are released under the [MIT license](LICENSE). The following conditions apply to what you make and to the built-in sounds.
 
-A render that uses a CC BY recording reports `attribution_required` as `true` and writes a `.credits.txt` with the attribution text next to the WAV. `synthdive credits` combines the credits of many files. All sources are listed in [CREDITS.txt](synthdive/banks/CREDITS.txt).
+- **Your output**: the WAVs you render with SynthDive and the scores you write are yours. You may ship them in a commercial game.
+- **Built-in sounds**: the built-in recordings are not under the MIT license. They follow the CC0 or CC BY license chosen by their original authors. No recording carries a non-commercial, share-alike or no-derivatives condition.
+
+When you distribute audio that uses a CC BY recording, you must credit the source. On every render SynthDive checks whether a recording that needs credit was used and reports it as `attribution_required`, and when it is needed it writes a `.credits.txt` file with the attribution text next to the WAV. If you have many files, the `synthdive credits` command combines their attribution text into one. All sources of the built-in sounds are listed in [CREDITS.txt](synthdive/banks/CREDITS.txt).
 
 ## Docs
 
+The documents below cover everything in more detail.
+
 | Document | Contents |
 | --- | --- |
-| [Reference](docs/reference.md) | Every voice, articulation, preset, the sampler and the score rules |
-| [Composition guide](docs/composition/README.md) | The order of work when an agent is asked for a piece |
-| [AGENTS.md](AGENTS.md) | The rules an agent follows in this repository |
+| [Reference](docs/reference.md) | Explains every voice and articulation, the presets, the sampler and the score rules |
+| [Composition guide](docs/composition/README.md) | Explains the order of work an agent follows when asked for a piece |
+| [AGENTS.md](AGENTS.md) | Holds the rules an agent must follow in this repository |
+
+Run the tests with the following command.
 
 ```sh
 python3 -m unittest discover -s tests

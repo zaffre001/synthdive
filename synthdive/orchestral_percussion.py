@@ -1,0 +1,155 @@
+"""Recorded orchestral strokes, sustained rolls and beat-aligned crescendos."""
+from functools import lru_cache
+import json
+import math
+
+import numpy as np
+
+from .audio import RATE
+from .instruments import BANK_RATE, BANKS, PROGRAMS, envelope, resample, sample, sustain
+
+ARTICULATIONS = {
+    "timpani": ("hit", "damped", "roll", "crescendo", "glissando"),
+    "concert_bass_drum": ("hit", "muted", "side_hit", "roll", "fast_roll", "crescendo", "rub"),
+    "orchestral_cymbal": ("clash", "short_clash", "suspended", "stick", "bell", "roll",
+                           "crescendo", "bowed", "scrape"),
+}
+UNPITCHED = ("concert_bass_drum", "orchestral_cymbal")
+RELEASE = {"timpani": 2.2, "concert_bass_drum": 7, "orchestral_cymbal": 10}
+
+
+@lru_cache(maxsize=1)
+def catalog():
+    return json.loads((BANKS/"orchestral_percussion.json").read_text(encoding="utf8"))
+
+
+def handles(event):
+    voice = event.get("voice")
+    # Ordinary, gated timpani notes retain the original instrument path.
+    return voice in UNPITCHED or (voice == "timpani" and ("articulation" in event or "duration" not in event))
+
+
+def validate(event):
+    from .engine import fields
+    voice = event["voice"]
+    styles = ARTICULATIONS[voice]
+    if event.get("articulation", styles[0]) not in styles:
+        raise ValueError(f"{voice} articulation must be one of {styles}")
+    fields(event, "voice at articulation velocity gain pan attack duration release"
+           + (" pitch" if voice == "timpani" else ""))
+    if voice == "timpani" and "pitch" not in event:
+        raise ValueError("timpani requires pitch")
+    if "release" in event and "duration" not in event:
+        raise ValueError("release needs a duration to start from")
+
+
+def select(event, pitch, velocity, held):
+    """Return interchangeable takes in a single pitch, dynamic and timing zone."""
+    voice = event["voice"]
+    style = event.get("articulation", ARTICULATIONS[voice][0])
+    choices = [(k, m) for k, m in catalog().items()
+               if m["voice"] == voice and m["articulation"] == style and m["dynamic"] <= velocity]
+    if voice == "timpani":
+        midi = 69+12*math.log2(pitch/440)
+        low, high = PROGRAMS[voice][:2]
+        if not low-.001 <= midi <= high+.001:
+            raise ValueError(f"timpani pitch outside MIDI range {low}–{high}")
+        # Roll tunings differ slightly between dynamics. For ordinary hits the
+        # lowest drum has only a soft layer, so choose that drum before dynamics.
+        if style == "roll":
+            layer = max(m["dynamic"] for _, m in choices)
+            choices = [(k, m) for k, m in choices if m["dynamic"] == layer]
+        root = min((m["hz"] for _, m in choices), key=lambda hz: abs(math.log2(hz/pitch)))
+        choices = [(k, m) for k, m in choices if m["hz"] == root]
+        step = BANK_RATE/RATE * pitch/root
+    else:
+        step = BANK_RATE/RATE
+    if style == "crescendo":
+        target = held*step if "duration" in event else 0
+        choices = [min(choices, key=lambda pair: abs(pair[1]["peak"]-target))]
+    layer = max(m["dynamic"] for _, m in choices)
+    return tuple(k for k, m in choices if m["dynamic"] == layer), step
+
+
+def limits(name, step, held, tail, timed):
+    """Only charge the voice budget for audible material, including the decay."""
+    meta = catalog()[name]
+    total = meta["frames"]+meta.get("release_frames", 0)
+    if not timed:
+        return min(held, math.ceil(total/step)), 0
+    pivot = meta.get("end", meta.get("peak"))
+    if pivot is None:
+        length = math.ceil(total/step)
+        return min(held, length), min(tail, max(0, length-held))
+    return held, min(tail, math.ceil((total-pivot)/step))
+
+
+def roll(pcm, name, meta, step, held, tail, used):
+    end = meta["end"]
+    body = sustain(resample(pcm[:end], step, held), held)
+    if not tail:
+        return body
+    if "release_file" in meta:
+        if used is not None:
+            used.add(name+"_rel")
+        decay = sample(meta["bank"], name+"_rel")
+    else:
+        # The final vibration is part of the same VSCO timpani recording.
+        decay = pcm[end:]
+    overlap = min(RATE//25, held//3)
+    ring = resample(decay, step, tail+overlap)
+    if "release_file" not in meta and held*step < end:
+        # The player diminuendos over several seconds. For an early stop match
+        # that much quieter final resonance to the immediately preceding roll.
+        window = RATE//12
+        level = np.std(body[-window:])
+        reference = np.std(ring[:window])
+        ring *= np.clip(.72*level/max(reference, 1e-6), .5, 5)
+    if overlap:
+        angle = np.linspace(0, np.pi/2, overlap)[:, None]
+        ring[:overlap] = body[-overlap:]*np.cos(angle) + ring[:overlap]*np.sin(angle)
+    return np.concatenate((body[:held-overlap], ring))
+
+
+def crescendo(pcm, peak, step, held, tail):
+    """Keep the peak and subsequent decay together. Edit only the approach."""
+    from .sampler import stretch_interval
+    pivot = round(peak/step)
+    sound = resample(pcm, step, pivot+tail)
+    if held <= pivot:
+        # A short lead-in starts inside the recorded build. Restore the soft entry.
+        sound = sound[pivot-held:]
+        if held < pivot:
+            fade = np.linspace(0, 1, held)[:, None]
+            sound[:held] *= 1 - (1-held/pivot)*(1-fade**1.5)
+    else:
+        # Preserve the last 80 ms leading into the accent, including its phase.
+        join = pivot-RATE*8//100
+        overlap = RATE//50
+        lead = stretch_interval(sound[:join+overlap], held-pivot+join+overlap)
+        w = np.linspace(0, 1, overlap)[:, None]
+        lead[-overlap:] += (sound[join:join+overlap]-lead[-overlap:])*w
+        sound = np.concatenate((lead, sound[join+overlap:]))
+    return sound
+
+
+def stroke(name, step, velocity, held, tail, attack, timed, used):
+    meta = catalog()[name]
+    if used is not None:
+        used.add(name)
+    pcm = sample(meta["bank"], meta.get("sample", name))
+    if held+tail < 2:
+        return np.zeros((held+tail, 2))
+    if "end" in meta and (timed or "release_file" in meta):
+        if not timed:
+            body = min(held, round(meta["end"]/step))
+            held, tail = body, held-body
+        sound = roll(pcm, name, meta, step, held, tail, used)
+        if "release_file" in meta:
+            attack = max(attack, .035)
+    elif "peak" in meta and timed:
+        sound = crescendo(pcm, meta["peak"], step, held, tail)
+        attack = max(attack, min(.12, .15*held/RATE))
+    else:
+        sound = resample(pcm, step, held+tail)
+    return envelope(sound, held, tail, velocity, attack, ended="end" in meta or "peak" in meta)

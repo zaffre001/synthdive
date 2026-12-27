@@ -5,6 +5,7 @@ import re
 import numpy as np
 
 from . import bass, bowed, electric, harp, legato, marimba, piano, winds
+from . import orchestral_percussion as percussion
 from .audio import RATE, export
 from .harmonics import PINCH_RANGES, pinch
 from .foley import add_clip
@@ -12,7 +13,7 @@ from .frets import string_id, render_phrase
 from .instruments import BANKS, DRUMS, FRETTED, PROGRAMS, add_room, drum, electric_amp, play
 
 VOICES = ("sine", "triangle", "bell", "pluck", "pad", "bass", "noise", "kick", "hat", "snare",
-          *PROGRAMS, "drums", "foley", "sampler")
+          *PROGRAMS, *percussion.UNPITCHED, "drums", "foley", "sampler")
 ONE_SHOTS = {"piano": piano.ONE_SHOTS, "harp": harp.ONE_SHOTS, "marimba": marimba.ONE_SHOTS}
 TAU = 2 * np.pi
 
@@ -85,7 +86,8 @@ def synth(voice, n, start, end, attack, rng):
 def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None,
                 drum_takes=None, string_takes=None, *, wind_takes=None, wind_adaptations=None,
                 piano_takes=None, harp_takes=None, harp_adaptations=None,
-                marimba_takes=None, marimba_adaptations=None, base_dir=".", output=None):
+                marimba_takes=None, marimba_adaptations=None, percussion_takes=None,
+                base_dir=".", output=None):
     from .parts import expand
     from .sampler import Sampler
     project, sources, routes = expand(project)
@@ -125,6 +127,11 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 budget -= add_clip(mix, event, project["length"], unit, loop)
                 if budget < 0:
                     raise ValueError("Exceeded combined voice time")
+                continue
+            if isinstance(event, dict) and percussion.handles(event):
+                percussion.validate(event)
+                offset = round(number(event, "at", 0, project["length"], 0)*unit*RATE)
+                schedule.append((offset, index, event))
                 continue
             if isinstance(event, dict) and event.get("voice") == "piano":
                 piano.validate(event)
@@ -204,7 +211,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     takes = {}
     buses = {}
     # Keep the original synth noise sequence for existing scores.
-    if any(e["voice"] in ("drums", "pizzicato", "spiccato") or
+    if any(percussion.handles(e) or e["voice"] in ("drums", "pizzicato", "spiccato") or
            electric.articulation(e) in electric.ARTICULATIONS or
            e.get("articulation") == "staccato" or
            (e["voice"] in ("piano", "harp") and "articulation" in e) or
@@ -214,9 +221,13 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
         try:
             voice = event["voice"]
             kit = voice == "drums"
+            orchestral = percussion.handles(event)
             note = sampler.note(event) if voice == "sampler" else None
             shots = ONE_SHOTS.get(voice, {})
-            if event.get("articulation") in shots and "duration" not in event:
+            if orchestral and "duration" not in event:
+                # Tighten this upper bound after choosing a dynamic and take.
+                n = 120*RATE if loop else frames-offset
+            elif event.get("articulation") in shots and "duration" not in event:
                 n = shots[event["articulation"]]
                 if not loop:
                     n = min(n, frames-offset)
@@ -231,12 +242,16 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 n = round(number(event, "duration", .001, project["length"])*unit*RATE)
             if offset >= frames or (not loop and offset+n > frames+1):
                 raise ValueError("Event outside project")
-            acoustic = voice in PROGRAMS or note is not None
+            acoustic = voice in PROGRAMS or note is not None or orchestral
             tail = 0
             if acoustic:
                 if "end_pitch" in event:
                     raise ValueError("end_pitch is not available on sampled instruments")
-                tail = round(RATE * number(event, "release", 0, 12, 0 if note else PROGRAMS[voice][2]))
+                if orchestral:
+                    default = percussion.RELEASE[voice] if "duration" in event else 0
+                else:
+                    default = 0 if note else PROGRAMS[voice][2]
+                tail = round(RATE * number(event, "release", 0, 12, default))
                 if not loop:
                     tail = max(0, min(tail, frames-offset-n))
             elif not kit and ("velocity" in event or "release" in event):
@@ -257,7 +272,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if type(velocity) is not int:
                     raise ValueError("velocity must be an integer")
                 style = electric.articulation(event)
-                if voice == "harp" and style:
+                if orchestral:
+                    choices, step = percussion.select(event, pitch, velocity, n)
+                    group = (voice, choices)
+                elif voice == "harp" and style:
                     group = (voice, style, event.get("direction", "up"))
                 elif voice == "piano" and style:
                     group = (voice, style, event.get("line"), event.get("direction", "up"), event.get("action"))
@@ -271,7 +289,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                     group = (voice, event.get("piece", pitch), style)
                 take = takes.get(group, 0)
                 takes[group] = take+1
-            if kit:
+            if orchestral:
+                name = choices[take % len(choices)]
+                n, tail = percussion.limits(name, step, n, tail, "duration" in event)
+            elif kit:
                 piece = event["piece"]
                 if piece.endswith("_hat"):
                     # Choke at the next hat strike, including the first of the next pass.
@@ -305,7 +326,10 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 budget -= outgoing[index].overlap
             if budget < 0:
                 raise ValueError("Exceeded 1800 seconds of combined voices")
-            if note:
+            if orchestral:
+                samples = percussion.stroke(name, step, velocity, n, tail, attack,
+                                             "duration" in event, percussion_takes)
+            elif note:
                 samples = note.play(n, tail, velocity, attack)
             elif voice == "marimba" and style:
                 samples = marimba.stroke(event, pitch, velocity, n, tail, attack,
@@ -388,6 +412,7 @@ def render(project, path, *, base_dir="."):
     electric_takes = set()
     bass_takes = set()
     drum_takes = set()
+    percussion_takes = set()
     string_takes = set()
     wind_takes, wind_adaptations = set(), set()
     piano_takes = set()
@@ -397,14 +422,19 @@ def render(project, path, *, base_dir="."):
                       wind_takes=wind_takes, wind_adaptations=wind_adaptations, piano_takes=piano_takes,
                       harp_takes=harp_takes, harp_adaptations=harp_adaptations,
                       marimba_takes=marimba_takes, marimba_adaptations=marimba_adaptations,
-                      base_dir=base_dir, output=path)
+                      percussion_takes=percussion_takes, base_dir=base_dir, output=path)
     peak = number(project, "peak_db", -60, 0, -1)
     from .parts import expand
+    from .sampler import sample_spec
     project = expand(project)[0]
     report = {**export(mix, path, peak), "loop": project["kind"] == "bgm"}
-    if project.get("samples"):
-        names = {e["sample"] for e in project["events"] if e["voice"] == "sampler"}
-        report["samples"] = {name: project["samples"][name].copy() for name in sorted(names)}
+    names = {e["sample"] for e in project["events"] if e["voice"] == "sampler"}
+    if names or project.get("samples"):
+        specs = project.get("samples", {})
+        report["samples"] = {name: sample_spec(specs, name).copy() for name in sorted(names)}
+    if percussion_takes:
+        report["percussion_takes"] = sorted(percussion_takes)
+        report["credits"] = str(BANKS/"CREDITS.txt")
     if marimba_takes:
         report["marimba_takes"] = sorted(marimba_takes)
         report["marimba_adaptations"] = sorted(marimba_adaptations)

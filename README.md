@@ -18,9 +18,49 @@ python3 -m synthdive render output/drift.json -o output/edit.wav
 python3 -m unittest discover -s tests -v
 ```
 
-- 효과음은 marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
-- 배경음악은 raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
+- 효과음은 timpani_techniques, concert_bass_drum, orchestral_cymbal, marimba_single_stroke, marimba_double_stroke, marimba_roll, marimba_dead_stroke, harp_glissando, harp_arpeggio, harp_harmonic, harp_mute, piano_sustain_pedal, piano_key_release, piano_pedal_noise, piano_glissando, wind_legato, wind_staccato, wind_vibrato, wind_flutter_tonguing, string_legato, string_staccato, string_tremolo, string_vibrato, snare_ghost, rimshot, flam, snare_roll, hi_hat, slap, pop, ghost_note, bend, palm_mute, tremolo_picking, long_slide, bass_slide, pinch, bass_pinch, pickup(획득), laser(발사), impact(충돌), jump(점프), confirm(선택) 중 하나를 고릅니다. click(버튼 달칵), toggle(누름·뗌), latch(문 걸쇠), gust(돌풍), surf(파도)도 고를 수 있으며, 실제 생활 녹음과 노이즈를 가공해 겹친 소리입니다.
+- 배경음악은 bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 4/4박자이며 기본 8마디, 범위 1~32마디입니다. 전체 시간 제한도 적용됩니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
+
+## 팀파니 · 콘서트 베이스 드럼 · 오케스트라 심벌
+
+팀파니는 `pitch`에 D2–A3의 음을 적습니다. 콘서트 베이스 드럼과 오케스트라 심벌은 음높이 없이 `voice`와 `articulation`으로 지정합니다. 아래에서 각 악기의 첫 주법이 기본값입니다.
+
+| 악기 | 주법과 녹음 수 |
+| --- | --- |
+| `timpani` | 일반 타격 `hit` 18, 댐핑 `damped` 4, 롤 `roll` 10, 점점 세지는 롤 `crescendo` 1, 짧은 상행 `glissando` 2 |
+| `concert_bass_drum` | 일반 타격 `hit` 8, 뮤트 `muted` 6, 측면 타격 `side_hit` 1, 롤 `roll` 4, 빠른 롤 `fast_roll` 4, 크레셴도 `crescendo` 2, 문지르기 `rub` 2 |
+| `orchestral_cymbal` | 맞부딪치기 `clash` 8, 짧은 맞부딪치기 `short_clash` 2, 매달린 심벌 타격 `suspended` 4, 스틱 `stick` 3, 벨 `bell` 3, 롤 `roll` 3, 크레셴도 `crescendo` 5, 활 `bowed` 2, 긁기 `scrape` 2 |
+
+- `velocity`로 강약을 조절합니다. 같은 음과 세기에 여러 녹음이 있으면 순서대로 교대합니다. 팀파니 롤은 드럼 다섯 대에서 각각 두 가지 강도로 녹음했으며 84부터 강한 롤을 씁니다. 팀파니는 가까운 녹음을 선택해 요청 음으로 이조합니다.
+- `duration`을 생략하면 원래 길이로 재생합니다. 지정하면 효과음은 초, BGM은 4분음표 단위입니다. `release`는 `duration` 뒤에 남길 울림의 최대 시간으로 0~12초입니다. 명시한 주법의 기본값은 팀파니 2.2초, 큰북 7초, 심벌 10초입니다. 효과음은 파일 끝까지, BGM은 다음 반복에 걸쳐 울립니다.
+- `roll`과 `fast_roll`은 지정한 시점에 연타를 멈춥니다. 팀파니는 같은 연주의 끝소리, 큰북과 심벌은 연주 강도에 맞춘 별도 릴리즈 녹음을 연결합니다. 긴 롤은 녹음 내부를 겹쳐 반복합니다.
+- `crescendo`의 `duration`은 강조할 박까지의 길이입니다. 길이가 가까운 녹음을 골라 정점 앞쪽을 잘라 부드럽게 시작하거나 음높이를 유지하며 늘립니다. 정점 이후의 연주와 잔향은 그대로 이어집니다. 아래 예에서는 큰북과 심벌이 4박째 끝에서 함께 커지고 다음 마디 첫 박에 팀파니가 들어옵니다.
+- 팀파니 `glissando`는 녹음에서 실제로 음이 올라가는 두 구간을 씁니다. 원작자는 손 댐핑, 말렛 압력과 미끄러뜨리기 등이 포함됐다고 설명하며 각 구간의 동작은 따로 표기하지 않았습니다. 페달 조작은 확인되지 않았습니다. `pitch`는 시작음이며 변화 폭은 녹음에 고정됩니다.
+
+```json
+{
+  "kind": "bgm", "bpm": 116, "length": 8,
+  "events": [
+    {"voice":"concert_bass_drum","articulation":"crescendo","at":0,"duration":4,"release":2.2},
+    {"voice":"orchestral_cymbal","articulation":"crescendo","at":2,"duration":2,"release":3.2},
+    {"voice":"timpani","articulation":"hit","pitch":"D2","at":4,"velocity":110},
+    {"voice":"timpani","articulation":"damped","pitch":"A2","at":5.5},
+    {"voice":"timpani","articulation":"roll","pitch":"D3","at":6,"duration":1.5,"release":0.75}
+  ]
+}
+```
+
+```sh
+python3 -m synthdive sfx timpani_techniques -o output/timpani_techniques.wav
+python3 -m synthdive sfx concert_bass_drum -o output/concert_bass_drum.wav
+python3 -m synthdive sfx orchestral_cymbal -o output/orchestral_cymbal.wav
+python3 -m synthdive bgm bastion --bars 4 -o output/bastion.wav --score-out output/bastion.json
+```
+
+[VSCO 2 CE 팀파니](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani), [VCSL 큰북과 심벌](https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409), [spt3125의 팀파니 변형 타격](https://freesound.org/people/spt3125/sounds/24809/), [hallkev의 팀파니 롤](https://freesound.org/people/hallkev/sounds/428611/)은 모두 CC0입니다. 일반 팀파니 타격 18개는 기존 뱅크를 재사용합니다. 새로 넣은 연주 구간은 76개, 전용 릴리즈는 11개입니다.
+
+렌더 결과의 `percussion_takes`에서 사용한 테이크를 확인할 수 있습니다. [녹음 목록](synthdive/banks/orchestral_percussion.json)의 `offset`, `frames`, `end`, `peak` 단위는 32 kHz 프레임이며, `dynamic`은 해당 강도의 최소 벨로시티입니다. 이름 끝의 `_rel`은 같은 이름의 연주에 연결한 `release_file`입니다. [출처](synthdive/banks/CREDITS.txt)의 WAV 파일 및 Freesound HQ 미리듣기 `24809.mp3`, `428611.mp3`를 모아 FFmpeg가 설치된 환경에서 `python3 tools/build_orchestral_percussion.py /path/to/takes`를 실행하면 뱅크를 재빌드할 수 있습니다.
 
 ## 마림바 싱글 스트로크 · 더블 스트로크 · 롤 · 데드 스트로크
 
@@ -511,7 +551,7 @@ python3 tools/build_band.py /path/to/VCSL /path/to/VSCO-2-CE /path/to/spanish-cl
 - 호른은 C4와 D5 사이에 원음이 없어 그 사이 음을 최대 7반음 이조합니다.
 - 관악기의 음이 끝나면(`duration`이 지난 뒤) 같은 녹음에서 연주자가 숨을 멈춘 순간부터의 실제 끝소리가 0.04초에 걸쳐 이어집니다. 끝소리의 크기는 그 순간의 음량에 맞춥니다. 대부분 0.1~0.3초 안에 20 dB 줄고 길이는 최대 0.7초이며, `release`가 그보다 짧으면 `release` 끝에서 0이 되도록 줄입니다. 홀의 잔향까지 들으려면 `release`를 0.4초 이상으로 적습니다. 끝소리를 쓸 수 없는 원음 넷(클라리넷 D3 약음·F3 강음·D6 강음, 튜바 A#3 약음)은 예전처럼 지속음을 줄여 끝냅니다.
 - 끝소리는 [관악기 주법](#관악기-주법)의 `legato`와 `vibrato`에도 붙습니다. 레가토로 이어진 음 사이에는 나오지 않고 줄의 마지막 음(쉼표 앞)에서만 나옵니다. 주법 녹음에는 가장 가까운 원음의 끝소리를 음높이에 맞춰 씁니다. `staccato`는 녹음 자체의 끝을 쓰고, `flutter_tonguing`은 섞이는 지속음 쪽에만 붙습니다.
-- 팀파니는 velocity 84 이상에서 강타 녹음을 쓰고, 가장 낮은 드럼은 한 강도뿐입니다. 드럼의 실제 음을 가까운 평균율 음(F2, B2, D3, E3, G3)으로 맞춰 저장했습니다. 롤 녹음은 없으므로 짧은 타격을 빠르게 반복해 연주합니다. `duration`은 타격 후 손으로 막을 때까지의 시간입니다.
+- 팀파니는 velocity 84 이상에서 강타 녹음을 쓰고, 가장 낮은 드럼은 한 강도뿐입니다. 드럼의 실제 음을 가까운 평균율 음(F2, B2, D3, E3, G3)으로 맞춰 저장했습니다. 기본 타격의 `duration`은 울림을 줄이기 시작할 때까지의 시간입니다. [팀파니 세부 주법](#팀파니--콘서트-베이스-드럼--오케스트라-심벌)에서 롤과 크레셴도 등 실제 연주를 선택할 수 있습니다.
 
 원음은 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e)([CC0](https://creativecommons.org/publicdomain/zero/1.0/))의 Brass/F Horn/sus, Brass/Trumpet/sus, Brass/Tenor Trombone/sus, Brass/Tuba/sus, Woodwinds/Flute/susvib, Woodwinds/Oboe/Vib, Woodwinds/Clarinet/susLong, Woodwinds/Bassoon/sus, Percussion/Timpani입니다. 사용한 파일 이름은 `synthdive/banks/sources.json`에 있습니다. 다시 만들 때는 FFmpeg를 설치하고 아래처럼 실행하세요.
 

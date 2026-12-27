@@ -143,14 +143,20 @@ class Score:
         self.roles.append(role)
 
     def hit(self, piece, beat, v, gain, pan=0):
-        self.events.append(dict(at=round(beat*self.unit, 4), duration=round(.5*self.unit, 4), voice="drums", piece=piece,
-                                velocity=self.vel(v), gain=gain, pan=pan))
+        if piece == "snare":
+            source = dict(voice="drums", piece=piece, duration=round(.5*self.unit, 4))
+        elif piece == "concert_bass_drum":
+            source = dict(voice=piece, duration=round(self.unit, 4), release=1.25)
+        else:
+            source = dict(voice=piece, articulation="clash")
+        self.events.append(dict(at=round(beat*self.unit, 4), velocity=self.vel(v), gain=gain, pan=pan, **source))
         self.roles.append("kit")
 
-    def roll(self, beat, beats, pitch, soft, loud, gain=.6):
-        count = round(beats*5)  # five strokes a beat is about thirteen a second
-        for j in range(count):
-            self.note("timpani", "timpani", beat + j/5, .25, pitch, soft + (loud - soft)*j/(count - 1), gain, -.1, .5)
+    def roll(self, beat, beats, pitch, loud, gain=.6):
+        self.events.append(dict(part="timpani_back", articulation="crescendo", pitch=name(pitch),
+                                at=round(beat*self.unit, 4), duration=round(beats*self.unit, 4),
+                                velocity=self.vel(loud), gain=gain, pan=-.1))
+        self.roles.append("timpani")
 
     def snare_roll(self, beat, beats, soft, loud):
         for j in range(round(beats*4)):
@@ -196,7 +202,7 @@ def compose(seed=3):
             if build:
                 s.run(b, midi("A4"), 16, 72, 112)
                 s.brass(b, 3.9, CHORDS["A7"][1], 92)
-                s.roll(b, 4, CHORDS["A7"][0], 56, 116)
+                s.roll(b, 4, CHORDS["A7"][0], 116)
                 s.snare_roll(b + 2, 2, 50, 112)
             for h, chord in enumerate(pair):
                 bass, tones = CHORDS[chord]
@@ -238,11 +244,11 @@ def compose(seed=3):
                     s.note("timpani", "timpani", b + at, 1.2, CHORDS[chord][0], 104 if at == 0 else 88, .46 if tutti else .4, -.1, .8)
             # kit: concert bass drum, snare, cymbal
             if i == 0 or (sec == "c" and i == 4):
-                s.hit("crash", b, 104 if sec in ("c", "a") else 92, .34, -.2)
+                s.hit("orchestral_cymbal", b, 104 if sec in ("c", "a") else 92, .34, -.2)
             if not build:
-                s.hit("kick", b, 100 if tutti else 86, .6)
+                s.hit("concert_bass_drum", b, 100 if tutti else 86, .6)
                 if tutti:
-                    s.hit("kick", b + 2, 84, .6)
+                    s.hit("concert_bass_drum", b + 2, 84, .6)
                     for at, v in ((1, 86), (2.75, 54), (3, 90), (3.75, 58)):
                         s.hit("snare", b + at, v, .38, .08)
                 else:
@@ -258,8 +264,8 @@ def intro(seed=4):
     """Two bars, played once before the loop: a hit, then a run over a dominant roll."""
     s = Score(seed, 60/BPM)
     bass, tones = CHORDS["Dm"]
-    s.hit("crash", 0, 108, .34, -.2)
-    s.hit("kick", 0, 108, .8)
+    s.hit("orchestral_cymbal", 0, 108, .34, -.2)
+    s.hit("concert_bass_drum", 0, 108, .8)
     s.note("timpani", "timpani", 0, 1.5, bass, 112, .6, -.1, .8)
     s.note("tuba", "tuba", 0, .6, bass, 100, .4, .4)
     s.brass(0, .6, [midi("A3"), midi("D4"), midi("G4")], 104)  # D sus4
@@ -268,7 +274,7 @@ def intro(seed=4):
     s.run(2, midi("D4"), 24, 64, 114)
     s.brass(4, 1.9, CHORDS["Asus4"][1], 80, top=False)
     s.brass(6, 1.9, CHORDS["A7"][1], 94)
-    s.roll(4, 4, CHORDS["A7"][0], 50, 116)
+    s.roll(4, 4, CHORDS["A7"][0], 116)
     s.snare_roll(6, 2, 50, 112)
     # 2.5 s after the last beat for the tail; the loop starts at INTRO_SECONDS
     return dict(kind="sfx", length=INTRO_SECONDS + 2.5, seed=seed, parts=PARTS, room=.28, reverb_seconds=2.2, events=s.events)

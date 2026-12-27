@@ -5,6 +5,7 @@ from .foley import hit
 
 from .band import legato, trail, overdrive, pocket, backbeat, chamber, windswept
 
+PERCUSSION_DEMOS = ("timpani_techniques", "concert_bass_drum", "orchestral_cymbal")
 MARIMBA_DEMOS = ("marimba_single_stroke", "marimba_double_stroke", "marimba_roll", "marimba_dead_stroke")
 HARP_DEMOS = ("harp_glissando", "harp_arpeggio", "harp_harmonic", "harp_mute")
 PIANO_DEMOS = ("piano_sustain_pedal", "piano_key_release", "piano_pedal_noise", "piano_glissando")
@@ -12,8 +13,8 @@ WIND_DEMOS = ("wind_legato", "wind_staccato", "wind_vibrato", "wind_flutter_tong
 STRING_DEMOS = ("string_legato", "string_staccato", "string_tremolo", "string_vibrato")
 DRUM_DEMOS = ("snare_ghost", "rimshot", "flam", "snare_roll", "hi_hat")
 SFX = ("pickup", "laser", "impact", "jump", "confirm", "long_slide", "bass_slide", "pinch", "bass_pinch", "click", "toggle", "latch", "gust", "surf",
-       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS)
-BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops")
+       "bend", "palm_mute", "tremolo_picking", "slap", "pop", "ghost_note", *DRUM_DEMOS, *STRING_DEMOS, *WIND_DEMOS, *PIANO_DEMOS, *HARP_DEMOS, *MARIMBA_DEMOS, *PERCUSSION_DEMOS)
+BGM = ("drift", "pursuit", "nocturne", "grove", "trail", "legato", "electric", "afterglow", "overdrive", "pocket", "backbeat", "chamber", "windswept", "piano_study", "waterlily", "raindrops", "bastion")
 
 
 def preset(name, seed=0, bpm=None, bars=8):
@@ -32,6 +33,8 @@ def preset(name, seed=0, bpm=None, bars=8):
     if name in SFX:
         if bpm is not None:
             raise ValueError("bpm only applies to bgm")
+        if name in PERCUSSION_DEMOS:
+            return percussion_demo(name, seed)
         if name in MARIMBA_DEMOS:
             return marimba_demo(name.removeprefix("marimba_"), seed)
         if name in HARP_DEMOS:
@@ -106,6 +109,8 @@ def preset(name, seed=0, bpm=None, bars=8):
                     length=round(max(e["at"]+e["duration"]+e.get("release", 0) for e in events), 6))
     if name not in BGM or type(bars) is not int or not 1 <= bars <= 32:
         raise ValueError("Expected a known preset and 1 to 32 bars")
+    if name == "bastion":
+        return bastion(seed, bpm, bars)
     if name == "raindrops":
         return raindrops(seed, bpm, bars)
     if name == "waterlily":
@@ -570,3 +575,81 @@ def raindrops(seed, bpm, bars):
         hit("roll", 2.75, lead[3], 71, .18, duration=1.29, release=.39, gain=.72)
     return dict(kind="bgm", bpm=108 if bpm is None else bpm, seed=seed, length=4*bars,
                 room=.18, reverb_seconds=1.76, events=events)
+
+
+def percussion_demo(name, seed):
+    rng = random.Random(seed)
+    events = []
+    voice = "timpani" if name == "timpani_techniques" else name
+
+    def hit(at, style, level, **options):
+        events.append(dict(voice=voice, at=at, articulation=style, velocity=level+rng.randint(-3, 3), **options))
+
+    if voice == "timpani":
+        hit(.05, "hit", 92, pitch="G2", duration=.72, release=.54)
+        hit(1.26, "damped", 92, pitch="G2")
+        hit(1.8, "damped", 84, pitch="G2")
+        hit(2.42, "glissando", 88, pitch="C3")
+        hit(3.92, "roll", 75, duration=1.42, pitch="D3")
+        hit(6.25, "crescendo", 106, duration=2.65, pitch="A2")
+        length = 12
+    elif voice == "concert_bass_drum":
+        hit(.05, "hit", 94, duration=1.13, release=1.4)
+        hit(2.04, "muted", 96)
+        hit(2.58, "muted", 80)
+        hit(3.28, "side_hit", 73)
+        hit(4.15, "rub", 85, duration=1.85, release=.78)
+        hit(6.85, "roll", 83, duration=1.15, release=1.35)
+        hit(8.98, "fast_roll", 94, duration=1.25, release=1.4)
+        hit(11.32, "crescendo", 105, duration=2.38)
+        length = 18.5
+    else:
+        hit(.05, "clash", 92, duration=1.34, release=1.15)
+        hit(2.15, "short_clash", 92)
+        hit(3.1, "stick", 82, duration=.6, release=.76)
+        hit(4.32, "bell", 90, duration=.65, release=1.1)
+        hit(5.75, "suspended", 90, duration=.87, release=1.12)
+        hit(7.64, "scrape", 86, duration=.85, release=1.15)
+        hit(9.38, "bowed", 90, duration=1.9, release=1.1)
+        hit(12.21, "roll", 94, duration=1.32, release=1.2)
+        hit(14.58, "crescendo", 100, duration=2.18)
+        length = 22
+    return dict(kind="sfx", seed=seed, length=length, events=events)
+
+
+def bastion(seed, bpm, bars):
+    """A four-bar gate defence cue. The last swell lands on the loop downbeat."""
+    rng = random.Random(seed)
+    events = []
+    bass, cymbal = "concert_bass_drum", "orchestral_cymbal"
+    figures = [("D2", "A2", "D3 F3 A3 D4"), ("F2", "C3", "F3 C4 A3 G3"),
+               ("G2", "D3", "G3 Bb3 D4 F4"), ("A2", "E3", "A3 E4 C#4 E4")]
+    for bar in range(bars):
+        root, upper, notes = figures[bar%4]
+        line = notes.split()
+
+        def play(beat, voice, level, gain, **options):
+            events.append(dict(voice=voice, at=4*bar+beat, velocity=level+rng.randint(-3, 3),
+                               gain=gain, **options))
+
+        play(0, bass, 102, .77, duration=1.15, release=1.35)
+        play(0, "timpani", 101, .91, articulation="hit", pitch=root, pan=-.19, duration=.8, release=.55)
+        play(.75, "timpani", 82, .86, articulation="damped", pitch=upper, pan=-.06)
+        play(1.5, bass, 93, .7, articulation="muted")
+        for i, beat in enumerate((0, .5, 1.5, 2.25, 2.75, 3.5)):
+            play(beat, "spiccato", 89 if i%2 == 0 else 76, .5, pitch=line[(0, 1, 2, 1, 0, 3)[i]],
+                 duration=.29, release=.15, pan=.25)
+        if bar%4 == 0:
+            play(0, cymbal, 91, .68, pan=.18)
+        if bar%4 == 3 or bar == bars-1:
+            play(1, "timpani", 110, .87, articulation="crescendo", pitch=root, duration=3, pan=-.15)
+            play(2, cymbal, 90, .75, articulation="crescendo", duration=2, pan=.21, release=2.4)
+        else:
+            play(2, "timpani", 87, .85, articulation="roll", pitch=upper, duration=1.35, pan=-.12)
+            play(3.5, cymbal, 83, .64, articulation="short_clash", pan=.16)
+        if bar%4 == 1:
+            play(2, bass, 86, .58, articulation="fast_roll", duration=1.95, release=1.1)
+        if bar%4 == 2:
+            play(1.75, bass, 100, .62, articulation="crescendo", duration=2.25, release=1.6)
+    return dict(kind="bgm", bpm=116 if bpm is None else bpm, seed=seed, length=4*bars,
+                events=events, room=.21, reverb_seconds=2.15)

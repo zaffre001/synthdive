@@ -7,10 +7,12 @@ from pathlib import Path
 from . import analyze_sample, preset, record_sample, render, sample_score
 from .foley import catalog
 from . import bass, bowed, harp, marimba, piano, winds
+from . import orchestral_percussion as percussion
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import VOICES
 from .frets import TUNING, TECHNIQUES
 from .harmonics import PINCH_RANGES
+from .house import PATCHES
 from .instruments import DRUMS, PROGRAMS
 from .parts import catalog as parts
 from .presets import BGM, SFX
@@ -93,10 +95,13 @@ def main():
                 ranges[style] = {"harp": limits}
             for style in marimba.ARTICULATIONS:
                 ranges[style] = {"marimba": PROGRAMS["marimba"][:2]}
+            for style in percussion.ARTICULATIONS["timpani"]:
+                ranges.setdefault(style, {})["timpani"] = PROGRAMS["timpani"][:2]
             for style in winds.ARTICULATIONS:
                 ranges.setdefault(style, {}).update({v: PROGRAMS[v][:2] for v in winds.WINDS})
             result = dict(sfx=SFX, bgm=BGM, voices=VOICES, sampler_modes=MODES, sampler_nonghyeon=SHAPES,
-                          drum_pieces=list(DRUMS),
+                          sampler_patches=PATCHES,
+                          drum_pieces=list(DRUMS), orchestral_percussion_articulations=percussion.ARTICULATIONS,
                           tunings=TUNING, techniques=TECHNIQUES, piano_articulations=piano.ARTICULATIONS,
                           harp_articulations=harp.ARTICULATIONS, marimba_articulations=marimba.ARTICULATIONS,
                           articulation_midi_ranges={"pinch_harmonic": PINCH_RANGES,

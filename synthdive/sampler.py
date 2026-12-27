@@ -1,4 +1,4 @@
-"""Local PCM samples mapped to notes. All decoded audio is scoped to one render."""
+"""Map local WAVs and built-in patches to notes. WAVs are cached for one render."""
 from dataclasses import dataclass
 import math
 from pathlib import Path
@@ -11,11 +11,21 @@ import numpy as np
 
 from .audio import RATE, measure
 from .engine import fields, hz, number
+from .house import PATCHES, patch
 from .instruments import envelope, interpolate
 from .nonghyeon import Nonghyeon, bend, shape_pluck
 
 MODES = ("classic", "loop", "stretch")
 KEY = re.compile(r"([A-G])([#b]?)(maj(?:or)?|min(?:or)?|m)?", re.I)
+
+
+def _bounds(spec, frames, rate):
+    seconds = frames / rate
+    first = round(number(spec, "start", 0, seconds, 0)*rate)
+    last = round(number(spec, "end", 0, seconds, seconds)*rate)
+    if not .005*rate <= last-first <= 60*rate:
+        raise ValueError("Sample region from start to end must last 0.005 to 60 seconds")
+    return first, last
 
 
 def read_region(path, spec):
@@ -28,11 +38,7 @@ def read_region(path, spec):
             floating = hasattr(wav, "getformat") and wav.getformat() == wave.WAVE_FORMAT_IEEE_FLOAT
             if channels not in (1, 2) or width not in (1, 2, 3, 4) or not 8000 <= rate <= 192000:
                 raise ValueError("Expected mono or stereo PCM WAV, 8–192 kHz")
-            seconds = frames / rate
-            first = round(number(spec, "start", 0, seconds, 0)*rate)
-            last = round(number(spec, "end", 0, seconds, seconds)*rate)
-            if not .005*rate <= last-first <= 60*rate:
-                raise ValueError("Sample region from start to end must last 0.005 to 60 seconds")
+            first, last = _bounds(spec, frames, rate)
             wav.setpos(first)
             data = wav.readframes(last-first)
     except (wave.Error, EOFError, RuntimeError) as exc:
@@ -285,10 +291,20 @@ class Note:
         return sound
 
 
+def sample_spec(specs, name):
+    """Keep explicit names authoritative, including WAVs named after a built-in."""
+    if isinstance(name, str):
+        if name in specs:
+            return specs[name]
+        if name in PATCHES:
+            return {"builtin": name}
+    raise ValueError("sample must name an entry in samples or a built-in sampler patch")
+
+
 class Sampler:
     def __init__(self, specs, base_dir, output):
         if not isinstance(specs, dict):
-            raise ValueError("samples must be an object of named WAV samples")
+            raise ValueError("samples must be an object of named samples")
         self.specs = specs
         self.loaded = {}
         self.roots = {}
@@ -297,10 +313,15 @@ class Sampler:
         self.output = Path(output).resolve() if output is not None else None
         for name, spec in specs.items():
             try:
-                fields(spec, "file root transpose tune_cents mode start end reverse nonghyeon pluck_response")
+                fields(spec, "file builtin root transpose tune_cents mode start end reverse nonghyeon pluck_response")
                 if not isinstance(name, str) or not name.strip():
                     raise ValueError("Expected a sample name")
-                if not isinstance(spec.get("file"), str) or not spec["file"].strip():
+                if "builtin" in spec:
+                    if "file" in spec:
+                        raise ValueError("choose only one of file or builtin")
+                    if not isinstance(spec["builtin"], str) or spec["builtin"] not in PATCHES:
+                        raise ValueError("builtin must name a built-in sampler patch")
+                elif not isinstance(spec.get("file"), str) or not spec["file"].strip():
                     raise ValueError("file must be a WAV path")
                 if type(spec.get("reverse", False)) is not bool:
                     raise ValueError("reverse must be a boolean")
@@ -313,7 +334,7 @@ class Sampler:
                 self.nonghyeon[name] = Nonghyeon.parse(spec.get("nonghyeon", "off"))
                 if type(spec.get("pluck_response", False)) is not bool:
                     raise ValueError("pluck_response must be a boolean")
-                if self.output is not None:
+                if self.output is not None and "file" in spec:
                     path = self.base/spec["file"]
                     if path.resolve() == self.output or (self.output.exists() and path.exists()
                                                           and path.samefile(self.output)):
@@ -323,19 +344,24 @@ class Sampler:
 
     def note(self, event):
         name = event.get("sample")
-        if not isinstance(name, str) or name not in self.specs:
-            raise ValueError("sample must name an entry in samples")
-        spec = self.specs[name]
+        spec = sample_spec(self.specs, name)
+        builtin = spec.get("builtin")
         mode = event.get("mode", spec.get("mode", "classic"))
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
-        gesture = Nonghyeon.parse(event["nonghyeon"]) if "nonghyeon" in event else self.nonghyeon[name]
+        gesture = Nonghyeon.parse(event["nonghyeon"]) if "nonghyeon" in event else self.nonghyeon.get(name)
         pluck = event.get("pluck_response", spec.get("pluck_response", False))
         if type(pluck) is not bool:
             raise ValueError("pluck_response must be a boolean")
         if name not in self.loaded:
             try:
-                self.loaded[name] = read_region(self.base/spec["file"], spec)
+                if builtin:
+                    source = patch(builtin)
+                    first, last = _bounds(spec, len(source), RATE)
+                    region = source[first:last]
+                    self.loaded[name] = (region[::-1] if spec.get("reverse") else region), RATE
+                else:
+                    self.loaded[name] = read_region(self.base/spec["file"], spec)
             except (ValueError, OSError) as exc:
                 raise ValueError(f"samples.{name}: {exc}") from exc
             if sum(x.nbytes for x, _ in self.loaded.values()) > 256*1024**2:
@@ -344,7 +370,7 @@ class Sampler:
         semitones = number(event, "transpose", -36, 36, spec.get("transpose", 0))
         cents = number(event, "tune_cents", -100, 100, spec.get("tune_cents", 0))
         ratio = 2**((semitones + cents/100)/12)
-        root = spec.get("root", "auto")
+        root = spec.get("root", PATCHES.get(builtin, {}).get("root", "auto"))
         if "pitch" in event:
             if root == "auto":
                 if name not in self.roots:

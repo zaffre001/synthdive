@@ -108,14 +108,19 @@ def compose(seed=11):
         ROLES.append(role)
 
     def hit(piece, beat, v, gain, pan=0):
-        events.append(dict(at=round(beat, 4), duration=.5, voice="drums", piece=piece, velocity=vel(v), gain=gain, pan=pan))
+        if piece == "snare":
+            source = dict(voice="drums", piece=piece, duration=.5)
+        elif piece == "concert_bass_drum":
+            source = dict(voice=piece, duration=1, release=1.65)
+        else:
+            source = dict(voice=piece, articulation="clash")
+        events.append(dict(at=round(beat, 4), velocity=vel(v), gain=gain, pan=pan, **source))
         ROLES.append("perc:" + piece)
 
-    def roll(beat, beats, pitch, soft, loud, gain=.62):
-        # No recorded roll: single strokes, six to the beat, growing louder.
-        count = round(beats*6)
-        for j in range(count):
-            note("timpani", "timpani", beat + j/6, .3, pitch, soft + (loud - soft)*j/(count - 1), gain, -.1, .6)
+    def roll(beat, beats, pitch, loud, gain=.62):
+        events.append(dict(voice="timpani", articulation="crescendo", pitch=name(pitch + KEY),
+                           at=beat, duration=beats, velocity=vel(loud), gain=gain, pan=-.1))
+        ROLES.append("timpani")
 
     for s, (sec, chords, melody) in enumerate(SECTIONS):
         for i in range(8):
@@ -191,15 +196,15 @@ def compose(seed=11):
             if sec in ("a2", "a3"):
                 full = sec == "a3"
                 if full:
-                    hit("kick", b, 92, .8)
+                    hit("concert_bass_drum", b, 92, .8)
                 for at, v in ((1, 54), (2.5, 40), (2.75, 42), (3, 58), (3.5, 46)):
                     hit("snare", b + at, v + (18 if full else 0), .5 if full else .4, .08)
                 if full and i == 0:
-                    hit("crash", b, 100, .34, -.2)
+                    hit("orchestral_cymbal", b, 100, .34, -.2)
                 if full and final:
-                    roll(b + 2, 2, midi(TIMPANI["Bb^"]), 60, 112)
+                    roll(b + 2, 2, midi(TIMPANI["Bb^"]), 112)
             if sec == "b" and final:
-                roll(b + 2, 2, midi(TIMPANI["Bb^"]), 44, 104)
+                roll(b + 2, 2, midi(TIMPANI["Bb^"]), 104)
                 for j in range(4):
                     hit("snare", b + 3 + j*.25, 50 + 12*j, .45, .08)
 

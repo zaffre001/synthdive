@@ -254,3 +254,37 @@ hand or sticking pattern. They are not dedicated double-stroke recordings.
 See marimba_techniques.json for source names, dynamics, pitch, timing and
 offsets. Playback may transpose, retime the gap, extend the roll or vary
 the level, panning and room response.
+
+Orchestral percussion — CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Versilian Studios — VSCO 2 Community Edition
+https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani
+Ten rolls on five drums with the recorded endings. The eighteen pitched
+hits reference the existing retuned timpani bank.
+
+Versilian Studios — Versilian Community Sample Library
+https://github.com/sgossner/VCSL/tree/7f9e4b50cf48d03092cbcb8091c77bc67cd81409
+Membranophones/Struck Membranophones/Bass Drum 2 and Bass Drum 3 - Legacy.
+Idiophones/Struck Idiophones/Clash Cymbals 1, Suspended Cymbal 1 and 2.
+Eight bass drum rolls and three suspended cymbal rolls have separate
+release WAVs, paired by drum, technique and dynamic.
+
+spt3125 — timp_modhits.flac, Freesound 24809
+https://freesound.org/people/spt3125/sounds/24809/
+Four short damped hits and two rising pitch gestures selected by ear and
+spectral analysis from the modified hits. The recordist describes damping,
+mallet pressure, sliding and finger strokes collectively. Individual
+techniques are not labelled. No pedal glissando is claimed.
+
+hallkev — Timpani Roll kevinsticks.aif, Freesound 428611
+https://freesound.org/people/hallkev/sounds/428611/
+The crescendo after the isolated opening accent, with its natural decay.
+
+New material consists of 76 performance excerpts and 11 separate releases.
+Source WAVs and Freesound HQ MP3 previews were trimmed, high-pass filtered,
+level adjusted, faded and resampled to stereo 32 kHz. Mono takes occupy
+both channels. See orchestral_percussion.json for source filenames,
+offsets, lengths, peak and release markers in 32 kHz frames, and estimated
+pitches. Playback can transpose timpani, extend rolls, crossfade releases,
+shorten or stretch a crescendo leading into its accent and shape levels.

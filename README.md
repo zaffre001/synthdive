@@ -195,6 +195,12 @@ Work that you would do with a mouse in a DAW is done in SynthDive with score fie
 | Recording from a microphone | Run `synthdive record --seconds 3`. This needs FFmpeg |
 | Adjusting overall level and reverb | Change `peak_db`, `soft_clip` and `room` in the score |
 
+A score can also be exported as staff notation for people to read. The `engrave` command turns the score JSON into [GNU LilyPond](https://lilypond.org) source and, if LilyPond is installed, into a PDF as well. Use it when you hand a score to players or want to review an arrangement by eye. The [reference](docs/reference.md#사람이-읽는-악보로-내보내기) explains how to set the time signature, the key and section names.
+
+```sh
+synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
+```
+
 ## Built-in sounds
 
 SynthDive comes with instrument recordings and synthesized voices, so you can write a piece right after installation without any other sound library. The counts below are from `synthdive list`.

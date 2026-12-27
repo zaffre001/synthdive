@@ -193,6 +193,12 @@ DAW에서 마우스로 하던 작업은 SynthDive에서 악보의 필드나 명�
 | 마이크로 녹음하기 | `synthdive record --seconds 3`을 실행합니다. FFmpeg가 필요합니다 |
 | 전체 음량과 잔향 조절하기 | 악보의 `peak_db`, `soft_clip`, `room` 값을 바꿉니다 |
 
+악보는 사람이 읽는 오선보로도 내보낼 수 있습니다. `engrave` 명령은 악보 JSON을 [GNU LilyPond](https://lilypond.org) 소스로 바꾸고, LilyPond가 설치되어 있으면 PDF까지 만듭니다. 연주자에게 악보를 건네거나 편곡을 눈으로 검토할 때 사용합니다. 박자표와 조, 구간 이름을 지정하는 방법은 [레퍼런스](docs/reference.md#사람이-읽는-악보로-내보내기)에 있습니다.
+
+```sh
+synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
+```
+
 ## 내장 음원
 
 SynthDive에는 악기 녹음과 합성 음색이 함께 들어 있어, 설치만 하면 별도의 음원 없이 바로 곡을 만들 수 있습니다. 아래 수치는 `synthdive list`로 확인한 것입니다.

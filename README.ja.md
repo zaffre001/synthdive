@@ -195,6 +195,12 @@ DAW でマウスを使って行っていた作業は、SynthDive では楽譜の
 | マイクで録音する | `synthdive record --seconds 3` を実行します。FFmpeg が必要です |
 | 全体の音量と残響を調整する | 楽譜の `peak_db`、`soft_clip`、`room` の値を変更します |
 
+楽譜は、人が読む五線譜として書き出すこともできます。`engrave` コマンドは楽譜の JSON を [GNU LilyPond](https://lilypond.org) のソースに変換し、LilyPond がインストールされていれば PDF も作ります。演奏者に楽譜を渡すときや、編曲を目で確認するときに使います。拍子記号、調、セクション名の指定方法は[リファレンス](docs/reference.md#사람이-읽는-악보로-내보내기)にあります。
+
+```sh
+synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
+```
+
 ## 内蔵音源
 
 SynthDive には楽器の録音と合成音色が同梱されているので、インストールするだけで、ほかの音源を用意しなくてもすぐに曲を作れます。以下の数は `synthdive list` で確認したものです。

@@ -98,6 +98,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     from .parts import expand
     from .sampler import Sampler
     project, sources, routes = expand(project)
+    # The notation object only guides engraving. The mix ignores it.
+    project = {k: v for k, v in project.items() if k != "notation"}
     fields(project, "kind bpm length seed peak_db events room reverb_seconds samples soft_clip")
     sampler = Sampler(project.get("samples", {}), base_dir, output)
     room = number(project, "room", 0, 1, 0)

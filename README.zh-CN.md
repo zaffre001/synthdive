@@ -195,6 +195,12 @@ print(render(score, "output/chase.wav"))
 | 用麦克风录音 | 运行 `synthdive record --seconds 3`。需要 FFmpeg |
 | 调整整体音量和混响 | 修改乐谱中的 `peak_db`、`soft_clip`、`room` |
 
+乐谱还可以导出成供人阅读的五线谱。`engrave` 命令把乐谱 JSON 转成 [GNU LilyPond](https://lilypond.org) 源文件，如果安装了 LilyPond，还会生成 PDF。把乐谱交给演奏者，或者想用眼睛检查编曲时，可以使用这个命令。拍号、调号和段落名称的设置方法见[参考手册](docs/reference.md#사람이-읽는-악보로-내보내기)。
+
+```sh
+synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
+```
+
 ## 内置音源
 
 SynthDive 自带乐器录音和合成音色，安装后不需要另外准备音源，就可以直接开始写曲子。下面的数量以 `synthdive list` 的结果为准。

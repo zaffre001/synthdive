@@ -42,14 +42,14 @@
   <tr>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/dbcc6af8-6b76-4987-b38d-7ba6c69525d2
+https://github.com/user-attachments/assets/4aff3c6f-c8bb-4d6b-87ab-b0a4cfab6790
 
 <b>썰물의 종</b><br>
 한 게임의 마을·필드·던전·전투 음악. <a href="tidebell/README.md">문서</a>
     </td>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/ff115a86-e23c-422a-8149-2e6c74b88cfa
+https://github.com/user-attachments/assets/9f0ed749-6df7-4172-8bbb-b27f67a50016
 
 <b>검은 성문</b><br>
 혼성 합창과 관현악으로 쓴 보스전. <a href="examples/choir/BATTLE.md">문서</a>
@@ -58,14 +58,14 @@ https://github.com/user-attachments/assets/ff115a86-e23c-422a-8149-2e6c74b88cfa
   <tr>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/d128a350-c518-4749-9be4-49815250de5d
+https://github.com/user-attachments/assets/2c8b691c-5f08-4fcc-b2b3-c5ede4e24e37
 
 <b>창가 한 자리</b><br>
 피아노 한 구절을 선율과 화성으로 따로 퇴고. <a href="examples/window_seat/score.py">악보</a>
     </td>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/5d4260a3-c514-4f0b-82af-009148db021e
+https://github.com/user-attachments/assets/bb31e6bc-06cd-447c-bbd8-aa3de1dde346
 
 <b>효과음 스타일</b><br>
 여섯 동작을 카툰, 실사, SF로. <a href="examples/sfx_styles/README.md">문서</a>
@@ -74,14 +74,14 @@ https://github.com/user-attachments/assets/5d4260a3-c514-4f0b-82af-009148db021e
   <tr>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/cc0feec2-24bc-4b70-8af9-f2998d037e7d
+https://github.com/user-attachments/assets/3145615f-bd09-46b6-86e2-1a4a781bf32f
 
 <b>궤도 7호</b><br>
 같은 SF 장비 소리를 두 가지 연출로. <a href="examples/orbit7/README.md">문서</a>
     </td>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/74d61704-48e5-4d98-9623-4d8387f38e34
+https://github.com/user-attachments/assets/8360156d-6c25-43dd-a288-665c0fe32788
 
 <b>일렉기타 세션</b><br>
 태핑, 다이브밤, 풀밴드. <a href="examples/guitar">악보와 TAB</a>

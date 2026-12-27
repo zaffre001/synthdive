@@ -42,14 +42,14 @@ Every clip was rendered by SynthDive from a score in this repository. Press play
   <tr>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/dbcc6af8-6b76-4987-b38d-7ba6c69525d2
+https://github.com/user-attachments/assets/4aff3c6f-c8bb-4d6b-87ab-b0a4cfab6790
 
 <b>Tidebell</b><br>
 Village, field, dungeon and battle themes for one game. <a href="tidebell/README.md">Docs</a>
     </td>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/ff115a86-e23c-422a-8149-2e6c74b88cfa
+https://github.com/user-attachments/assets/9f0ed749-6df7-4172-8bbb-b27f67a50016
 
 <b>The Black Gate</b><br>
 A boss battle for SATB choir and orchestra. <a href="examples/choir/BATTLE.md">Docs</a>
@@ -58,14 +58,14 @@ A boss battle for SATB choir and orchestra. <a href="examples/choir/BATTLE.md">D
   <tr>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/d128a350-c518-4749-9be4-49815250de5d
+https://github.com/user-attachments/assets/2c8b691c-5f08-4fcc-b2b3-c5ede4e24e37
 
 <b>Window Seat</b><br>
 One piano phrase, revised as melody and as harmony. <a href="examples/window_seat/score.py">Score</a>
     </td>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/5d4260a3-c514-4f0b-82af-009148db021e
+https://github.com/user-attachments/assets/bb31e6bc-06cd-447c-bbd8-aa3de1dde346
 
 <b>SFX styles</b><br>
 Six actions in cartoon, realistic and sci-fi. <a href="examples/sfx_styles/README.md">Docs</a>
@@ -74,14 +74,14 @@ Six actions in cartoon, realistic and sci-fi. <a href="examples/sfx_styles/READM
   <tr>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/cc0feec2-24bc-4b70-8af9-f2998d037e7d
+https://github.com/user-attachments/assets/3145615f-bd09-46b6-86e2-1a4a781bf32f
 
 <b>Orbit 7</b><br>
 The same sci-fi equipment in two treatments. <a href="examples/orbit7/README.md">Docs</a>
     </td>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/74d61704-48e5-4d98-9623-4d8387f38e34
+https://github.com/user-attachments/assets/8360156d-6c25-43dd-a288-665c0fe32788
 
 <b>Electric guitar session</b><br>
 Tapping, dive bombs and a full band. <a href="examples/guitar">Scores and TAB</a>

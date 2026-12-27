@@ -21,8 +21,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "assets" / "demos"
 RATE = 48000
-WIDTH, HEIGHT, BARS = 1280, 400, 160
-LEFT, RIGHT, MID, REACH = 64, 1216, 262, 84
+WIDTH, HEIGHT, BARS = 1280, 720, 140
+LEFT, RIGHT, MID, REACH = 80, 1200, 476, 150
 FADE = 1.5
 COLORS = ((0x22, 0xd3, 0xee), (0xa7, 0x8b, 0xfa), (0xf4, 0x72, 0xb6))
 FONTS = ("/System/Library/Fonts/Helvetica.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -85,10 +85,10 @@ def color(position):
 def card(pcm, title, caption):
     image = Image.new("RGB", (WIDTH, HEIGHT), (0x0b, 0x10, 0x20))
     draw = ImageDraw.Draw(image)
-    draw.text((LEFT, 44), title, font=font(54, bold=True), fill=(0xf8, 0xfa, 0xfc))
+    draw.text((LEFT, 84), title, font=font(92, bold=True), fill=(0xf8, 0xfa, 0xfc))
     seconds = len(pcm) / RATE
-    draw.text((LEFT, 112), f"{caption}  ·  {int(seconds // 60)}:{int(seconds % 60):02}",
-              font=font(24), fill=(0x94, 0xa3, 0xb8))
+    draw.text((LEFT, 206), f"{caption}  ·  {int(seconds // 60)}:{int(seconds % 60):02}",
+              font=font(40), fill=(0x94, 0xa3, 0xb8))
     mono = pcm.mean(axis=1)
     rms = np.array([np.sqrt(np.mean(chunk ** 2)) for chunk in np.array_split(mono, BARS)])
     level = (rms / max(rms.max(), 1e-9)) ** 0.8
@@ -96,7 +96,7 @@ def card(pcm, title, caption):
     for index, value in enumerate(level):
         half = max(2, value * REACH)
         x = LEFT + index * step
-        draw.rounded_rectangle((x, MID - half, x + step * 0.56, MID + half), radius=2, fill=color(index / BARS))
+        draw.rounded_rectangle((x, MID - half, x + step * 0.56, MID + half), radius=3, fill=color(index / BARS))
     return image
 
 
@@ -111,7 +111,7 @@ def build(slug, title, caption, source, start, length):
             wav.setsampwidth(2)
             wav.setframerate(RATE)
             wav.writeframes(np.rint(np.clip(pcm, -1, 1) * 32767).astype("<i2").tobytes())
-        head = f"color=c=white@0.85:s=3x{REACH * 2 + 24}:r=20"
+        head = f"color=c=white@0.85:s=4x{REACH * 2 + 24}:r=20"
         move = f"[0:v][1:v]overlay=x='{LEFT}+{RIGHT - LEFT}*t/{seconds:.3f}':y={MID - REACH - 12}:shortest=0[v]"
         subprocess.run(
             ["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-loop", "1", "-framerate", "20", "-i", str(still),

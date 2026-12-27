@@ -42,14 +42,14 @@
   <tr>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/dbcc6af8-6b76-4987-b38d-7ba6c69525d2
+https://github.com/user-attachments/assets/4aff3c6f-c8bb-4d6b-87ab-b0a4cfab6790
 
 <b>退潮之钟</b><br>
 一款游戏的村庄、野外、地下城与战斗音乐。 <a href="tidebell/README.md">文档</a>
     </td>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/ff115a86-e23c-422a-8149-2e6c74b88cfa
+https://github.com/user-attachments/assets/9f0ed749-6df7-4172-8bbb-b27f67a50016
 
 <b>黑色城门</b><br>
 用混声合唱和管弦乐写成的 Boss 战。 <a href="examples/choir/BATTLE.md">文档</a>
@@ -58,14 +58,14 @@ https://github.com/user-attachments/assets/ff115a86-e23c-422a-8149-2e6c74b88cfa
   <tr>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/d128a350-c518-4749-9be4-49815250de5d
+https://github.com/user-attachments/assets/2c8b691c-5f08-4fcc-b2b3-c5ede4e24e37
 
 <b>靠窗的座位</b><br>
 同一句钢琴乐句，分别从旋律与和声推敲。 <a href="examples/window_seat/score.py">乐谱</a>
     </td>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/5d4260a3-c514-4f0b-82af-009148db021e
+https://github.com/user-attachments/assets/bb31e6bc-06cd-447c-bbd8-aa3de1dde346
 
 <b>音效风格</b><br>
 六个动作的卡通、写实、科幻版本。 <a href="examples/sfx_styles/README.md">文档</a>
@@ -74,14 +74,14 @@ https://github.com/user-attachments/assets/5d4260a3-c514-4f0b-82af-009148db021e
   <tr>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/cc0feec2-24bc-4b70-8af9-f2998d037e7d
+https://github.com/user-attachments/assets/3145615f-bd09-46b6-86e2-1a4a781bf32f
 
 <b>轨道 7 号</b><br>
 同一批科幻装备的声音，两种演绎。 <a href="examples/orbit7/README.md">文档</a>
     </td>
     <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/74d61704-48e5-4d98-9623-4d8387f38e34
+https://github.com/user-attachments/assets/8360156d-6c25-43dd-a288-665c0fe32788
 
 <b>电吉他演奏</b><br>
 点弦、俯冲轰炸与完整乐队。 <a href="examples/guitar">乐谱与 TAB</a>

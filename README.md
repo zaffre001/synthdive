@@ -787,6 +787,52 @@ Yamaha MODX는 실제 환경 녹음을 스무 개 남짓만 싣고([Data List](h
 | `bass_piano_split` | Keys | D1–G7 | 없음(분할) | finger_bass (D1–B2), piano (C3–G7) |
 | `timpani_accent` | Percussion | D2–A3 | D2–A3 | timpani, drums (kick, velocity 100 이상) |
 
+## 하우스 킥 · 베이스 · 전환 효과음
+
+Night Ferry에서 직접 합성한 18개 음색을 `voice: "sampler"`로 연주합니다. `sample`에 아래 이름을 쓰면 외부 WAV나 별도 스크립트가 필요 없습니다. [8마디 예제](examples/house.json)는 124 BPM에서 전환 효과음을 늘리고 두 베이스를 겹쳐 연주합니다.
+
+```sh
+python3 -m synthdive render examples/house.json -o output/house.wav
+```
+
+| 용도 | `sample` 이름 | 소리 |
+| --- | --- | --- |
+| 킥 | `house.anchor`, `house.deck` | 드롭용 킥과 저음·고음을 덜어낸 도입부용 킥 |
+| 베이스 | `house.rubber`, `house.growl` | 중앙의 모노 서브 베이스와 스테레오 FM 베이스. 두 음색 모두 A1 기준 |
+| 전환 | `house.spray`, `house.foam`, `house.lift` | 노이즈 상승, 하강, E3에서 두 옥타브 상승하는 신스 |
+| 짧은 효과 | `house.dive`, `house.suck` | 저음이 떨어지는 효과와 끝으로 갈수록 커지는 역방향 노이즈 |
+| 드럼 | `house.hands`, `house.snare`, `house.block` | 클랩, 스네어, 림 타격음 |
+| 하이햇·퍼커션 | `house.tick`, `house.open`, `house.sand`, `house.splash` | 닫힌 하이햇, 열린 하이햇, 셰이커, 심벌 |
+| 신스 | `house.horizon`, `house.chirp` | 넓게 퍼지는 톱니파와 짧은 리드 |
+
+다음 한 마디는 매 박에 킥을 치고 엇박에 베이스를 넣습니다. `pitch`를 바꾸면 두 베이스가 함께 이조됩니다.
+
+```json
+{
+  "kind": "bgm", "bpm": 128, "length": 4,
+  "parts": {
+    "bounce": {"layers": [
+      {"voice": "sampler", "sample": "house.rubber", "gain": 0.6},
+      {"voice": "sampler", "sample": "house.growl", "gain": 0.55}
+    ]}
+  },
+  "events": [
+    {"at": 0, "voice": "sampler", "sample": "house.anchor"},
+    {"at": 0.5, "part": "bounce", "pitch": "E1", "duration": 0.4},
+    {"at": 1, "voice": "sampler", "sample": "house.anchor"},
+    {"at": 1.5, "part": "bounce", "pitch": "E1", "duration": 0.4},
+    {"at": 2, "voice": "sampler", "sample": "house.anchor"},
+    {"at": 2.5, "part": "bounce", "pitch": "G1", "duration": 0.4},
+    {"at": 3, "voice": "sampler", "sample": "house.anchor"},
+    {"at": 3.5, "part": "bounce", "pitch": "B1", "duration": 0.4}
+  ]
+}
+```
+
+- `spray`, `foam`, `lift`의 원래 길이는 128 BPM에서 16박(7.5초)입니다. 다른 BPM에서도 네 마디에 맞추려면 `{"voice":"sampler","sample":"house.spray","mode":"stretch","duration":16}`을 BGM 이벤트로 넣으세요. 기본 `classic` 모드는 재생 속도를 유지합니다.
+- 구간이나 방향을 바꾸려면 `"samples": {"tail": {"builtin": "house.foam", "start": 0.2, "end": 1.5, "reverse": true}}`로 등록하고 `"sample": "tail"`을 씁니다. 하나의 정의에는 `file`과 `builtin` 중 하나만 지정합니다. 이름이 겹치면 악보의 `samples` 정의가 우선합니다.
+- `python3 -m synthdive list`의 `sampler_patches`에서 전체 이름, 길이(초), 해당 음색의 기준음과 BPM을 조회할 수 있습니다.
+
 ## WAV 샘플러
 
 에이전트에 로컬 WAV 파일의 경로와 원하는 음정·길이 또는 키·BPM을 전달하세요. 아래 예시에서는 Git에서 제외한 `samples/` 폴더를 사용합니다. 다른 폴더의 파일도 경로로 지정할 수 있습니다.

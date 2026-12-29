@@ -121,6 +121,10 @@
 <div class="code"><pre id="manual">git clone https://github.com/zaffre001/synthdive.git
 cd synthdive
 python3 -m pip install -e .</pre><button type="button" data-copy="manual" data-done="복사됨">복사</button></div>
+<p>PyPI에서 설치할 수도 있습니다. 이 방법은 1MB가 안 되는 엔진만 설치하며, 합성 음색은 바로 쓸 수 있습니다. 두 번째 명령은 약 1.5GB인 악기 녹음을 내려받습니다. 덜 받으려면 이 명령을 생략하고 렌더 명령에 <code>--fetch</code>를 붙이세요. 그 렌더에 필요한 녹음만 내려받습니다.</p>
+<div class="code"><pre id="pip">pip install synthdive
+synthdive banks install --all</pre><button type="button" data-copy="pip" data-done="복사됨">복사</button></div>
+<p>가이드와 예제는 PyPI 패키지에 들어 있지 않습니다. GitHub 저장소에서 읽으세요.</p>
 <p>설치가 끝나면 효과음 하나와 8마디 길이의 배경음악을 만들어 봅니다.</p>
 <div class="code"><pre id="try">synthdive sfx pickup --seed 7 -o output/item.wav
 synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json</pre><button type="button" data-copy="try" data-done="복사됨">복사</button></div>

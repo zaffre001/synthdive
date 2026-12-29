@@ -6,7 +6,7 @@ license: MIT
 
 # SynthDive
 
-SynthDive renders a score written as JSON into a WAV file. You write the notes, SynthDive plays them with its built-in instrument recordings and synthesized voices, and every command reports its result as one line of JSON. It runs locally and needs no account, API key or network access.
+SynthDive renders a score written as JSON into a WAV file. You write the notes, SynthDive plays them with its built-in instrument recordings and synthesized voices, and every command reports its result as one line of JSON. It runs locally and needs no account or API key. An install from PyPI downloads instrument recordings the first time a render needs them, and a clone of the repository needs no network at all.
 
 ## 1. Find SynthDive
 
@@ -20,11 +20,18 @@ A path works if `<path> --help` exits with code 0. A missing file or an unknown 
 
 If none of the three works and you find another copy of SynthDive on the machine, you may use it. Name its path in your final answer, because it can be a different version from the one the user expects.
 
-If you find no copy, SynthDive is not installed. Installing it downloads about 1.5 GB and uses about 3 GB of disk, because the instrument recordings come with it. Tell the user this, and that it installs into `~/synthdive` unless they name another folder, and ask whether it is already installed somewhere else. Install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it.
+If you find no copy, SynthDive is not installed. There are two ways to install it:
+
+- The full install clones the repository. It downloads about 1.5 GB and uses about 3 GB of disk, because every instrument recording, the guides and the examples come with it.
+- The small install takes the engine from PyPI, which is under 1 MB, and downloads recordings only when a render needs them.
+
+Tell the user both, and that either installs into `~/synthdive` unless they name another folder. Ask which they want and whether SynthDive is already installed somewhere else. Install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it. It covers both ways.
 
 If you cannot ask the user, or they decline, and you make the sound with another tool, say so in your answer: that SynthDive is not installed, which tool you used, and that the result has no SynthDive score to edit.
 
 Below, `synthdive` stands for the path you found, and `<root>` stands for the folder of the SynthDive checkout. For the default install `<root>` is `~/synthdive`.
+
+An install from PyPI has no checkout. To tell which you have, run `pip show synthdive` with the Python that sits next to `synthdive`: a clone has an `Editable project location` line, which is `<root>`, and an install from PyPI has none. With an install from PyPI, read every file this skill names under `<root>` at `https://raw.githubusercontent.com/zaffre001/synthdive/main/` instead, for example `https://raw.githubusercontent.com/zaffre001/synthdive/main/AGENTS.md`. Links inside those files are relative to the same address.
 
 ## 2. Read the guides before you compose
 
@@ -37,7 +44,7 @@ Before the first composing task of a session, read `<root>/AGENTS.md` and `<root
 - `## 음원 라이선스와 크레딧` covers attribution.
 - The other sections each cover one instrument group and its articulations.
 
-The guides write commands as `python3 -m synthdive`, run from the repository root. Use the `synthdive` path you found in its place, and stay in the user's project. When a guide tells you to copy a template from `<root>/docs/composition/`, copy it into the user's project and edit the copy.
+The guides write commands as `python3 -m synthdive`, run from the repository root. Use the `synthdive` path you found in its place, and stay in the user's project. When a guide tells you to copy a template from `<root>/docs/composition/`, copy it into the user's project and edit the copy. With an install from PyPI, download the template from the address above.
 
 ## 3. Make sound
 
@@ -95,13 +102,15 @@ The real line has more fields than this, `path` is absolute, and `score` appears
 
 A render that fails exits with code 1 and prints a JSON error on standard error. A wrong argument exits with code 2 and prints the usage.
 
+If the error says that recordings are not installed, the copy came from PyPI. Run the same command again with `--fetch`. It downloads only the recordings that render needs into `~/.synthdive/banks`, or into the folder that the environment variable `SYNTHDIVE_BANKS` names, and prints the size of each on standard error. Tell the user what was downloaded. `synthdive banks install --all` downloads every recording, about 1.5 GB, so ask the user first.
+
 These numbers show that the file is well formed, not that it sounds right. You cannot listen to the result yourself. Where a guide asks for a listening check, record it as not done yet, tell the user what you did check, and ask them to listen.
 
 ## 5. Keep the work in the user's project
 
 - Write the WAV files and the scores into the user's project, and not into `<root>`. Use the folder the user names. If they name none and the project has no rule of its own, use the layout that `<root>/docs/composition/feedback.md` recommends. That guide describes it for music. Give each sound effect a folder of its own beside the music folders. Keep one `audio-context.json` for the whole project in the folder that holds them, for example `music-context/audio-context.json` beside `music-context/coin-pickup/`.
 - Keep each score next to its WAV. The score is the project file, and it is what the next change starts from.
-- When a record asks for the engine version, read it with `git -C <root> describe --tags --always`.
+- When a record asks for the engine version, read it with `git -C <root> describe --tags --always`. With an install from PyPI, use the `Version` line of `pip show synthdive`, run with the Python that sits next to `synthdive`.
 - Write the records in the language the user writes in.
 - When `attribution_required` is true, SynthDive writes a `.credits.txt` file next to the WAV. Tell the user that the audio must ship with that credit. `synthdive credits audio -o audio/CREDITS.txt` combines the credits of a folder into one file. Add `--cc0-only` to a render to refuse recordings that need credit.
 

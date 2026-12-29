@@ -8,7 +8,7 @@ SynthDive is an offline game audio renderer. Installing it needs no account, no 
 
 - Python 3.10 or later
 - git
-- About 3 GB of free disk space. The instrument recordings come with the repository, so the download is about 1.5 GB.
+- About 3 GB of free disk space. The instrument recordings come with the repository, so the download is about 1.5 GB. If that is too much, see "A smaller install from PyPI" below.
 
 FFmpeg is needed only for `synthdive record` (microphone recording), and LilyPond only for PDF output from `synthdive engrave`. Do not install either unless the user asks for those features.
 
@@ -76,6 +76,34 @@ Tell the user:
 - that the check in step 5 passed, with the path of the WAV it made
 - that they can now ask for music or sound effects in plain words, for example "Write a 16-bar field BGM loop for a rainy harbor town with SynthDive"
 
+## A smaller install from PyPI
+
+Use this section in place of steps 2 to 5 when the user asks for a small install, asks for `pip`, or has less than 3 GB of free disk. It installs the engine alone, which is under 1 MB, and downloads instrument recordings only when a render needs them. The guides and examples are not installed, so read them on GitHub.
+
+```sh
+python3 -m venv ~/synthdive/.venv
+~/synthdive/.venv/bin/python -m pip install synthdive
+~/synthdive/.venv/bin/synthdive sfx confirm -o ~/synthdive/output/install-check.wav
+```
+
+The last command is the check. It uses a synthesized voice, so it needs no recordings. Read its output as in step 5. If the user named another folder, use it in place of `~/synthdive`. If `~/synthdive` already holds a clone, SynthDive is installed with every recording, so do not install it again.
+
+A render that needs recordings that are not installed exits with code 1 and names the command to run. There are two ways to get them:
+
+```sh
+~/synthdive/.venv/bin/synthdive bgm trail --bars 8 --fetch -o audio/trail.wav
+~/synthdive/.venv/bin/synthdive banks install --all
+```
+
+- `--fetch` on `sfx`, `bgm`, `render` or `daw` downloads only the recordings that render needs. It prints the size of each download on standard error.
+- `banks install --all` downloads every recording, about 1.5 GB. Ask the user first. `synthdive banks status` lists what is missing.
+
+The recordings go into `~/.synthdive/banks`. That folder is outside the install folder, so name it in your report. Each file is checked against its checksum.
+
+In step 6, also tell the user that this is the small install and that recordings are downloaded when a render needs them. Wherever this file names a guide under `~/synthdive`, such as `~/synthdive/AGENTS.md`, read the same path at `https://raw.githubusercontent.com/zaffre001/synthdive/main/` instead, for example `https://raw.githubusercontent.com/zaffre001/synthdive/main/AGENTS.md`.
+
+To update this install, run `~/synthdive/.venv/bin/python -m pip install --upgrade synthdive`. The `Version` line of `~/synthdive/.venv/bin/python -m pip show synthdive` names the installed version. To remove it, delete `~/synthdive` and `~/.synthdive`, and ask the user before deleting.
+
 ## Using SynthDive after the install
 
 Before the first composing task, read `~/synthdive/AGENTS.md` and `~/synthdive/docs/composition/README.md`. They hold the rules and the order of work for writing scores. These guides are written in Korean.
@@ -103,7 +131,7 @@ SynthDive is installed at ~/synthdive. Run it as ~/synthdive/.venv/bin/synthdive
 
 ## Updating and removing
 
-Use this section when SynthDive is already installed and the user asks to update it. How to update depends on how SynthDive was cloned. `git -C ~/synthdive branch --show-current` prints `main` if `main` was installed, and prints nothing if a release was installed.
+Use this section when SynthDive is already installed from a clone and the user asks to update it. For an install from PyPI, see "A smaller install from PyPI" above. How to update depends on how SynthDive was cloned. `git -C ~/synthdive branch --show-current` prints `main` if `main` was installed, and prints nothing if a release was installed.
 
 If `main` was installed, pull the latest version:
 

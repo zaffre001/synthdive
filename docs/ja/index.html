@@ -121,6 +121,10 @@
 <div class="code"><pre id="manual">git clone https://github.com/zaffre001/synthdive.git
 cd synthdive
 python3 -m pip install -e .</pre><button type="button" data-copy="manual" data-done="コピーしました">コピー</button></div>
+<p>PyPI からインストールすることもできます。この方法では 1 MB 未満のエンジンだけをインストールし、合成音色はすぐに使えます。2 つ目のコマンドは、約 1.5 GB の楽器の録音をダウンロードします。ダウンロードを減らしたい場合は、このコマンドを省略して、レンダリングのコマンドに <code>--fetch</code> を付けてください。そのレンダリングに必要な録音だけをダウンロードします。</p>
+<div class="code"><pre id="pip">pip install synthdive
+synthdive banks install --all</pre><button type="button" data-copy="pip" data-done="コピーしました">コピー</button></div>
+<p>ガイドとサンプルは PyPI のパッケージに含まれていません。GitHub のリポジトリで読んでください。</p>
 <p>インストールが終わったら、効果音を 1 つと 8 小節の BGM を作ってみます。</p>
 <div class="code"><pre id="try">synthdive sfx pickup --seed 7 -o output/item.wav
 synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json</pre><button type="button" data-copy="try" data-done="コピーしました">コピー</button></div>

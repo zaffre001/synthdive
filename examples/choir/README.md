@@ -1,12 +1,16 @@
 # 검은 성문 · 네 성부로 듣는 와, 오, 아, 우
 
-[V4 음색 비교와 연주 방법](TONES.md) · [같은 구절 네 번 듣기](output/v4/voices.wav) · [새 음색을 적용한 관현악판](output/v4/black-gate-boss.wav)
+- [V4 음색 비교와 연주 방법](TONES.md): 같은 구절 네 번 듣기 `output/v4/voices.wav`, 새 음색을 적용한 관현악판 `output/v4/black-gate-boss.wav`
+- [V3 보스전 관현악판과 반복 재생 안내](BATTLE.md): 감상용 완주판 `output/v3/black-gate-boss.wav`, 게임용 루프 `output/v3/black-gate-loop.wav`
 
-[V3 보스전 관현악판과 반복 재생 안내](BATTLE.md) · [감상용 완주판](output/v3/black-gate-boss.wav) · [게임용 루프](output/v3/black-gate-loop.wav)
+`output/`의 파일은 렌더할 때 생기며 저장소에 없습니다. 그래서 링크 대신 이 폴더 기준의 경로를 적었습니다. 저장소 루트에서 `python3 -m examples.choir.render`가 `v2`를, `python3 -m examples.choir.render_battle`이 `v3`을, `python3 -m examples.choir.tones`가 `v4`를 만듭니다. V3 완주판의 앞 45초는 [SynthDive 사이트](https://zaffre001.github.io/synthdive/ko/#listen)에서 들을 수 있습니다.
 
 ## 무반주 합창
 
-[23초 전투 예시](output/v2/black-gate.wav) · [20초 발음 비교](output/v2/sections.wav) · [오프라인 연주판](output/v2/SynthDive-Choir.html) · [WAV와 악보 묶음](output/v2/SynthDive-Choir.zip)
+- 23초 전투 예시: `output/v2/black-gate.wav`
+- 20초 발음 비교: `output/v2/sections.wav`
+- 오프라인 연주판: `output/v2/SynthDive-Choir.html`
+- WAV와 악보 묶음: `output/v2/SynthDive-Choir.zip`
 
 전투 예시는 136 BPM의 무반주 합창입니다. 처음에는 짧게 끊는 저음과 높은 응답이 맞물립니다. 약 7.5초에 ‘우’로 소리가 작아지고, 11초부터 음역이 벌어집니다. 마지막 화음의 잔향까지 한 번 재생합니다.
 
@@ -43,4 +47,4 @@ python3 -m synthdive sfx choir_satb -o output/mixed.wav
 
 ## 크레딧
 
-배포할 때 [CREDITS.txt](output/v2/CREDITS.txt)의 제작자, 출처, 라이선스와 변경 내역을 포함하세요. Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo의 [VocalSet v1.2](https://zenodo.org/records/1442513) 녹음 93개에서 모음과 들숨을 골랐습니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. 성악가 20명의 모음을 음정과 길이에 맞춰 가공하고 겹쳤습니다. 알토는 메조소프라노·카운터테너·소프라노 녹음을 함께 쓰며, 일부 가수는 두 성부에 참여합니다. ‘와’는 ‘우’에서 짧게 ‘오’를 거쳐 ‘아’로 이어지도록 편집했습니다.
+배포할 때 `output/v2/CREDITS.txt`의 제작자, 출처, 라이선스와 변경 내역을 포함하세요. Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo의 [VocalSet v1.2](https://zenodo.org/records/1442513) 녹음 93개에서 모음과 들숨을 골랐습니다. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)입니다. 성악가 20명의 모음을 음정과 길이에 맞춰 가공하고 겹쳤습니다. 알토는 메조소프라노·카운터테너·소프라노 녹음을 함께 쓰며, 일부 가수는 두 성부에 참여합니다. ‘와’는 ‘우’에서 짧게 ‘오’를 거쳐 ‘아’로 이어지도록 편집했습니다.

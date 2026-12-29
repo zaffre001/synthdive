@@ -1,3 +1,5 @@
+[English](scenes.en.md) · **한국어**
+
 # 게임 장면별 음악 관습
 
 [작곡 가이드](README.md) · [피드백 기록](feedback.md)

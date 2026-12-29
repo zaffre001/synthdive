@@ -1,10 +1,16 @@
+[English](README.en.md) · **한국어**
+
 # 한 동작, 세 가지 소리
 
-[비교판 열기](output/SynthDive-SFX.html) · [전체 15.9초 듣기](output/compare.wav) · [시안과 피드백 기록](context.json)
+- 비교판 열기: `output/SynthDive-SFX.html`
+- 전체 15.9초 듣기: `output/compare.wav`
+- [시안과 피드백 기록](context.json)
+
+`output/`의 파일은 렌더할 때 생기며 저장소에 없습니다. 그래서 링크 대신 이 폴더 기준의 경로를 적었습니다. [다시 만들기](#다시-만들기)의 마지막 명령으로 만들 수 있습니다. 15.9초 전체는 [SynthDive 사이트](https://zaffre001.github.io/synthdive/ko/#listen)에서도 들을 수 있습니다.
 
 비교판에서 **행 이름**을 누르면 한 동작을 카툰풍 → 실사풍 → SF풍 순으로 들을 수 있습니다. **열 이름**은 한 게임에서 이어질 여섯 동작을 재생합니다. 파형을 누르면 그 소리만 듣고 WAV로 저장할 수 있습니다. 브라우저에서 오프라인으로 작동합니다.
 
-| 동작 | [카툰풍](output/cartoon/preview.wav) | [실사풍](output/realistic/preview.wav) | [SF풍](output/sci-fi/preview.wav) |
+| 동작 | 카툰풍<br>`output/cartoon/preview.wav` | 실사풍<br>`output/realistic/preview.wav` | SF풍<br>`output/sci-fi/preview.wav` |
 | --- | --- | --- | --- |
 | 메뉴 이동 `move` | 작게 튀는 방울 | 버튼의 얕은 접촉 | 짧은 센서 신호 |
 | 선택 `confirm` | 두 번 높이 뛰기 | 누른 뒤 걸쇠가 물림 | 신호가 겹치며 인증 |
@@ -32,4 +38,4 @@ score = preset("attack", seed=7, style="sci-fi")
 render(score, "output/blast.wav")
 ```
 
-각 파일은 48 kHz, 16비트 스테레오입니다. [녹음 출처](output/credits.txt)와 개별 악보의 `peak_db` 값을 함께 제공합니다. 실제 프로젝트에 적용할 때는 해당 BGM, 반복 입력, 캐릭터 동작 시점과 함께 확인하세요.
+각 파일은 48 kHz, 16비트 스테레오입니다. 녹음 출처(`output/credits.txt`)와 개별 악보의 `peak_db` 값을 함께 제공합니다. 실제 프로젝트에 적용할 때는 해당 BGM, 반복 입력, 캐릭터 동작 시점과 함께 확인하세요.

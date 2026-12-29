@@ -1,6 +1,12 @@
+[English](BATTLE.en.md) · **한국어**
+
 # 검은 성문 · 보스전 관현악판
 
-[감상용 WAV](output/v3/black-gate-boss.wav) · [게임용 루프 WAV](output/v3/black-gate-loop.wav) · [음원 크레딧](output/v3/CREDITS.txt)
+- 감상용 WAV: `output/v3/black-gate-boss.wav`
+- 게임용 루프 WAV: `output/v3/black-gate-loop.wav`
+- 음원 크레딧: `output/v3/CREDITS.txt`
+
+`output/v3/`의 파일은 렌더할 때 생기며 저장소에 없습니다. 그래서 링크 대신 이 폴더 기준의 경로를 적었습니다. [믹스와 악보](#믹스와-악보)의 명령으로 만들 수 있습니다. 앞 45초는 [SynthDive 사이트](https://zaffre001.github.io/synthdive/ko/#listen)에서 들을 수 있습니다.
 
 기존 무반주 합창 《검은 성문》의 첫 구절이 출발점입니다. 넥슨 《마비노기 영웅전》의 ‘크로우 크루아흐 (죽음의 신)’에서 요청한 웅장하고 비장한 분위기를 염두에 두고 별도의 선율과 편곡을 썼습니다. 레퍼런스의 악보와 음원은 사용하지 않았습니다.
 
@@ -46,4 +52,4 @@ build(json.loads(Path("edited-loop.json").read_text()), Path("output/edited"))
 
 ## 녹음 출처
 
-성악가의 모음과 숨은 VocalSet v1.2, 현악·금관과 팀파니는 VSCO 2 CE, 큰북과 심벌은 VCSL을 사용했습니다. 팀파니의 점층 연타에 hallkev의 녹음, 금관의 연결음에 TaranP와 MTG의 발췌 녹음을 사용했습니다. 게임에 배포할 때 [제작자, 출처, 라이선스 및 편집 내역](output/v3/CREDITS.txt)을 음원 크레딧에 포함하세요.
+성악가의 모음과 숨은 VocalSet v1.2, 현악·금관과 팀파니는 VSCO 2 CE, 큰북과 심벌은 VCSL을 사용했습니다. 팀파니의 점층 연타에 hallkev의 녹음, 금관의 연결음에 TaranP와 MTG의 발췌 녹음을 사용했습니다. 게임에 배포할 때 제작자, 출처, 라이선스 및 편집 내역(`output/v3/CREDITS.txt`)을 음원 크레딧에 포함하세요.

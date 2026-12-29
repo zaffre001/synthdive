@@ -47,14 +47,14 @@ Start by listening to music and sound effects made with SynthDive. Every clip be
 https://github.com/user-attachments/assets/4aff3c6f-c8bb-4d6b-87ab-b0a4cfab6790
 
 <b>Tidebell</b><br>
-The village, field, dungeon and battle themes of one game, played in sequence. <a href="tidebell/README.md">Read the production notes</a>
+The village, field, dungeon and battle themes of one game, played in sequence. <a href="tidebell/README.en.md">Read the production notes</a>
     </td>
     <td width="50%" valign="top">
 
 https://github.com/user-attachments/assets/9f0ed749-6df7-4172-8bbb-b27f67a50016
 
 <b>The Black Gate</b><br>
-Boss battle music written for SATB choir and orchestra. <a href="examples/choir/BATTLE.md">Read the production notes</a>
+Boss battle music written for SATB choir and orchestra. <a href="examples/choir/BATTLE.en.md">Read the production notes</a>
     </td>
   </tr>
   <tr>
@@ -70,7 +70,7 @@ A piano piece finished by revising the melody and the harmony of one phrase sepa
 https://github.com/user-attachments/assets/bb31e6bc-06cd-447c-bbd8-aa3de1dde346
 
 <b>SFX styles</b><br>
-The same six actions, each made in a cartoon, a realistic and a sci-fi texture. <a href="examples/sfx_styles/README.md">Read the production notes</a>
+The same six actions, each made in a cartoon, a realistic and a sci-fi texture. <a href="examples/sfx_styles/README.en.md">Read the production notes</a>
     </td>
   </tr>
   <tr>
@@ -79,7 +79,7 @@ The same six actions, each made in a cartoon, a realistic and a sci-fi texture. 
 https://github.com/user-attachments/assets/3145615f-bd09-46b6-86e2-1a4a781bf32f
 
 <b>Orbit 7</b><br>
-The sounds of the same sci-fi equipment, made in two treatments for comparison. <a href="examples/orbit7/README.md">Read the production notes</a>
+The sounds of the same sci-fi equipment, made in two treatments for comparison. <a href="examples/orbit7/README.en.md">Read the production notes</a>
     </td>
     <td width="50%" valign="top">
 
@@ -187,14 +187,14 @@ Also make one sound effect each for item pickup, menu select and cancel, in timb
 Keep the scores and your working notes in the audio/ folder.
 ```
 
-The agent then reads [AGENTS.md](AGENTS.md) and the [composition guide](docs/composition/README.md) and writes the score itself. The material it needs for the work is included in the repository.
+The agent then reads [AGENTS.md](AGENTS.md) and the [composition guide](docs/composition/README.en.md) and writes the score itself. The material it needs for the work is included in the repository.
 
-- **Composition guides**: these explain [how to write melodies and chord progressions directly](docs/composition/melody.md), the [musical conventions of each kind of scene](docs/composition/scenes.md), and [how to keep the sound of one game consistent](docs/composition/project-audio.md).
-- **Feedback records**: when what was heard and changed is kept next to the score, the next task can pick up from it. The [feedback procedure](docs/composition/feedback.md) explains how to record it.
+- **Composition guides**: these explain [how to write melodies and chord progressions directly](docs/composition/melody.en.md), the [musical conventions of each kind of scene](docs/composition/scenes.en.md), and [how to keep the sound of one game consistent](docs/composition/project-audio.en.md).
+- **Feedback records**: when what was heard and changed is kept next to the score, the next task can pick up from it. The [feedback procedure](docs/composition/feedback.en.md) explains how to record it.
 - **JSON output**: when a command succeeds it prints the result as one line of JSON on standard output, and when it fails it exits with code 1 and prints a JSON error on standard error. This lets the agent read the result right away and decide what to do next.
 - **Catalog**: running `synthdive list` shows the available voices, presets, articulations, ranges and sources as JSON.
 
-The guides and the reference are currently written in Korean.
+The guides above are in English. The [reference](docs/reference.md), [AGENTS.md](AGENTS.md) and the OpenAI Sound guide with its examples are currently written in Korean.
 
 To let an agent find SynthDive by itself from any project, install the SynthDive skill. The skill tells the agent when to use SynthDive, where to find it and how to check a render. If SynthDive is not installed yet, the agent asks you before it installs it. The following command installs the skill into the agents you choose, such as Claude Code, Codex or Cursor.
 
@@ -338,7 +338,7 @@ The documents below cover everything in more detail.
 | Document | Contents |
 | --- | --- |
 | [Reference](docs/reference.md) | Explains every voice and articulation, the presets, the sampler and the score rules |
-| [Composition guide](docs/composition/README.md) | Explains the order of work an agent follows when asked for a piece |
+| [Composition guide](docs/composition/README.en.md) | Explains the order of work an agent follows when asked for a piece |
 | [AGENTS.md](AGENTS.md) | Holds the rules an agent must follow in this repository |
 
 Run the tests with the following command.

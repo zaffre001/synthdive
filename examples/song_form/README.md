@@ -1,8 +1,8 @@
 # 전곡에서 첫 주제가 돌아오는 순간 듣기
 
-[비교판 열기](output/index.html) · [시안과 편곡 기록](context.json) · [작곡 가이드](../../docs/composition/README.md#form) · [록 기타 조정과 음색 비교 재현](../../docs/composition/rock-guitar.md)
+[시안과 편곡 기록](context.json) · [작곡 가이드](../../docs/composition/README.md#form) · [록 기타 조정과 음색 비교 재현](../../docs/composition/rock-guitar.md)
 
-저장소 루트에서 다음 명령을 실행하면 `output/`에 WAV 116개와 각 JSON 악보, 필요한 크레딧, 비교판이 생긴다. 이전 녹음을 따로 보관했다면 `output/r7/`부터 `output/r10/`까지 각 폴더에 `tracks.json`과 해당 WAV가 있을 때만 비교판에 그 회차의 버튼이 나타난다. 옮길 때는 이 폴더 전체를 함께 복사한다.
+저장소 루트에서 다음 명령을 실행하면 `output/`에 WAV 116개와 각 JSON 악보, 필요한 크레딧, 비교판 `output/index.html`이 생긴다. 이 파일들은 저장소에 없으므로 아래에는 링크 대신 `output/` 안의 파일 이름을 적었다. 이전 녹음을 따로 보관했다면 `output/r7/`부터 `output/r10/`까지 각 폴더에 `tracks.json`과 해당 WAV가 있을 때만 비교판에 그 회차의 버튼이 나타난다. 옮길 때는 이 폴더 전체를 함께 복사한다.
 
 ```sh
 python3 -m examples.song_form.render
@@ -13,14 +13,14 @@ python3 -m examples.song_form.render
 <a id="band"></a>
 ## 팝·록 네 곡
 
-[비교판](output/index.html)에서 **첫 후렴 한 마디 전**과 **마지막 후렴 한 마디 전**을 번갈아 누른다. 같은 곡에서 후렴 첫 네 마디를 기억해 두면, 마지막에 그 선율을 누가 다시 불러오는지와 뒷부분의 대답이 어떻게 바뀌는지 들린다.
+비교판에서 **첫 후렴 한 마디 전**과 **마지막 후렴 한 마디 전**을 번갈아 누른다. 같은 곡에서 후렴 첫 네 마디를 기억해 두면, 마지막에 그 선율을 누가 다시 불러오는지와 뒷부분의 대답이 어떻게 바뀌는지 들린다.
 
 | 전곡과 주선율 | 첫 후렴 | 마지막 후렴 |
 | --- | --- | --- |
-| [제이팝 · 세탁기 속 영수증](output/jpop.wav) · [피아노](output/jpop-lead.wav) | **32초** · 15마디부터 끌어 온 미를 B7의 레♯으로 풀고, 16분쉼표 뒤에 같은 음을 두 번 짧게 친다. F♯m9–B13–Emaj9–G♯7/C. | **64초** · 브리지 전반에서 드럼을 뺀다. 돌아온 선율은 37마디에서 솔♯까지 올라갔다가 마지막에 미로 내려온다. |
-| [브릿팝 · 일요일의 절반](output/britpop.wav) · [기타와 피아노](output/britpop-lead.wav) | **32초** · 피아노가 물러나면 기타가 첫 음 라를 두 박 붙든다. Dadd4–Am7–Cadd9–Em7. | **74.7초** · 28마디를 드럼 혼자 채운 뒤 양쪽 기타와 현악기가 돌아온다. 33마디부터는 선율의 도착점이 레에서 솔로 올라간다. |
-| [제이락 · 렌즈에 맺힌 소금](output/jrock.wav) · [리드](output/jrock-lead.wav) | **21.3초** · 1번 줄 2→5프렛 슬라이드와 7프렛 해머온을 한 번에 잇는다. Bm–G–Bm/F♯–A. | **69.3초** · 48초에 두 번째 후렴, 64초에 솔로가 시작된다. 벤딩이 풀린 뒤 68초부터 드럼만 한 마디 연주한다. |
-| [브릿락 · 적색편이](output/britrock.wav) · [리드](output/britrock-lead.wav) | **22.5초** · 리프를 나눠 치던 기타와 베이스가 같은 리듬으로 모인다. A–B/D♯–F♯m–C♯7/G♯. | **52.5초** · 스네어가 셋잇단음으로 몰아친 뒤 마지막 한 박을 비운다. 34마디에서 줄을 온음 밀어 올렸다가 미로 돌아온다. |
+| 제이팝 · 세탁기 속 영수증(`jpop.wav`) · 피아노(`jpop-lead.wav`) | **32초** · 15마디부터 끌어 온 미를 B7의 레♯으로 풀고, 16분쉼표 뒤에 같은 음을 두 번 짧게 친다. F♯m9–B13–Emaj9–G♯7/C. | **64초** · 브리지 전반에서 드럼을 뺀다. 돌아온 선율은 37마디에서 솔♯까지 올라갔다가 마지막에 미로 내려온다. |
+| 브릿팝 · 일요일의 절반(`britpop.wav`) · 기타와 피아노(`britpop-lead.wav`) | **32초** · 피아노가 물러나면 기타가 첫 음 라를 두 박 붙든다. Dadd4–Am7–Cadd9–Em7. | **74.7초** · 28마디를 드럼 혼자 채운 뒤 양쪽 기타와 현악기가 돌아온다. 33마디부터는 선율의 도착점이 레에서 솔로 올라간다. |
+| 제이락 · 렌즈에 맺힌 소금(`jrock.wav`) · 리드(`jrock-lead.wav`) | **21.3초** · 1번 줄 2→5프렛 슬라이드와 7프렛 해머온을 한 번에 잇는다. Bm–G–Bm/F♯–A. | **69.3초** · 48초에 두 번째 후렴, 64초에 솔로가 시작된다. 벤딩이 풀린 뒤 68초부터 드럼만 한 마디 연주한다. |
+| 브릿락 · 적색편이(`britrock.wav`) · 리드(`britrock-lead.wav`) | **22.5초** · 리프를 나눠 치던 기타와 베이스가 같은 리듬으로 모인다. A–B/D♯–F♯m–C♯7/G♯. | **52.5초** · 스네어가 셋잇단음으로 몰아친 뒤 마지막 한 박을 비운다. 34마디에서 줄을 온음 밀어 올렸다가 미로 돌아온다. |
 
 ### 예전 기타 솔로와 번갈아 듣기
 
@@ -50,10 +50,10 @@ python3 -m examples.song_form.render
 
 | 기타와 기준 합주 | 바꾼 이유와 설정 |
 | --- | --- |
-| [제이팝 클린 기타](output/jpop-rhythm.wav) · [기준 합주](output/jpop-studio.wav) | 피아노가 들어오는 순간 기타가 앞에 들렸다. 앰프 게인을 초안의 3.1에서 2.1로 낮추고 짧은 룸을 썼다. 도입 두 번째 마디에 기타가 먼저 멈춘다. 피아노만 들으면 두 버전이 같다. |
-| [브릿팝 리듬 기타](output/britpop-rhythm.wav) · [기준 합주](output/britpop-studio.wav) | 어쿠스틱 스트로크를 왼쪽에 남기고 오른쪽 일렉기타에 느린 코러스를 걸었다. 낮은 파워 코드의 세기를 줄여 위쪽 화음이 길게 남도록 했다. |
-| [제이락 리듬 기타](output/jrock-rhythm.wav) · [기준 합주](output/jrock-studio.wav) | 밀폐형 4×12 리듬 게인을 34에서 19로 낮춰 다운스트로크 사이가 들리게 했다. 리드는 첫 솔로의 스튜디오 앰프에 게인 24를 쓰고, 22 ms의 짧은 반사음과 점8분음표 딜레이를 섞었다. |
-| [브릿락 리듬 기타](output/britrock-rhythm.wav) · [기준 합주](output/britrock-studio.wav) | 2×12 리듬 게인을 22에서 15로 내렸다. 리드는 스튜디오 앰프 게인 23으로 바꾸고 코러스를 빼서 비브라토가 시작되기 전의 음이 흔들리지 않도록 했다. |
+| 제이팝 클린 기타(`jpop-rhythm.wav`) · 기준 합주(`jpop-studio.wav`) | 피아노가 들어오는 순간 기타가 앞에 들렸다. 앰프 게인을 초안의 3.1에서 2.1로 낮추고 짧은 룸을 썼다. 도입 두 번째 마디에 기타가 먼저 멈춘다. 피아노만 들으면 두 버전이 같다. |
+| 브릿팝 리듬 기타(`britpop-rhythm.wav`) · 기준 합주(`britpop-studio.wav`) | 어쿠스틱 스트로크를 왼쪽에 남기고 오른쪽 일렉기타에 느린 코러스를 걸었다. 낮은 파워 코드의 세기를 줄여 위쪽 화음이 길게 남도록 했다. |
+| 제이락 리듬 기타(`jrock-rhythm.wav`) · 기준 합주(`jrock-studio.wav`) | 밀폐형 4×12 리듬 게인을 34에서 19로 낮춰 다운스트로크 사이가 들리게 했다. 리드는 첫 솔로의 스튜디오 앰프에 게인 24를 쓰고, 22 ms의 짧은 반사음과 점8분음표 딜레이를 섞었다. |
+| 브릿락 리듬 기타(`britrock-rhythm.wav`) · 기준 합주(`britrock-studio.wav`) | 2×12 리듬 게인을 22에서 15로 내렸다. 리드는 스튜디오 앰프 게인 23으로 바꾸고 코러스를 빼서 비브라토가 시작되기 전의 음이 흔들리지 않도록 했다. |
 
 ### 악보와 이전 청취 기록
 
@@ -62,37 +62,37 @@ python3 -m examples.song_form.render
 제이락은 직전 곡에서 리드 기타가 64마디 모두 새 음을 시작했다. 이번 곡은 13마디에서 리드가 새 음을 치지 않는다. 세 후렴 직전의 마지막 드럼 타격과 후렴 첫 박의 간격은 순서대로 1박 반, 16분음표 하나, 1박이다. 이 차이가 들리도록 세 번의 필인을 각각 따로 썼다.
 
 <a id="브릿락과-제이락-리드-기타"></a>
-**직전 곡**은 r7 녹음이 있는 경우에만 표시한다. **이전 곡**에는 더 이른 시안이 남아 있다. [브릿락](output/britrock-v1.wav)은 **이전 곡**, [제이락](output/jrock-v1.wav)은 **첫 시안**을 열면 **앰프 · 기존 연주**와 **앰프 · 새 연주**로 주법만 비교할 수 있다. 다른 곡으로 바꾸면 재생 위치는 처음으로 돌아간다.
+**직전 곡**은 r7 녹음이 있는 경우에만 표시한다. **이전 곡**에는 더 이른 시안이 남아 있다. 브릿락(`britrock-v1.wav`)은 **이전 곡**, 제이락(`jrock-v1.wav`)은 **첫 시안**을 열면 **앰프 · 기존 연주**와 **앰프 · 새 연주**로 주법만 비교할 수 있다. 다른 곡으로 바꾸면 재생 위치는 처음으로 돌아간다.
 
-배포할 때는 WAV 옆의 [제이팝](output/jpop.credits.txt) · [브릿팝](output/britpop.credits.txt) · [제이락](output/jrock.credits.txt) · [브릿락](output/britrock.credits.txt) 크레딧을 확인한다.
+배포할 때는 WAV 옆의 제이팝(`jpop.credits.txt`) · 브릿팝(`britpop.credits.txt`) · 제이락(`jrock.credits.txt`) · 브릿락(`britrock.credits.txt`) 크레딧을 확인한다.
 
 ## 일렉기타 음색 비교
 
 일렉기타 앰프를 기본으로 쓰는 프리셋은 13종이다. 위 네 곡 외의 기타 프리셋은 **이전 톤**과 **앰프 기본음**을 눌러 비교한다. 이전 톤은 각 음에 걸었던 드라이브와 기존 파트 설정을 따른다. 기존에 저장한 악보는 설정이 그대로 남는다.
 
-- [Pick Solo](output/pick_solo.wav)와 [이전 톤](output/pick_solo-before.wav)에서 첫 슬라이드와 5마디의 높은 벤딩을 비교한다. [Pick Band](output/pick_band.wav)로 바꾸면 리듬 기타와 베이스, 드럼을 따로 확인할 수 있다.
-- [Electric](output/electric.wav)과 [이전 톤](output/electric-before.wav)에서 프렛을 옮길 때 소리가 얼마나 이어지는지 듣는다. 23마디의 D가 A7 위에서 C♯으로 내려간다.
-- [블루스](output/blues.wav)는 짧은 딜레이, [Afterglow](output/afterglow.wav)는 낮은 게인과 코러스, [Pocket](output/pocket.wav)은 짧은 룸을 사용한다. [톤별 설정](../../docs/reference.md#일렉기타-페달과-레가토)은 악보에서 파트마다 교체할 수 있다.
+- Pick Solo(`pick_solo.wav`)와 이전 톤(`pick_solo-before.wav`)에서 첫 슬라이드와 5마디의 높은 벤딩을 비교한다. Pick Band(`pick_band.wav`)로 바꾸면 리듬 기타와 베이스, 드럼을 따로 확인할 수 있다.
+- Electric(`electric.wav`)과 이전 톤(`electric-before.wav`)에서 프렛을 옮길 때 소리가 얼마나 이어지는지 듣는다. 23마디의 D가 A7 위에서 C♯으로 내려간다.
+- 블루스(`blues.wav`)는 짧은 딜레이, Afterglow(`afterglow.wav`)는 낮은 게인과 코러스, Pocket(`pocket.wav`)은 짧은 룸을 사용한다. [톤별 설정](../../docs/reference.md#일렉기타-페달과-레가토)은 악보에서 파트마다 교체할 수 있다.
 
 ## 구간 비교
 
 | 들을 곡 | 첫 주제와 달라진 지점 |
 | --- | --- |
-| [EDM](output/edm.wav) · [악보](output/edm.json) | 30초에 나온 드롭이 45초부터 사라진다. 60초부터 두 박마다 세 번 나오는 보컬이 67.5초에 킥과 함께 다시 후렴으로 들어간다. |
-| [Future Bass](output/future_bass.wav) · [악보](output/future_bass.json) | 19.2초에 첫 드롭, 32초에 잘라 남긴 보컬, 38.4초에 긴 선율이 이어진다. 57.6초에 돌아온 드롭은 D7에서 Gm으로 맺는다. |
-| [Bastion](output/bastion.wav) · [현악](output/chamber.wav) · [관악](output/windswept.wav) · [시계탑](output/clocktower.wav) | 1~4마디의 동기를 기억해 둔다. 17마디부터 반주가 쉬고 25마디에 처음 선율이 돌아온다. Bastion은 33.1초부터 오보에, 49.7초부터 금관과 현악이 이끈다. |
-| [재즈](output/jazz.wav) | Dm9–G13–Cmaj9에서 피아노 안쪽 두 음이 F·C → F·B → E·B로 이어진다. 브리지에서는 Gm7–C7–Fmaj7으로 도착점을 바꾼다. [버클리의 가이드 톤과 컴핑 수업](https://online.berklee.edu/courses/berklee-keyboard-method)을 참고했다. |
-| [블루스](output/blues.wav) | 12마디 안에서 첫 네 마디의 질문을 IV 위에서 바꾸고 마지막 네 마디로 대답한다. 30초부터 피아노 솔로 첫 네 마디에서 반주가 첫 박만 짚고, 60초에 기타가 돌아온다. [Open Music Theory의 블루스 작곡 연습](https://viva.pressbooks.pub/app/uploads/sites/12/2025/02/COMP-blues-audio-option.pdf)을 참고했다. |
-| [Drift](output/drift.wav) · [Waterlily](output/waterlily.wav) · [Afterglow](output/afterglow.wav) | 5마디와 21마디에서 같은 구절을 찾는다. 마지막 네 마디는 다음 도입부로 넘어갈 때의 긴장을 남긴다. |
-| [Nocturne](output/nocturne.wav) · [Grove](output/grove.wav) · [Piano Study](output/piano_study.wav) | 9마디부터 피아노 왼손과 하프의 셋잇단음, 페달 피아노의 엇박을 비교한다. |
-| [Legato](output/legato.wav) · [Electric](output/electric.wav) · [Trail](output/trail.wav) | 기타 두 곡에서는 한 번 튕긴 줄로 이웃 음을 잇는다. Trail은 17마디에 드럼을 쉬고 피치카토를 남긴다. |
-| [Raindrops](output/raindrops.wav) · [Boardwalk](output/boardwalk.wav) · [Plaza](output/plaza.wav) · [Lanterns](output/lanterns.wav) | 13~16마디의 3대4 리듬, 손 타악기 문답, 두 마디에 걸친 3–2 클라베를 비교한다. |
-| [Pocket](output/pocket.wav) · [Backbeat](output/backbeat.wav) | 같은 슬랩 베이스와 기타에 드럼만 바꾼다. 기타가 쉬는 브레이크에서 고스트 노트를 듣는다. |
-| [Pursuit](output/pursuit.wav) · [FM Drive](output/fm_drive.wav) · [Overdrive](output/overdrive.wav) | 후렴 뒤 네 마디를 비우고 21마디부터 빌드한다. 25마디의 강박으로 돌아오기 직전에 당김음을 쓴다. |
-| [Pick Riff](output/pick_riff.wav) · [Pick Band](output/pick_band.wav) · [Pick Solo](output/pick_solo.wav) | 같은 리프에 더블 트래킹, 베이스와 드럼, 독립 리드를 차례로 더한다. 마지막 네 마디는 C–Am–B7–Em으로 바꾼다. |
-| [Nightbus](output/nightbus.wav) · [Blue Hour](output/blue_hour.wav) | 9마디 솔로에서 색소폰과 FM 건반을 대조한다. 17마디부터 편성을 줄였다가 25마디에 첫 주제로 돌아온다. |
+| EDM(`edm.wav`) · 악보(`edm.json`) | 30초에 나온 드롭이 45초부터 사라진다. 60초부터 두 박마다 세 번 나오는 보컬이 67.5초에 킥과 함께 다시 후렴으로 들어간다. |
+| Future Bass(`future_bass.wav`) · 악보(`future_bass.json`) | 19.2초에 첫 드롭, 32초에 잘라 남긴 보컬, 38.4초에 긴 선율이 이어진다. 57.6초에 돌아온 드롭은 D7에서 Gm으로 맺는다. |
+| Bastion(`bastion.wav`) · 현악(`chamber.wav`) · 관악(`windswept.wav`) · 시계탑(`clocktower.wav`) | 1~4마디의 동기를 기억해 둔다. 17마디부터 반주가 쉬고 25마디에 처음 선율이 돌아온다. Bastion은 33.1초부터 오보에, 49.7초부터 금관과 현악이 이끈다. |
+| 재즈(`jazz.wav`) | Dm9–G13–Cmaj9에서 피아노 안쪽 두 음이 F·C → F·B → E·B로 이어진다. 브리지에서는 Gm7–C7–Fmaj7으로 도착점을 바꾼다. [버클리의 가이드 톤과 컴핑 수업](https://online.berklee.edu/courses/berklee-keyboard-method)을 참고했다. |
+| 블루스(`blues.wav`) | 12마디 안에서 첫 네 마디의 질문을 IV 위에서 바꾸고 마지막 네 마디로 대답한다. 30초부터 피아노 솔로 첫 네 마디에서 반주가 첫 박만 짚고, 60초에 기타가 돌아온다. [Open Music Theory의 블루스 작곡 연습](https://viva.pressbooks.pub/app/uploads/sites/12/2025/02/COMP-blues-audio-option.pdf)을 참고했다. |
+| Drift(`drift.wav`) · Waterlily(`waterlily.wav`) · Afterglow(`afterglow.wav`) | 5마디와 21마디에서 같은 구절을 찾는다. 마지막 네 마디는 다음 도입부로 넘어갈 때의 긴장을 남긴다. |
+| Nocturne(`nocturne.wav`) · Grove(`grove.wav`) · Piano Study(`piano_study.wav`) | 9마디부터 피아노 왼손과 하프의 셋잇단음, 페달 피아노의 엇박을 비교한다. |
+| Legato(`legato.wav`) · Electric(`electric.wav`) · Trail(`trail.wav`) | 기타 두 곡에서는 한 번 튕긴 줄로 이웃 음을 잇는다. Trail은 17마디에 드럼을 쉬고 피치카토를 남긴다. |
+| Raindrops(`raindrops.wav`) · Boardwalk(`boardwalk.wav`) · Plaza(`plaza.wav`) · Lanterns(`lanterns.wav`) | 13~16마디의 3대4 리듬, 손 타악기 문답, 두 마디에 걸친 3–2 클라베를 비교한다. |
+| Pocket(`pocket.wav`) · Backbeat(`backbeat.wav`) | 같은 슬랩 베이스와 기타에 드럼만 바꾼다. 기타가 쉬는 브레이크에서 고스트 노트를 듣는다. |
+| Pursuit(`pursuit.wav`) · FM Drive(`fm_drive.wav`) · Overdrive(`overdrive.wav`) | 후렴 뒤 네 마디를 비우고 21마디부터 빌드한다. 25마디의 강박으로 돌아오기 직전에 당김음을 쓴다. |
+| Pick Riff(`pick_riff.wav`) · Pick Band(`pick_band.wav`) · Pick Solo(`pick_solo.wav`) | 같은 리프에 더블 트래킹, 베이스와 드럼, 독립 리드를 차례로 더한다. 마지막 네 마디는 C–Am–B7–Em으로 바꾼다. |
+| Nightbus(`nightbus.wav`) · Blue Hour(`blue_hour.wav`) | 9마디 솔로에서 색소폰과 FM 건반을 대조한다. 17마디부터 편성을 줄였다가 25마디에 첫 주제로 돌아온다. |
 
-현악과 관악은 WAV 옆의 [현악 크레딧](output/chamber.credits.txt)과 [관악 크레딧](output/windswept.credits.txt)을 확인한다. 한 곡만 다시 만들 때는 다음과 같이 별도 경로에 쓴다.
+현악과 관악은 WAV 옆의 현악 크레딧(`chamber.credits.txt`)과 관악 크레딧(`windswept.credits.txt`)을 확인한다. 한 곡만 다시 만들 때는 다음과 같이 별도 경로에 쓴다.
 
 ```sh
 python3 -m synthdive bgm jrock -o output/jrock.wav --score-out output/jrock.json

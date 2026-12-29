@@ -153,6 +153,29 @@ synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json
 synthdive render output/trail.json -o output/trail-v2.wav
 ```
 
+### 更新
+
+想让智能体来更新，请粘贴下面这一行。
+
+```text
+请阅读 https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md ，并按照其中的步骤更新 SynthDive。
+```
+
+如果想自己更新，请使用与安装方式对应的命令。如果是克隆仓库安装的，请在仓库文件夹中运行。
+
+```sh
+git pull --ff-only
+```
+
+如果是从 PyPI 安装的，请运行下面的命令。第二条命令只下载缺少或有变化的录音。如果渲染时使用 `--fetch`，可以省略它。
+
+```sh
+pip install --upgrade synthdive
+synthdive banks install --all
+```
+
+如果克隆的是某个版本标签，请按照 [INSTALL.md 中的更新步骤](INSTALL.md#updating-and-removing)操作。
+
 ## 交给智能体
 
 SynthDive 的设计思路是把工作交给智能体，而不是由人逐条输入命令。在 Codex 或 Claude Code 这类能执行 shell 的智能体中打开这个仓库，用自然语言说明想要的声音即可。例如：

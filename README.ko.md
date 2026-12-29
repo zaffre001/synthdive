@@ -153,6 +153,29 @@ synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json
 synthdive render output/trail.json -o output/trail-v2.wav
 ```
 
+### 업데이트
+
+에이전트에게 맡기려면 아래 한 줄을 붙여 넣으세요.
+
+```text
+https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md 를 읽고 SynthDive를 업데이트해 줘.
+```
+
+직접 업데이트하려면 설치한 방법에 맞는 명령을 실행하세요. 저장소를 받아 설치했다면 그 폴더에서 실행합니다.
+
+```sh
+git pull --ff-only
+```
+
+PyPI에서 설치했다면 아래 명령을 실행합니다. 두 번째 명령은 없거나 바뀐 녹음만 내려받습니다. 렌더할 때 `--fetch`를 쓴다면 생략하세요.
+
+```sh
+pip install --upgrade synthdive
+synthdive banks install --all
+```
+
+특정 버전 태그를 받아 설치했다면 [INSTALL.md의 업데이트 절차](INSTALL.md#updating-and-removing)를 따르세요.
+
 ## 에이전트에게 맡기기
 
 SynthDive는 사람이 명령을 직접 입력하기보다 에이전트에게 맡겨 쓰도록 만들었습니다. Codex나 Claude Code처럼 셸을 실행할 수 있는 에이전트에서 이 저장소를 열고, 만들고 싶은 소리를 말로 요청하면 됩니다. 예를 들면 다음과 같습니다.

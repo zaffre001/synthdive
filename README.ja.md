@@ -153,6 +153,29 @@ synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json
 synthdive render output/trail.json -o output/trail-v2.wav
 ```
 
+### アップデート
+
+エージェントに任せる場合は、次の 1 行を貼り付けてください。
+
+```text
+https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md を読んで、SynthDive をアップデートしてください。
+```
+
+自分でアップデートする場合は、インストールした方法に合うコマンドを実行してください。リポジトリを取得してインストールした場合は、そのフォルダで実行します。
+
+```sh
+git pull --ff-only
+```
+
+PyPI からインストールした場合は、次のコマンドを実行します。2 つ目のコマンドは、足りない録音と変更された録音だけをダウンロードします。レンダリングで `--fetch` を使う場合は省略してください。
+
+```sh
+pip install --upgrade synthdive
+synthdive banks install --all
+```
+
+特定のバージョンのタグを取得してインストールした場合は、[INSTALL.md のアップデート手順](INSTALL.md#updating-and-removing)に従ってください。
+
 ## エージェントに任せる
 
 SynthDive は、人がコマンドを直接入力するよりも、エージェントに任せて使うように作られています。Codex や Claude Code のようにシェルを実行できるエージェントでこのリポジトリを開き、作りたい音を言葉で依頼してください。たとえば次のように依頼します。

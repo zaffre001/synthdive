@@ -153,6 +153,29 @@ With the `--score-out` option, the score used for the render is saved as a JSON 
 synthdive render output/trail.json -o output/trail-v2.wav
 ```
 
+### Updating
+
+To have your agent do it, paste this line.
+
+```text
+Read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it to update SynthDive.
+```
+
+To update by hand, use the command that matches your install. If you cloned the repository, run this in its folder.
+
+```sh
+git pull --ff-only
+```
+
+If you installed from PyPI, run these. The second command downloads only the recordings that are missing or have changed. Leave it out if you render with `--fetch`.
+
+```sh
+pip install --upgrade synthdive
+synthdive banks install --all
+```
+
+If you cloned a specific release tag, follow [Updating and removing](INSTALL.md#updating-and-removing).
+
 ## Hand it to your agent
 
 SynthDive is made to be handed to an agent rather than driven by typing commands yourself. Open this repository in an agent that can run a shell, such as Codex or Claude Code, and describe the sound you want in words. For example:

@@ -1,3 +1,5 @@
+[English](README.en.md) · **한국어**
+
 # 궤도 7호 · 헬멧 안에서 듣는 실사풍 수정판
 
 [새 비교판](output/Orbit7-Helmet.html) · [실사풍 수정판](output/helmet/scene.wav) · [실사 초판 → 수정판](output/helmet/before-after.wav) · [카툰풍 → 실사 수정판](output/helmet/scenes.wav)

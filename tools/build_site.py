@@ -141,11 +141,11 @@ PAGES = (
             ("[INSTALL.md](INSTALL.md)", "Holds the install steps an agent follows"),
             ("[Reference](docs/reference.md)", "Explains every voice and articulation, the presets, the sampler "
                                                "and the score rules"),
-            ("[Composition guide](docs/composition/README.md)", "Explains the order of work an agent follows "
+            ("[Composition guide](docs/composition/README.en.md)", "Explains the order of work an agent follows "
                                                                 "when asked for a piece"),
             ("[AGENTS.md](AGENTS.md)", "Holds the rules an agent must follow in the repository"),
         ),
-        "korean": "The guides and the reference are currently written in Korean.",
+        "korean": "The reference and AGENTS.md are currently written in Korean.",
         "footer": "The code and documentation are under the MIT license. The built-in recordings are CC0 or CC BY.",
         "releases": "Releases",
     },
@@ -446,6 +446,12 @@ def repo_url(target):
     return f"{REPO}/{kind}/main/{path}" + (f"#{anchor}" if anchor else "")
 
 
+def edition(target, lang):
+    """Give the English edition of a Korean document on the English page, if there is one."""
+    english = target.removesuffix(".md") + ".en.md"
+    return english if lang == "en" and (ROOT / english).exists() else target
+
+
 def md(text):
     """Convert the inline Markdown that the README sentences use: code, bold and links."""
     text = html.escape(text, quote=False)
@@ -515,7 +521,7 @@ def clip_cards(page, up):
 <source src="{up}assets/demos/{name}.mp4" type="video/mp4">
 </video>
 <h3>{title}</h3>
-<p>{text} <a href="{repo_url(target)}">{label}</a></p>
+<p>{text} <a href="{repo_url(edition(target, page["lang"]))}">{label}</a></p>
 </article>""")
     return "\n".join(cards)
 
@@ -660,18 +666,18 @@ To install SynthDive, read INSTALL.md and follow it. It covers the clone and the
 - [README]({RAW}README.md): What SynthDive is, quick start, working with scores, built-in sounds, the OpenAI Sound workflow and the license
 - [AGENTS.md]({RAW}AGENTS.md): Rules an agent follows when it composes in the repository, in Korean
 - [Reference]({RAW}docs/reference.md): Every voice and articulation, the presets, the sampler and the score rules, in Korean
-- [Composition guide]({RAW}docs/composition/README.md): The order of work an agent follows when asked for a piece, in Korean
-- [Writing melodies and chord progressions]({RAW}docs/composition/melody.md): How to write the notes of a melody, bass and harmony directly, in Korean
-- [Scene conventions]({RAW}docs/composition/scenes.md): Musical conventions of each kind of game scene, in Korean
-- [Project audio guide]({RAW}docs/composition/project-audio.md): How to keep the music and sound effects of one game consistent, in Korean
+- [Composition guide]({RAW}docs/composition/README.en.md): The order of work an agent follows when asked for a piece
+- [Writing melodies and chord progressions]({RAW}docs/composition/melody.en.md): How to write the notes of a melody, bass and harmony directly
+- [Scene conventions]({RAW}docs/composition/scenes.en.md): Musical conventions of each kind of game scene
+- [Project audio guide]({RAW}docs/composition/project-audio.en.md): How to keep the music and sound effects of one game consistent
 - [OpenAI Sound guide]({RAW}docs/composition/openai-sound.md): How to turn recordings generated with OpenAI Sound into playable instruments, in Korean
 
 ## Examples
 
-- [Tidebell]({RAW}tidebell/README.md): Village, field, dungeon and battle themes and sound effects of one game, in Korean
-- [The Black Gate]({RAW}examples/choir/BATTLE.md): Boss battle music for SATB choir and orchestra, in Korean
-- [SFX styles]({RAW}examples/sfx_styles/README.md): The same six actions in cartoon, realistic and sci-fi textures, in Korean
-- [Orbit 7]({RAW}examples/orbit7/README.md): Sounds of the same sci-fi equipment in two treatments, in Korean
+- [Tidebell]({RAW}tidebell/README.en.md): Village, field, dungeon and battle themes and sound effects of one game
+- [The Black Gate]({RAW}examples/choir/BATTLE.en.md): Boss battle music for SATB choir and orchestra
+- [SFX styles]({RAW}examples/sfx_styles/README.en.md): The same six actions in cartoon, realistic and sci-fi textures
+- [Orbit 7]({RAW}examples/orbit7/README.en.md): Sounds of the same sci-fi equipment in two treatments
 - [Sound layers]({RAW}examples/sound_layers/README.md): Multisampled instruments built from OpenAI Sound recordings, in Korean
 
 ## Optional

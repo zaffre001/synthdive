@@ -19,18 +19,18 @@ To install SynthDive, read INSTALL.md and follow it. It covers the clone and the
 - [README](https://raw.githubusercontent.com/zaffre001/synthdive/main/README.md): What SynthDive is, quick start, working with scores, built-in sounds, the OpenAI Sound workflow and the license
 - [AGENTS.md](https://raw.githubusercontent.com/zaffre001/synthdive/main/AGENTS.md): Rules an agent follows when it composes in the repository, in Korean
 - [Reference](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/reference.md): Every voice and articulation, the presets, the sampler and the score rules, in Korean
-- [Composition guide](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/composition/README.md): The order of work an agent follows when asked for a piece, in Korean
-- [Writing melodies and chord progressions](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/composition/melody.md): How to write the notes of a melody, bass and harmony directly, in Korean
-- [Scene conventions](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/composition/scenes.md): Musical conventions of each kind of game scene, in Korean
-- [Project audio guide](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/composition/project-audio.md): How to keep the music and sound effects of one game consistent, in Korean
+- [Composition guide](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/composition/README.en.md): The order of work an agent follows when asked for a piece
+- [Writing melodies and chord progressions](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/composition/melody.en.md): How to write the notes of a melody, bass and harmony directly
+- [Scene conventions](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/composition/scenes.en.md): Musical conventions of each kind of game scene
+- [Project audio guide](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/composition/project-audio.en.md): How to keep the music and sound effects of one game consistent
 - [OpenAI Sound guide](https://raw.githubusercontent.com/zaffre001/synthdive/main/docs/composition/openai-sound.md): How to turn recordings generated with OpenAI Sound into playable instruments, in Korean
 
 ## Examples
 
-- [Tidebell](https://raw.githubusercontent.com/zaffre001/synthdive/main/tidebell/README.md): Village, field, dungeon and battle themes and sound effects of one game, in Korean
-- [The Black Gate](https://raw.githubusercontent.com/zaffre001/synthdive/main/examples/choir/BATTLE.md): Boss battle music for SATB choir and orchestra, in Korean
-- [SFX styles](https://raw.githubusercontent.com/zaffre001/synthdive/main/examples/sfx_styles/README.md): The same six actions in cartoon, realistic and sci-fi textures, in Korean
-- [Orbit 7](https://raw.githubusercontent.com/zaffre001/synthdive/main/examples/orbit7/README.md): Sounds of the same sci-fi equipment in two treatments, in Korean
+- [Tidebell](https://raw.githubusercontent.com/zaffre001/synthdive/main/tidebell/README.en.md): Village, field, dungeon and battle themes and sound effects of one game
+- [The Black Gate](https://raw.githubusercontent.com/zaffre001/synthdive/main/examples/choir/BATTLE.en.md): Boss battle music for SATB choir and orchestra
+- [SFX styles](https://raw.githubusercontent.com/zaffre001/synthdive/main/examples/sfx_styles/README.en.md): The same six actions in cartoon, realistic and sci-fi textures
+- [Orbit 7](https://raw.githubusercontent.com/zaffre001/synthdive/main/examples/orbit7/README.en.md): Sounds of the same sci-fi equipment in two treatments
 - [Sound layers](https://raw.githubusercontent.com/zaffre001/synthdive/main/examples/sound_layers/README.md): Multisampled instruments built from OpenAI Sound recordings, in Korean
 
 ## Optional

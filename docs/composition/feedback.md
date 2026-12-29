@@ -1,3 +1,5 @@
+[English](feedback.en.md) · **한국어**
+
 # 청취 피드백을 다음 악보로 잇기
 
 [작곡 가이드](README.md) · [장면별 음악 관습](scenes.md) · [빈 양식](context.template.json) · [가상 사례](example.context.json)

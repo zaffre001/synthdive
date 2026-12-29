@@ -1,3 +1,5 @@
+[English](README.en.md) · **한국어**
+
 # 한 동작, 세 가지 소리
 
 [비교판 열기](output/SynthDive-SFX.html) · [전체 15.9초 듣기](output/compare.wav) · [시안과 피드백 기록](context.json)

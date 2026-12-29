@@ -1,3 +1,5 @@
+[English](BATTLE.en.md) · **한국어**
+
 # 검은 성문 · 보스전 관현악판
 
 [감상용 WAV](output/v3/black-gate-boss.wav) · [게임용 루프 WAV](output/v3/black-gate-loop.wav) · [음원 크레딧](output/v3/CREDITS.txt)

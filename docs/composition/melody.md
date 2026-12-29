@@ -1,3 +1,5 @@
+[English](melody.en.md) · **한국어**
+
 # 선율과 코드 진행 직접 쓰기
 
 [작곡 가이드](README.md) · [《창가 한 자리》 악보](../../examples/window_seat/score.py) · [듣고 고친 기록](../../examples/window_seat/context.json)

@@ -1,7 +1,7 @@
 """Ordered stereo inserts on a part bus. All time-varying controls run across notes."""
 import numpy as np
 
-from .audio import RATE
+from .audio import RATE, fast_len
 from .engine import fields, number
 
 # Numeric control ranges and defaults. None denotes an alternative time base.
@@ -340,7 +340,9 @@ def reverb(bus, p, loop):
         "hall": (.032, (.012, .022, .039, .053)),
     }[p["style"]]
     size = direct+round((diffuse+decay)*RATE)
-    n = len(bus) if loop else 1 << (len(bus)+size-2).bit_length()
+    # A loop is convolved past its end at a length that transforms quickly, then wrapped.
+    over = min(size, len(bus))-1 if loop else 0
+    n = fast_len(len(bus)+over) if loop else 1 << (len(bus)+size-2).bit_length()
     source = np.fft.rfft(bus.mean(axis=1), n=n)
     wet = np.empty_like(bus)
     rng = np.random.default_rng(4186)
@@ -357,9 +359,11 @@ def reverb(bus, p, loop):
         ir[direct] += early
         for i, at in enumerate(taps):
             ir[direct+round(at*RATE*(1+.14*side))] += (-1)**(side+i)*early/(1+i*.52)
-        if loop and size > n:
-            ir = np.bincount(np.arange(size) % n, weights=ir)
-        wet[:, side] = np.fft.irfft(source*np.fft.rfft(ir, n=n), n=n)[:len(bus)]
+        if loop and size > len(bus):
+            ir = np.bincount(np.arange(size) % len(bus), weights=ir)
+        tail = np.fft.irfft(source*np.fft.rfft(ir, n=n), n=n)
+        tail[:over] += tail[len(bus):len(bus)+over]
+        wet[:, side] = tail[:len(bus)]
     return wet
 
 

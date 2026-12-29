@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from .audio import RATE
-from .instruments import BANK_RATE, BANKS, PROGRAMS, envelope, resample, roots, sample
+from .instruments import BANK_RATE, BANKS, PROGRAMS, envelope, roots, tuned
 
 ARTICULATIONS = ("sustain_pedal", "key_release", "pedal_noise", "glissando")
 # Upper bounds on the take lengths, including the slowest allowed glissando.
@@ -76,7 +76,7 @@ def read(name, used, step=BANK_RATE/RATE, limit=120*RATE):
     info = catalog()[name]
     if used is not None:
         used.add(name)
-    return resample(sample(info["bank"], info.get("sample", name)), step, limit)
+    return tuned(info["bank"], info.get("sample", name), step, limit)
 
 
 def fade(sound):
@@ -127,7 +127,7 @@ def note(pitch, velocity, held, tail, attack, spans, key_level, limit, used):
     length = min(limit, stop+tail)
     sound = np.zeros((length, 2))
     if not spans or spans[0][0] > 0 or spans[0][1] < held:
-        dry = resample(sample("piano", f"{root}_{layer}"), step, length)
+        dry = tuned("piano", f"{root}_{layer}", step, length)
         sound[:len(dry)] = dry
     if spans:
         # Run both takes from the original attack, even when the foot arrives

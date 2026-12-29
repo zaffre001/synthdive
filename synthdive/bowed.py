@@ -8,7 +8,7 @@ import numpy as np
 from .audio import RATE
 from .legato import blend, connected
 from .instruments import (BANK_RATE, BANKS, PROGRAMS, envelope, play,
-                          resample, sample, sustain)
+                          sample, sustain, tuned)
 
 ARTICULATIONS = dict.fromkeys(("legato", "staccato", "tremolo", "vibrato"), PROGRAMS["strings"][:2])
 
@@ -52,7 +52,7 @@ def stroke(style, pitch, velocity, held, tail, attack, take, used):
     for name, level in weights:
         if level < 1e-8:
             continue
-        wave = resample(sample("string_techniques", name), step, held+tail)
+        wave = tuned("string_techniques", name, step, held+tail)
         if style != "staccato":
             wave = sustain(wave, held+tail)
         if used is not None:

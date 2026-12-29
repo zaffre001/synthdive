@@ -3,7 +3,7 @@ import math
 
 import numpy as np
 
-from .audio import RATE
+from .audio import RATE, Memo
 from .instruments import envelope
 from .multisample import SampleLibrary
 
@@ -14,6 +14,7 @@ BANK = SampleLibrary("vocal", {"vocal_chop": ("da", "eh", "air", "ah"), "choir":
 RANGES = {"synth_vocal_chop": (36, 96), "synth_choir": (36, 84)}
 ATTACK = {"synth_vocal_chop": .004, "synth_choir": .115}
 RELEASE = {"synth_vocal_chop": .028, "synth_choir": .48}
+SUNG = Memo(64 << 20)
 
 # Resonance centres in Hz and relative amplitudes, from open to rounded vowels.
 VOWELS = {
@@ -83,8 +84,15 @@ def _tract(source, style, held, scale, brightness):
 
 
 def play(event, pitch, end, held, tail, velocity, attack, seed):
+    """Sing the note. Every singer is seeded by the note itself, so a repeat sounds the same."""
     choir = event["voice"] == "synth_choir"
     style = event.get("articulation", "ah")
+    key = (choir, style, event.get("formant_shift", 0), event.get("breath", .25),
+           pitch, end, held, tail, velocity, attack, seed)
+    return SUNG.get(key, lambda: sing(choir, style, event, pitch, end, held, tail, velocity, attack, seed))
+
+
+def sing(choir, style, event, pitch, end, held, tail, velocity, attack, seed):
     t = np.arange(held+tail)/RATE
     target = pitch*(end/pitch)**np.minimum(t*RATE/held, 1)
     scale = 2**(event.get("formant_shift", 0)/12)

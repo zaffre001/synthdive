@@ -164,6 +164,21 @@ SynthDive 的设计思路是把工作交给智能体，而不是由人逐条输�
 
 指南和参考手册目前以韩语撰写。
 
+如果想让智能体在任何项目里都能自己找到并使用 SynthDive，请安装 SynthDive 技能。技能会告诉智能体什么时候使用 SynthDive、在哪里找到它、怎样检查渲染结果。如果 SynthDive 还没有安装，智能体会在安装前先征求你的同意。下面的命令会把技能安装到你选择的智能体中，例如 Claude Code、Codex 或 Cursor。
+
+```sh
+npx skills add https://github.com/zaffre001/synthdive/tree/main/skills/synthdive
+```
+
+在 Claude Code 中，也可以把它作为插件安装。
+
+```text
+/plugin marketplace add https://raw.githubusercontent.com/zaffre001/synthdive/main/.claude-plugin/marketplace.json
+/plugin install synthdive@synthdive
+```
+
+两种方式都只下载技能文件夹。两条命令也都可以使用简写 `zaffre001/synthdive`，但那样会下载整个仓库，约 1.5 GB。
+
 ## 直接处理乐谱
 
 在 SynthDive 中，乐谱就是工程文件。乐谱是一份 JSON，用事件列出在什么时间、用什么音色、发出什么音。也可以像下面这样不创建文件，直接从标准输入传入并渲染。

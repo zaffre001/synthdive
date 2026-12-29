@@ -1,4 +1,7 @@
 """Render time in seconds for one-shots and quarter notes for loops."""
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 import math
 from pathlib import Path
 import re
@@ -8,7 +11,7 @@ import numpy as np
 from . import (bass, bowed, choir, dx7, electric, fm, harp, legato, licenses, marimba, piano, picking, vcsl, vocals,
                vsco, whammy, winds)
 from . import orchestral_percussion as percussion
-from .audio import RATE, export
+from .audio import RATE, export, workers
 from .harmonics import PINCH_RANGES, pinch
 from .foley import add_clip
 from .frets import string_id, render_phrase
@@ -86,6 +89,66 @@ def synth(voice, n, start, end, attack, rng):
     release = min(n//2, round(.025*RATE))
     signal[-release:] *= np.linspace(1, 0, release)
     return signal
+
+
+class Band:
+    """Sounds notes on several threads and adds them to the mix in score order.
+
+    A sum of floats depends on its order. Keeping the order gives every number of threads one result.
+    """
+
+    def __init__(self, loop):
+        self.loop = loop
+        self.pool = ThreadPoolExecutor(workers())
+        self.waiting = deque()
+        self.ahead = 0
+
+    def play(self, note, frames, out, offset, source):
+        self.waiting.append((self.pool.submit(note), frames, out, offset, source))
+        self.ahead += frames
+
+    def settle(self, ahead=0):
+        """Mix the oldest notes until at most `ahead` frames are still being sounded."""
+        while self.waiting and (not ahead or self.ahead > ahead):
+            note, frames, out, offset, source = self.waiting.popleft()
+            self.ahead -= frames
+            try:
+                stereo = note.result()
+            except Exception as exc:
+                self.pool.shutdown(wait=False, cancel_futures=True)
+                if isinstance(exc, ValueError):
+                    raise ValueError(f"events[{source}]: {exc}") from exc
+                raise
+            # A long release can span several passes through a short loop.
+            while len(stereo):
+                count = min(len(stereo), len(out)-offset)
+                out[offset:offset+count] += stereo[:count]
+                if not self.loop:
+                    break
+                stereo = stereo[count:]
+                offset = 0
+
+
+def sound_note(make, used, pedal, level):
+    """One note from its recording or oscillator to its place between the speakers."""
+    samples = make()
+    if isinstance(samples, tuple):
+        samples, name = samples
+        if used is not None:
+            used.add(name)
+    if pedal is not None:
+        samples = pedal(samples)
+    return samples * level
+
+
+def guitar_tone(event, held, velocity, unit, contact, used, picked, samples):
+    if contact is not None:
+        picking.add_contact(samples, event, held, velocity, contact, used)
+    if "sustain_curve" in event:
+        electric.shape_sustain(samples, event["sustain_curve"], unit)
+    drive = number(event, "drive", 0, 1, 0)
+    samples = electric_amp(samples, drive)
+    return picking.speaker(samples, drive) if picked else samples
 
 
 def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bass_takes=None,
@@ -203,8 +266,8 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             if "pinch_partial" in event:
                 if voice != "electric_guitar" or style != "bend":
                     raise ValueError("pinch_partial requires a guitar bend")
-                partial = event["pinch_partial"]
-                if type(partial) is not int or partial not in (2, 3, 4, 5):
+                multiple = event["pinch_partial"]
+                if type(multiple) is not int or multiple not in (2, 3, 4, 5):
                     raise ValueError("pinch_partial must be an integer from 2 to 5")
             if "vibrato_hz" in event or "vibrato_delay_ms" in event:
                 if voice != "electric_guitar" or "vibrato_cents" not in event:
@@ -278,6 +341,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     library_takes = {vsco.BANK: vsco_takes, vcsl.BANK: vcsl_takes, fm.BANK: fm_takes, dx7.BANK: dx7_takes,
                      vocals.BANK: vocal_takes, choir.BANK: choir_takes, choir.TONE_BANK: choir_tones_takes}
     shake_index = 0
+    band = Band(loop)
     # Keep the original synth noise sequence for existing scores.
     if voicings or any(percussion.handles(e) or e["voice"] in LIBRARIES or e["voice"] in ("drums", "pizzicato", "spiccato") or
            electric.articulation(e) in electric.ARTICULATIONS or
@@ -432,82 +496,80 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 budget -= outgoing[index].overlap
             if budget < 0:
                 raise ValueError("Exceeded 1800 seconds of combined voices")
+            used = None
             if synth_vocal:
                 end = hz(event.get("end_pitch", pitch))
-                samples = vocals.play(event, pitch, end, n, tail, velocity, attack, seed)
+                make = partial(vocals.play, event, pitch, end, n, tail, velocity, attack, seed)
             elif library:
-                samples = library.stroke(name, step, velocity, n, tail, attack, library_takes[library])
+                make = partial(library.stroke, name, step, velocity, n, tail, attack, library_takes[library])
             elif orchestral:
-                samples = percussion.stroke(name, step, velocity, n, tail, attack,
-                                             "duration" in event, percussion_takes)
+                make = partial(percussion.stroke, name, step, velocity, n, tail, attack,
+                               "duration" in event, percussion_takes)
             elif note:
-                samples = note.play(n, tail, velocity, attack)
+                make = partial(note.play, n, tail, velocity, attack)
             elif voice == "marimba" and style:
-                samples = marimba.stroke(event, pitch, velocity, n, tail, attack,
-                                          marimba_takes, marimba_adaptations)
+                make = partial(marimba.stroke, event, pitch, velocity, n, tail, attack,
+                               marimba_takes, marimba_adaptations)
             elif index in voicings:
-                samples = picking.play(event, voicings[index], velocity, n, tail, attack, takes,
-                                       picking_takes, unit, recorded)
+                chosen = picking.reserve(event, voicings[index], velocity, takes)
+                make = partial(picking.play, event, voicings[index], velocity, n, tail, attack, chosen,
+                               picking_takes, unit, recorded)
             elif voice == "harp" and style:
-                samples = harp.gesture(event, pitch, velocity, take, n, tail, attack, unit,
-                                       harp_takes, harp_adaptations)
+                make = partial(harp.gesture, event, pitch, velocity, take, n, tail, attack, unit,
+                               harp_takes, harp_adaptations)
             elif voice == "piano" and style:
-                samples = piano.gesture(event, pitch, velocity, take, n, limit, piano_takes)
+                make = partial(piano.gesture, event, pitch, velocity, take, n, limit, piano_takes)
             elif voice == "piano" and (spans or event.get("key_release")):
                 level = event.get("key_release", .55)
-                samples = piano.note(pitch, velocity, n, tail, attack, spans, level, limit, piano_takes)
+                make = partial(piano.note, pitch, velocity, n, tail, attack, spans, level, limit, piano_takes)
             elif voice == "strings" and style == "legato":
-                samples = bowed.legato(pitch, velocity, n, tail, attack, incoming.get(index, 0),
-                                       outgoing.get(index), string_takes)
+                make = partial(bowed.legato, pitch, velocity, n, tail, attack, incoming.get(index, 0),
+                               outgoing.get(index), string_takes)
             elif voice == "strings" and style in bowed.ARTICULATIONS:
-                samples = bowed.stroke(style, pitch, velocity, n, tail, attack, take, string_takes)
+                make = partial(bowed.stroke, style, pitch, velocity, n, tail, attack, take, string_takes)
             elif voice in winds.WINDS and style == "legato":
-                samples = winds.legato(voice, pitch, velocity, n, tail, attack, incoming.get(index, 0),
-                                       outgoing.get(index), wind_takes, wind_adaptations)
+                make = partial(winds.legato, voice, pitch, velocity, n, tail, attack, incoming.get(index, 0),
+                               outgoing.get(index), wind_takes, wind_adaptations)
             elif voice in winds.WINDS and style in winds.ARTICULATIONS:
-                samples = winds.stroke(voice, style, pitch, velocity, n, tail, attack, take,
-                                       wind_takes, wind_adaptations)
+                make = partial(winds.stroke, voice, style, pitch, velocity, n, tail, attack, take,
+                               wind_takes, wind_adaptations)
             elif acoustic and style in bass.ARTICULATIONS:
                 name = choices[take % len(choices)]
-                samples = bass.play_take(name, key, velocity, n, tail, attack)
+                make = partial(bass.play_take, name, key, velocity, n, tail, attack)
                 if bass_takes is not None:
                     bass_takes.add(name)
             elif acoustic and style in electric.ARTICULATIONS:
                 release_at = None
                 if "bend_release_at" in event:
                     release_at = round(number(event, "bend_release_at", 0, event["duration"])*unit*RATE)
-                samples, name = electric.play_take(style, key, delta, event.get("string"), velocity,
-                                                   n, tail, attack, take, event.get("vibrato_cents", 0),
-                                                   release_at, vibrato_hz=event.get("vibrato_hz", 5.65),
-                                                   vibrato_delay_ms=event.get("vibrato_delay_ms"),
-                                                   pinch_partial=event.get("pinch_partial"))
-                if electric_takes is not None:
-                    electric_takes.add(name)
+                make = partial(electric.play_take, style, key, delta, event.get("string"), velocity,
+                               n, tail, attack, take, event.get("vibrato_cents", 0),
+                               release_at, vibrato_hz=event.get("vibrato_hz", 5.65),
+                               vibrato_delay_ms=event.get("vibrato_delay_ms"),
+                               pinch_partial=event.get("pinch_partial"))
+                used = electric_takes
             elif "string" in event:
-                samples = render_phrase(event, unit, n, tail, velocity, attack, recorded)
+                make = partial(render_phrase, event, unit, n, tail, velocity, attack, recorded)
                 if sampled is not None:
                     sampled.add(voice)
             elif "articulation" in event:
-                samples, name = pinch(voice, pitch, velocity, n, tail, attack, take, event, unit)
-                if harmonics is not None:
-                    harmonics.add(name)
+                make = partial(pinch, voice, pitch, velocity, n, tail, attack, take, event, unit)
+                used = harmonics
             elif acoustic:
-                samples = play(voice, pitch, velocity, n, tail, attack, take, event.get("muted", False))
+                make = partial(play, voice, pitch, velocity, n, tail, attack, take, event.get("muted", False))
                 if sampled is not None:
                     sampled.add(voice)
-            elif not kit:
-                end = hz(event.get("end_pitch", pitch))
-                samples = synth(voice, n, pitch, end, attack, rng)[:, None]
-            if voice == "electric_guitar":
-                if event.get("pick_contact") or event.get("pickup_texture"):
-                    picking.add_contact(samples, event, n, velocity, takes, picking_takes)
-                if "sustain_curve" in event:
-                    electric.shape_sustain(samples, event["sustain_curve"], unit)
-                drive = number(event, "drive", 0, 1, 0)
-                samples = electric_amp(samples, drive)
-                if index in voicings:
-                    samples = picking.speaker(samples, drive)
-            stereo = samples * (gain * np.array([math.cos(pan), math.sin(pan)]))
+            else:
+                if not kit:
+                    # Noise continues one random sequence from event to event.
+                    samples = synth(voice, n, pitch, hz(event.get("end_pitch", pitch)), attack, rng)[:, None]
+                make = partial(np.asarray, samples)
+            contact = None
+            if voice == "electric_guitar" and (event.get("pick_contact") or event.get("pickup_texture")):
+                contact = takes.get("pick_contact", 0)
+                takes["pick_contact"] = contact+1
+            pedal = partial(guitar_tone, event, n, velocity, unit, contact, picking_takes,
+                            index in voicings) if voice == "electric_guitar" else None
             out, buses = stem(index)
             if routes[index] is not None:
                 # A part with effects is summed on a bus of its own first.
@@ -515,30 +577,30 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if route not in buses:
                     buses[route] = routes[index], np.zeros((frames, 2))
                 out = buses[route][1]
-            # A long release can span several passes through a short loop.
-            while len(stereo):
-                count = min(len(stereo), frames-offset)
-                out[offset:offset+count] += stereo[:count]
-                if not loop:
-                    break
-                stereo = stereo[count:]
-                offset = 0
+            level = gain * np.array([math.cos(pan), math.sin(pan)])
+            band.play(partial(sound_note, make, used, pedal, level), n+tail, out, offset, sources[index])
         except ValueError as exc:
+            # An earlier note that cannot be sounded is reported first.
+            band.settle()
             raise ValueError(f"events[{sources[index]}]: {exc}") from exc
+        band.settle(40*RATE)
+    band.settle()
     heard = np.zeros((frames, 2)) if split and room else None
-    for dry, buses in stems.values():
-        send = None
-        if buses:
-            from .effects import apply
-            send = dry.copy()
+    from .effects import apply
+    # A chain works on several copies of its bus. Two at a time keep the peak memory in bounds.
+    with ThreadPoolExecutor(min(2, workers())) as pool:
+        treated = {id(bus): pool.submit(apply, bus, effects, unit, loop)
+                   for _, buses in stems.values() for effects, bus in buses.values()}
+        for dry, buses in stems.values():
+            send = dry.copy() if buses else None
             for effects, bus in buses.values():
-                apply(bus, effects, unit, loop)
+                treated[id(bus)].result()
                 dry += bus
                 send += bus*effects.get("reverb_send", 1)
-        if heard is not None:
-            heard += dry if send is None else send
-        elif room:
-            add_room(dry, room, loop, decay, send)
+            if heard is not None:
+                heard += dry if send is None else send
+            elif room:
+                add_room(dry, room, loop, decay, send)
     if split:
         out = {name: dry for name, (dry, _) in stems.items()}
         if room:

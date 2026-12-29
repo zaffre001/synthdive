@@ -1,10 +1,14 @@
 """The faster paths must give the same sound as the direct ones they replace."""
+from concurrent.futures import ThreadPoolExecutor
+import os
+import threading
 import unittest
+from unittest import mock
 
 import numpy as np
 
 from synthdive import instruments, pedals
-from synthdive.audio import RATE, Memo, fast_len
+from synthdive.audio import RATE, REACH, Memo, convolve, equalize, fast_len, scale_spectrum
 from synthdive.engine import mix_project
 from synthdive.instruments import add_room, interpolate
 
@@ -31,6 +35,56 @@ class FastLengthTests(unittest.TestCase):
                 self.assertGreaterEqual(best, n)
                 self.assertTrue(smooth(best))
                 self.assertFalse(any(smooth(m) for m in range(n, min(best, n+500))))
+
+
+class FilterTests(unittest.TestCase):
+    def test_block_convolution_is_the_direct_sum(self):
+        rng = np.random.default_rng(8)
+        # Around the shortest signal and kernel that are transformed, and around the edge of a block.
+        for size in (600, 4095, 4096, 16384, 60001):
+            x = rng.standard_normal(size)
+            for taps in (5, 23, 24, 65, 385, 513):
+                kernel = rng.standard_normal(taps)
+                for mode in ("full", "same", "valid"):
+                    with self.subTest(size=size, taps=taps, mode=mode):
+                        np.testing.assert_allclose(convolve(x, kernel, mode), np.convolve(x, kernel, mode),
+                                                   rtol=0, atol=1e-11)
+
+    def test_same_keeps_the_length_of_a_signal_shorter_than_the_kernel(self):
+        x, kernel = np.arange(40.), np.ones(65)
+        np.testing.assert_allclose(convolve(x, kernel, "same"), np.convolve(x, kernel)[32:72])
+
+    def test_stereo_pair_is_filtered_as_two_channels(self):
+        rng = np.random.default_rng(9)
+        for n in (4000, 4001, 7919):
+            for channels in (1, 2):
+                with self.subTest(n=n, channels=channels):
+                    x = rng.standard_normal((n, channels))
+                    response = rng.random(n//2+1)
+                    direct = np.fft.irfft(np.fft.rfft(x, axis=0)*response[:, None], n=n, axis=0)
+                    np.testing.assert_allclose(scale_spectrum(x, response), direct, rtol=0, atol=1e-12)
+
+    def test_a_silent_side_stays_silent(self):
+        x = np.random.default_rng(10).standard_normal((4001, 2))
+        x[:, 1] = 0
+        self.assertFalse(scale_spectrum(x, np.linspace(1, 0, 2001))[:, 1].any())
+
+    def test_long_loops_hear_the_same_filter(self):
+        rng = np.random.default_rng(11)
+        bends = lambda f: 1/np.sqrt((1+(f/7800)**4) * (1+(60/np.maximum(f, 1e-9))**4))
+        corners = lambda f: 10**(np.interp(f, [0, 120, 200, 2170, 24000], [-80, -25, -6, 2, -80])/20)
+        # Twice a large prime. Loud ends would expose a seam.
+        n = 2*433459
+        self.assertGreater(n, 4*REACH)
+        self.assertNotEqual(fast_len(n), n)
+        x = rng.uniform(-1, 1, (n, 2))
+        for curve, error in ((bends, 1e-9), (corners, 1e-5)):
+            direct = scale_spectrum(x, curve(np.fft.rfftfreq(n, 1/RATE)))
+            fast = equalize(x, curve)
+            np.testing.assert_allclose(fast, direct, rtol=0, atol=error)
+            # Starting the loop elsewhere only moves the result.
+            np.testing.assert_allclose(equalize(np.roll(x, 5000, axis=0), curve), np.roll(fast, 5000, axis=0),
+                                       rtol=0, atol=1e-12)
 
 
 class InterpolateTests(unittest.TestCase):
@@ -115,8 +169,96 @@ class MemoTests(unittest.TestCase):
     def test_passes_through_a_sound_over_the_limit(self):
         memo = Memo(100)
         big = np.zeros(1000)
-        self.assertIs(memo.get("big", lambda: big), big)
+        sound = memo.get("big", lambda: big)
+        np.testing.assert_array_equal(sound, big)
+        # Another thread may have waited for the same array, so the caller still gets a copy.
+        self.assertIsNot(sound, big)
         self.assertEqual((memo.size, memo.kept), (0, {}))
+
+
+    def test_threads_wait_for_one_make(self):
+        memo, runs, gate = Memo(1 << 20), [], threading.Barrier(4)
+        def make():
+            runs.append(1)
+            threading.Event().wait(.05)
+            return np.arange(6.)
+        def ask(_):
+            gate.wait()
+            return memo.get("a", make)
+        with ThreadPoolExecutor(4) as pool:
+            for sound in pool.map(ask, range(4)):
+                np.testing.assert_array_equal(sound, np.arange(6.))
+        self.assertEqual((len(runs), memo.size), (1, 48))
+
+    def test_a_failed_make_can_be_asked_for_again(self):
+        memo = Memo(1 << 20)
+        with self.assertRaises(ValueError):
+            memo.get("a", lambda: np.ones(3).reshape(2))
+        np.testing.assert_array_equal(memo.get("a", lambda: np.ones(3)), np.ones(3))
+
+
+class ThreadTests(unittest.TestCase):
+    def mixed(self, project, count):
+        with mock.patch.dict(os.environ, SYNTHDIVE_WORKERS=str(count)):
+            return mix_project(project)
+
+    def test_same_bits_on_any_number_of_threads(self):
+        riff = [dict(voice="electric_guitar", articulation="picking", at=.5*i, duration=.45, string=5, fret=3+i % 3,
+                     drive=.5, velocity=70+7*i) for i in range(8)]
+        chords = [dict(voice="electric_guitar", articulation="power_chord", at=i+.02, duration=.7, pitch="E3",
+                       direction=("down", "up")[i % 2], drive=.7) for i in range(4)]
+        solo = [dict(voice="electric_guitar", at=i, duration=.8, string=2, fret=7, pick_contact=.6,
+                     pickup_texture=.4) for i in range(4)]
+        events = [*riff, *chords, *solo]
+        for i in range(8):
+            # Noise voices share one random sequence. Drums, strings and piano take turns between recordings.
+            events += [dict(voice="hat", at=.5*i, duration=.1), dict(voice="snare", at=.5*i+.25, duration=.2),
+                       dict(voice="drums", piece="closed_hat", at=.5*i), dict(voice="piano", pitch="C4", at=.5*i, duration=.4),
+                       dict(voice="strings", pitch="G3", at=.5*i, duration=.6)]
+        project = dict(kind="bgm", bpm=97, length=4, room=.2, events=events)
+        one = self.mixed(project, 1)
+        for count in (2, 7):
+            with self.subTest(threads=count):
+                np.testing.assert_array_equal(self.mixed(project, count), one)
+
+    def test_stems_with_effects_on_any_number_of_threads(self):
+        parts = {name: dict(layers=[dict(voice=voice)], effects=dict(chain=[dict(type=kind)], lowpass=6000))
+                 for name, voice, kind in (("lead", "sine", "amp"), ("low", "bass", "overdrive"), ("top", "bell", "chorus"))}
+        events = [dict(part=name, pitch="A3", at=i, duration=.8) for name in parts for i in range(3)]
+        project = dict(kind="bgm", bpm=97, length=4, room=.2, parts=parts, events=events)
+        split = lambda index: events[index]["part"]
+        results = []
+        for count in (1, 4):
+            with mock.patch.dict(os.environ, SYNTHDIVE_WORKERS=str(count)):
+                results.append(mix_project(project, split=split))
+        one, four = results
+        self.assertEqual(list(one), ["lead", "low", "top", None])
+        for name in one:
+            np.testing.assert_array_equal(four[name], one[name])
+
+    def test_the_first_event_that_fails_is_reported(self):
+        # The strum is only found too long while it is sounded, after the next event is read.
+        late = dict(voice="electric_guitar", articulation="power_chord", at=0, duration=.02, pitch="E3", strum_ms=80)
+        outside = dict(voice="sine", at=.9, duration=.5)
+        with self.assertRaisesRegex(ValueError, r"^events\[0\]: strum_ms"):
+            self.mixed(dict(kind="sfx", length=1, events=[late, outside]), 4)
+
+    def test_setting_is_checked(self):
+        note = dict(kind="sfx", length=1, events=[dict(voice="sine", at=0, duration=.5)])
+        for value in ("0", "-2", "many", "65"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "SYNTHDIVE_WORKERS"):
+                self.mixed(note, value)
+
+
+    @unittest.skipUnless(hasattr(os, "fork"), "requires fork")
+    def test_a_forked_process_opens_its_own_banks(self):
+        instruments.names("harp")
+        instruments.bank("harp")
+        child = os.fork()
+        if not child:
+            os._exit(instruments.bank.cache_info().currsize)
+        self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(child, 0)[1]), 0)
+        self.assertGreater(instruments.bank.cache_info().currsize, 0)
 
 
 class RepeatTests(unittest.TestCase):

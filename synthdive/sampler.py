@@ -9,7 +9,7 @@ import wave
 
 import numpy as np
 
-from .audio import RATE, Memo, measure
+from .audio import RATE, Memo, convolve, measure
 from .engine import fields, hz, number
 from .house import PATCHES, patch
 from .instruments import envelope, interpolate
@@ -233,7 +233,7 @@ def antialias(sound, step, count):
     filtered = np.empty_like(sound, dtype=np.float32)
     for channel in range(sound.shape[1]):
         x = np.pad(sound[:, channel], half, mode="reflect")
-        filtered[:, channel] = np.convolve(x, kernel, "valid")
+        filtered[:, channel] = convolve(x, kernel, "valid")
     return filtered
 
 

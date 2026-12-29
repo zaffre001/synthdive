@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from . import whammy
-from .audio import RATE
+from .audio import RATE, convolve
 from .frets import GUITAR, fret_pitch, render_phrase, string_id
 from .instruments import BANK_RATE, BANKS, envelope, looped_sample, pluck_dynamics, resample, sample
 
@@ -33,7 +33,7 @@ def speaker(sound, drive):
     if not drive or len(sound) < len(cabinet()):
         return sound
     amount = min(1., drive/.55)
-    wet = np.column_stack([np.convolve(channel, cabinet(), "same") for channel in sound.T])
+    wet = np.column_stack([convolve(channel, cabinet(), "same") for channel in sound.T])
     # Taper the edges exposed by the centered filter at note boundaries.
     wet[:16] *= np.linspace(0, 1, 16)[:, None]
     wet[-48:] *= np.linspace(1, 0, 48)[:, None]
@@ -159,13 +159,11 @@ def _pickup_texture(sound, event, midi, velocity, rr, used):
     bed += (amount*level*(.20*scrape+.32*touch))[:, None]
 
 
-def add_contact(sound, event, held, velocity, takes, used):
+def add_contact(sound, event, held, velocity, take, used):
     """Blend the first studio solo's pick and finger lift into a fretted SG take."""
     midi = fret_pitch(event, event["fret"]) - min(0, event.get("bend_semitones", 0))
     root = min(ROOTS, key=lambda k: abs(k-midi))
-    index = takes.get("pick_contact", 0)
-    takes["pick_contact"] = index + 1
-    rr = index % 4 + 1
+    rr = take % 4 + 1
 
     def layer(name, start, step, decay, gain):
         # Stay inside the release allotted by the next note on this string.
@@ -196,23 +194,44 @@ def add_contact(sound, event, held, velocity, takes, used):
         _pickup_texture(sound[:held], event, midi, velocity, rr, used)
 
 
-def play(event, keys, velocity, held, tail, attack, takes, used, unit=1, transitions=None):
-    def choose(prefix, count):
-        # Keep each sample zone's alternation independent, including chord voices.
-        take = takes.get(prefix, 0)
-        takes[prefix] = take+1
-        return 1+take % count
+def strokes(event, keys, velocity):
+    """Sample root, zone, key and velocity of each string in the order they are struck."""
+    if event.get("direction") == "up":
+        keys = keys[::-1]
+    result = []
+    for i, key in enumerate(keys):
+        # Faster strokes under a harder pick.
+        level = max(1, velocity-5*i)
+        root = min(ROOTS, key=lambda k: abs(k-key))
+        result.append((root, f"{root}_vl{1+(level-1)//32}", key, level))
+    return result
 
+
+def reserve(event, keys, velocity, takes):
+    """Recordings for this event. Taken in score order, so that notes can be sounded in any order."""
+    if event["articulation"] == "ghost_note":
+        zones, count = [f"ghost_{ghost_zone(keys[0], velocity)}"], 5
+    else:
+        zones, count = [zone for _, zone, _, _ in strokes(event, keys, velocity)], 4
+    names = []
+    for zone in zones:
+        # Keep each sample zone's alternation independent, including chord voices.
+        take = takes.get(zone, 0)
+        takes[zone] = take+1
+        names.append((zone, 1+take % count))
+    return names
+
+
+def play(event, keys, velocity, held, tail, attack, chosen, used, unit=1, transitions=None):
     def read(name):
         if used is not None:
             used.add(name)
         return sample("picking", name)
 
-    def pick(key, level, length):
-        root = min(ROOTS, key=lambda k: abs(k-key))
-        prefix = f"{root}_vl{1+(level-1)//32}"
-        rr = choose(prefix, 4)
-        name = f"{prefix}_rr{rr}"
+    def pick(stroke, take, length):
+        root, _, key, level = stroke
+        zone, rr = take
+        name = f"{zone}_rr{rr}"
         meta = catalog()[name]
         source = read(name)
         step = BANK_RATE/RATE*2**((key-root-meta["cents"]/100)/12)
@@ -236,26 +255,25 @@ def play(event, keys, velocity, held, tail, attack, takes, used, unit=1, transit
         return envelope(sound, length, tail, level, attack, damper)
 
     if event["articulation"] == "ghost_note":
-        prefix = f"ghost_{ghost_zone(keys[0], velocity)}"
-        source = read(f"{prefix}_rr{choose(prefix, 5)}")
+        zone, rr = chosen[0]
+        source = read(f"{zone}_rr{rr}")
         sound = resample(source[:, None], BANK_RATE/RATE, held+tail)
         sound = pluck_dynamics(sound, velocity, False, False)
         return envelope(sound, held, tail, velocity, attack)
+    struck = strokes(event, keys, velocity)
     if len(keys) == 1:
-        return pick(keys[0], velocity, held)
+        return pick(struck[0], chosen[0], held)
 
-    # Faster strokes under a harder pick. All strings are lifted together.
+    # All strings are lifted together.
     gap = (10-5*velocity/127)*(len(keys)-1)
     spread = round(event.get("strum_ms", gap)*RATE/1000)
     if "strum_ms" not in event:
         spread = min(spread, held//2)
     if spread >= held-1:
         raise ValueError("strum_ms must fit inside duration")
-    if event.get("direction") == "up":
-        keys = keys[::-1]
     sound = np.zeros((held+tail, 1))
-    for i, key in enumerate(keys):
+    for i, (stroke, take) in enumerate(zip(struck, chosen)):
         start = round(spread*i/(len(keys)-1))
-        sound[start:] += pick(key, max(1, velocity-5*i), held-start)
+        sound[start:] += pick(stroke, take, held-start)
     # Sum the pickup signal before the engine's single amp/speaker stage.
     return sound/math.sqrt(len(keys))

@@ -8,10 +8,12 @@ import json
 import os
 from pathlib import Path
 import sys
+import threading
 import urllib.request
 
 BUNDLED = Path(__file__).with_name("banks")
 FETCH = False  # Set by --fetch: download a missing bank when a render first needs it.
+DOWNLOADING = threading.Lock()
 
 
 class MissingBank(FileNotFoundError):
@@ -63,7 +65,9 @@ def bank(name):
     if path:
         return path
     if FETCH or os.environ.get("SYNTHDIVE_FETCH") == "1":
-        return download(name)
+        # Notes on several threads can need the same bank. The first one downloads it.
+        with DOWNLOADING:
+            return found(name) or download(name)
     raise MissingBank(name, stale=(store()/f"{name}.npz").is_file())
 
 

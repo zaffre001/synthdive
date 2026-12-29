@@ -54,7 +54,7 @@ class LongTails(unittest.TestCase):
         vibrato = mix_project(score)
         score["events"][0]["vibrato_cents"] = 0
         still = mix_project(score)
-        np.testing.assert_array_equal(vibrato[:RATE//2], still[:RATE//2])
+        np.testing.assert_allclose(vibrato[:RATE//2], still[:RATE//2], rtol=0, atol=1e-12)
         self.assertGreater(np.std(vibrato[RATE:2*RATE]-still[RATE:2*RATE]), .01)
         self.assertGreater(np.std(still[8*RATE:9*RATE]), 1e-6)
 

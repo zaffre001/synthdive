@@ -1,8 +1,10 @@
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
 from pathlib import Path
 import tempfile
+import threading
 import unittest
 from unittest import mock
 
@@ -53,6 +55,17 @@ class RecordingTests(unittest.TestCase):
     def test_fetch_downloads_on_first_use(self):
         with mock.patch.object(recordings, "FETCH", True):
             self.assertEqual(recordings.bank("harp"), self.store/"harp.npz")
+
+    def test_threads_that_need_the_same_bank_download_it_once(self):
+        gate = threading.Barrier(4)
+        def need(_):
+            gate.wait()
+            return recordings.bank("harp").read_bytes()
+        with (mock.patch.object(recordings, "FETCH", True),
+              mock.patch.object(recordings, "download", wraps=recordings.download) as download,
+              ThreadPoolExecutor(4) as pool):
+            self.assertEqual(set(pool.map(need, range(4))), {self.data["harp"]})
+        self.assertEqual(download.call_count, 1)
 
     def test_a_download_with_the_wrong_checksum_is_not_kept(self):
         (self.source/"harp.npz").write_bytes(b"something else")

@@ -1,12 +1,15 @@
 """Stereo acoustic instruments. Each bank stores one array per key and dynamic."""
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 import json
 import math
+import os
 from pathlib import Path
+import threading
 
 import numpy as np
 
-from .audio import RATE, Memo, fast_len
+from .audio import RATE, Memo, convolve, fast_len, workers
 from .recordings import bank as bank_file
 
 BANK_RATE = 32000
@@ -37,22 +40,37 @@ DRUMS = {
 }
 BANKS = Path(__file__).with_name("banks")
 TUNED = Memo(128 << 20)
+RECORDED = Memo(64 << 20)
+READING = threading.Lock()
+
+
+@lru_cache(maxsize=24)
+def bank(voice):
+    """An open bank. Reading the list of what is in it takes longer than reading one recording."""
+    return np.load(bank_file(voice))
+
+
+if hasattr(os, "register_at_fork"):
+    # Forked processes would move one shared file position. Each opens its own banks.
+    os.register_at_fork(after_in_child=bank.cache_clear)
 
 
 @lru_cache(maxsize=len(PROGRAMS))
 def names(voice):
-    with np.load(bank_file(voice)) as bank:
-        return frozenset(bank.files)
+    return frozenset(bank(voice).files)
 
 
 def roots(voice):
     return sorted({int(name.split("_")[0]) for name in names(voice)})
 
 
-@lru_cache(maxsize=48)
 def sample(voice, name):
-    with np.load(bank_file(voice)) as bank:
-        return bank[name]
+    """The recorded PCM, shared by every note that reads it."""
+    def read():
+        # An open bank has one file position.
+        with READING:
+            return bank(voice)[name]
+    return RECORDED.share((voice, name), read)
 
 
 def resample(source, step, limit):
@@ -313,8 +331,8 @@ def add_room(mix, amount, loop, decay=None, send=None):
     over = min(size, frames)-1 if loop else 0
     length = fast_len(frames+over if loop else frames+size-1)
     spectrum = np.fft.rfft(dry, n=length)
-    for side in range(2):
-        ir = rng.standard_normal(size)
+
+    def hear(side, ir):
         if decay is None:
             ir *= np.exp(-4.8*t)
         else:
@@ -336,6 +354,10 @@ def add_room(mix, amount, loop, decay=None, send=None):
             wet[frames-fade:frames] *= np.linspace(1, 0, fade)
         mix[:, side] += amount*wet[:frames]
 
+    noise = [rng.standard_normal(size) for _ in range(2)]
+    with ThreadPoolExecutor(min(2, workers())) as ears:
+        list(ears.map(hear, range(2), noise))
+
 
 def electric_amp(sound, drive):
     """Pre-emphasis into soft clipping, followed by a small speaker rolloff."""
@@ -343,7 +365,7 @@ def electric_amp(sound, drive):
         return sound
     kernel = np.hanning(65)
     kernel /= kernel.sum()
-    low = np.column_stack([np.convolve(c, kernel, "same") for c in sound.T])
+    low = np.column_stack([convolve(c, kernel, "same") for c in sound.T])
     edges = sound + .95*(sound-low)
     clipped = np.tanh(edges*(2+30*drive)) * .20
     cabinet = np.hanning(13)

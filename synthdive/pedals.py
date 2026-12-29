@@ -1,7 +1,7 @@
 """Ordered stereo inserts on a part bus. All time-varying controls run across notes."""
 import numpy as np
 
-from .audio import RATE, fast_len
+from .audio import RATE, convolve, equalize, fast_len
 from .engine import fields, number
 
 # Numeric control ranges and defaults. None denotes an alternative time base.
@@ -113,63 +113,65 @@ def delayed(x, lag, loop):
 def smooth(x, taps, loop):
     window = np.hanning(taps)
     border = taps//2
-    return np.convolve(np.pad(x, border, mode="wrap" if loop else "constant"),
-                       window/window.sum(), "valid")
+    return convolve(np.pad(x, border, mode="wrap" if loop else "constant"),
+                    window/window.sum(), "valid")
 
 
 def amp_channel(x, drive=23, loop=True, cabinet="studio"):
     """Pick Band studio preamp and cabinet on one complete guitar channel."""
-    def mono_eq(source, curve):
-        n = len(source) if loop else 4097
-        db = np.interp(np.fft.rfftfreq(n, 1/RATE), *zip(*curve))
-        response = 10**(db/20)
-        if loop:
-            return np.fft.irfft(np.fft.rfft(source)*response, n=n)
-        # A finite, windowed response keeps distant attacks out of silence.
-        kernel = np.fft.fftshift(np.fft.irfft(response, n=n))*np.hanning(n)
-        size = 1 << (len(source)+n-2).bit_length()
-        spectrum = np.fft.rfft(source, n=size)*np.fft.rfft(kernel, n=size)
-        return np.fft.irfft(spectrum, n=size)[n//2:n//2+len(source)]
+    return amp_channels(x[:, None], drive, loop, cabinet)[:, 0]
 
-    x = mono_eq(x, [(0,-70), (100,-24), (210,-9), (350,-1), (700,0), (1090,2),
-                    (1800,5), (3000,8), (6800,10), (10500,4), (15000,-20)])
+
+def amp_channels(x, drive, loop, cabinet):
+    """Each column runs through an amp of its own."""
+    def eq(source, curve):
+        def response(hz):
+            return 10**(np.interp(hz, *zip(*curve))/20)
+
+        if loop:
+            return equalize(source, response)
+        # A finite, windowed response keeps distant attacks out of silence.
+        n = 4097
+        kernel = np.fft.fftshift(np.fft.irfft(response(np.fft.rfftfreq(n, 1/RATE)), n=n))*np.hanning(n)
+        return np.column_stack([convolve(channel, kernel, "same") for channel in source.T])
+
+    x = eq(x, [(0,-70), (100,-24), (210,-9), (350,-1), (700,0), (1090,2),
+               (1800,5), (3000,8), (6800,10), (10500,4), (15000,-20)])
     # Oversample in bounded blocks. One neighbour on either side supplies
     # all seven taps at each retained sample, including the loop seam.
-    padded = np.pad(x, 1, mode="wrap" if loop else "constant")
     kernel = np.hanning(7)
     kernel /= kernel.sum()
-    for start in range(0, len(x), RATE):
-        block = padded[start:start+RATE+2]
-        y = np.empty(3*(len(block)-1)+1)
-        y[::3] = block
-        y[1::3] = (2*block[:-1]+block[1:])/3
-        y[2::3] = (block[:-1]+2*block[1:])/3
-        v = np.tanh(drive*y+.19)-np.tanh(.19)
-        v = np.tanh(1.85*v+.33*v*v)
-        x[start:start+RATE] = np.convolve(v, kernel, "valid")[::3]
+    for channel in x.T:
+        padded = np.pad(channel, 1, mode="wrap" if loop else "constant")
+        for start in range(0, len(x), RATE):
+            block = padded[start:start+RATE+2]
+            y = np.empty(3*(len(block)-1)+1)
+            y[::3] = block
+            y[1::3] = (2*block[:-1]+block[1:])/3
+            y[2::3] = (block[:-1]+2*block[1:])/3
+            v = np.tanh(drive*y+.19)-np.tanh(.19)
+            v = np.tanh(1.85*v+.33*v*v)
+            channel[start:start+RATE] = np.convolve(v, kernel, "valid")[::3]
     if cabinet == "vintage_2x12":
         # Broad low mids and a dip around the nasal upper midrange.
-        return mono_eq(x, [(0,-80), (63,-27), (104,-3), (170,2), (280,1), (405,-4),
-                           (510,-3), (740,-6), (910,-9), (1210,-3), (1540,1), (2020,-5),
-                           (2510,1), (2960,-4), (3710,0), (4640,-9), (6200,-26),
-                           (8300,-45), (24000,-80)])
+        return eq(x, [(0,-80), (63,-27), (104,-3), (170,2), (280,1), (405,-4),
+                      (510,-3), (740,-6), (910,-9), (1210,-3), (1540,1), (2020,-5),
+                      (2510,1), (2960,-4), (3710,0), (4640,-9), (6200,-26),
+                      (8300,-45), (24000,-80)])
     if cabinet == "closed_4x12":
         # Voiced by ear. Low resonance, recessed low mids, two presence
         # peaks and a steep high cut after the distortion stage.
-        return mono_eq(x, [(0,-80), (55,-29), (90,-3), (120,5), (175,3), (270,1),
-                           (410,-3), (600,-6), (910,-4), (1170,-1), (1560,-3),
-                           (1910,1), (2380,-3), (3100,1.5), (3550,-2.5), (4200,-1),
-                           (5200,-10), (6500,-24), (9000,-49), (24000,-80)])
-    return mono_eq(x, [(0,-80), (120,-25), (200,-6), (350,0), (590,0), (760,-1),
-                       (920,-2.5), (1300,.6), (1750,-1.8), (2170,1.8), (2640,-2.2),
-                       (3200,2), (4030,-1.3), (4650,-4), (7800,-25), (10000,-40), (24000,-80)])
+        return eq(x, [(0,-80), (55,-29), (90,-3), (120,5), (175,3), (270,1),
+                      (410,-3), (600,-6), (910,-4), (1170,-1), (1560,-3),
+                      (1910,1), (2380,-3), (3100,1.5), (3550,-2.5), (4200,-1),
+                      (5200,-10), (6500,-24), (9000,-49), (24000,-80)])
+    return eq(x, [(0,-80), (120,-25), (200,-6), (350,0), (590,0), (760,-1),
+                  (920,-2.5), (1300,.6), (1750,-1.8), (2170,1.8), (2640,-2.2),
+                  (3200,2), (4030,-1.3), (4650,-4), (7800,-25), (10000,-40), (24000,-80)])
 
 
 def amp(bus, p, loop):
-    out = np.empty_like(bus)
-    for side, x in enumerate(bus.T):
-        out[:, side] = amp_channel(x, p["gain"], loop, p["cabinet"])
-    return out * 10**(p["level_db"]/20)
+    return amp_channels(bus, p["gain"], loop, p["cabinet"]) * 10**(p["level_db"]/20)
 
 
 def overdrive(bus, p, loop):

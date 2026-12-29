@@ -2,7 +2,7 @@
 import numpy as np
 
 from . import pedals
-from .audio import RATE
+from .audio import RATE, equalize
 from .engine import fields, number
 
 FIELDS = "reverb_send lowpass highpass chain chorus delay delay_feedback delay_mix"
@@ -32,13 +32,16 @@ def apply(bus, effects, unit, loop):
     if "lowpass" in effects or "highpass" in effects:
         # 12 dB per octave, no phase shift. A one-shot is padded so nothing wraps to its start.
         size = frames if loop else frames + RATE//4
-        f = np.fft.rfftfreq(size, 1/RATE)
-        shape = np.ones(len(f))
-        if "lowpass" in effects:
-            shape /= np.sqrt(1 + (f/effects["lowpass"])**4)
-        if "highpass" in effects:
-            shape /= np.sqrt(1 + (effects["highpass"]/np.maximum(f, 1e-9))**4)
-        bus[:] = np.fft.irfft(np.fft.rfft(bus, n=size, axis=0)*shape[:, None], n=size, axis=0)[:frames]
+
+        def shape(f):
+            level = np.ones(len(f))
+            if "lowpass" in effects:
+                level /= np.sqrt(1 + (f/effects["lowpass"])**4)
+            if "highpass" in effects:
+                level /= np.sqrt(1 + (effects["highpass"]/np.maximum(f, 1e-9))**4)
+            return level
+
+        bus[:] = equalize(np.pad(bus, ((0, size-frames), (0, 0))), shape)[:frames]
     if effects.get("chain"):
         pedals.process(bus, effects["chain"], unit, loop)
     if effects.get("chorus"):

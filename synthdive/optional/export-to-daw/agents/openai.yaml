@@ -1,0 +1,4 @@
+interface:
+  display_name: "SynthDive · DAW 내보내기"
+  short_description: "악보를 MIDI와 파트별 스템으로 내보내 DAW에서 엽니다"
+  default_prompt: "Use $export-to-daw to export this SynthDive score for my DAW."

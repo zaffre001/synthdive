@@ -209,6 +209,12 @@ DAW でマウスを使って行っていた作業は、SynthDive では楽譜の
 synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
 ```
 
+DAW で作業を続けることもできます。`daw` コマンドは楽譜を MIDI ファイル、トラックごとのステム WAV、基準ミックスとして書き出します。このフォルダはどの DAW でも開けます。`--daw` で Ableton Live, Logic Pro, GarageBand, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio、Pro Tools のいずれかを指定すると、その DAW で読み込む手順も結果に含まれます。エージェントにこの作業をコマンド 1 回で任せるには、`synthdive skill install daw` で Codex スキルをインストールします。詳しくは [DAW への書き出し](docs/reference.md#daw로-내보내기) をご覧ください。
+
+```sh
+synthdive daw output/trail.json -o output/trail-daw --daw ableton
+```
+
 ## 内蔵音源
 
 SynthDive には楽器の録音と合成音色が同梱されているので、インストールするだけで、ほかの音源を用意しなくてもすぐに曲を作れます。以下の数は `synthdive list` で確認したものです。

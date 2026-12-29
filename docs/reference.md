@@ -1750,6 +1750,38 @@ python3 -m examples.dawn_departure.score
 
 [새벽 출항 예제](../examples/dawn_departure/score.py)는 초 단위 악보에 6/8박자, 마디별 템포, 전조, 구간 이름을 `notation`으로 붙여 관현악과 합창 22보표, 60마디 총보를 `examples/dawn_departure/output/dawn-departure.ly`로 쓰고, LilyPond가 있으면 A4 다섯 쪽짜리 `dawn-departure.pdf`도 만듭니다.
 
+## DAW로 내보내기
+
+악보를 DAW에서 이어서 작업할 수 있게 MIDI 파일, 트랙별 스템, 기준 믹스로 내보냅니다. 어느 DAW에서나 열리는 형식이라 DAW마다 따로 변환할 필요가 없습니다.
+
+```sh
+python3 -m synthdive daw output/trail.json -o output/trail-daw --daw ableton
+```
+
+`--daw`에는 `ableton`, `logic`, `garageband`, `fl_studio`, `reaper`, `cubase`, `studio_one`, `bitwig`, `pro_tools` 중 하나를 씁니다. 지정하면 결과 JSON의 `import`에 그 DAW에서 불러오는 순서가 들어갑니다. 생략해도 폴더 내용은 같습니다. 이 순서는 각 DAW의 공식 설명서를 따랐고, REAPER는 변경 기록과 튜토리얼을, Pro Tools는 Pro Tools | First 12 도움말을 따랐습니다. 설명서에서 템포나 배치가 그대로 옮겨지는지 확인되지 않은 DAW는 직접 맞추거나 확인하라는 단계가 들어 있습니다. `--no-stems`는 MIDI와 기준 믹스만 쓰고, `--name`은 파일 이름을 정하며, `--cc0-only`는 저작자 표시가 필요한 녹음이 들어 있으면 내보내기를 거절합니다.
+
+폴더에는 다음 파일이 생깁니다.
+
+- **`<이름>.mid`**: 템포와 박자표가 들어 있는 형식 1 MIDI입니다. 트랙은 파트나 악기마다 하나씩이고, 샘플러는 샘플마다 한 트랙입니다. 파트는 레이어 수와 관계없이 적힌 음 그대로 한 번만 들어갑니다. 드럼과 음높이 없는 타악기는 10번 채널의 General MIDI 건반에 놓이고, 나머지 트랙에는 악기에 맞는 General MIDI 프로그램 번호가 붙습니다. 초 단위 악보는 `notation`의 템포와 박자표를 따르며, 없으면 60 BPM으로 써서 1박이 1초가 됩니다.
+- **`stems/NN_<트랙>.wav`**: 트랙별 소리입니다. 48kHz, 24비트 스테레오이고 길이와 시작점이 모두 같습니다. 파트 이펙트는 그 트랙의 스템에 들어 있고, `room` 리버브는 `NN_reverb.wav` 한 개에 따로 담깁니다. DAW의 리버브로 바꾸려면 이 스템을 끄면 됩니다. 모든 스템에 같은 게인을 적용하므로 전부 더하면 기준 믹스와 같습니다.
+- **`<이름>_mix.wav`**: `render`와 같은 기준 믹스입니다. 16비트로 반올림하면서 일부 샘플이 1단계 다를 수 있습니다. 저작자 표시가 필요하면 `<이름>_mix.credits.txt`가 함께 생깁니다.
+- **`export.json`**: 트랙별 음 수, 스템 파일, 프로그램 번호와 채널, 스템 게인이 들어 있습니다.
+
+알아 둘 점은 다음과 같습니다.
+
+- **스템과 MIDI**: 둘을 함께 재생하면 같은 음이 두 번 납니다. 한 트랙을 DAW 악기로 바꿀 때만 그 MIDI 트랙을 켜고 같은 이름의 스템을 끕니다.
+- **루프**: `bgm` 악보의 스템과 MIDI 트랙은 길이가 루프 한 바퀴와 같고, 끝을 넘는 잔향은 앞으로 이어져 있습니다. DAW에서 그대로 반복시키면 이어집니다.
+- **소프트 클립**: `soft_clip`은 합쳐진 소리에 걸리므로 기준 믹스에만 들어갑니다. 이때 결과에 `soft_clip_on_mix_only`가 표시됩니다.
+- **MIDI에 없는 것**: 글라이드, 벤딩, 프렛 이동 같은 주법은 MIDI에 쓰지 않습니다. 음높이 없는 샘플과 노이즈, 생활 녹음은 음표 없이 스템으로만 나가며 결과의 `audio_only`에 나열됩니다.
+- **첫 마디 위치**: `notation.offset`이 있으면 첫 마디가 그만큼 뒤에서 시작하고, 결과의 `first_bar_at_beats`가 그 박 수를 알려 줍니다.
+- **용량**: 스템은 트랙마다 분당 약 17MB입니다.
+
+에이전트가 이 과정을 명령 한 번으로 처리하고 필요한 내용만 전달하게 하려면 선택형 스킬을 설치합니다. 설치 후 `$export-to-daw`로 호출합니다.
+
+```sh
+python3 -m synthdive skill install daw
+```
+
 ## 에이전트 연동
 
 [선택형 스킬](../AGENTS.md)은 기본 설치에서 비활성 상태입니다. 필요한 연동을 에이전트에게 설치해 달라고 요청하세요. `python3 -m synthdive skill --help`에서 설치와 상태 조회 명령을 확인할 수 있습니다.

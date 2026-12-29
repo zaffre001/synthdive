@@ -1,10 +1,12 @@
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
 from . import analyze_sample, engrave, preset, record_sample, render, sample_score
+from .daw import DAWS, brief, export_daw
 from .foley import catalog
 from . import bass, bowed, choir, dx7, fm, harp, licenses, marimba, piano, picking, vcsl, vocals, vsco, winds
 from . import orchestral_percussion as percussion
@@ -19,6 +21,7 @@ from .parts import catalog as parts
 from .presets import BGM, SFX
 from .sampler import MODES
 from .sfx_styles import ACTIONS, STYLES
+from .skills import NAMES, skill as install_skill
 from .nonghyeon import SHAPES
 from .tones import TONES, set_tone
 
@@ -89,8 +92,16 @@ def main():
     credits.add_argument("-o", "--output", type=Path, help="Write the combined credits to this .txt")
     skill = commands.add_parser("skill", help="Check or install an optional Codex skill")
     skill.add_argument("action", choices=("status", "install"))
-    skill.add_argument("name", choices=("splice", "manage-splice-sounds"))
+    skill.add_argument("name", choices=NAMES)
     sample_commands(commands)
+    daw = commands.add_parser("daw", help="Write a MIDI file, WAV stems and a reference mix for a DAW")
+    daw.add_argument("score", help="JSON path or - for stdin")
+    daw.add_argument("--daw", choices=tuple(DAWS), help="Add the import steps for this DAW to the result")
+    daw.add_argument("--name", help="Base name of the files (default: the score's file name)")
+    daw.add_argument("--no-stems", action="store_true", help="Write the MIDI file and the mix only")
+    daw.add_argument("--cc0-only", action="store_true",
+                     help="Refuse a score that uses recordings requiring attribution")
+    daw.add_argument("-o", "--output", required=True, type=Path, help="Folder to write")
     notation = commands.add_parser("engrave", help="Write a score as LilyPond notation, or a PDF with LilyPond")
     notation.add_argument("score", help="JSON path or - for stdin")
     for field in ("title", "subtitle", "composer"):
@@ -123,8 +134,15 @@ def main():
     args = parser.parse_args()
     try:
         if args.cmd == "skill":
-            from .skills import splice_skill
-            result = splice_skill(args.action)
+            result = install_skill(args.action, args.name)
+        elif args.cmd == "daw":
+            score = json.loads(sys.stdin.read() if args.score == "-" else
+                               Path(args.score).read_text(encoding="utf8"))
+            result = brief(export_daw(score, args.output, daw=args.daw, stems=not args.no_stems,
+                                name=args.name or ("song" if args.score == "-" else
+                                                   re.sub(r"[^\w.-]+", "_", Path(args.score).stem)),
+                                base_dir=Path.cwd() if args.score == "-" else Path(args.score).parent,
+                                cc0_only=args.cc0_only))
         elif args.cmd == "engrave":
             score = json.loads(sys.stdin.read() if args.score == "-" else
                                Path(args.score).read_text(encoding="utf8"))

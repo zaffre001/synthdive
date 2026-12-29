@@ -94,7 +94,13 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 marimba_takes=None, marimba_adaptations=None, percussion_takes=None,
                 vsco_takes=None, vcsl_takes=None, fm_takes=None, dx7_takes=None, vocal_takes=None,
                 choir_takes=None, choir_tones_takes=None,
-                picking_takes=None, sampled=None, base_dir=".", output=None):
+                picking_takes=None, sampled=None, base_dir=".", output=None, split=None):
+    """Mix the score. With `split`, return one stem per name instead, before the soft clip.
+
+    `split` names the stem of an event from its index in the score as written. A stem holds
+    its notes and its part effects. The room of all of them is one more stem, named None,
+    so the stems sum to the mix.
+    """
     from .parts import expand
     from .sampler import Sampler
     project, sources, routes = expand(project)
@@ -124,6 +130,16 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
         raise ValueError("Expected 1 to 4096 events")
     frames = round(seconds*RATE)
     mix = np.zeros((frames, 2))
+    # name: its dry sum and the buses of its parts with effects.
+    stems = {} if split else {None: (mix, {})}
+
+    def stem(index):
+        name = split(sources[index]) if split else None
+        if name not in stems:
+            # Single precision halves the memory of twenty stems and is finer than the 24 bits they are written in.
+            stems[name] = np.zeros((frames, 2), np.float32), {}
+        return stems[name]
+
     budget = 1800 * RATE
     schedule = []
     hats = []
@@ -142,7 +158,7 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
             if voice not in VOICES:
                 raise ValueError(f"voice must be one of {VOICES}")
             if voice == "foley":
-                budget -= add_clip(mix, event, project["length"], unit, loop)
+                budget -= add_clip(stem(index)[0], event, project["length"], unit, loop)
                 if budget < 0:
                     raise ValueError("Exceeded combined voice time")
                 continue
@@ -262,7 +278,6 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
     library_takes = {vsco.BANK: vsco_takes, vcsl.BANK: vcsl_takes, fm.BANK: fm_takes, dx7.BANK: dx7_takes,
                      vocals.BANK: vocal_takes, choir.BANK: choir_takes, choir.TONE_BANK: choir_tones_takes}
     shake_index = 0
-    buses = {}
     # Keep the original synth noise sequence for existing scores.
     if voicings or any(percussion.handles(e) or e["voice"] in LIBRARIES or e["voice"] in ("drums", "pizzicato", "spiccato") or
            electric.articulation(e) in electric.ARTICULATIONS or
@@ -493,12 +508,12 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 if index in voicings:
                     samples = picking.speaker(samples, drive)
             stereo = samples * (gain * np.array([math.cos(pan), math.sin(pan)]))
-            out = mix
+            out, buses = stem(index)
             if routes[index] is not None:
                 # A part with effects is summed on a bus of its own first.
                 route = id(routes[index])
                 if route not in buses:
-                    buses[route] = routes[index], np.zeros_like(mix)
+                    buses[route] = routes[index], np.zeros((frames, 2))
                 out = buses[route][1]
             # A long release can span several passes through a short loop.
             while len(stereo):
@@ -510,27 +525,37 @@ def mix_project(project, recorded=None, harmonics=None, electric_takes=None, bas
                 offset = 0
         except ValueError as exc:
             raise ValueError(f"events[{sources[index]}]: {exc}") from exc
-    send = None
-    if buses:
-        from .effects import apply
-        send = mix.copy()
-        for effects, bus in buses.values():
-            apply(bus, effects, unit, loop)
-            mix += bus
-            send += bus*effects.get("reverb_send", 1)
-    if room:
-        add_room(mix, room, loop, decay, send)
+    heard = np.zeros((frames, 2)) if split and room else None
+    for dry, buses in stems.values():
+        send = None
+        if buses:
+            from .effects import apply
+            send = dry.copy()
+            for effects, bus in buses.values():
+                apply(bus, effects, unit, loop)
+                dry += bus
+                send += bus*effects.get("reverb_send", 1)
+        if heard is not None:
+            heard += dry if send is None else send
+        elif room:
+            add_room(dry, room, loop, decay, send)
+    if split:
+        out = {name: dry for name, (dry, _) in stems.items()}
+        if room:
+            # One reverb return for all stems, as on a mixing desk.
+            out[None] = np.zeros((frames, 2))
+            add_room(out[None], room, loop, decay, heard)
+        return out
     if soft_clip:
         np.tanh(mix*soft_clip, out=mix)
     return mix
 
 
-def render(project, path, *, base_dir=".", cc0_only=False):
-    """Write the WAV and report what it contains.
+def perform(project, path, *, base_dir=".", split=None):
+    """Mix the score for the file at `path` without writing it.
 
-    Recordings that require attribution are listed in the report and in a
-    credits file beside the WAV. With cc0_only such a score is refused and
-    nothing is written.
+    Returns the mix (or the stems named by `split`), the report of the
+    recordings it used and the credits they require.
     """
     recorded = set()
     sampled = set()
@@ -552,8 +577,7 @@ def render(project, path, *, base_dir=".", cc0_only=False):
                       marimba_takes=marimba_takes, marimba_adaptations=marimba_adaptations,
                       percussion_takes=percussion_takes, picking_takes=picking_takes, sampled=sampled,
                       **library_takes,
-                      base_dir=base_dir, output=path)
-    peak = number(project, "peak_db", -60, 0, -1)
+                      base_dir=base_dir, output=path, split=split)
     from .parts import expand
     from .sampler import sample_spec
     project = expand(project)[0]
@@ -615,9 +639,25 @@ def render(project, path, *, base_dir=".", cc0_only=False):
         if any(m["technique"] == "tap" for e in project["events"] for m in e.get("moves", [])):
             adaptations.add("electric_guitar: tap from hammer_on with modeled fret contact")
         report["adaptations"] = sorted(adaptations)
-    credits = licenses.attributions(report, sampled)
+    return mix, report, licenses.attributions(report, sampled)
+
+
+def render(project, path, *, base_dir=".", cc0_only=False):
+    """Write the WAV and report what it contains.
+
+    Recordings that require attribution are listed in the report and in a
+    credits file beside the WAV. With cc0_only such a score is refused and
+    nothing is written.
+    """
+    mix, report, credits = perform(project, path, base_dir=base_dir)
+    peak = number(project, "peak_db", -60, 0, -1)
     if credits and cc0_only:
         raise ValueError(licenses.refusal(credits))
+    return deliver(mix, path, peak, report, credits)
+
+
+def deliver(mix, path, peak, report, credits):
+    """Write the mix and its credits file, and complete the report."""
     report = {**export(mix, path, peak), **report, "attribution_required": bool(credits)}
     sidecar = credits_path(path)
     if credits:

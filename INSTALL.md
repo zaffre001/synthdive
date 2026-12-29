@@ -97,7 +97,7 @@ SynthDive is installed at ~/synthdive. Run it as ~/synthdive/.venv/bin/synthdive
 
 ## What not to do during the install
 
-- Do not install the optional Splice skill. It is installed only when the user asks for it.
+- Do not install the optional skills (Splice, DAW export). Each is installed only when the user asks for it.
 - Do not sign in to any service or ask the user for an API key. SynthDive needs neither.
 - Do not change files outside the install folder. Pip's own cache and temporary files do not count.
 

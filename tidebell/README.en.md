@@ -131,7 +131,7 @@ The Bronze Watch v01 and v02 had the same BPM. In v02 the strings and drums fill
 
 ## Render it again and edit it
 
-Run these from the root of the SynthDive 0.10.0 repository. The first command makes the four pieces, including the original battle theme. The fourth makes the first version of One Step Ahead. The last two reproduce the later arrangements. To change where the output goes, give every command the same `--out` path.
+Run these from the root of the SynthDive 0.10.0 repository. The first command makes the four pieces, including the original battle theme. The fourth makes the first version of One Step Ahead. The fifth and sixth reproduce the later arrangements. To change where the output goes, give every command the same `--out` path.
 
 ```sh
 python3 -m tidebell.compose

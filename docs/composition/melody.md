@@ -75,10 +75,12 @@
 
 저장소 루트에서 `python3 -m examples.window_seat.score`를 실행한다. 네 판 모두 피아노 한 대, 6/8박자, 4분음표 기준 80 BPM이다. 열 마디 한 바퀴가 22.5초다. [악보 원본](../../examples/window_seat/score.py)에서 각 행이 한 마디다. 선율의 각 음은 마디 시작부터 센 8분음표 수, 길이, 음명, 세기 순서로 적었다. 반주에는 베이스와 안쪽 세 음을 낮은 순서로 적었다.
 
+명령은 아래 네 판을 `examples/window_seat/output/`에 쓴다. 저장소에는 없는 파일이라 표에는 링크 대신 파일 이름을 적었다. 둘을 합친 시안은 [SynthDive 사이트](https://zaffre001.github.io/synthdive/ko/#listen)에서도 들을 수 있다.
+
 | | 처음 쓴 반주 | 다시 쓴 반주 |
 | --- | --- | --- |
-| 처음 쓴 선율 | [초안](../../examples/window_seat/output/first.wav) | [화성만 수정](../../examples/window_seat/output/harmony.wav) |
-| 다시 쓴 선율 | [선율만 수정](../../examples/window_seat/output/melody.wav) | [둘을 합친 시안](../../examples/window_seat/output/window-seat.wav) |
+| 처음 쓴 선율 | 초안: `first.wav` | 화성만 수정: `harmony.wav` |
+| 다시 쓴 선율 | 선율만 수정: `melody.wav` | 둘을 합친 시안: `window-seat.wav` |
 
 **선율을 고칠 때** 첫 마디의 라–시–파♯–미는 그대로 뒀다. 초안은 첫 음을 베이스와 동시에 치고 다음 마디 첫 박에서 미를 다시 쳤다. 수정판은 8분쉼표로 시작한다. 시에서 파♯로 뛰는 순간이 6/8의 두 번째 큰 박에 걸린다. 마지막 미는 다음 마디까지 한 번에 이어 친다. 다시 치던 자리에서 반주가 바뀌는 소리가 드러난다.
 

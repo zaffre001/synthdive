@@ -18,7 +18,7 @@ Look for it in this order and use the first one that works.
 
 A path works if `<path> --help` exits with code 0. A missing file or an unknown command does not work.
 
-If none works, SynthDive is not installed. Installing it downloads about 1.5 GB and uses about 3 GB of disk, because the instrument recordings come with it. Tell the user this, and that it installs into `~/synthdive` unless they name another folder, and install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it.
+If none works, SynthDive is not installed. Installing it downloads about 1.5 GB and uses about 3 GB of disk, because the instrument recordings come with it. Tell the user this, and that it installs into `~/synthdive` unless they name another folder, and ask whether it is already installed somewhere else. Install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it.
 
 Below, `synthdive` stands for the path you found, and `<root>` stands for the folder of the SynthDive checkout. For the default install `<root>` is `~/synthdive`.
 
@@ -28,7 +28,7 @@ Before the first composing task of a session, read `<root>/AGENTS.md` and `<root
 
 `<root>/docs/reference.md` is the full manual. It is long, so search it for the section you need:
 
-- `## 악보 규칙` lists every score and event field.
+- `## 악보 규칙` lists the fields that every score and event share. Fields that belong to one instrument are in that instrument's section.
 - `## 파트 프리셋`, `## WAV 샘플러` and `## 생활 녹음 (foley)` cover layered parts, the sampler and the foley recordings.
 - `## 음원 라이선스와 크레딧` covers attribution.
 - The other sections each cover one instrument group and its articulations.
@@ -37,7 +37,7 @@ The guides write commands as `python3 -m synthdive`, run from the repository roo
 
 ## 3. Make sound
 
-Run SynthDive from the user's project and write the output there.
+Run SynthDive from the user's project and write the output there. The `audio/` paths below are placeholders, and section 5 says where the files go.
 
 ```sh
 synthdive sfx pickup --seed 7 -o audio/pickup.wav
@@ -83,7 +83,7 @@ A command that succeeds prints one line of JSON on standard output:
  "boundary_delta": 0.0086, "loop": true, "attribution_required": false, "score": "audio/trail.json"}
 ```
 
-The real line has more fields than this, and `path` is absolute. Read it after each render.
+The real line has more fields than this, `path` is absolute, and `score` appears only when `--score-out` was given. Read it after each render.
 
 - `seconds`, `peak_dbfs` and `rms_dbfs` tell you whether the length and the level are what you intended.
 - `boundary_delta` is the largest difference between the first and the last sample. A small value on a loop means the ends meet, but it cannot rule out a click by itself.
@@ -95,9 +95,10 @@ These numbers show that the file is well formed, not that it sounds right. You c
 
 ## 5. Keep the work in the user's project
 
-- Write the WAV files and the scores into the user's project, and not into `<root>`. Use the folder the user names. If they name none and the project has no rule of its own, use the layout that `<root>/docs/composition/feedback.md` recommends.
+- Write the WAV files and the scores into the user's project, and not into `<root>`. Use the folder the user names. If they name none and the project has no rule of its own, use the layout that `<root>/docs/composition/feedback.md` recommends. That guide describes it for music. Give each sound effect a folder of its own in the same place, and keep `audio-context.json` at the top of that folder.
 - Keep each score next to its WAV. The score is the project file, and it is what the next change starts from.
 - When a record asks for the engine version, read it with `git -C <root> describe --tags --always`.
+- Write the records in the language the user writes in.
 - When `attribution_required` is true, SynthDive writes a `.credits.txt` file next to the WAV. Tell the user that the audio must ship with that credit. `synthdive credits audio -o audio/CREDITS.txt` combines the credits of a folder into one file. Add `--cc0-only` to a render to refuse recordings that need credit.
 
 ## What not to do

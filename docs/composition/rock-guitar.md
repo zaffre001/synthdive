@@ -1,3 +1,5 @@
+[English](rock-guitar.en.md) · **한국어**
+
 # 록 기타가 전자음처럼 들릴 때
 
 제이락 〈렌즈에 맺힌 소금〉과 브릿락 〈적색편이〉를 [Pick Band의 첫 솔로와 레가토 솔로](../../examples/guitar/render.py)에 번갈아 붙여 들으며 얻은 작업 메모다. 여기의 수치와 청취 판단은 이 두 곡에 한정한다. [청취 기록](../../examples/song_form/context.json)의 r9는 연주와 앰프, r10은 긴 음의 움직임, r11은 줄의 음색을 다룬다.

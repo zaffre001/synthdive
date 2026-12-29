@@ -25,7 +25,7 @@ classifiers = [
 [project.urls]
 Homepage = "https://zaffre001.github.io/synthdive/"
 Repository = "https://github.com/zaffre001/synthdive"
-Documentation = "https://github.com/zaffre001/synthdive/blob/main/docs/reference.md"
+Documentation = "https://github.com/zaffre001/synthdive/blob/main/docs/reference.en.md"
 Issues = "https://github.com/zaffre001/synthdive/issues"
 
 [project.scripts]

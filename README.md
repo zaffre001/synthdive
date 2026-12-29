@@ -29,7 +29,7 @@
   <a href="#hand-it-to-your-agent">Hand it to your agent</a> ·
   <a href="#built-in-sounds">Built-in sounds</a> ·
   <a href="#codex-and-openai-sound">Codex + OpenAI Sound</a> ·
-  <a href="docs/reference.md">Reference</a>
+  <a href="docs/reference.en.md">Reference</a>
 </p>
 
 ---
@@ -194,7 +194,7 @@ The agent then reads [AGENTS.md](AGENTS.md) and the [composition guide](docs/com
 - **JSON output**: when a command succeeds it prints the result as one line of JSON on standard output, and when it fails it exits with code 1 and prints a JSON error on standard error. This lets the agent read the result right away and decide what to do next.
 - **Catalog**: running `synthdive list` shows the available voices, presets, articulations, ranges and sources as JSON.
 
-The guides above are in English. The [reference](docs/reference.md), [AGENTS.md](AGENTS.md) and the OpenAI Sound guide with its examples are currently written in Korean.
+These guides, the [reference](docs/reference.en.md) and the OpenAI Sound guide with its examples are all in English. AGENTS.md, the file that agents load, is written in Korean and has an [English edition](AGENTS.en.md) with the same rules.
 
 To let an agent find SynthDive by itself from any project, install the SynthDive skill. The skill tells the agent when to use SynthDive, where to find it and how to check a render. If SynthDive is not installed yet, the agent asks you before it installs it. The following command installs the skill into the agents you choose, such as Claude Code, Codex or Cursor.
 
@@ -243,20 +243,20 @@ Work that you would do with a mouse in a DAW is done in SynthDive with score fie
 
 | Task in a DAW | How to do it in SynthDive |
 | --- | --- |
-| Layering several instruments on one track, or splitting the keyboard | Set a note range and a velocity range for each layer in a [part preset](docs/reference.md#파트-프리셋) |
-| Adding effects | Use [part effects](docs/reference.md#파트-이펙트) and the 14 guitar pedals |
-| Slicing, tuning and stretching a sample | Use the `classic`, `loop` and `stretch` modes of the [WAV sampler](docs/reference.md#wav-샘플러) |
+| Layering several instruments on one track, or splitting the keyboard | Set a note range and a velocity range for each layer in a [part preset](docs/reference.en.md#part-presets) |
+| Adding effects | Use [part effects](docs/reference.en.md#part-effects) and the 14 guitar pedals |
+| Slicing, tuning and stretching a sample | Use the `classic`, `loop` and `stretch` modes of the [WAV sampler](docs/reference.en.md#wav-sampler) |
 | Fitting a loop to the song's key and BPM | Run `synthdive sample loop.wav --key Am --bpm 100` |
 | Recording from a microphone | Run `synthdive record --seconds 3`. This needs FFmpeg |
 | Adjusting overall level and reverb | Change `peak_db`, `soft_clip` and `room` in the score |
 
-A score can also be exported as staff notation for people to read. The `engrave` command turns the score JSON into [GNU LilyPond](https://lilypond.org) source and, if LilyPond is installed, into a PDF as well. Use it when you hand a score to players or want to review an arrangement by eye. The [reference](docs/reference.md#사람이-읽는-악보로-내보내기) explains how to set the time signature, the key and section names.
+A score can also be exported as staff notation for people to read. The `engrave` command turns the score JSON into [GNU LilyPond](https://lilypond.org) source and, if LilyPond is installed, into a PDF as well. Use it when you hand a score to players or want to review an arrangement by eye. The [reference](docs/reference.en.md#exporting-a-score-for-people-to-read) explains how to set the time signature, the key and section names.
 
 ```sh
 synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
 ```
 
-You can also carry on in a DAW. The `daw` command exports the score as a MIDI file, one WAV stem per track and a reference mix. Any DAW can open the folder. Name one of Ableton Live, Logic Pro, GarageBand, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio or Pro Tools with `--daw` and the result also lists the steps to import it there. To have an agent do all of this with one command, install the Codex skill with `synthdive skill install daw`. See [Exporting to a DAW](docs/reference.md#daw로-내보내기) for details.
+You can also carry on in a DAW. The `daw` command exports the score as a MIDI file, one WAV stem per track and a reference mix. Any DAW can open the folder. Name one of Ableton Live, Logic Pro, GarageBand, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio or Pro Tools with `--daw` and the result also lists the steps to import it there. To have an agent do all of this with one command, install the Codex skill with `synthdive skill install daw`. See [Exporting to a DAW](docs/reference.en.md#exporting-to-a-daw) for details.
 
 ```sh
 synthdive daw output/trail.json -o output/trail-daw --daw ableton
@@ -275,7 +275,7 @@ SynthDive comes with instrument recordings and synthesized voices, so you can wr
 
 | Group | Contents |
 | --- | --- |
-| Electric guitar | Picking, ghost notes, power chords, bends, palm mutes, tremolo picking, slides, pinch harmonics, two-hand tapping, whammy bar and dive bombs, a [full band session](docs/reference.md#일렉기타-풀밴드-세션-재현) |
+| Electric guitar | Picking, ghost notes, power chords, bends, palm mutes, tremolo picking, slides, pinch harmonics, two-hand tapping, whammy bar and dive bombs, a [full band session](docs/reference.en.md#rebuilding-the-full-band-electric-guitar-session) |
 | Bass | Finger, pick, slap, pop, ghost notes, hammer-ons, pull-offs |
 | Strings | Legato, staccato, tremolo, vibrato, pizzicato, spiccato, solo and section |
 | Winds | Brass and woodwinds, legato, flutter tonguing |
@@ -283,10 +283,10 @@ SynthDive comes with instrument recordings and synthesized voices, so you can wr
 | Choir and vocals | SATB choir by voice part (pp, messa di voce, forte), vowel variants, vocal chops |
 | FM synths | Yamaha DX7 bass, electric piano and brass; TX81Z bass and drums; a Lately Bass recreation |
 | Percussion | A 19-piece drum kit, timpani, concert bass drum, conga, bongo, cajon, timbales, tambourine, shaker, wind chimes |
-| Foley | 46 [everyday recordings](docs/reference.md#생활-녹음-foley) such as doors, switches, keys and drawers, plus wind and waves made from noise |
+| Foley | 46 [everyday recordings](docs/reference.en.md#everyday-recordings-foley) such as doors, switches, keys and drawers, plus wind and waves made from noise |
 | SFX styles | Presets that make the same action in three textures: cartoon, realistic and sci-fi |
 
-How to use each instrument, with demo commands, is in the [reference](docs/reference.md).
+How to use each instrument, with demo commands, is in the [reference](docs/reference.en.md).
 
 </details>
 
@@ -310,11 +310,11 @@ synthdive render output/kalimba/score.json -o output/kalimba/preview.wav
 Here is what you can do this way, and what to keep in mind.
 
 - **Building a multisampled instrument**: if the same note is generated several times with different dynamics and articulations, the recording that matches the velocity is chosen during playback, and repeated notes alternate between recordings. SynthDive measures the pitch of each recording to correct its tuning and level, and leaves out recordings that are silent, unstable in pitch or duplicated.
-- **Arranging a generated melody**: once the notes and rhythm are extracted from a short solo made by Sound, that melody can be arranged for other instruments. The [hilltop station example](examples/sound_seed/README.md) shows the process.
+- **Arranging a generated melody**: once the notes and rhythm are extracted from a short solo made by Sound, that melody can be arranged for other instruments. The [hilltop station example](examples/sound_seed/README.en.md) shows the process.
 - **Account needed**: Sound is a Codex feature, so it needs an OpenAI account and plan. The `synthdive sound` commands themselves run offline. They only write the list of requests and read the saved WAVs, and never connect to Sound.
-- **Terms of use**: audio generated with Sound must be used under OpenAI's terms. SynthDive identifies the sources of its built-in sounds only, so the [license of files you load yourself](docs/reference.md#음원-라이선스와-크레딧) is yours to check.
+- **Terms of use**: audio generated with Sound must be used under OpenAI's terms. SynthDive identifies the sources of its built-in sounds only, so the [license of files you load yourself](docs/reference.en.md#licenses-and-credits-of-the-sounds) is yours to check.
 
-The detailed procedure is in the guide [Making game music with OpenAI Sound and SynthDive](docs/composition/openai-sound.md), and you can follow along with the [kalimba, palm-muted guitar and pizzicato cello examples](examples/sound_layers/README.md).
+The detailed procedure is in the guide [Making game music with OpenAI Sound and SynthDive](docs/composition/openai-sound.en.md), and you can follow along with the [kalimba, palm-muted guitar and pizzicato cello examples](examples/sound_layers/README.en.md).
 
 If you use samples from Splice Sounds, you can also install a Codex skill that registers and verifies the samples and their license certificates for each project.
 
@@ -337,9 +337,9 @@ The documents below cover everything in more detail.
 
 | Document | Contents |
 | --- | --- |
-| [Reference](docs/reference.md) | Explains every voice and articulation, the presets, the sampler and the score rules |
+| [Reference](docs/reference.en.md) | Explains every voice and articulation, the presets, the sampler and the score rules |
 | [Composition guide](docs/composition/README.en.md) | Explains the order of work an agent follows when asked for a piece |
-| [AGENTS.md](AGENTS.md) | Holds the rules an agent must follow in this repository |
+| [AGENTS.md](AGENTS.md) ([English edition](AGENTS.en.md)) | Holds the rules an agent must follow in this repository |
 
 Run the tests with the following command.
 

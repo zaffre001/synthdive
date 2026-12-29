@@ -1,3 +1,5 @@
+[English](reference.en.md) · **한국어**
+
 # SynthDive 레퍼런스
 
 [← README](../README.ko.md)

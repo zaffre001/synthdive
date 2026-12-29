@@ -139,13 +139,13 @@ PAGES = (
             ("[README](README.md)", "Describes working with scores, the built-in sounds and the OpenAI Sound "
                                     "workflow in more detail"),
             ("[INSTALL.md](INSTALL.md)", "Holds the install steps an agent follows"),
-            ("[Reference](docs/reference.md)", "Explains every voice and articulation, the presets, the sampler "
-                                               "and the score rules"),
+            ("[Reference](docs/reference.en.md)", "Explains every voice and articulation, the presets, the sampler "
+                                                  "and the score rules"),
             ("[Composition guide](docs/composition/README.en.md)", "Explains the order of work an agent follows "
                                                                 "when asked for a piece"),
-            ("[AGENTS.md](AGENTS.md)", "Holds the rules an agent must follow in the repository"),
+            ("[AGENTS.md](AGENTS.en.md)", "Holds the rules an agent must follow in the repository"),
         ),
-        "korean": "The reference and AGENTS.md are currently written in Korean.",
+        "korean": "The AGENTS.md that agents load is written in Korean. The link above opens its English edition.",
         "footer": "The code and documentation are under the MIT license. The built-in recordings are CC0 or CC BY.",
         "releases": "Releases",
     },
@@ -664,13 +664,13 @@ To install SynthDive, read INSTALL.md and follow it. It covers the clone and the
 ## Docs
 
 - [README]({RAW}README.md): What SynthDive is, quick start, working with scores, built-in sounds, the OpenAI Sound workflow and the license
-- [AGENTS.md]({RAW}AGENTS.md): Rules an agent follows when it composes in the repository, in Korean
-- [Reference]({RAW}docs/reference.md): Every voice and articulation, the presets, the sampler and the score rules, in Korean
+- [AGENTS.md]({RAW}AGENTS.en.md): Rules an agent follows when it composes in the repository
+- [Reference]({RAW}docs/reference.en.md): Every voice and articulation, the presets, the sampler and the score rules
 - [Composition guide]({RAW}docs/composition/README.en.md): The order of work an agent follows when asked for a piece
 - [Writing melodies and chord progressions]({RAW}docs/composition/melody.en.md): How to write the notes of a melody, bass and harmony directly
 - [Scene conventions]({RAW}docs/composition/scenes.en.md): Musical conventions of each kind of game scene
 - [Project audio guide]({RAW}docs/composition/project-audio.en.md): How to keep the music and sound effects of one game consistent
-- [OpenAI Sound guide]({RAW}docs/composition/openai-sound.md): How to turn recordings generated with OpenAI Sound into playable instruments, in Korean
+- [OpenAI Sound guide]({RAW}docs/composition/openai-sound.en.md): How to turn recordings generated with OpenAI Sound into playable instruments
 
 ## Examples
 
@@ -678,7 +678,7 @@ To install SynthDive, read INSTALL.md and follow it. It covers the clone and the
 - [The Black Gate]({RAW}examples/choir/BATTLE.en.md): Boss battle music for SATB choir and orchestra
 - [SFX styles]({RAW}examples/sfx_styles/README.en.md): The same six actions in cartoon, realistic and sci-fi textures
 - [Orbit 7]({RAW}examples/orbit7/README.en.md): Sounds of the same sci-fi equipment in two treatments
-- [Sound layers]({RAW}examples/sound_layers/README.md): Multisampled instruments built from OpenAI Sound recordings, in Korean
+- [Sound layers]({RAW}examples/sound_layers/README.en.md): Multisampled instruments built from OpenAI Sound recordings
 
 ## Optional
 

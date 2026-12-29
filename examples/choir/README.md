@@ -1,3 +1,5 @@
+[English](README.en.md) · **한국어**
+
 # 검은 성문 · 네 성부로 듣는 와, 오, 아, 우
 
 - [V4 음색 비교와 연주 방법](TONES.md): 같은 구절 네 번 듣기 `output/v4/voices.wav`, 새 음색을 적용한 관현악판 `output/v4/black-gate-boss.wav`

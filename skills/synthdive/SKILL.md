@@ -35,13 +35,13 @@ An install from PyPI has no checkout. To tell which you have, run `pip show synt
 
 ## 2. Read the guides before you compose
 
-Before the first composing task of a session, read `<root>/AGENTS.md` and `<root>/docs/composition/README.md`. They hold the rules and the order of work for writing scores, including the records to keep next to a score. Where this skill and those guides differ, follow the guides. These documents are written in Korean.
+Before the first composing task of a session, read `<root>/AGENTS.md` and `<root>/docs/composition/README.md`. They hold the rules and the order of work for writing scores, including the records to keep next to a score. Where this skill and those guides differ, follow the guides. These documents are written in Korean. English editions with the same content are next to them, as `<root>/AGENTS.en.md` and `<root>/docs/composition/README.en.md`.
 
-`<root>/docs/reference.md` is the full manual. It is long, so search it for the section you need:
+`<root>/docs/reference.md` is the full manual in Korean, and `<root>/docs/reference.en.md` is the same manual in English. It is long, so search it for the section you need:
 
-- `## 악보 규칙` lists the fields that every score and event share. Fields that belong to one instrument are in that instrument's section.
-- `## 파트 프리셋`, `## WAV 샘플러` and `## 생활 녹음 (foley)` cover layered parts, the sampler and the foley recordings.
-- `## 음원 라이선스와 크레딧` covers attribution.
+- `## 악보 규칙` (`## Score rules`) lists the fields that every score and event share. Fields that belong to one instrument are in that instrument's section.
+- `## 파트 프리셋` (`## Part presets`), `## WAV 샘플러` (`## WAV sampler`) and `## 생활 녹음 (foley)` (`## Everyday recordings (foley)`) cover layered parts, the sampler and the foley recordings.
+- `## 음원 라이선스와 크레딧` (`## Licenses and credits of the sounds`) covers attribution.
 - The other sections each cover one instrument group and its articulations.
 
 The guides write commands as `python3 -m synthdive`, run from the repository root. Use the `synthdive` path you found in its place, and stay in the user's project. When a guide tells you to copy a template from `<root>/docs/composition/`, copy it into the user's project and edit the copy. With an install from PyPI, download the template from the address above.

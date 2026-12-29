@@ -1,3 +1,5 @@
+[English](README.en.md) · **한국어**
+
 # 언덕 위 간이역
 
 [Sound 실험 가이드](../../docs/composition/openai-sound.md)에서 같은 주제를 마을·필드·일반 전투·보스전에 적용한 예를 볼 수 있다.

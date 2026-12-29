@@ -1,0 +1,2 @@
+# The recordings are 1.5 GB. `synthdive banks install` downloads them.
+global-exclude *.npz

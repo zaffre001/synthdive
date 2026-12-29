@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .audio import RATE, Memo, fast_len
+from .recordings import bank as bank_file
 
 BANK_RATE = 32000
 # MIDI key range, default release time in seconds.
@@ -40,7 +41,7 @@ TUNED = Memo(128 << 20)
 
 @lru_cache(maxsize=len(PROGRAMS))
 def names(voice):
-    with np.load(BANKS / f"{voice}.npz") as bank:
+    with np.load(bank_file(voice)) as bank:
         return frozenset(bank.files)
 
 
@@ -50,7 +51,7 @@ def roots(voice):
 
 @lru_cache(maxsize=48)
 def sample(voice, name):
-    with np.load(BANKS / f"{voice}.npz") as bank:
+    with np.load(bank_file(voice)) as bank:
         return bank[name]
 
 
@@ -117,7 +118,7 @@ def interpolate(source, pos):
 
 @lru_cache(maxsize=1)
 def endings():
-    with np.load(BANKS / "wind_endings.npz") as bank:
+    with np.load(bank_file("wind_endings")) as bank:
         return {name: bank[name] for name in bank.files}
 
 

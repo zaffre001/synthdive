@@ -4,12 +4,13 @@ from functools import lru_cache
 import numpy as np
 
 from .audio import RATE
-from .instruments import BANK_RATE, BANKS, interpolate, sample
+from .instruments import BANK_RATE, interpolate, sample
+from .recordings import bank as bank_file
 
 
 @lru_cache(maxsize=1)
 def zones():
-    with np.load(BANKS/"transitions.npz") as bank:
+    with np.load(bank_file("transitions")) as bank:
         return tuple((name, family, kind, int(a), int(b)) for name in bank.files
                      for family, kind, a, b in [name.split("-")])
 

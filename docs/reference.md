@@ -36,6 +36,19 @@ python3 -m unittest discover -s tests -v
 - 배경음악은 sketch(선율과 화성 진행을 생성하는 피아노, 96 BPM), edm(보컬찹·콰이어, 128 BPM), future_bass(하프타임 드럼·보컬찹·콰이어, 150 BPM), blue_hour(DX7 베이스·일렉피아노·브라스·TX81Z 드럼, 96 BPM), fm_drive(FM 베이스 두 음색과 TX81Z 드럼, 120 BPM), nightbus(TX81Z·테너 색소폰·비브라폰·타악기, 102 BPM), clocktower(VSCO 현악·피콜로·건반·타악 합주, 114 BPM), lanterns(팀발레스·카우벨·클라베스와 글로켄슈필·윈드차임·하프·베이스, 108 BPM), plaza(콩가·봉고·카혼과 마림바·베이스, 104 BPM), boardwalk(손 타악기·마림바·피치카토, 112 BPM), bastion(오케스트라 타악기와 현악기, 116 BPM), raindrops(마림바 독주, 108 BPM), pick_solo(리드 기타 솔로와 풀밴드, 112 BPM), pick_band(더블 트래킹 기타·피크 베이스·드럼, 112 BPM), pick_riff(일렉기타 독주, 112 BPM), waterlily(하프 독주, 86 BPM), piano_study(페달 피아노, 84 BPM), windswept(관악 합주, 104 BPM), chamber(현악 합주, 92 BPM), backbeat(드럼과 슬랩 베이스, 106 BPM), pocket(슬랩 베이스, 106 BPM), overdrive(일렉기타 액션 루프, 116 BPM), afterglow(긴 잔향, 82 BPM), electric(일렉기타와 베이스, 94 BPM), legato(기타와 베이스, 94 BPM), trail(스트링과 밴드, 100 BPM), nocturne(피아노 독주, 76 BPM), grove(피아노·하프·마림바, 102 BPM), drift(신스 탐색, 88 BPM), pursuit(신스 추격, 132 BPM) 중 하나를 고릅니다. 재즈·블루스·팝·록과 전곡 편곡은 아래 표에서 고르세요. 모든 프리셋은 4/4박자입니다.
 - WAV는 48 kHz, 16비트 스테레오입니다. BGM은 파일 전체를 반복 재생하도록 게임에서 설정하세요. 루프 메타데이터는 삽입하지 않습니다. 출력 경로가 같으면 덮어씁니다.
 
+### PyPI로 설치했을 때의 녹음 뱅크
+
+저장소를 내려받아 설치했다면 녹음 뱅크가 모두 들어 있으므로 이 절은 건너뛰세요. `pip install synthdive`로 설치한 엔진에는 1.5 GB인 녹음 뱅크 88개가 빠져 있습니다. 합성 음색은 바로 쓸 수 있고, 피아노·현악·합창·드럼 같은 녹음 악기는 뱅크를 내려받아야 합니다.
+
+```sh
+synthdive banks status                        # 없는 뱅크와 용량
+synthdive banks install --all                 # 전부 받기
+synthdive banks install piano strings         # 이름으로 골라 받기
+synthdive bgm nocturne --fetch -o nocturne.wav  # 이 렌더에 필요한 뱅크만 받기
+```
+
+뱅크가 없으면 렌더는 받을 명령을 적은 오류로 끝납니다. 뱅크는 `~/.synthdive/banks`에 저장하며, 다른 위치를 쓰려면 환경 변수 `SYNTHDIVE_BANKS`에 폴더를 지정하세요. 내려받은 파일은 체크섬을 확인한 뒤에 저장합니다.
+
 ## 전곡과 짧은 연주 비교
 
 아래의 BGM 35종은 마디 수를 생략하면 전곡을 만듭니다. 별도의 피아노 초안 생성기 `sketch`는 기본 8마디이며 1~32마디를 지정할 수 있습니다. [구간별로 들어 보기](../examples/song_form/README.md)에서 비교판을 만들고, [작곡 가이드](composition/README.md#form)에서 전환을 설계하는 방법을 확인하세요.

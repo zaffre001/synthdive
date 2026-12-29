@@ -16,15 +16,24 @@ Look for it in this order and use the first one that works.
 2. `~/synthdive/.venv/bin/synthdive`, which is where the install document puts it.
 3. `synthdive` on `PATH`.
 
-A path works if `<path> --help` exits with code 0.
+A path works if `<path> --help` exits with code 0. A missing file or an unknown command does not work.
 
-If none works, SynthDive is not installed. Installing it downloads about 1.5 GB and uses about 3 GB of disk, because the instrument recordings come with it. Tell the user this and install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it.
+If none works, SynthDive is not installed. Installing it downloads about 1.5 GB and uses about 3 GB of disk, because the instrument recordings come with it. Tell the user this, and that it installs into `~/synthdive` unless they name another folder, and install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it.
 
 Below, `synthdive` stands for the path you found, and `<root>` stands for the folder of the SynthDive checkout. For the default install `<root>` is `~/synthdive`.
 
 ## 2. Read the guides before you compose
 
-Before the first composing task of a session, read `<root>/AGENTS.md` and `<root>/docs/composition/README.md`. They hold the rules and the order of work for writing scores. `<root>/docs/reference.md` is the full manual for voices, articulations, score fields and the sampler, so read the part you need when you need it. These documents are written in Korean.
+Before the first composing task of a session, read `<root>/AGENTS.md` and `<root>/docs/composition/README.md`. They hold the rules and the order of work for writing scores, including the records to keep next to a score. Where this skill and those guides differ, follow the guides. These documents are written in Korean.
+
+`<root>/docs/reference.md` is the full manual. It is long, so search it for the section you need:
+
+- `## 악보 규칙` lists every score and event field.
+- `## 파트 프리셋`, `## WAV 샘플러` and `## 생활 녹음 (foley)` cover layered parts, the sampler and the foley recordings.
+- `## 음원 라이선스와 크레딧` covers attribution.
+- The other sections each cover one instrument group and its articulations.
+
+The guides write commands as `python3 -m synthdive`, run from the repository root. Use the `synthdive` path you found in its place, and stay in the user's project. When a guide tells you to copy a template from `<root>/docs/composition/`, copy it into the user's project and edit the copy.
 
 ## 3. Make sound
 
@@ -47,7 +56,7 @@ synthdive analyze audio/trail.wav
 synthdive list | python3 -c "import json, sys; print(json.load(sys.stdin)['bgm'])"
 ```
 
-The main keys are `voices`, `bgm`, `sfx`, `foley` and `parts`.
+The main keys are `voices`, `bgm`, `sfx`, `foley`, `parts` and `midi_ranges`. Print `list(...)` of the whole object to see the rest, which hold the articulations of each instrument group.
 
 A preset is a starting point. When the user asks for a new piece, write the score yourself as the composition guide describes: the actual notes of the melody, the bass and the chords. A score is JSON that lists which voice plays which note and when:
 
@@ -61,6 +70,8 @@ A preset is a starting point. When the user asks for a new piece, write the scor
 }
 ```
 
+In an `sfx` score, `length`, `at` and `duration` are in seconds. In a `bgm` score they are in quarter-note beats, `bpm` is required, and a note that runs past the end is carried over to the start so that the loop joins.
+
 To change a sound, edit its score and render it again. The same score and seed always give the same audio.
 
 ## 4. Check every render
@@ -72,7 +83,7 @@ A command that succeeds prints one line of JSON on standard output:
  "boundary_delta": 0.0086, "loop": true, "attribution_required": false, "score": "audio/trail.json"}
 ```
 
-Read it after each render.
+The real line has more fields than this, and `path` is absolute. Read it after each render.
 
 - `seconds`, `peak_dbfs` and `rms_dbfs` tell you whether the length and the level are what you intended.
 - `boundary_delta` is the largest difference between the first and the last sample. A small value on a loop means the ends meet, but it cannot rule out a click by itself.
@@ -80,12 +91,13 @@ Read it after each render.
 
 A render that fails exits with code 1 and prints a JSON error on standard error. A wrong argument exits with code 2 and prints the usage.
 
-These numbers show that the file is well formed, not that it sounds right. Tell the user what you checked, and ask them to listen.
+These numbers show that the file is well formed, not that it sounds right. You cannot listen to the result yourself. Where a guide asks for a listening check, record it as not done yet, tell the user what you did check, and ask them to listen.
 
 ## 5. Keep the work in the user's project
 
-- Write the WAV files and the scores into the user's project, for example an `audio/` folder, and not into `<root>`.
+- Write the WAV files and the scores into the user's project, and not into `<root>`. Use the folder the user names. If they name none and the project has no rule of its own, use the layout that `<root>/docs/composition/feedback.md` recommends.
 - Keep each score next to its WAV. The score is the project file, and it is what the next change starts from.
+- When a record asks for the engine version, read it with `git -C <root> describe --tags --always`.
 - When `attribution_required` is true, SynthDive writes a `.credits.txt` file next to the WAV. Tell the user that the audio must ship with that credit. `synthdive credits audio -o audio/CREDITS.txt` combines the credits of a folder into one file. Add `--cc0-only` to a render to refuse recordings that need credit.
 
 ## What not to do

@@ -11,6 +11,7 @@ To install SynthDive, read INSTALL.md and follow it.
 ## Install
 
 - [INSTALL.md](https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md): Install, update and removal steps written for an agent to follow
+- [SynthDive skill](https://raw.githubusercontent.com/zaffre001/synthdive/main/skills/synthdive/SKILL.md): An agent skill that says when to use SynthDive, how to find it and how to check a render
 
 ## Docs
 

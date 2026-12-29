@@ -164,6 +164,21 @@ SynthDive は、人がコマンドを直接入力するよりも、エージェ�
 
 ガイドとリファレンスは現在、韓国語で書かれています。
 
+どのプロジェクトからでもエージェントが自分で SynthDive を見つけて使えるようにするには、SynthDive スキルをインストールしてください。スキルは、SynthDive をいつ使うか、どこで見つけるか、レンダリング結果をどう確認するかをエージェントに伝えます。SynthDive がまだインストールされていない場合、エージェントはインストールする前に確認を求めます。次のコマンドは、Claude Code、Codex、Cursor など、選んだエージェントにスキルをインストールします。
+
+```sh
+npx skills add https://github.com/zaffre001/synthdive/tree/main/skills/synthdive
+```
+
+Claude Code では、プラグインとしてもインストールできます。
+
+```text
+/plugin marketplace add https://raw.githubusercontent.com/zaffre001/synthdive/main/.claude-plugin/marketplace.json
+/plugin install synthdive@synthdive
+```
+
+どちらの方法も、スキルのフォルダだけをダウンロードします。どちらのコマンドでも短い形式の `zaffre001/synthdive` を使えますが、その場合は約 1.5 GB のリポジトリ全体をダウンロードします。
+
 ## 楽譜を直接扱う
 
 SynthDive では、楽譜がそのままプロジェクトファイルです。楽譜は、いつどの音色でどの音を鳴らすかをイベントとして並べた JSON です。次のように、ファイルを作らずに標準入力から渡して、そのままレンダリングすることもできます。

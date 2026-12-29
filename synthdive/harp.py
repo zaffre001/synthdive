@@ -6,7 +6,7 @@ import math
 import numpy as np
 
 from .audio import RATE
-from .instruments import BANK_RATE, BANKS, envelope, play, resample, roots, sample
+from .instruments import BANK_RATE, BANKS, envelope, play, roots, tuned
 
 ARTICULATIONS = ("glissando", "arpeggio", "harmonic", "mute")
 RANGES = {"harmonic": (60, 84), "mute": (43, 65)}
@@ -55,7 +55,7 @@ def gesture(event, pitch, velocity, take, n, tail, attack, unit, used, adaptatio
     def read(name, limit, ratio=1):
         if used is not None:
             used.add(name)
-        return resample(sample("harp_techniques", name), BANK_RATE/RATE*ratio, limit)
+        return tuned("harp_techniques", name, BANK_RATE/RATE*ratio, limit)
 
     def pluck(frequency, level, held):
         if used is not None:

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .audio import RATE
+from .audio import RATE, Memo, fast_len
 
 BANK_RATE = 32000
 # MIDI key range, default release time in seconds.
@@ -35,6 +35,7 @@ DRUMS = {
     "loose_hat": (None, 1, 2), "open_close_hat": (None, 1, 1),
 }
 BANKS = Path(__file__).with_name("banks")
+TUNED = Memo(128 << 20)
 
 
 @lru_cache(maxsize=len(PROGRAMS))
@@ -60,6 +61,11 @@ def resample(source, step, limit):
     return interpolate(source, pos)
 
 
+def tuned(voice, name, step, limit):
+    """A bank recording read at `step`. The same key at the same length is interpolated once."""
+    return TUNED.get((voice, name, step, limit), lambda: resample(sample(voice, name), step, limit))
+
+
 def looped_sample(source, start, step, frames, decay=None, decay_start=0, positions=None):
     """Read mono samples with an offline crossfade and a non-repeating attack."""
     # Append interpolation guards from the loop rather than the initial attack.
@@ -80,10 +86,33 @@ def looped_sample(source, start, step, frames, decay=None, decay_start=0, positi
 
 def interpolate(source, pos):
     idx = pos.astype(int)
+    if not len(idx):
+        return np.empty((0, source.shape[1]))
     u = (pos-idx)[:, None]
-    x = np.pad(source, ((1, 2), (0, 0)), mode="edge").astype(float) / 32768
-    a, b, c, d = (x[idx+i] for i in range(4))
-    return b + .5*u*((c-a) + u*((2*a-5*b+4*c-d) + u*(3*(b-c)+d-a)))
+    # Convert only the rows this note reads, repeating the first and last row of the source at its edges.
+    low = int(idx.min())
+    rows = np.clip(np.arange(low-1, int(idx.max())+3), 0, len(source)-1)
+    x = np.take(source, rows, axis=0).astype(float)
+    x /= 32768
+    idx -= low
+    a, b, c, d = (np.take(x, idx+i, axis=0) for i in range(4))
+    # b + .5*u*((c-a) + u*((2*a-5*b+4*c-d) + u*(3*(b-c)+d-a))), in that order, without the temporaries.
+    cubic = b-c
+    cubic *= 3
+    cubic += d
+    cubic -= a
+    cubic *= u
+    square = 2*a
+    square -= 5*b
+    square += 4*c
+    square -= d
+    square += cubic
+    square *= u
+    c -= a
+    c += square
+    c *= .5*u
+    c += b
+    return c
 
 
 @lru_cache(maxsize=1)
@@ -180,14 +209,14 @@ def drum(piece, velocity, take, limit, *, flam_ms=None, extend=False, used=None)
         name = f"{piece}_{layer}_{take % takes}"
         if piece == "flam" and flam_ms is not None:
             name = flam_take(flam_ms, take)
-        source = sample("drum_techniques", name)
+        bank = "drum_techniques"
         if used is not None:
             used.add(name)
     else:
-        source = sample("drums", f"{key}_{layer}_{take % takes}")
+        bank, name = "drums", f"{key}_{layer}_{take % takes}"
     # Tune the large concert drum lower and damp it for a shorter kick.
     step = (BANK_RATE/RATE)*(.74 if key == 36 else 1)
-    sound = resample(source, step, limit)
+    sound = tuned(bank, name, step, limit)
     if key == 36:
         sound *= np.exp(-np.arange(len(sound))[:, None]/(.16*RATE))
     if piece == "snare_roll" and extend and len(sound) < limit:
@@ -232,23 +261,23 @@ def play(voice, pitch, velocity, held, tail, attack, take=0, muted=False):
         ended = voice in WINDS
         for layer, level in enumerate((math.cos(blend), math.sin(blend))):
             if level > 1e-8:
-                stroke = sustain(resample(sample(voice, f"{key}_{layer}_0"), step, held+tail), held+tail)
+                stroke = sustain(tuned(voice, f"{key}_{layer}_0", step, held+tail), held+tail)
                 ended = ended and let_go(stroke, voice, key, layer, step, held)
                 sound += level*stroke
     elif voice in WINDS:
         # One recorded dynamic: quieter breath loses its upper partials.
-        sound = sustain(resample(sample(voice, name), step, held+tail), held+tail)
+        sound = sustain(tuned(voice, name, step, held+tail), held+tail)
         ended = let_go(sound, voice, key, 0, step, held)
         smooth = np.cumsum(np.pad(sound, ((16, 0), (0, 0))), axis=0)
         bright = (velocity/127)**1.4
         sound = bright*sound + (1-bright)*(smooth[16:] - smooth[:-16])/16
     else:
-        sound = resample(sample(voice, name), step, held+tail)
+        sound = tuned(voice, name, step, held+tail)
     if voice in FRETTED:
         sound = pluck_dynamics(sound, velocity, muted, voice.endswith("_bass"))
     damper = None
     if voice == "piano" and key <= 84 and len(sound) > held:
-        damper = resample(sample(voice, name+"_off"), step, len(sound)-held)
+        damper = tuned(voice, name+"_off", step, len(sound)-held)
     return envelope(sound, held, tail, velocity, attack, damper, voice in WINDS and ended)
 
 
@@ -279,9 +308,9 @@ def add_room(mix, amount, loop, decay=None, send=None):
     size = int(1.65*RATE) if decay is None else round((.026+1.15*decay)*RATE)
     t = np.arange(size)/RATE
     dry = (mix if send is None else send).mean(axis=1)
-    length = frames if loop else frames+size-1
-    if decay is not None and not loop:
-        length = 1 << (length-1).bit_length()
+    # A loop is convolved past its end at a length that transforms quickly, then wrapped.
+    over = min(size, frames)-1 if loop else 0
+    length = fast_len(frames+over if loop else frames+size-1)
     spectrum = np.fft.rfft(dry, n=length)
     for side in range(2):
         ir = rng.standard_normal(size)
@@ -299,7 +328,9 @@ def add_room(mix, amount, loop, decay=None, send=None):
         if loop and size > frames:
             ir = np.bincount(np.arange(size) % frames, weights=ir)
         wet = np.fft.irfft(spectrum*np.fft.rfft(ir, n=length), n=length)
-        if not loop:
+        if loop:
+            wet[:over] += wet[frames:frames+over]
+        else:
             fade = min(frames//2, int(.05*RATE))
             wet[frames-fade:frames] *= np.linspace(1, 0, fade)
         mix[:, side] += amount*wet[:frames]

@@ -7,6 +7,44 @@ import numpy as np
 RATE = 48000
 
 
+def fast_len(n):
+    """Smallest FFT length of at least n whose only prime factors are 2, 3 and 5.
+
+    A loop's frame count follows its tempo and can hold a large prime, which makes the
+    transform many times slower than one of nearly the same length that factors well.
+    """
+    best = 1 << (n-1).bit_length()
+    five = 1
+    while five < best:
+        odd = five
+        while odd < best:
+            best = min(best, odd << (-(-n//odd)-1).bit_length())
+            odd *= 3
+        five *= 5
+    return best
+
+
+class Memo:
+    """Sounds already worked out, kept up to a byte limit. A loop plays most of its notes many times."""
+
+    def __init__(self, limit):
+        self.limit = limit
+        self.size = 0
+        self.kept = {}
+
+    def get(self, key, make):
+        """A copy the caller may change. make() runs only for a key that is not kept."""
+        sound = self.kept.pop(key, None)
+        if sound is None:
+            sound = make()
+            self.size += sound.nbytes
+        self.kept[key] = sound
+        while self.size > self.limit:
+            # The least recently used goes first.
+            self.size -= self.kept.pop(next(iter(self.kept))).nbytes
+        return sound.copy() if key in self.kept else sound
+
+
 def measure(pcm, rate=RATE):
     x = pcm.astype(np.float64) / 32768
     return {

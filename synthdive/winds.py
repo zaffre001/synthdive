@@ -7,7 +7,7 @@ import numpy as np
 
 from .audio import RATE
 from .instruments import (BANK_RATE, BANKS, PROGRAMS, WINDS, endings, envelope, let_go, play,
-                          resample, roots, sample, sustain)
+                          roots, sample, sustain, tuned)
 from .legato import blend, connected
 
 ARTICULATIONS = ("legato", "staccato", "vibrato", "flutter_tonguing")
@@ -82,11 +82,10 @@ def stroke(voice, style, pitch, velocity, held, tail, attack, take, used, adapta
     key = midi(voice, pitch)
     name, meta = select(voice, style, key, velocity, take)
     report(voice, name, meta, used, adaptations)
-    source = sample(meta.get("bank", "wind_techniques"), meta.get("sample", name))
     shift = key-meta["root"]-meta.get("cents", 0)/100
     step = (BANK_RATE/RATE)*2**(shift/12)
     n = held+tail
-    wave = resample(source, step, n)
+    wave = tuned(meta.get("bank", "wind_techniques"), meta.get("sample", name), step, n)
     if style != "staccato":
         wave = sustain(wave, n)
     # Held tones stop as the player did; a staccato recording already holds its own end.

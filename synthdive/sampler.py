@@ -9,7 +9,7 @@ import wave
 
 import numpy as np
 
-from .audio import RATE, measure
+from .audio import RATE, Memo, measure
 from .engine import fields, hz, number
 from .house import PATCHES, patch
 from .instruments import envelope, interpolate
@@ -246,6 +246,7 @@ class Note:
     nonghyeon: Nonghyeon | None = None
     pluck_response: bool = False
     gain: float = 1
+    memo: Memo | None = None
 
     @property
     def frames(self):
@@ -261,17 +262,11 @@ class Note:
         count = self.frames if self.mode == "stretch" else min(length, self.frames)
         if self.step == 1:
             sound = self.sound[:count].astype(float)/32768
+        elif self.memo is not None:
+            # A sampler part returns to the same few pitches and lengths.
+            sound = self.memo.get((id(self.sound), self.step, count), lambda: self.transposed(count))
         else:
-            source = self.sound
-            if self.step > 1:
-                source = antialias(source, self.step, count)
-            # Bound temporary cubic interpolation arrays even for long stereo loops.
-            sound = np.empty((count, self.sound.shape[1]))
-            for start in range(0, count, RATE):
-                chunk = sound[start:start+RATE]
-                pos = np.arange(start, start+len(chunk))*self.step
-                first = max(0, int(pos[0])-1)
-                chunk[:] = interpolate(source[first:int(pos[-1])+3], pos-first)
+            sound = self.transposed(count)
         if self.mode == "loop":
             sound = repeat(sound, length)
         elif self.mode == "stretch":
@@ -293,6 +288,19 @@ class Note:
                 sound[-fade:] *= np.linspace(1, 0, fade)[:, None]
         return sound
 
+    def transposed(self, count):
+        source = self.sound
+        if self.step > 1:
+            source = antialias(source, self.step, count)
+        # Bound temporary cubic interpolation arrays even for long stereo loops.
+        sound = np.empty((count, self.sound.shape[1]))
+        for start in range(0, count, RATE):
+            chunk = sound[start:start+RATE]
+            pos = np.arange(start, start+len(chunk))*self.step
+            first = max(0, int(pos[0])-1)
+            chunk[:] = interpolate(source[first:int(pos[-1])+3], pos-first)
+        return sound
+
 
 def sample_spec(specs, name):
     """Keep explicit names authoritative, including WAVs named after a built-in."""
@@ -310,6 +318,7 @@ class Sampler:
             raise ValueError("samples must be an object of named samples")
         self.specs = specs
         self.loaded = {}
+        self.memo = Memo(128 << 20)
         self.roots = {}
         self.nonghyeon = {}
         self.base = Path(base_dir)
@@ -388,7 +397,7 @@ class Sampler:
             # Without a target, never require pitch detection for relative playback.
             pitch = 440 if root == "auto" else hz(root)
         note = Note(sound, rate/RATE * ratio, mode, pitch*2**(semitones/12), gesture, pluck,
-                    gain=10**(spec.get("gain_db", 0)/20))
+                    gain=10**(spec.get("gain_db", 0)/20), memo=self.memo)
         if note.frames < 6 or (mode == "stretch" and note.frames > RATE*120):
             raise ValueError("Sample at this pitch is too short or too long to process")
         return note

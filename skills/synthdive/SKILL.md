@@ -18,7 +18,7 @@ Look for it in this order and use the first one that works.
 
 A path works if `<path> --help` exits with code 0. A missing file or an unknown command does not work.
 
-If none of the three works and you find another copy of SynthDive on the machine, you may use it. Tell the user its path, because it can be a different version from the one they expect.
+If none of the three works and you find another copy of SynthDive on the machine, you may use it. Name its path in your final answer, because it can be a different version from the one the user expects.
 
 If you find no copy, SynthDive is not installed. Installing it downloads about 1.5 GB and uses about 3 GB of disk, because the instrument recordings come with it. Tell the user this, and that it installs into `~/synthdive` unless they name another folder, and ask whether it is already installed somewhere else. Install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it.
 

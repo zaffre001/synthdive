@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SynthDive — 面向 AI 智能体的游戏音频引擎，可编程的 DAW</title>
+<meta name="description" content="SynthDive 让 Claude Code、Codex 等编程智能体制作游戏音乐和音效。智能体用 JSON 写出乐谱，SynthDive 在本地离线渲染成 WAV。">
+<link rel="canonical" href="https://zaffre001.github.io/synthdive/zh-cn/">
+<link rel="alternate" hreflang="en" href="https://zaffre001.github.io/synthdive/">
+<link rel="alternate" hreflang="ko" href="https://zaffre001.github.io/synthdive/ko/">
+<link rel="alternate" hreflang="ja" href="https://zaffre001.github.io/synthdive/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://zaffre001.github.io/synthdive/zh-cn/">
+<link rel="alternate" hreflang="x-default" href="https://zaffre001.github.io/synthdive/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SynthDive">
+<meta property="og:title" content="SynthDive — 面向 AI 智能体的游戏音频引擎，可编程的 DAW">
+<meta property="og:description" content="SynthDive 让 Claude Code、Codex 等编程智能体制作游戏音乐和音效。智能体用 JSON 写出乐谱，SynthDive 在本地离线渲染成 WAV。">
+<meta property="og:url" content="https://zaffre001.github.io/synthdive/zh-cn/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zaffre001.github.io/synthdive/assets/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "SynthDive", "description": "SynthDive 让 Claude Code、Codex 等编程智能体制作游戏音乐和音效。智能体用 JSON 写出乐谱，SynthDive 在本地离线渲染成 WAV。", "url": "https://zaffre001.github.io/synthdive/zh-cn/", "codeRepository": "https://github.com/zaffre001/synthdive", "programmingLanguage": "Python", "license": "https://spdx.org/licenses/MIT.html", "inLanguage": "zh-Hans"}</script>
+</head>
+<body>
+<header class="top">
+<a class="mark" href="#top"><img src="../assets/favicon.svg" alt="" width="24" height="24">SynthDive</a>
+<nav class="sections"><a href="#listen">试听</a><a href="#compare">对比</a><a href="#quick-start">快速开始</a><a href="#sounds">内置音源</a><a href="#docs">文档</a></nav>
+<nav class="languages"><a href="../" lang="en" hreflang="en">English</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><b aria-current="page">简体中文</b></nav>
+<a class="repo" href="https://github.com/zaffre001/synthdive">GitHub</a>
+</header>
+<main id="top">
+<section class="hero">
+<h1><span class="brand">SynthDive</span> <span class="tagline">AI 可以直接操作的游戏音频制作引擎，也是一台可编程的 DAW</span></h1>
+<p class="lede">智能体用 JSON 写出乐谱，SynthDive 把它渲染成 WAV。<br>在本地离线运行，不需要 API 密钥。</p>
+<div class="prompt">
+<p>把下面这一行粘贴到 Codex 或 Claude Code 中，即可安装。</p>
+<div class="code"><pre id="prompt">请阅读 https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md ，并按照其中的步骤安装 SynthDive。</pre><button type="button" data-copy="prompt" data-done="已复制">复制</button></div>
+</div>
+<p class="cta"><a class="primary" href="https://github.com/zaffre001/synthdive">在 GitHub 上查看</a><a href="#listen">试听示例</a></p>
+<ul class="chips"><li>MIT 许可</li><li>Python 3.10+</li><li>仅依赖 NumPy</li><li>离线渲染</li></ul>
+<svg class="wave" viewBox="0 0 1080 150" role="img" aria-label="trail 预设渲染出的波形"><defs><linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1080" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><g fill="url(#wave)"><rect x="0.0" y="9.8" width="4.0" height="130.3" rx="2.0"/><rect x="7.2" y="51.2" width="4.0" height="47.7" rx="2.0"/><rect x="14.4" y="50.4" width="4.0" height="49.3" rx="2.0"/><rect x="21.6" y="54.7" width="4.0" height="40.6" rx="2.0"/><rect x="28.8" y="55.0" width="4.0" height="40.0" rx="2.0"/><rect x="36.0" y="56.9" width="4.0" height="36.2" rx="2.0"/><rect x="43.2" y="71.4" width="4.0" height="7.2" rx="2.0"/><rect x="50.4" y="39.0" width="4.0" height="72.0" rx="2.0"/><rect x="57.6" y="58.7" width="4.0" height="32.6" rx="2.0"/><rect x="64.8" y="57.9" width="4.0" height="34.3" rx="2.0"/><rect x="72.0" y="56.3" width="4.0" height="37.4" rx="2.0"/><rect x="79.2" y="61.3" width="4.0" height="27.4" rx="2.0"/><rect x="86.4" y="69.2" width="4.0" height="11.5" rx="2.0"/><rect x="93.6" y="28.7" width="4.0" height="92.5" rx="2.0"/><rect x="100.8" y="54.9" width="4.0" height="40.2" rx="2.0"/><rect x="108.0" y="67.0" width="4.0" height="16.1" rx="2.0"/><rect x="115.2" y="63.9" width="4.0" height="22.3" rx="2.0"/><rect x="122.4" y="58.7" width="4.0" height="32.6" rx="2.0"/><rect x="129.6" y="44.7" width="4.0" height="60.6" rx="2.0"/><rect x="136.8" y="14.0" width="4.0" height="122.0" rx="2.0"/><rect x="144.0" y="44.5" width="4.0" height="60.9" rx="2.0"/><rect x="151.2" y="49.6" width="4.0" height="50.8" rx="2.0"/><rect x="158.4" y="56.3" width="4.0" height="37.3" rx="2.0"/><rect x="165.6" y="58.0" width="4.0" height="34.0" rx="2.0"/><rect x="172.8" y="67.9" width="4.0" height="14.3" rx="2.0"/><rect x="180.0" y="65.6" width="4.0" height="18.8" rx="2.0"/><rect x="187.2" y="39.4" width="4.0" height="71.3" rx="2.0"/><rect x="194.4" y="66.4" width="4.0" height="17.2" rx="2.0"/><rect x="201.6" y="48.7" width="4.0" height="52.5" rx="2.0"/><rect x="208.8" y="54.2" width="4.0" height="41.5" rx="2.0"/><rect x="216.0" y="52.5" width="4.0" height="45.1" rx="2.0"/><rect x="223.2" y="52.3" width="4.0" height="45.5" rx="2.0"/><rect x="230.4" y="57.0" width="4.0" height="36.1" rx="2.0"/><rect x="237.6" y="68.4" width="4.0" height="13.2" rx="2.0"/><rect x="244.8" y="73.0" width="4.0" height="4.0" rx="2.0"/><rect x="252.0" y="56.9" width="4.0" height="36.3" rx="2.0"/><rect x="259.2" y="61.6" width="4.0" height="26.7" rx="2.0"/><rect x="266.4" y="18.1" width="4.0" height="113.7" rx="2.0"/><rect x="273.6" y="46.8" width="4.0" height="56.4" rx="2.0"/><rect x="280.8" y="53.3" width="4.0" height="43.4" rx="2.0"/><rect x="288.0" y="53.4" width="4.0" height="43.1" rx="2.0"/><rect x="295.2" y="60.3" width="4.0" height="29.5" rx="2.0"/><rect x="302.4" y="56.7" width="4.0" height="36.6" rx="2.0"/><rect x="309.6" y="71.5" width="4.0" height="6.9" rx="2.0"/><rect x="316.8" y="38.4" width="4.0" height="73.3" rx="2.0"/><rect x="324.0" y="58.5" width="4.0" height="33.0" rx="2.0"/><rect x="331.2" y="64.9" width="4.0" height="20.1" rx="2.0"/><rect x="338.4" y="54.3" width="4.0" height="41.4" rx="2.0"/><rect x="345.6" y="64.0" width="4.0" height="22.1" rx="2.0"/><rect x="352.8" y="68.4" width="4.0" height="13.2" rx="2.0"/><rect x="360.0" y="45.7" width="4.0" height="58.5" rx="2.0"/><rect x="367.2" y="51.7" width="4.0" height="46.5" rx="2.0"/><rect x="374.4" y="61.6" width="4.0" height="26.7" rx="2.0"/><rect x="381.6" y="70.8" width="4.0" height="8.4" rx="2.0"/><rect x="388.8" y="54.9" width="4.0" height="40.2" rx="2.0"/><rect x="396.0" y="61.9" width="4.0" height="26.3" rx="2.0"/><rect x="403.2" y="12.5" width="4.0" height="125.0" rx="2.0"/><rect x="410.4" y="55.5" width="4.0" height="38.9" rx="2.0"/><rect x="417.6" y="60.8" width="4.0" height="28.3" rx="2.0"/><rect x="424.8" y="60.8" width="4.0" height="28.4" rx="2.0"/><rect x="432.0" y="64.5" width="4.0" height="21.0" rx="2.0"/><rect x="439.2" y="58.9" width="4.0" height="32.2" rx="2.0"/><rect x="446.4" y="70.5" width="4.0" height="9.0" rx="2.0"/><rect x="453.6" y="43.8" width="4.0" height="62.4" rx="2.0"/><rect x="460.8" y="54.9" width="4.0" height="40.2" rx="2.0"/><rect x="468.0" y="57.0" width="4.0" height="35.9" rx="2.0"/><rect x="475.2" y="45.4" width="4.0" height="59.1" rx="2.0"/><rect x="482.4" y="56.2" width="4.0" height="37.6" rx="2.0"/><rect x="489.6" y="66.3" width="4.0" height="17.5" rx="2.0"/><rect x="496.8" y="46.5" width="4.0" height="56.9" rx="2.0"/><rect x="504.0" y="63.8" width="4.0" height="22.3" rx="2.0"/><rect x="511.2" y="73.0" width="4.0" height="4.0" rx="2.0"/><rect x="518.4" y="67.0" width="4.0" height="16.0" rx="2.0"/><rect x="525.6" y="58.3" width="4.0" height="33.4" rx="2.0"/><rect x="532.8" y="65.7" width="4.0" height="18.7" rx="2.0"/><rect x="540.0" y="14.9" width="4.0" height="120.1" rx="2.0"/><rect x="547.2" y="55.5" width="4.0" height="38.9" rx="2.0"/><rect x="554.4" y="62.9" width="4.0" height="24.1" rx="2.0"/><rect x="561.6" y="60.7" width="4.0" height="28.7" rx="2.0"/><rect x="568.8" y="57.4" width="4.0" height="35.1" rx="2.0"/><rect x="576.0" y="61.5" width="4.0" height="26.9" rx="2.0"/><rect x="583.2" y="73.0" width="4.0" height="4.0" rx="2.0"/><rect x="590.4" y="35.8" width="4.0" height="78.4" rx="2.0"/><rect x="597.6" y="58.5" width="4.0" height="33.1" rx="2.0"/><rect x="604.8" y="57.3" width="4.0" height="35.5" rx="2.0"/><rect x="612.0" y="56.6" width="4.0" height="36.8" rx="2.0"/><rect x="619.2" y="59.0" width="4.0" height="32.0" rx="2.0"/><rect x="626.4" y="67.2" width="4.0" height="15.5" rx="2.0"/><rect x="633.6" y="39.8" width="4.0" height="70.4" rx="2.0"/><rect x="640.8" y="57.6" width="4.0" height="34.8" rx="2.0"/><rect x="648.0" y="64.6" width="4.0" height="20.8" rx="2.0"/><rect x="655.2" y="63.3" width="4.0" height="23.3" rx="2.0"/><rect x="662.4" y="59.3" width="4.0" height="31.4" rx="2.0"/><rect x="669.6" y="59.7" width="4.0" height="30.6" rx="2.0"/><rect x="676.8" y="4.0" width="4.0" height="142.0" rx="2.0"/><rect x="684.0" y="38.7" width="4.0" height="72.6" rx="2.0"/><rect x="691.2" y="49.5" width="4.0" height="51.0" rx="2.0"/><rect x="698.4" y="49.5" width="4.0" height="51.0" rx="2.0"/><rect x="705.6" y="38.7" width="4.0" height="72.6" rx="2.0"/><rect x="712.8" y="51.6" width="4.0" height="46.9" rx="2.0"/><rect x="720.0" y="59.2" width="4.0" height="31.5" rx="2.0"/><rect x="727.2" y="41.6" width="4.0" height="66.8" rx="2.0"/><rect x="734.4" y="64.0" width="4.0" height="21.9" rx="2.0"/><rect x="741.6" y="35.8" width="4.0" height="78.3" rx="2.0"/><rect x="748.8" y="31.0" width="4.0" height="88.1" rx="2.0"/><rect x="756.0" y="46.7" width="4.0" height="56.6" rx="2.0"/><rect x="763.2" y="54.2" width="4.0" height="41.7" rx="2.0"/><rect x="770.4" y="46.9" width="4.0" height="56.2" rx="2.0"/><rect x="777.6" y="63.4" width="4.0" height="23.2" rx="2.0"/><rect x="784.8" y="73.0" width="4.0" height="4.0" rx="2.0"/><rect x="792.0" y="63.8" width="4.0" height="22.5" rx="2.0"/><rect x="799.2" y="58.9" width="4.0" height="32.2" rx="2.0"/><rect x="806.4" y="28.2" width="4.0" height="93.5" rx="2.0"/><rect x="813.6" y="37.7" width="4.0" height="74.7" rx="2.0"/><rect x="820.8" y="58.7" width="4.0" height="32.6" rx="2.0"/><rect x="828.0" y="58.6" width="4.0" height="32.8" rx="2.0"/><rect x="835.2" y="59.4" width="4.0" height="31.2" rx="2.0"/><rect x="842.4" y="56.3" width="4.0" height="37.4" rx="2.0"/><rect x="849.6" y="71.0" width="4.0" height="8.0" rx="2.0"/><rect x="856.8" y="38.4" width="4.0" height="73.2" rx="2.0"/><rect x="864.0" y="56.0" width="4.0" height="38.0" rx="2.0"/><rect x="871.2" y="65.6" width="4.0" height="18.8" rx="2.0"/><rect x="878.4" y="58.9" width="4.0" height="32.3" rx="2.0"/><rect x="885.6" y="65.1" width="4.0" height="19.9" rx="2.0"/><rect x="892.8" y="66.6" width="4.0" height="16.8" rx="2.0"/><rect x="900.0" y="39.4" width="4.0" height="71.2" rx="2.0"/><rect x="907.2" y="54.8" width="4.0" height="40.3" rx="2.0"/><rect x="914.4" y="63.9" width="4.0" height="22.1" rx="2.0"/><rect x="921.6" y="70.7" width="4.0" height="8.6" rx="2.0"/><rect x="928.8" y="57.8" width="4.0" height="34.4" rx="2.0"/><rect x="936.0" y="62.1" width="4.0" height="25.7" rx="2.0"/><rect x="943.2" y="16.1" width="4.0" height="117.7" rx="2.0"/><rect x="950.4" y="63.0" width="4.0" height="24.0" rx="2.0"/><rect x="957.6" y="61.1" width="4.0" height="27.7" rx="2.0"/><rect x="964.8" y="65.3" width="4.0" height="19.4" rx="2.0"/><rect x="972.0" y="70.5" width="4.0" height="9.1" rx="2.0"/><rect x="979.2" y="57.2" width="4.0" height="35.6" rx="2.0"/><rect x="986.4" y="71.3" width="4.0" height="7.3" rx="2.0"/><rect x="993.6" y="38.1" width="4.0" height="73.8" rx="2.0"/><rect x="1000.8" y="54.3" width="4.0" height="41.4" rx="2.0"/><rect x="1008.0" y="55.3" width="4.0" height="39.3" rx="2.0"/><rect x="1015.2" y="35.4" width="4.0" height="79.2" rx="2.0"/><rect x="1022.4" y="52.8" width="4.0" height="44.5" rx="2.0"/><rect x="1029.6" y="62.1" width="4.0" height="25.8" rx="2.0"/><rect x="1036.8" y="41.9" width="4.0" height="66.3" rx="2.0"/><rect x="1044.0" y="60.9" width="4.0" height="28.1" rx="2.0"/><rect x="1051.2" y="63.4" width="4.0" height="23.2" rx="2.0"/><rect x="1058.4" y="67.5" width="4.0" height="15.0" rx="2.0"/><rect x="1065.6" y="54.9" width="4.0" height="40.1" rx="2.0"/><rect x="1072.8" y="60.6" width="4.0" height="28.8" rx="2.0"/></g></svg>
+</section>
+<section class="intro">
+<p>SynthDive 是给 AI 用的 DAW。只靠提示词让编程智能体做音乐，得到的音频质量很低。使用生成式音频模型，会出现节拍对不上的地方，也很难逐个音符修改结果。SynthDive 就是为了解决这个问题而做的。它是面向智能体的游戏音频制作引擎，也是一台可编程的 DAW。智能体可以自己写乐谱，用数值分析结果，只修改想改的部分。</p>
+</section>
+<section id="listen">
+<h2>试听</h2>
+<p>先听一听用 SynthDive 做出的音乐和音效。下面的音频都是直接渲染仓库里的乐谱得到的。</p>
+<div class="clips">
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="../assets/posters/tidebell.jpg">
+<source src="../assets/demos/tidebell.mp4" type="video/mp4">
+</video>
+<h3>退潮之钟</h3>
+<p>连续播放一款游戏里的村庄、野外、地下城和战斗音乐。 <a href="https://github.com/zaffre001/synthdive/blob/main/tidebell/README.md">查看制作文档</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="../assets/posters/black-gate.jpg">
+<source src="../assets/demos/black-gate.mp4" type="video/mp4">
+</video>
+<h3>黑色城门</h3>
+<p>用混声合唱和管弦乐写成的首领战音乐。 <a href="https://github.com/zaffre001/synthdive/blob/main/examples/choir/BATTLE.md">查看制作文档</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="../assets/posters/window-seat.jpg">
+<source src="../assets/demos/window-seat.mp4" type="video/mp4">
+</video>
+<h3>靠窗的座位</h3>
+<p>把一句钢琴乐句的旋律与和声分开打磨后完成的曲子。 <a href="https://github.com/zaffre001/synthdive/blob/main/examples/window_seat/score.py">查看乐谱</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="../assets/posters/sfx-styles.jpg">
+<source src="../assets/demos/sfx-styles.mp4" type="video/mp4">
+</video>
+<h3>音效风格</h3>
+<p>同样的六个动作，分别用卡通、写实、科幻三种质感制作。 <a href="https://github.com/zaffre001/synthdive/blob/main/examples/sfx_styles/README.md">查看制作文档</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="../assets/posters/orbit7.jpg">
+<source src="../assets/demos/orbit7.mp4" type="video/mp4">
+</video>
+<h3>轨道 7 号</h3>
+<p>同一套科幻设备的声音，用两种处理方式制作并对比。 <a href="https://github.com/zaffre001/synthdive/blob/main/examples/orbit7/README.md">查看制作文档</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="../assets/posters/guitar.jpg">
+<source src="../assets/demos/guitar.mp4" type="video/mp4">
+</video>
+<h3>电吉他演奏</h3>
+<p>一段用到点弦和摇把技巧的吉他独奏，配上完整乐队的伴奏。 <a href="https://github.com/zaffre001/synthdive/tree/main/examples/guitar">查看乐谱和 TAB</a></p>
+</article>
+</div>
+<p class="note">这些音频所用录音的来源，可以在 <a href="https://github.com/zaffre001/synthdive/blob/main/docs/assets/demos/CREDITS.md">CREDITS.md</a> 中查看。</p>
+</section>
+<section id="compare">
+<h2>与现有方式的区别</h2>
+<p>用智能体制作游戏音频，大致有三种方式：让它操作图形界面的 DAW，交给生成式音频模型，或者让它用 SynthDive 写乐谱。这三种方式的区别如下。</p>
+<div class="scroll"><table>
+<thead><tr><td></td><th scope="col">图形界面 DAW</th><th scope="col">生成式音频模型</th><th scope="col">SynthDive</th></tr></thead>
+<tbody>
+<tr><th scope="row">智能体的操作方式</th><td>需要操作屏幕</td><td>只能写提示词</td><td>乐谱 JSON 和命令行</td></tr>
+<tr><th scope="row">只修改一个音</th><td>可以</td><td>需要整体重新生成</td><td>可以</td></tr>
+<tr><th scope="row">相同输入得到相同结果</th><td>取决于工程设置</td><td>无法保证</td><td>种子相同，结果就相同</td></tr>
+<tr><th scope="row">用 git 管理修改历史</th><td>工程文件是二进制</td><td>只留下提示词</td><td>通过乐谱的 diff 查看</td></tr>
+<tr><th scope="row">音源来源署名</th><td>需要自己追踪</td><td>遵循服务条款</td><td>每次渲染时自动判断</td></tr>
+<tr><th scope="row">运行环境</th><td>桌面应用</td><td>云端</td><td>本地、离线</td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="quick-start">
+<h2>快速开始</h2>
+<p>最快的方法是让智能体来安装。把下面这一行粘贴到 Codex 或 Claude Code 这类能执行 shell 的智能体中。</p>
+<div class="code"><pre id="install">请阅读 https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md ，并按照其中的步骤安装 SynthDive。</pre><button type="button" data-copy="install" data-done="已复制">复制</button></div>
+<p>智能体会按照 <a href="https://github.com/zaffre001/synthdive/blob/main/INSTALL.md">INSTALL.md</a> 的步骤克隆仓库，把它安装到虚拟环境中，渲染一个音效来确认安装成功，然后告诉你安装位置和使用方法。</p>
+<p>如果想自己安装，请按照下面的步骤操作。SynthDive 在 Python 3.10 及以上版本运行，只需要 NumPy 这一个依赖包。仓库里带有乐器录音，所以下载量约为 1.5 GB，安装后占用约 3 GB 磁盘空间。先克隆仓库并安装。</p>
+<div class="code"><pre id="manual">git clone https://github.com/zaffre001/synthdive.git
+cd synthdive
+python3 -m pip install -e .</pre><button type="button" data-copy="manual" data-done="已复制">复制</button></div>
+<p>安装完成后，试着做一个音效和一段 8 小节的背景音乐。</p>
+<div class="code"><pre id="try">synthdive sfx pickup --seed 7 -o output/item.wav
+synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json</pre><button type="button" data-copy="try" data-done="已复制">复制</button></div>
+<p>渲染结束后，结果信息会以一行 JSON 的形式输出。智能体根据这段输出来确认时长和音量是否合适、循环衔接是否平滑、是否需要署名。下面是渲染 <code>trail</code> 时的输出，这里只摘出了主要字段。</p>
+<div class="code"><pre id="result">{"path": "output/trail.wav", "seconds": 19.2, "peak_dbfs": -1.0, "rms_dbfs": -18.191,
+ "boundary_delta": 0.0086, "loop": true, "attribution_required": false, "score": "output/trail.json"}</pre></div>
+<p>加上 <code>--score-out</code> 选项，渲染所用的乐谱会保存为 JSON 文件。在这个文件里只改想改的音，再重新渲染，就能得到只有那一部分发生变化的音频。</p>
+<div class="code"><pre id="rerender">synthdive render output/trail.json -o output/trail-v2.wav</pre><button type="button" data-copy="rerender" data-done="已复制">复制</button></div>
+</section>
+<section id="sounds">
+<h2>内置音源</h2>
+<p>SynthDive 自带乐器录音和合成音色，安装后不需要另外准备音源，就可以直接开始写曲子。下面的数量以 <code>synthdive list</code> 的结果为准。</p>
+<dl class="stats"><div><dd>154</dd><dt>音色</dt></div><div><dd>36</dd><dt>BGM 预设</dt></div><div><dd>122</dd><dt>音效预设</dt></div><div><dd>46</dd><dt>生活录音</dt></div><div><dd>18</dd><dt>内置声部</dt></div></dl>
+<p class="note">全部乐器和演奏法整理在 <a href="https://github.com/zaffre001/synthdive/blob/main/README.zh-CN.md#内置音源">README</a> 中。</p>
+</section>
+<section id="license">
+<h2>许可与署名</h2>
+<p>SynthDive 的代码和文档以 <a href="https://github.com/zaffre001/synthdive/blob/main/LICENSE">MIT 许可</a>发布。成果和内置音源适用以下条件。</p>
+<ul>
+<li><strong>成果</strong>：用 SynthDive 渲染的 WAV 和自己写的乐谱，归制作者所有。可以放进商业游戏中发行。</li>
+<li><strong>内置音源</strong>：内置录音不适用 MIT 许可，而是遵循原作者指定的 CC0 或 CC BY 许可。没有任何录音带有非商业性使用、相同方式共享或禁止演绎的条件。</li>
+</ul>
+<p>发行使用了 CC BY 录音的音频时，必须标明来源。SynthDive 每次渲染时都会检查是否用到了需要署名的录音，并通过 <code>attribution_required</code> 的值告知。需要署名时，它会在 WAV 旁边生成一个写有署名文字的 <code>.credits.txt</code> 文件。如果有多个音频，可以用 <code>synthdive credits</code> 命令把署名文字合并成一份。内置音源的全部来源整理在 <a href="https://github.com/zaffre001/synthdive/blob/main/synthdive/banks/CREDITS.txt">CREDITS.txt</a> 中。</p>
+</section>
+<section id="docs">
+<h2>文档</h2>
+<p>更详细的内容可以在下面的文档中查看。</p>
+<ul class="doclist"><li><a href="https://github.com/zaffre001/synthdive/blob/main/README.zh-CN.md">README</a><span>更详细地说明乐谱的处理、内置音源和 OpenAI Sound 的配合使用</span></li><li><a href="https://github.com/zaffre001/synthdive/blob/main/INSTALL.md">INSTALL.md</a><span>列出智能体安装时遵循的步骤</span></li><li><a href="https://github.com/zaffre001/synthdive/blob/main/docs/reference.md">参考手册</a><span>说明全部音色与演奏法、预设、采样器和乐谱规则</span></li><li><a href="https://github.com/zaffre001/synthdive/blob/main/docs/composition/README.md">作曲指南</a><span>说明智能体接到作曲请求时遵循的工作顺序</span></li><li><a href="https://github.com/zaffre001/synthdive/blob/main/AGENTS.md">AGENTS.md</a><span>列出智能体在仓库中需要遵守的规则</span></li></ul>
+<p class="note">指南和参考手册目前以韩语撰写。</p>
+</section>
+</main>
+<footer>
+<p>代码和文档采用 MIT 许可，内置录音采用 CC0 或 CC BY 许可。</p>
+<p><a href="https://github.com/zaffre001/synthdive">GitHub</a><a href="https://github.com/zaffre001/synthdive/releases">发布版本</a><a href="../llms.txt">llms.txt</a></p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

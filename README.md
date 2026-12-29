@@ -124,6 +124,15 @@ cd synthdive
 python3 -m pip install -e .
 ```
 
+You can also install it from PyPI. That installs the engine alone, which is under 1 MB, and the synthesized voices work right away. The second command downloads the instrument recordings, about 1.5 GB. To download less, leave it out and add `--fetch` to a render, which downloads only the recordings that render needs.
+
+```sh
+pip install synthdive
+synthdive banks install --all
+```
+
+The guides and examples are not part of the PyPI package. Read them in this repository.
+
 Once it is installed, make one sound effect and eight bars of background music.
 
 ```sh

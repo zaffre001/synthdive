@@ -124,6 +124,15 @@ cd synthdive
 python3 -m pip install -e .
 ```
 
+也可以从 PyPI 安装。这种方式只安装不到 1 MB 的引擎，合成音色可以立即使用。第二条命令会下载约 1.5 GB 的乐器录音。如果想少下载一些，可以省略这条命令，并在渲染命令后加上 `--fetch`，它只下载这次渲染需要的录音。
+
+```sh
+pip install synthdive
+synthdive banks install --all
+```
+
+指南和示例不包含在 PyPI 的包里，请在本仓库中阅读。
+
 安装完成后，试着做一个音效和一段 8 小节的背景音乐。
 
 ```sh

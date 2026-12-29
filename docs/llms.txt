@@ -4,13 +4,14 @@
 
 Use SynthDive when a task needs game music or sound effects as audio files, and the result must be editable note by note, identical for the same seed and trackable in git as a score diff. It is driven from a shell. A command that succeeds prints its result as one line of JSON on standard output. A command that fails exits with code 1 and prints a JSON error on standard error.
 
-SynthDive comes with 154 voices, 36 BGM presets, 122 SFX presets, 46 foley recordings and 18 built-in parts. The instrument recordings are included, so the download is about 1.5 GB and the install uses about 3 GB of disk. The built-in recordings are CC0 or CC BY, and every render reports whether attribution is required.
+SynthDive comes with 154 voices, 36 BGM presets, 122 SFX presets, 46 foley recordings and 18 built-in parts. A clone of the repository includes the instrument recordings, so the download is about 1.5 GB and the install uses about 3 GB of disk. The package on PyPI is the engine alone, under 1 MB, and downloads recordings on request. The built-in recordings are CC0 or CC BY, and every render reports whether attribution is required.
 
-To install SynthDive, read INSTALL.md and follow it.
+To install SynthDive, read INSTALL.md and follow it. It covers the clone and the smaller install from PyPI. With the PyPI package, `synthdive banks install --all` downloads every recording, and `--fetch` on a render downloads only what that render needs.
 
 ## Install
 
 - [INSTALL.md](https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md): Install, update and removal steps written for an agent to follow
+- [PyPI package](https://pypi.org/project/synthdive/): The engine without the recordings, installed with `pip install synthdive`
 - [SynthDive skill](https://raw.githubusercontent.com/zaffre001/synthdive/main/skills/synthdive/SKILL.md): An agent skill that says when to use SynthDive, how to find it and how to check a render
 
 ## Docs

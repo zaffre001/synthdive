@@ -121,6 +121,10 @@
 <div class="code"><pre id="manual">git clone https://github.com/zaffre001/synthdive.git
 cd synthdive
 python3 -m pip install -e .</pre><button type="button" data-copy="manual" data-done="已复制">复制</button></div>
+<p>也可以从 PyPI 安装。这种方式只安装不到 1 MB 的引擎，合成音色可以立即使用。第二条命令会下载约 1.5 GB 的乐器录音。如果想少下载一些，可以省略这条命令，并在渲染命令后加上 <code>--fetch</code>，它只下载这次渲染需要的录音。</p>
+<div class="code"><pre id="pip">pip install synthdive
+synthdive banks install --all</pre><button type="button" data-copy="pip" data-done="已复制">复制</button></div>
+<p>指南和示例不包含在 PyPI 的包里，请在 GitHub 仓库中阅读。</p>
 <p>安装完成后，试着做一个音效和一段 8 小节的背景音乐。</p>
 <div class="code"><pre id="try">synthdive sfx pickup --seed 7 -o output/item.wav
 synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json</pre><button type="button" data-copy="try" data-done="已复制">复制</button></div>

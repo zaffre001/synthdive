@@ -121,6 +121,10 @@
 <div class="code"><pre id="manual">git clone https://github.com/zaffre001/synthdive.git
 cd synthdive
 python3 -m pip install -e .</pre><button type="button" data-copy="manual" data-done="Copied">Copy</button></div>
+<p>You can also install it from PyPI. That installs the engine alone, which is under 1 MB, and the synthesized voices work right away. The second command downloads the instrument recordings, about 1.5 GB. To download less, leave it out and add <code>--fetch</code> to a render, which downloads only the recordings that render needs.</p>
+<div class="code"><pre id="pip">pip install synthdive
+synthdive banks install --all</pre><button type="button" data-copy="pip" data-done="Copied">Copy</button></div>
+<p>The guides and examples are not part of the PyPI package. Read them in the GitHub repository.</p>
 <p>Once it is installed, make one sound effect and eight bars of background music.</p>
 <div class="code"><pre id="try">synthdive sfx pickup --seed 7 -o output/item.wav
 synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json</pre><button type="button" data-copy="try" data-done="Copied">Copy</button></div>

@@ -27,6 +27,8 @@ COUNT_KEYS = ("voices", "bgm", "sfx", "foley", "parts")
 MANUAL = """git clone https://github.com/zaffre001/synthdive.git
 cd synthdive
 python3 -m pip install -e ."""
+PIP = """pip install synthdive
+synthdive banks install --all"""
 TRY = """synthdive sfx pickup --seed 7 -o output/item.wav
 synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json"""
 RESULT = """{"path": "output/trail.wav", "seconds": 19.2, "peak_dbfs": -1.0, "rms_dbfs": -18.191,
@@ -86,6 +88,10 @@ PAGES = (
              "Shown as a score diff"),
             ("Source attribution", "Tracked by hand", "Follows the service's terms", "Detected on every render"),
             ("Where it runs", "Desktop app", "Cloud", "Local, offline"),
+        ),
+        "pip": (
+            'You can also install it from PyPI. That installs the engine alone, which is under 1 MB, and the synthesized voices work right away. The second command downloads the instrument recordings, about 1.5 GB. To download less, leave it out and add `--fetch` to a render, which downloads only the recordings that render needs.',
+            'The guides and examples are not part of the PyPI package. Read them in the GitHub repository.',
         ),
         "start": (
             "Quick start",
@@ -188,6 +194,10 @@ PAGES = (
             ("음원 출처 표기", "직접 추적해야 함", "서비스 약관을 따름", "렌더할 때마다 자동 판별"),
             ("실행 환경", "데스크톱 앱", "클라우드", "로컬, 오프라인"),
         ),
+        "pip": (
+            'PyPI에서 설치할 수도 있습니다. 이 방법은 1MB가 안 되는 엔진만 설치하며, 합성 음색은 바로 쓸 수 있습니다. 두 번째 명령은 약 1.5GB인 악기 녹음을 내려받습니다. 덜 받으려면 이 명령을 생략하고 렌더 명령에 `--fetch`를 붙이세요. 그 렌더에 필요한 녹음만 내려받습니다.',
+            '가이드와 예제는 PyPI 패키지에 들어 있지 않습니다. GitHub 저장소에서 읽으세요.',
+        ),
         "start": (
             "빠른 시작",
             "가장 빠른 방법은 에이전트에게 설치를 맡기는 것입니다. Codex나 Claude Code처럼 셸을 실행할 수 있는 "
@@ -285,6 +295,10 @@ PAGES = (
             ("音源の出典表記", "自分で追跡する", "サービスの規約に従う", "レンダリングのたびに自動判定"),
             ("実行環境", "デスクトップアプリ", "クラウド", "ローカル、オフライン"),
         ),
+        "pip": (
+            'PyPI からインストールすることもできます。この方法では 1 MB 未満のエンジンだけをインストールし、合成音色はすぐに使えます。2 つ目のコマンドは、約 1.5 GB の楽器の録音をダウンロードします。ダウンロードを減らしたい場合は、このコマンドを省略して、レンダリングのコマンドに `--fetch` を付けてください。そのレンダリングに必要な録音だけをダウンロードします。',
+            'ガイドとサンプルは PyPI のパッケージに含まれていません。GitHub のリポジトリで読んでください。',
+        ),
         "start": (
             "クイックスタート",
             "いちばん早い方法は、エージェントにインストールを任せることです。Codex や Claude Code のようにシェルを"
@@ -374,6 +388,10 @@ PAGES = (
             ("用 git 管理修改历史", "工程文件是二进制", "只留下提示词", "通过乐谱的 diff 查看"),
             ("音源来源署名", "需要自己追踪", "遵循服务条款", "每次渲染时自动判断"),
             ("运行环境", "桌面应用", "云端", "本地、离线"),
+        ),
+        "pip": (
+            '也可以从 PyPI 安装。这种方式只安装不到 1 MB 的引擎，合成音色可以立即使用。第二条命令会下载约 1.5 GB 的乐器录音。如果想少下载一些，可以省略这条命令，并在渲染命令后加上 `--fetch`，它只下载这次渲染需要的录音。',
+            '指南和示例不包含在 PyPI 的包里，请在 GitHub 仓库中阅读。',
         ),
         "start": (
             "快速开始",
@@ -569,6 +587,9 @@ def render(page):
 <p>{md(start[2])}</p>
 <p>{md(start[3])}</p>
 {code(page, "manual", MANUAL)}
+<p>{md(page["pip"][0])}</p>
+{code(page, "pip", PIP)}
+<p>{md(page["pip"][1])}</p>
 <p>{md(start[4])}</p>
 {code(page, "try", TRY)}
 <p>{md(start[5])}</p>
@@ -624,13 +645,14 @@ def llms():
 
 Use SynthDive when a task needs game music or sound effects as audio files, and the result must be editable note by note, identical for the same seed and trackable in git as a score diff. It is driven from a shell. A command that succeeds prints its result as one line of JSON on standard output. A command that fails exits with code 1 and prints a JSON error on standard error.
 
-SynthDive comes with {COUNTS["voices"]} voices, {COUNTS["bgm"]} BGM presets, {COUNTS["sfx"]} SFX presets, {COUNTS["foley"]} foley recordings and {COUNTS["parts"]} built-in parts. The instrument recordings are included, so the download is about 1.5 GB and the install uses about 3 GB of disk. The built-in recordings are CC0 or CC BY, and every render reports whether attribution is required.
+SynthDive comes with {COUNTS["voices"]} voices, {COUNTS["bgm"]} BGM presets, {COUNTS["sfx"]} SFX presets, {COUNTS["foley"]} foley recordings and {COUNTS["parts"]} built-in parts. A clone of the repository includes the instrument recordings, so the download is about 1.5 GB and the install uses about 3 GB of disk. The package on PyPI is the engine alone, under 1 MB, and downloads recordings on request. The built-in recordings are CC0 or CC BY, and every render reports whether attribution is required.
 
-To install SynthDive, read INSTALL.md and follow it.
+To install SynthDive, read INSTALL.md and follow it. It covers the clone and the smaller install from PyPI. With the PyPI package, `synthdive banks install --all` downloads every recording, and `--fetch` on a render downloads only what that render needs.
 
 ## Install
 
 - [INSTALL.md]({RAW}INSTALL.md): Install, update and removal steps written for an agent to follow
+- [PyPI package](https://pypi.org/project/synthdive/): The engine without the recordings, installed with `pip install synthdive`
 - [SynthDive skill]({RAW}skills/synthdive/SKILL.md): An agent skill that says when to use SynthDive, how to find it and how to check a render
 
 ## Docs

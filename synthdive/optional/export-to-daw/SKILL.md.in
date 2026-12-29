@@ -1,0 +1,44 @@
+---
+name: export-to-daw
+description: SynthDive 악보나 방금 만든 곡을 사용자의 DAW(Ableton Live, Logic Pro, GarageBand, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio, Pro Tools)에서 열 수 있게 옮겨 달라고 할 때 적용한다. MIDI와 파트별 스템을 명령 한 번으로 내보낸다. WAV 한 개만 필요하거나 악보를 고치는 작업에는 사용하지 않는다.
+---
+
+# SynthDive 악보를 DAW로 내보내기
+
+명령 한 번으로 끝낸다. 악보를 읽어 음표를 옮겨 적거나 변환 코드를 새로 쓰지 않는다.
+
+```sh
+python3 -m synthdive daw "$SCORE" -o "$FOLDER" --daw "$DAW"
+```
+
+- `SCORE`: 렌더에 쓴 악보 JSON. 악보를 Python 스크립트로 만들었다면 그 스크립트가 저장한 JSON을 쓴다.
+- `FOLDER`: 사용자가 정하지 않았으면 악보 옆의 `daw/<곡 이름>`. 같은 폴더에 다시 내보내면 덮어쓴다.
+- `DAW`: `ableton`, `logic`, `garageband`, `fl_studio`, `reaper`, `cubase`, `studio_one`, `bitwig`, `pro_tools` 중 하나. 사용자가 DAW를 밝히지 않았으면 `--daw`를 뺀다. 폴더는 어느 DAW에서나 열린다.
+- `--no-stems`: 음표만 필요할 때. MIDI와 기준 믹스만 쓴다. 스템은 트랙마다 분당 약 17MB를 차지한다.
+- `--cc0-only`: 저작자 표시가 필요한 녹음이 들어 있으면 거절한다. 사용자가 그 조건을 걸었을 때만 붙인다.
+
+## 폴더에 생기는 것
+
+- `<이름>.mid`: 템포와 박자표가 들어 있는 MIDI. 트랙은 파트·악기마다 하나씩이고 드럼은 10번 채널이다. 파트는 겹친 레이어가 아니라 적힌 음 그대로 한 번만 들어간다.
+- `stems/NN_<트랙>.wav`: 트랙별 소리(48kHz, 24비트). 길이와 시작점이 모두 같다. 리버브는 `NN_reverb.wav` 한 개에 따로 담긴다. 전부 더하면 기준 믹스와 같다.
+- `<이름>_mix.wav`: SynthDive가 렌더한 기준 믹스.
+- `export.json`: 트랙별 음 수, 스템 파일, GM 프로그램 번호 등 세부 내용. 필요할 때만 읽는다.
+
+## 사용자에게 전할 것
+
+명령이 stdout에 출력한 JSON 한 줄에서 다음만 사용자의 언어로 전한다.
+
+- `folder`와 `import`의 단계. `import`는 `--daw`를 붙였을 때만 나온다.
+- `tempo`와 `time`. DAW가 MIDI의 템포를 읽지 않는 경우 직접 입력해야 한다.
+- 스템과 MIDI를 함께 재생하면 같은 음이 두 번 난다. 한 트랙을 DAW 악기로 바꿀 때만 그 MIDI 트랙을 켜고 같은 이름의 스템을 끈다.
+- `loop`가 true면 스템 길이가 루프 한 바퀴와 같으므로 DAW에서 그대로 반복시키면 이어진다.
+- `audio_only`가 있으면 그 트랙은 음높이가 없어 MIDI에 음표가 없고 스템으로만 있다.
+- `soft_clip_on_mix_only`가 있으면 기준 믹스에만 소프트 클립이 걸려 있다. 스템을 합친 소리는 그보다 덜 눌려 있다.
+- `first_bar_at_beats`가 있으면 첫 마디가 그 박만큼 뒤에서 시작한다.
+- `attribution_required`가 true면 `credits_file`의 저작자 표시를 결과물과 함께 실어야 한다.
+
+## DAW MCP가 연결되어 있을 때
+
+- 파일을 불러오는 도구가 있으면 MIDI 파일과 스템을 그 도구로 불러온다. 음표를 하나씩 입력하지 않는다.
+- 템포와 박자표는 JSON의 `tempo`와 `time`으로 맞춘다.
+- 파일을 불러오는 도구가 없으면 폴더 경로와 `import`의 단계를 사용자에게 안내한다.

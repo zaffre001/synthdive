@@ -224,6 +224,12 @@ A score can also be exported as staff notation for people to read. The `engrave`
 synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
 ```
 
+You can also carry on in a DAW. The `daw` command exports the score as a MIDI file, one WAV stem per track and a reference mix. Any DAW can open the folder. Name one of Ableton Live, Logic Pro, GarageBand, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio or Pro Tools with `--daw` and the result also lists the steps to import it there. To have an agent do all of this with one command, install the Codex skill with `synthdive skill install daw`. See [Exporting to a DAW](docs/reference.md#daw로-내보내기) for details.
+
+```sh
+synthdive daw output/trail.json -o output/trail-daw --daw ableton
+```
+
 ## Built-in sounds
 
 SynthDive comes with instrument recordings and synthesized voices, so you can write a piece right after installation without any other sound library. The counts below are from `synthdive list`.

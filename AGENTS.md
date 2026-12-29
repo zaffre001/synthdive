@@ -4,6 +4,12 @@
 
 처음 설치하거나 일반 WAV를 처리할 때는 스킬을 설치하지 않는다. 설치 요청만 받은 경우에는 프로젝트 등록부 초기화, 계정 접속, 크레딧 사용을 하지 않는다. 설치가 끝나면 다음 턴에서 `$manage-splice-sounds`로 호출할 수 있다고 안내한다.
 
+사용자가 DAW 내보내기 스킬을 설치해 달라고 요청하면 `python3 -m synthdive skill install daw`를 실행하고, 다음 턴에서 `$export-to-daw`로 호출할 수 있다고 안내한다. 설치 요청만 받은 경우에는 악보를 내보내지 않는다.
+
+# DAW로 옮겨 달라는 요청을 받았을 때
+
+`python3 -m synthdive daw <악보.json> -o <폴더> --daw <DAW>` 한 번으로 MIDI, 트랙별 스템, 기준 믹스를 쓴다. 음표를 옮겨 적거나 변환 코드를 새로 쓰지 않는다. 스킬을 설치하지 않아도 이 명령은 쓸 수 있다. 결과 JSON의 `import` 단계와 [알아 둘 점](docs/reference.md#daw로-내보내기)을 사용자에게 전한다.
+
 # OpenAI Sound 연동 작업을 할 때
 
 작업을 시작하기 전에 [OpenAI Sound와 SynthDive로 게임 음악 만들기](docs/composition/openai-sound.md)를 먼저 읽는다. 단음 생성, 샘플 선별과 보정, 선율 추출, 장면별 편곡 중 해당 작업에 필요한 절차와 검수 요령을 참고한다.

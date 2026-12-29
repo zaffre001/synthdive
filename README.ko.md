@@ -222,6 +222,12 @@ DAW에서 마우스로 하던 작업은 SynthDive에서 악보의 필드나 명�
 synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
 ```
 
+DAW에서 이어서 작업할 수도 있습니다. `daw` 명령은 악보를 MIDI 파일, 트랙별 스템 WAV, 기준 믹스로 내보냅니다. 이 폴더는 어느 DAW에서나 열립니다. `--daw`로 Ableton Live, Logic Pro, GarageBand, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio, Pro Tools 중 하나를 지정하면 그 DAW에서 불러오는 순서도 함께 알려 줍니다. 에이전트가 이 과정을 명령 한 번으로 처리하게 하려면 `synthdive skill install daw`로 Codex 스킬을 설치합니다. 자세한 내용은 [DAW로 내보내기](docs/reference.md#daw로-내보내기)에 있습니다.
+
+```sh
+synthdive daw output/trail.json -o output/trail-daw --daw ableton
+```
+
 ## 내장 음원
 
 SynthDive에는 악기 녹음과 합성 음색이 함께 들어 있어, 설치만 하면 별도의 음원 없이 바로 곡을 만들 수 있습니다. 아래 수치는 `synthdive list`로 확인한 것입니다.

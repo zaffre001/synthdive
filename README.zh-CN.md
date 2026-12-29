@@ -224,6 +224,12 @@ print(render(score, "output/chase.wav"))
 synthdive engrave output/trail.json --key Am --title "Trail" -o output/trail.pdf
 ```
 
+也可以在 DAW 里继续制作。`daw` 命令把乐谱导出为 MIDI 文件、每条音轨一个分轨 WAV 和一份参考混音。任何 DAW 都能打开这个文件夹。用 `--daw` 指定 Ableton Live, Logic Pro, GarageBand, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio 或 Pro Tools 之一，结果里还会列出在该 DAW 中导入的步骤。想让智能体用一条命令完成这些操作，可以用 `synthdive skill install daw` 安装 Codex 技能。详情见 [导出到 DAW](docs/reference.md#daw로-내보내기)。
+
+```sh
+synthdive daw output/trail.json -o output/trail-daw --daw ableton
+```
+
 ## 内置音源
 
 SynthDive 自带乐器录音和合成音色，安装后不需要另外准备音源，就可以直接开始写曲子。下面的数量以 `synthdive list` 的结果为准。

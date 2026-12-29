@@ -27,4 +27,6 @@ synthdive = [
     "optional/manage-splice-sounds/assets/*.md",
     "optional/manage-splice-sounds/references/*.md",
     "optional/manage-splice-sounds/scripts/*.py",
+    "optional/export-to-daw/SKILL.md.in",
+    "optional/export-to-daw/agents/*.yaml",
 ]

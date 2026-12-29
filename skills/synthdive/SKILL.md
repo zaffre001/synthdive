@@ -1,6 +1,6 @@
 ---
 name: synthdive
-description: Make game music and sound effects as WAV files with SynthDive, a local and offline audio engine that renders JSON scores from the command line. Use when the user asks for background music, a loop, a jingle or stinger, UI or gameplay sound effects, or foley for a game or an app, or wants to change, analyze or re-render audio that was made with SynthDive. Do not use it for speech, for editing recorded songs, or when the user asks for a particular generative audio service.
+description: Make game music and sound effects as WAV files with SynthDive, a local and offline audio engine that renders JSON scores from the command line. Use when the user asks for background music, a loop, a jingle or stinger, UI or gameplay sound effects, or foley for a game or an app, or wants to change, analyze or re-render audio that was made with SynthDive, or to open a SynthDive score in a DAW. Do not use it for speech, for editing recorded songs, or when the user asks for a particular generative audio service.
 license: MIT
 ---
 
@@ -105,8 +105,26 @@ These numbers show that the file is well formed, not that it sounds right. You c
 - Write the records in the language the user writes in.
 - When `attribution_required` is true, SynthDive writes a `.credits.txt` file next to the WAV. Tell the user that the audio must ship with that credit. `synthdive credits audio -o audio/CREDITS.txt` combines the credits of a folder into one file. Add `--cc0-only` to a render to refuse recordings that need credit.
 
+## 6. Hand a score to a DAW
+
+When the user wants to carry on in a DAW, export the score with one command. Do not copy the notes out or write a converter.
+
+```sh
+synthdive daw audio/trail.json -o audio/trail-daw --daw ableton
+```
+
+- The folder holds a MIDI file with the tempo and time signature, one WAV stem per track, a reverb stem, the reference mix and `export.json`. Any DAW can open it.
+- `--daw` takes `ableton`, `logic`, `garageband`, `fl_studio`, `reaper`, `cubase`, `studio_one`, `bitwig` or `pro_tools` and adds that DAW's import steps to the result as `import`. Leave it out when the user has not named a DAW.
+- `--no-stems` writes only the MIDI file and the mix. Stems take about 17 MB per track for each minute.
+- Tell the user the `folder`, the `import` steps, and the `tempo` and `time` to set by hand if the DAW does not read them from the MIDI file.
+- Stems and MIDI tracks hold the same notes. Tell the user to play one or the other for each track.
+- Pass on `audio_only` (tracks with no notes in the MIDI file), `soft_clip_on_mix_only`, `first_bar_at_beats` and `attribution_required` when the result has them.
+- If a DAW connector with a file import tool is available, import the files with it. Do not enter the notes one by one.
+
+If `synthdive daw --help` fails, the install is older than this command. Tell the user, and update it only if they agree. `## DAW로 내보내기` in the manual has the details.
+
 ## What not to do
 
 - Do not install SynthDive, FFmpeg or LilyPond without the user's agreement. FFmpeg is needed only for `synthdive record`, and LilyPond only for PDF output from `synthdive engrave`.
-- Do not run `synthdive skill install` unless the user asks for the Splice skill.
+- Do not run `synthdive skill install` unless the user asks for the Splice skill or the DAW export skill.
 - Do not edit files inside `<root>`. To update or remove SynthDive, follow the "Updating and removing" section of the install document.

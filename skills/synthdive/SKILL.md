@@ -1,0 +1,95 @@
+---
+name: synthdive
+description: Make game music and sound effects as WAV files with SynthDive, a local and offline audio engine that renders JSON scores from the command line. Use when the user asks for background music, a loop, a jingle or stinger, UI or gameplay sound effects, or foley for a game or an app, or wants to change, analyze or re-render audio that was made with SynthDive. Do not use it for speech, for editing recorded songs, or when the user asks for a particular generative audio service.
+license: MIT
+---
+
+# SynthDive
+
+SynthDive renders a score written as JSON into a WAV file. You write the notes, SynthDive plays them with its built-in instrument recordings and synthesized voices, and every command reports its result as one line of JSON. It runs locally and needs no account, API key or network access.
+
+## 1. Find SynthDive
+
+Look for it in this order and use the first one that works.
+
+1. A path that the user or the project's `AGENTS.md` or `CLAUDE.md` names.
+2. `~/synthdive/.venv/bin/synthdive`, which is where the install document puts it.
+3. `synthdive` on `PATH`.
+
+A path works if `<path> --help` exits with code 0.
+
+If none works, SynthDive is not installed. Installing it downloads about 1.5 GB and uses about 3 GB of disk, because the instrument recordings come with it. Tell the user this and install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it.
+
+Below, `synthdive` stands for the path you found, and `<root>` stands for the folder of the SynthDive checkout. For the default install `<root>` is `~/synthdive`.
+
+## 2. Read the guides before you compose
+
+Before the first composing task of a session, read `<root>/AGENTS.md` and `<root>/docs/composition/README.md`. They hold the rules and the order of work for writing scores. `<root>/docs/reference.md` is the full manual for voices, articulations, score fields and the sampler, so read the part you need when you need it. These documents are written in Korean.
+
+## 3. Make sound
+
+Run SynthDive from the user's project and write the output there.
+
+```sh
+synthdive sfx pickup --seed 7 -o audio/pickup.wav
+synthdive bgm trail --bars 8 -o audio/trail.wav --score-out audio/trail.json
+synthdive render audio/trail.json -o audio/trail-v2.wav
+synthdive analyze audio/trail.wav
+```
+
+- `sfx` renders a sound effect preset. `--style cartoon`, `realistic` or `sci-fi` changes the texture of `move`, `confirm`, `cancel`, `pickup`, `attack` and `hurt`.
+- `bgm` renders a music preset. `--bpm`, `--bars` and `--seed` change it, and `--score-out` saves the score that was rendered.
+- `render` renders a score file. Pass `-` to read the score from standard input.
+- `analyze` measures a WAV and estimates its root pitch.
+- `list` prints every voice, preset and articulation as JSON. The output is long, so read one key at a time:
+
+```sh
+synthdive list | python3 -c "import json, sys; print(json.load(sys.stdin)['bgm'])"
+```
+
+The main keys are `voices`, `bgm`, `sfx`, `foley` and `parts`.
+
+A preset is a starting point. When the user asks for a new piece, write the score yourself as the composition guide describes: the actual notes of the melody, the bass and the chords. A score is JSON that lists which voice plays which note and when:
+
+```json
+{
+  "kind": "sfx", "length": 0.5, "seed": 42, "peak_db": -3,
+  "events": [
+    {"voice": "triangle", "pitch": 320, "end_pitch": 960, "duration": 0.12},
+    {"voice": "bell", "at": 0.08, "pitch": "E6", "duration": 0.42, "gain": 0.45, "pan": 0.2}
+  ]
+}
+```
+
+To change a sound, edit its score and render it again. The same score and seed always give the same audio.
+
+## 4. Check every render
+
+A command that succeeds prints one line of JSON on standard output:
+
+```json
+{"path": "audio/trail.wav", "seconds": 19.2, "peak_dbfs": -1.0, "rms_dbfs": -18.191,
+ "boundary_delta": 0.0086, "loop": true, "attribution_required": false, "score": "audio/trail.json"}
+```
+
+Read it after each render.
+
+- `seconds`, `peak_dbfs` and `rms_dbfs` tell you whether the length and the level are what you intended.
+- `boundary_delta` is the largest difference between the first and the last sample. A small value on a loop means the ends meet, but it cannot rule out a click by itself.
+- `attribution_required` tells you whether a recording that needs credit was used.
+
+A render that fails exits with code 1 and prints a JSON error on standard error. A wrong argument exits with code 2 and prints the usage.
+
+These numbers show that the file is well formed, not that it sounds right. Tell the user what you checked, and ask them to listen.
+
+## 5. Keep the work in the user's project
+
+- Write the WAV files and the scores into the user's project, for example an `audio/` folder, and not into `<root>`.
+- Keep each score next to its WAV. The score is the project file, and it is what the next change starts from.
+- When `attribution_required` is true, SynthDive writes a `.credits.txt` file next to the WAV. Tell the user that the audio must ship with that credit. `synthdive credits audio -o audio/CREDITS.txt` combines the credits of a folder into one file. Add `--cc0-only` to a render to refuse recordings that need credit.
+
+## What not to do
+
+- Do not install SynthDive, FFmpeg or LilyPond without the user's agreement. FFmpeg is needed only for `synthdive record`, and LilyPond only for PDF output from `synthdive engrave`.
+- Do not run `synthdive skill install` unless the user asks for the Splice skill.
+- Do not edit files inside `<root>`. To update or remove SynthDive, follow the "Updating and removing" section of the install document.

@@ -1,0 +1,23 @@
+{
+  "name": "synthdive",
+  "owner": {
+    "name": "zaffre001",
+    "url": "https://github.com/zaffre001"
+  },
+  "description": "The SynthDive skill for Claude Code. It fetches only the skill folder, not the 1.5 GB repository.",
+  "plugins": [
+    {
+      "name": "synthdive",
+      "description": "Make game music and sound effects as WAV files with SynthDive, a local and offline audio engine that renders JSON scores.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/zaffre001/synthdive.git",
+        "path": "skills/synthdive"
+      },
+      "homepage": "https://zaffre001.github.io/synthdive/",
+      "repository": "https://github.com/zaffre001/synthdive",
+      "license": "MIT",
+      "keywords": ["game-audio", "music", "sound-effects", "daw"]
+    }
+  ]
+}

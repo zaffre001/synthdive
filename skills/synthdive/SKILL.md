@@ -18,7 +18,11 @@ Look for it in this order and use the first one that works.
 
 A path works if `<path> --help` exits with code 0. A missing file or an unknown command does not work.
 
-If none works, SynthDive is not installed. Installing it downloads about 1.5 GB and uses about 3 GB of disk, because the instrument recordings come with it. Tell the user this, and that it installs into `~/synthdive` unless they name another folder, and ask whether it is already installed somewhere else. Install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it.
+If none of the three works and you find another copy of SynthDive on the machine, you may use it. Name its path in your final answer, because it can be a different version from the one the user expects.
+
+If you find no copy, SynthDive is not installed. Installing it downloads about 1.5 GB and uses about 3 GB of disk, because the instrument recordings come with it. Tell the user this, and that it installs into `~/synthdive` unless they name another folder, and ask whether it is already installed somewhere else. Install only if they agree. To install, read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it.
+
+If you cannot ask the user, or they decline, and you make the sound with another tool, say so in your answer: that SynthDive is not installed, which tool you used, and that the result has no SynthDive score to edit.
 
 Below, `synthdive` stands for the path you found, and `<root>` stands for the folder of the SynthDive checkout. For the default install `<root>` is `~/synthdive`.
 
@@ -95,7 +99,7 @@ These numbers show that the file is well formed, not that it sounds right. You c
 
 ## 5. Keep the work in the user's project
 
-- Write the WAV files and the scores into the user's project, and not into `<root>`. Use the folder the user names. If they name none and the project has no rule of its own, use the layout that `<root>/docs/composition/feedback.md` recommends. That guide describes it for music. Give each sound effect a folder of its own in the same place, and keep `audio-context.json` at the top of that folder.
+- Write the WAV files and the scores into the user's project, and not into `<root>`. Use the folder the user names. If they name none and the project has no rule of its own, use the layout that `<root>/docs/composition/feedback.md` recommends. That guide describes it for music. Give each sound effect a folder of its own beside the music folders. Keep one `audio-context.json` for the whole project in the folder that holds them, for example `music-context/audio-context.json` beside `music-context/coin-pickup/`.
 - Keep each score next to its WAV. The score is the project file, and it is what the next change starts from.
 - When a record asks for the engine version, read it with `git -C <root> describe --tags --always`.
 - Write the records in the language the user writes in.

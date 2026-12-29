@@ -5,7 +5,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import numpy as np
 
-from synthdive.audio import RATE, export
+from synthdive.audio import RATE, equalize, export
 from synthdive.engine import mix_project
 from synthdive.instruments import BANKS
 
@@ -18,24 +18,26 @@ OUT = HERE/"output"/"v3"
 def master(x, loop):
     """Fixed tonal balance. Preserve headroom and the recorded dynamics.
 
-    Circular FFT for game stems. The one-shot has a silent guard interval.
+    Circular filter for game stems. The one-shot has a silent guard interval.
     Keep the lowest octaves centred while leaving upper strings wide.
     """
-    n = len(x) if loop else len(x)+RATE
-    freq = np.maximum(1, np.fft.rfftfreq(n, 1/RATE))
+    def tone(freq):
+        freq = np.maximum(1, freq)
 
-    def bell(center, width):
-        return np.exp(-.5*(np.log2(freq/center)/width)**2)
+        def bell(center, width):
+            return np.exp(-.5*(np.log2(freq/center)/width)**2)
 
-    db = (2.4*bell(68, .62)-1.5*bell(288, .54)-.97*bell(585, .39)
-          +1.8*bell(2100, .85)+2.5*bell(6150, .7))
-    gain = 10**(db/20) / np.sqrt(1+(27/freq)**6)
-    y = np.fft.rfft(x, n=n, axis=0)*gain[:, None]
-    side = (y[:, 0]-y[:, 1])*.5
-    spread = .07-1.03/(1+(freq/83)**4)
-    y[:, 0] += side*spread
-    y[:, 1] -= side*spread
-    return np.fft.irfft(y, n=n, axis=0)[:len(x)]
+        db = (2.4*bell(68, .62)-1.5*bell(288, .54)-.97*bell(585, .39)
+              +1.8*bell(2100, .85)+2.5*bell(6150, .7))
+        return 10**(db/20) / np.sqrt(1+(27/freq)**6)
+
+    def width(freq):
+        return tone(freq)*(1.07-1.03/(1+(np.maximum(1, freq)/83)**4))
+
+    y = x if loop else np.pad(x, ((0, RATE), (0, 0)))
+    mid = equalize((y[:, :1]+y[:, 1:])*.5, tone)
+    side = equalize((y[:, :1]-y[:, 1:])*.5, width)
+    return np.hstack((mid+side, mid-side))[:len(x)]
 
 
 def build(project, folder=OUT):

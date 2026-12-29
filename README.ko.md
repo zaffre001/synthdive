@@ -162,6 +162,21 @@ SynthDive는 사람이 명령을 직접 입력하기보다 에이전트에게 �
 - **JSON 출력**: 명령이 성공하면 결과를 표준 출력에 JSON 한 줄로 내보내고, 실패하면 종료 코드 1과 함께 표준 오류에 JSON 오류를 내보냅니다. 그래서 에이전트가 결과를 바로 읽고 다음 작업을 정할 수 있습니다.
 - **음색 목록**: `synthdive list`를 실행하면 사용할 수 있는 음색, 프리셋, 주법, 음역, 출처를 JSON으로 확인할 수 있습니다.
 
+어느 프로젝트에서든 에이전트가 스스로 SynthDive를 찾아 쓰게 하려면 SynthDive 스킬을 설치하세요. 스킬은 에이전트에게 SynthDive를 언제 쓰는지, 어디에서 찾는지, 렌더 결과를 어떻게 확인하는지를 알려 줍니다. SynthDive가 아직 설치되어 있지 않으면 에이전트가 설치하기 전에 먼저 물어봅니다. 아래 명령은 Claude Code, Codex, Cursor 등 선택한 에이전트에 스킬을 설치합니다.
+
+```sh
+npx skills add https://github.com/zaffre001/synthdive/tree/main/skills/synthdive
+```
+
+Claude Code에서는 플러그인으로도 설치할 수 있습니다.
+
+```text
+/plugin marketplace add https://raw.githubusercontent.com/zaffre001/synthdive/main/.claude-plugin/marketplace.json
+/plugin install synthdive@synthdive
+```
+
+두 방법 모두 스킬 폴더만 내려받습니다. 두 명령에 짧은 형식인 `zaffre001/synthdive`를 써도 설치되지만, 이 경우 약 1.5GB인 저장소 전체를 내려받습니다.
+
 ## 악보를 직접 다루기
 
 SynthDive에서는 악보가 곧 프로젝트 파일입니다. 악보는 언제 어떤 음색으로 어떤 음을 낼지를 이벤트로 나열한 JSON입니다. 아래처럼 파일을 만들지 않고 표준 입력으로 넘겨서 바로 렌더할 수도 있습니다.

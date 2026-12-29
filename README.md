@@ -164,6 +164,21 @@ The agent then reads [AGENTS.md](AGENTS.md) and the [composition guide](docs/com
 
 The guides and the reference are currently written in Korean.
 
+To let an agent find SynthDive by itself from any project, install the SynthDive skill. The skill tells the agent when to use SynthDive, where to find it and how to check a render. If SynthDive is not installed yet, the agent asks you before it installs it. The following command installs the skill into the agents you choose, such as Claude Code, Codex or Cursor.
+
+```sh
+npx skills add https://github.com/zaffre001/synthdive/tree/main/skills/synthdive
+```
+
+In Claude Code you can also install it as a plugin.
+
+```text
+/plugin marketplace add https://raw.githubusercontent.com/zaffre001/synthdive/main/.claude-plugin/marketplace.json
+/plugin install synthdive@synthdive
+```
+
+Both ways download only the skill folder. The short form `zaffre001/synthdive` also works in either command, but it downloads the whole repository, which is about 1.5 GB.
+
 ## Working with scores
 
 In SynthDive, the score is the project file. A score is JSON that lists, as events, which note to play in which voice and when. You can also pass one on standard input and render it straight away without creating a file, as below.

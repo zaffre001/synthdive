@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SynthDive — game audio engine and programmable DAW for AI agents</title>
+<meta name="description" content="SynthDive lets coding agents like Claude Code and Codex make game music and sound effects. The agent writes a JSON score and SynthDive renders it to WAV offline.">
+<link rel="canonical" href="https://zaffre001.github.io/synthdive/">
+<link rel="alternate" hreflang="en" href="https://zaffre001.github.io/synthdive/">
+<link rel="alternate" hreflang="ko" href="https://zaffre001.github.io/synthdive/ko/">
+<link rel="alternate" hreflang="ja" href="https://zaffre001.github.io/synthdive/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://zaffre001.github.io/synthdive/zh-cn/">
+<link rel="alternate" hreflang="x-default" href="https://zaffre001.github.io/synthdive/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SynthDive">
+<meta property="og:title" content="SynthDive — game audio engine and programmable DAW for AI agents">
+<meta property="og:description" content="SynthDive lets coding agents like Claude Code and Codex make game music and sound effects. The agent writes a JSON score and SynthDive renders it to WAV offline.">
+<meta property="og:url" content="https://zaffre001.github.io/synthdive/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://zaffre001.github.io/synthdive/assets/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "SynthDive", "description": "SynthDive lets coding agents like Claude Code and Codex make game music and sound effects. The agent writes a JSON score and SynthDive renders it to WAV offline.", "url": "https://zaffre001.github.io/synthdive/", "codeRepository": "https://github.com/zaffre001/synthdive", "programmingLanguage": "Python", "license": "https://spdx.org/licenses/MIT.html", "inLanguage": "en"}</script>
+</head>
+<body>
+<header class="top">
+<a class="mark" href="#top"><img src="assets/favicon.svg" alt="" width="24" height="24">SynthDive</a>
+<nav class="sections"><a href="#listen">Listen</a><a href="#compare">Compare</a><a href="#quick-start">Quick start</a><a href="#sounds">Sounds</a><a href="#docs">Docs</a></nav>
+<nav class="languages"><b aria-current="page">English</b><a href="ko/" lang="ko" hreflang="ko">한국어</a><a href="ja/" lang="ja" hreflang="ja">日本語</a><a href="zh-cn/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav>
+<a class="repo" href="https://github.com/zaffre001/synthdive">GitHub</a>
+</header>
+<main id="top">
+<section class="hero">
+<h1><span class="brand">SynthDive</span> <span class="tagline">A game audio engine that AI can operate directly, and a programmable DAW</span></h1>
+<p class="lede">The agent writes a score as JSON and SynthDive renders it to WAV.<br>It runs locally and offline, with no API key.</p>
+<div class="prompt">
+<p>Paste this line into Codex or Claude Code to install it.</p>
+<div class="code"><pre id="prompt">Read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it to install SynthDive.</pre><button type="button" data-copy="prompt" data-done="Copied">Copy</button></div>
+</div>
+<p class="cta"><a class="primary" href="https://github.com/zaffre001/synthdive">View on GitHub</a><a href="#listen">Listen to the demos</a></p>
+<ul class="chips"><li>MIT license</li><li>Python 3.10+</li><li>NumPy only</li><li>Offline rendering</li></ul>
+<svg class="wave" viewBox="0 0 1080 150" role="img" aria-label="Waveform of the rendered trail preset"><defs><linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1080" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><g fill="url(#wave)"><rect x="0.0" y="9.8" width="4.0" height="130.3" rx="2.0"/><rect x="7.2" y="51.2" width="4.0" height="47.7" rx="2.0"/><rect x="14.4" y="50.4" width="4.0" height="49.3" rx="2.0"/><rect x="21.6" y="54.7" width="4.0" height="40.6" rx="2.0"/><rect x="28.8" y="55.0" width="4.0" height="40.0" rx="2.0"/><rect x="36.0" y="56.9" width="4.0" height="36.2" rx="2.0"/><rect x="43.2" y="71.4" width="4.0" height="7.2" rx="2.0"/><rect x="50.4" y="39.0" width="4.0" height="72.0" rx="2.0"/><rect x="57.6" y="58.7" width="4.0" height="32.6" rx="2.0"/><rect x="64.8" y="57.9" width="4.0" height="34.3" rx="2.0"/><rect x="72.0" y="56.3" width="4.0" height="37.4" rx="2.0"/><rect x="79.2" y="61.3" width="4.0" height="27.4" rx="2.0"/><rect x="86.4" y="69.2" width="4.0" height="11.5" rx="2.0"/><rect x="93.6" y="28.7" width="4.0" height="92.5" rx="2.0"/><rect x="100.8" y="54.9" width="4.0" height="40.2" rx="2.0"/><rect x="108.0" y="67.0" width="4.0" height="16.1" rx="2.0"/><rect x="115.2" y="63.9" width="4.0" height="22.3" rx="2.0"/><rect x="122.4" y="58.7" width="4.0" height="32.6" rx="2.0"/><rect x="129.6" y="44.7" width="4.0" height="60.6" rx="2.0"/><rect x="136.8" y="14.0" width="4.0" height="122.0" rx="2.0"/><rect x="144.0" y="44.5" width="4.0" height="60.9" rx="2.0"/><rect x="151.2" y="49.6" width="4.0" height="50.8" rx="2.0"/><rect x="158.4" y="56.3" width="4.0" height="37.3" rx="2.0"/><rect x="165.6" y="58.0" width="4.0" height="34.0" rx="2.0"/><rect x="172.8" y="67.9" width="4.0" height="14.3" rx="2.0"/><rect x="180.0" y="65.6" width="4.0" height="18.8" rx="2.0"/><rect x="187.2" y="39.4" width="4.0" height="71.3" rx="2.0"/><rect x="194.4" y="66.4" width="4.0" height="17.2" rx="2.0"/><rect x="201.6" y="48.7" width="4.0" height="52.5" rx="2.0"/><rect x="208.8" y="54.2" width="4.0" height="41.5" rx="2.0"/><rect x="216.0" y="52.5" width="4.0" height="45.1" rx="2.0"/><rect x="223.2" y="52.3" width="4.0" height="45.5" rx="2.0"/><rect x="230.4" y="57.0" width="4.0" height="36.1" rx="2.0"/><rect x="237.6" y="68.4" width="4.0" height="13.2" rx="2.0"/><rect x="244.8" y="73.0" width="4.0" height="4.0" rx="2.0"/><rect x="252.0" y="56.9" width="4.0" height="36.3" rx="2.0"/><rect x="259.2" y="61.6" width="4.0" height="26.7" rx="2.0"/><rect x="266.4" y="18.1" width="4.0" height="113.7" rx="2.0"/><rect x="273.6" y="46.8" width="4.0" height="56.4" rx="2.0"/><rect x="280.8" y="53.3" width="4.0" height="43.4" rx="2.0"/><rect x="288.0" y="53.4" width="4.0" height="43.1" rx="2.0"/><rect x="295.2" y="60.3" width="4.0" height="29.5" rx="2.0"/><rect x="302.4" y="56.7" width="4.0" height="36.6" rx="2.0"/><rect x="309.6" y="71.5" width="4.0" height="6.9" rx="2.0"/><rect x="316.8" y="38.4" width="4.0" height="73.3" rx="2.0"/><rect x="324.0" y="58.5" width="4.0" height="33.0" rx="2.0"/><rect x="331.2" y="64.9" width="4.0" height="20.1" rx="2.0"/><rect x="338.4" y="54.3" width="4.0" height="41.4" rx="2.0"/><rect x="345.6" y="64.0" width="4.0" height="22.1" rx="2.0"/><rect x="352.8" y="68.4" width="4.0" height="13.2" rx="2.0"/><rect x="360.0" y="45.7" width="4.0" height="58.5" rx="2.0"/><rect x="367.2" y="51.7" width="4.0" height="46.5" rx="2.0"/><rect x="374.4" y="61.6" width="4.0" height="26.7" rx="2.0"/><rect x="381.6" y="70.8" width="4.0" height="8.4" rx="2.0"/><rect x="388.8" y="54.9" width="4.0" height="40.2" rx="2.0"/><rect x="396.0" y="61.9" width="4.0" height="26.3" rx="2.0"/><rect x="403.2" y="12.5" width="4.0" height="125.0" rx="2.0"/><rect x="410.4" y="55.5" width="4.0" height="38.9" rx="2.0"/><rect x="417.6" y="60.8" width="4.0" height="28.3" rx="2.0"/><rect x="424.8" y="60.8" width="4.0" height="28.4" rx="2.0"/><rect x="432.0" y="64.5" width="4.0" height="21.0" rx="2.0"/><rect x="439.2" y="58.9" width="4.0" height="32.2" rx="2.0"/><rect x="446.4" y="70.5" width="4.0" height="9.0" rx="2.0"/><rect x="453.6" y="43.8" width="4.0" height="62.4" rx="2.0"/><rect x="460.8" y="54.9" width="4.0" height="40.2" rx="2.0"/><rect x="468.0" y="57.0" width="4.0" height="35.9" rx="2.0"/><rect x="475.2" y="45.4" width="4.0" height="59.1" rx="2.0"/><rect x="482.4" y="56.2" width="4.0" height="37.6" rx="2.0"/><rect x="489.6" y="66.3" width="4.0" height="17.5" rx="2.0"/><rect x="496.8" y="46.5" width="4.0" height="56.9" rx="2.0"/><rect x="504.0" y="63.8" width="4.0" height="22.3" rx="2.0"/><rect x="511.2" y="73.0" width="4.0" height="4.0" rx="2.0"/><rect x="518.4" y="67.0" width="4.0" height="16.0" rx="2.0"/><rect x="525.6" y="58.3" width="4.0" height="33.4" rx="2.0"/><rect x="532.8" y="65.7" width="4.0" height="18.7" rx="2.0"/><rect x="540.0" y="14.9" width="4.0" height="120.1" rx="2.0"/><rect x="547.2" y="55.5" width="4.0" height="38.9" rx="2.0"/><rect x="554.4" y="62.9" width="4.0" height="24.1" rx="2.0"/><rect x="561.6" y="60.7" width="4.0" height="28.7" rx="2.0"/><rect x="568.8" y="57.4" width="4.0" height="35.1" rx="2.0"/><rect x="576.0" y="61.5" width="4.0" height="26.9" rx="2.0"/><rect x="583.2" y="73.0" width="4.0" height="4.0" rx="2.0"/><rect x="590.4" y="35.8" width="4.0" height="78.4" rx="2.0"/><rect x="597.6" y="58.5" width="4.0" height="33.1" rx="2.0"/><rect x="604.8" y="57.3" width="4.0" height="35.5" rx="2.0"/><rect x="612.0" y="56.6" width="4.0" height="36.8" rx="2.0"/><rect x="619.2" y="59.0" width="4.0" height="32.0" rx="2.0"/><rect x="626.4" y="67.2" width="4.0" height="15.5" rx="2.0"/><rect x="633.6" y="39.8" width="4.0" height="70.4" rx="2.0"/><rect x="640.8" y="57.6" width="4.0" height="34.8" rx="2.0"/><rect x="648.0" y="64.6" width="4.0" height="20.8" rx="2.0"/><rect x="655.2" y="63.3" width="4.0" height="23.3" rx="2.0"/><rect x="662.4" y="59.3" width="4.0" height="31.4" rx="2.0"/><rect x="669.6" y="59.7" width="4.0" height="30.6" rx="2.0"/><rect x="676.8" y="4.0" width="4.0" height="142.0" rx="2.0"/><rect x="684.0" y="38.7" width="4.0" height="72.6" rx="2.0"/><rect x="691.2" y="49.5" width="4.0" height="51.0" rx="2.0"/><rect x="698.4" y="49.5" width="4.0" height="51.0" rx="2.0"/><rect x="705.6" y="38.7" width="4.0" height="72.6" rx="2.0"/><rect x="712.8" y="51.6" width="4.0" height="46.9" rx="2.0"/><rect x="720.0" y="59.2" width="4.0" height="31.5" rx="2.0"/><rect x="727.2" y="41.6" width="4.0" height="66.8" rx="2.0"/><rect x="734.4" y="64.0" width="4.0" height="21.9" rx="2.0"/><rect x="741.6" y="35.8" width="4.0" height="78.3" rx="2.0"/><rect x="748.8" y="31.0" width="4.0" height="88.1" rx="2.0"/><rect x="756.0" y="46.7" width="4.0" height="56.6" rx="2.0"/><rect x="763.2" y="54.2" width="4.0" height="41.7" rx="2.0"/><rect x="770.4" y="46.9" width="4.0" height="56.2" rx="2.0"/><rect x="777.6" y="63.4" width="4.0" height="23.2" rx="2.0"/><rect x="784.8" y="73.0" width="4.0" height="4.0" rx="2.0"/><rect x="792.0" y="63.8" width="4.0" height="22.5" rx="2.0"/><rect x="799.2" y="58.9" width="4.0" height="32.2" rx="2.0"/><rect x="806.4" y="28.2" width="4.0" height="93.5" rx="2.0"/><rect x="813.6" y="37.7" width="4.0" height="74.7" rx="2.0"/><rect x="820.8" y="58.7" width="4.0" height="32.6" rx="2.0"/><rect x="828.0" y="58.6" width="4.0" height="32.8" rx="2.0"/><rect x="835.2" y="59.4" width="4.0" height="31.2" rx="2.0"/><rect x="842.4" y="56.3" width="4.0" height="37.4" rx="2.0"/><rect x="849.6" y="71.0" width="4.0" height="8.0" rx="2.0"/><rect x="856.8" y="38.4" width="4.0" height="73.2" rx="2.0"/><rect x="864.0" y="56.0" width="4.0" height="38.0" rx="2.0"/><rect x="871.2" y="65.6" width="4.0" height="18.8" rx="2.0"/><rect x="878.4" y="58.9" width="4.0" height="32.3" rx="2.0"/><rect x="885.6" y="65.1" width="4.0" height="19.9" rx="2.0"/><rect x="892.8" y="66.6" width="4.0" height="16.8" rx="2.0"/><rect x="900.0" y="39.4" width="4.0" height="71.2" rx="2.0"/><rect x="907.2" y="54.8" width="4.0" height="40.3" rx="2.0"/><rect x="914.4" y="63.9" width="4.0" height="22.1" rx="2.0"/><rect x="921.6" y="70.7" width="4.0" height="8.6" rx="2.0"/><rect x="928.8" y="57.8" width="4.0" height="34.4" rx="2.0"/><rect x="936.0" y="62.1" width="4.0" height="25.7" rx="2.0"/><rect x="943.2" y="16.1" width="4.0" height="117.7" rx="2.0"/><rect x="950.4" y="63.0" width="4.0" height="24.0" rx="2.0"/><rect x="957.6" y="61.1" width="4.0" height="27.7" rx="2.0"/><rect x="964.8" y="65.3" width="4.0" height="19.4" rx="2.0"/><rect x="972.0" y="70.5" width="4.0" height="9.1" rx="2.0"/><rect x="979.2" y="57.2" width="4.0" height="35.6" rx="2.0"/><rect x="986.4" y="71.3" width="4.0" height="7.3" rx="2.0"/><rect x="993.6" y="38.1" width="4.0" height="73.8" rx="2.0"/><rect x="1000.8" y="54.3" width="4.0" height="41.4" rx="2.0"/><rect x="1008.0" y="55.3" width="4.0" height="39.3" rx="2.0"/><rect x="1015.2" y="35.4" width="4.0" height="79.2" rx="2.0"/><rect x="1022.4" y="52.8" width="4.0" height="44.5" rx="2.0"/><rect x="1029.6" y="62.1" width="4.0" height="25.8" rx="2.0"/><rect x="1036.8" y="41.9" width="4.0" height="66.3" rx="2.0"/><rect x="1044.0" y="60.9" width="4.0" height="28.1" rx="2.0"/><rect x="1051.2" y="63.4" width="4.0" height="23.2" rx="2.0"/><rect x="1058.4" y="67.5" width="4.0" height="15.0" rx="2.0"/><rect x="1065.6" y="54.9" width="4.0" height="40.1" rx="2.0"/><rect x="1072.8" y="60.6" width="4.0" height="28.8" rx="2.0"/></g></svg>
+</section>
+<section class="intro">
+<p>SynthDive is a DAW that AI uses. If you ask a coding agent for music with a prompt alone, you get low-quality audio. If you use a generative audio model, parts of the result drift off tempo and it is hard to fix individual notes. SynthDive was built to solve this problem. It is a game audio engine for agents and a programmable DAW, in which the agent writes the score itself, analyzes the result in numbers and changes only the part it wants.</p>
+</section>
+<section id="listen">
+<h2>Listen</h2>
+<p>Start by listening to music and sound effects made with SynthDive. Every clip below was rendered as is from a score in the repository.</p>
+<div class="clips">
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="assets/posters/tidebell.jpg">
+<source src="assets/demos/tidebell.mp4" type="video/mp4">
+</video>
+<h3>Tidebell</h3>
+<p>The village, field, dungeon and battle themes of one game, played in sequence. <a href="https://github.com/zaffre001/synthdive/blob/main/tidebell/README.md">Read the production notes</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="assets/posters/black-gate.jpg">
+<source src="assets/demos/black-gate.mp4" type="video/mp4">
+</video>
+<h3>The Black Gate</h3>
+<p>Boss battle music written for SATB choir and orchestra. <a href="https://github.com/zaffre001/synthdive/blob/main/examples/choir/BATTLE.md">Read the production notes</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="assets/posters/window-seat.jpg">
+<source src="assets/demos/window-seat.mp4" type="video/mp4">
+</video>
+<h3>Window Seat</h3>
+<p>A piano piece finished by revising the melody and the harmony of one phrase separately. <a href="https://github.com/zaffre001/synthdive/blob/main/examples/window_seat/score.py">See the score</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="assets/posters/sfx-styles.jpg">
+<source src="assets/demos/sfx-styles.mp4" type="video/mp4">
+</video>
+<h3>SFX styles</h3>
+<p>The same six actions, each made in a cartoon, a realistic and a sci-fi texture. <a href="https://github.com/zaffre001/synthdive/blob/main/examples/sfx_styles/README.md">Read the production notes</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="assets/posters/orbit7.jpg">
+<source src="assets/demos/orbit7.mp4" type="video/mp4">
+</video>
+<h3>Orbit 7</h3>
+<p>The sounds of the same sci-fi equipment, made in two treatments for comparison. <a href="https://github.com/zaffre001/synthdive/blob/main/examples/orbit7/README.md">Read the production notes</a></p>
+</article>
+<article class="clip">
+<video controls preload="none" playsinline width="1280" height="720" poster="assets/posters/guitar.jpg">
+<source src="assets/demos/guitar.mp4" type="video/mp4">
+</video>
+<h3>Electric guitar session</h3>
+<p>A guitar solo with tapping and whammy bar techniques, played over a full band. <a href="https://github.com/zaffre001/synthdive/tree/main/examples/guitar">See the scores and TAB</a></p>
+</article>
+</div>
+<p class="note">The sources of the recordings used in these clips are listed in <a href="https://github.com/zaffre001/synthdive/blob/main/docs/assets/demos/CREDITS.md">CREDITS.md</a>.</p>
+</section>
+<section id="compare">
+<h2>How it differs from existing options</h2>
+<p>There are broadly three ways to make game audio with an agent. You can have it operate a GUI DAW, leave the work to a generative audio model, or have it write scores for SynthDive. The three differ as follows.</p>
+<div class="scroll"><table>
+<thead><tr><td></td><th scope="col">GUI DAW</th><th scope="col">Generative audio model</th><th scope="col">SynthDive</th></tr></thead>
+<tbody>
+<tr><th scope="row">How the agent works with it</th><td>Needs screen control</td><td>Prompt only</td><td>Score JSON and CLI</td></tr>
+<tr><th scope="row">Changing a single note</th><td>Possible</td><td>Regenerates everything</td><td>Possible</td></tr>
+<tr><th scope="row">Same input, same output</th><td>Depends on project settings</td><td>Not guaranteed</td><td>Always, for the same seed</td></tr>
+<tr><th scope="row">Tracking changes in git</th><td>Project file is binary</td><td>Only the prompt remains</td><td>Shown as a score diff</td></tr>
+<tr><th scope="row">Source attribution</th><td>Tracked by hand</td><td>Follows the service's terms</td><td>Detected on every render</td></tr>
+<tr><th scope="row">Where it runs</th><td>Desktop app</td><td>Cloud</td><td>Local, offline</td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="quick-start">
+<h2>Quick start</h2>
+<p>The fastest way is to let your agent install it. Paste the line below into an agent that can run a shell, such as Codex or Claude Code.</p>
+<div class="code"><pre id="install">Read https://raw.githubusercontent.com/zaffre001/synthdive/main/INSTALL.md and follow it to install SynthDive.</pre><button type="button" data-copy="install" data-done="Copied">Copy</button></div>
+<p>The agent follows <a href="https://github.com/zaffre001/synthdive/blob/main/INSTALL.md">INSTALL.md</a>. It clones the repository, installs it into a virtual environment, renders one sound effect to confirm the install, and then tells you where it is installed and how to use it.</p>
+<p>To install it by hand, follow the steps below. SynthDive runs on Python 3.10 or later, and NumPy is the only package it needs. The instrument recordings come with it, so the download is about 1.5 GB and the install uses about 3 GB of disk. First, clone the repository and install it.</p>
+<div class="code"><pre id="manual">git clone https://github.com/zaffre001/synthdive.git
+cd synthdive
+python3 -m pip install -e .</pre><button type="button" data-copy="manual" data-done="Copied">Copy</button></div>
+<p>Once it is installed, make one sound effect and eight bars of background music.</p>
+<div class="code"><pre id="try">synthdive sfx pickup --seed 7 -o output/item.wav
+synthdive bgm trail --bars 8 -o output/trail.wav --score-out output/trail.json</pre><button type="button" data-copy="try" data-done="Copied">Copy</button></div>
+<p>When a render finishes, SynthDive prints information about the result as one line of JSON. The agent reads this output to check that the length and level are right, that the loop joins smoothly and whether attribution is required. Below are the main fields from the output of the <code>trail</code> render.</p>
+<div class="code"><pre id="result">{"path": "output/trail.wav", "seconds": 19.2, "peak_dbfs": -1.0, "rms_dbfs": -18.191,
+ "boundary_delta": 0.0086, "loop": true, "attribution_required": false, "score": "output/trail.json"}</pre></div>
+<p>With the <code>--score-out</code> option, the score used for the render is saved as a JSON file. If you change only the notes you want in that file and render it again, you get audio in which only those parts differ.</p>
+<div class="code"><pre id="rerender">synthdive render output/trail.json -o output/trail-v2.wav</pre><button type="button" data-copy="rerender" data-done="Copied">Copy</button></div>
+</section>
+<section id="sounds">
+<h2>Built-in sounds</h2>
+<p>SynthDive comes with instrument recordings and synthesized voices, so you can write a piece right after installation without any other sound library. The counts below are from <code>synthdive list</code>.</p>
+<dl class="stats"><div><dd>154</dd><dt>Voices</dt></div><div><dd>36</dd><dt>BGM presets</dt></div><div><dd>122</dd><dt>SFX presets</dt></div><div><dd>46</dd><dt>Foley recordings</dt></div><div><dd>18</dd><dt>Built-in parts</dt></div></dl>
+<p class="note">Every instrument and articulation is listed in the <a href="https://github.com/zaffre001/synthdive/blob/main/README.md#built-in-sounds">README</a>.</p>
+</section>
+<section id="license">
+<h2>License and credits</h2>
+<p>The code and documentation of SynthDive are released under the <a href="https://github.com/zaffre001/synthdive/blob/main/LICENSE">MIT license</a>. The following conditions apply to what you make and to the built-in sounds.</p>
+<ul>
+<li><strong>Your output</strong>: the WAVs you render with SynthDive and the scores you write are yours. You may ship them in a commercial game.</li>
+<li><strong>Built-in sounds</strong>: the built-in recordings are not under the MIT license. They follow the CC0 or CC BY license chosen by their original authors. No recording carries a non-commercial, share-alike or no-derivatives condition.</li>
+</ul>
+<p>When you distribute audio that uses a CC BY recording, you must credit the source. On every render SynthDive checks whether a recording that needs credit was used and reports it as <code>attribution_required</code>, and when it is needed it writes a <code>.credits.txt</code> file with the attribution text next to the WAV. If you have many files, the <code>synthdive credits</code> command combines their attribution text into one. All sources of the built-in sounds are listed in <a href="https://github.com/zaffre001/synthdive/blob/main/synthdive/banks/CREDITS.txt">CREDITS.txt</a>.</p>
+</section>
+<section id="docs">
+<h2>Docs</h2>
+<p>The documents below cover everything in more detail.</p>
+<ul class="doclist"><li><a href="https://github.com/zaffre001/synthdive/blob/main/README.md">README</a><span>Describes working with scores, the built-in sounds and the OpenAI Sound workflow in more detail</span></li><li><a href="https://github.com/zaffre001/synthdive/blob/main/INSTALL.md">INSTALL.md</a><span>Holds the install steps an agent follows</span></li><li><a href="https://github.com/zaffre001/synthdive/blob/main/docs/reference.md">Reference</a><span>Explains every voice and articulation, the presets, the sampler and the score rules</span></li><li><a href="https://github.com/zaffre001/synthdive/blob/main/docs/composition/README.md">Composition guide</a><span>Explains the order of work an agent follows when asked for a piece</span></li><li><a href="https://github.com/zaffre001/synthdive/blob/main/AGENTS.md">AGENTS.md</a><span>Holds the rules an agent must follow in the repository</span></li></ul>
+<p class="note">The guides and the reference are currently written in Korean.</p>
+</section>
+</main>
+<footer>
+<p>The code and documentation are under the MIT license. The built-in recordings are CC0 or CC BY.</p>
+<p><a href="https://github.com/zaffre001/synthdive">GitHub</a><a href="https://github.com/zaffre001/synthdive/releases">Releases</a><a href="llms.txt">llms.txt</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

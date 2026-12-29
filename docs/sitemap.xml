@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://zaffre001.github.io/synthdive/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaffre001.github.io/synthdive/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zaffre001.github.io/synthdive/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zaffre001.github.io/synthdive/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zaffre001.github.io/synthdive/zh-cn/"/>
+  </url>
+  <url>
+    <loc>https://zaffre001.github.io/synthdive/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaffre001.github.io/synthdive/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zaffre001.github.io/synthdive/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zaffre001.github.io/synthdive/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zaffre001.github.io/synthdive/zh-cn/"/>
+  </url>
+  <url>
+    <loc>https://zaffre001.github.io/synthdive/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaffre001.github.io/synthdive/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zaffre001.github.io/synthdive/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zaffre001.github.io/synthdive/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zaffre001.github.io/synthdive/zh-cn/"/>
+  </url>
+  <url>
+    <loc>https://zaffre001.github.io/synthdive/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zaffre001.github.io/synthdive/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://zaffre001.github.io/synthdive/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zaffre001.github.io/synthdive/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zaffre001.github.io/synthdive/zh-cn/"/>
+  </url>
+</urlset>

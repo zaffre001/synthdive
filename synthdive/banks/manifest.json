@@ -1,0 +1,358 @@
+{
+ "release": "banks-1",
+ "url": "https://github.com/zaffre001/synthdive/releases/download/banks-1/{name}.npz",
+ "banks": {
+  "acoustic_guitar": {
+   "bytes": 5199667,
+   "sha256": "2806d0d0b9f7f837634cdafdbdc3372e0d07c4c116c360a389e647037de691d7"
+  },
+  "bass_techniques": {
+   "bytes": 1662520,
+   "sha256": "e6753bff403da9170cd85e7479484b53a92bda470fa6ec0eadc3928e4380cbc4"
+  },
+  "bassoon": {
+   "bytes": 11089037,
+   "sha256": "10439c0a44c47619bc527bf104bf1fa5173b5d42a95e303f45c5cf0a5b8a04a5"
+  },
+  "bright_percussion": {
+   "bytes": 26948060,
+   "sha256": "473926e2618d8077ed0f55995225eedd4b1401c71f4000dc9b5c37c73c4f5352"
+  },
+  "choir": {
+   "bytes": 51295522,
+   "sha256": "5efc115f6606ad99778f5bec8d348f899862104f70e39cdea828b5c836bc23ea"
+  },
+  "choir_forte": {
+   "bytes": 51545277,
+   "sha256": "c8c046bc2be4e82e14ef219134c8bd9891a9bb757176076e68a79f5e51e5ec64"
+  },
+  "choir_messa": {
+   "bytes": 50400857,
+   "sha256": "dc2410c34b8040b16ac09cd833889fddf909b45d557ef440a46b45f6ee44597b"
+  },
+  "choir_pp": {
+   "bytes": 51096537,
+   "sha256": "d40056a1dbe6ef887289c32e3890ebf5286d636e593c4d41e04d9b70197c0521"
+  },
+  "clarinet": {
+   "bytes": 11285033,
+   "sha256": "92bd0a2d3b17f97d110ce7b3a81bb3b9afcb150ed15e2cc51734805d9b73d3c9"
+  },
+  "concert_bass_drum": {
+   "bytes": 18906862,
+   "sha256": "261e0c4bef55d610b811ea059063dba69fce10559260690f0022ae28b04d07fc"
+  },
+  "drum_techniques": {
+   "bytes": 4544119,
+   "sha256": "ce15eeb6fd5bf4fca4202e1929c7b2e2ff8b1b049c2cc38519cb0c69fecb7f53"
+  },
+  "drums": {
+   "bytes": 6076938,
+   "sha256": "c37b91e5229147a8f1cca4bc28b73f6fcba07c01fd65011ec37b320c28a1442c"
+  },
+  "dx7_bass_1_hexter": {
+   "bytes": 1589113,
+   "sha256": "1f24c03d816310cf2b9fe820a903860f7e8539f9d3dc386ed07a56a223d92b2f"
+  },
+  "dx7_brass_7_dexed": {
+   "bytes": 2748251,
+   "sha256": "8460f2227fbf7a574e625b1e80fdc738c1edc428a692bc17cdbed5f38c2ad92f"
+  },
+  "dx7_epiano_1_hexter": {
+   "bytes": 13521619,
+   "sha256": "cf6f5721ad21ac253444277c25569d95b5c1b2d367199772af790c5651ca5ac8"
+  },
+  "dx7_epiano_bright_hexter": {
+   "bytes": 4604157,
+   "sha256": "d97867ab8b42bc0886026907a2ee840e90ff704d1b41f4e6b4770319f2cfee87"
+  },
+  "dx7_recordings": {
+   "bytes": 8698316,
+   "sha256": "1ff21ade61634cda988b218fce7b32ef049e79d25ef973264454c2633953ac63"
+  },
+  "electric_guitar": {
+   "bytes": 6779964,
+   "sha256": "3ca222b4abdf26cab300ce057c6e92b3b31904ab36470043a244dc97108e1f67"
+  },
+  "electric_techniques": {
+   "bytes": 5680359,
+   "sha256": "06d5c858f102a105e03a689a30bd625fced1df04520fc56f8ee432e6fd18cc8f"
+  },
+  "finger_bass": {
+   "bytes": 2561112,
+   "sha256": "e0bf442dc3890f9cb9c5b4a238b768b0abad9f0c2291d39629c69e6ff9542ced"
+  },
+  "flute": {
+   "bytes": 5232488,
+   "sha256": "ba53650d4f568f2720bde761e48d367a337f9296315f71344294f5cafcc25a1d"
+  },
+  "fm_drums": {
+   "bytes": 4052350,
+   "sha256": "8671034b5c764dd1a2f1d9195d713d86917a0029a509b7d193ec36109ab81cb8"
+  },
+  "fm_ea1": {
+   "bytes": 21546544,
+   "sha256": "d9a74a8bfda6483b9d8b14e6df85578381beee3344b88728b4dfdd7fc5043c32"
+  },
+  "fm_fx": {
+   "bytes": 12011070,
+   "sha256": "8fea5b316648f54e29b0dd5ce590ea66d5c575db09c37726ef78852445e046d9"
+  },
+  "fm_lately_bass_dexed": {
+   "bytes": 1661453,
+   "sha256": "38a65db84a606597ac399e664da431f38ddd6ff8d0b76dbf746e94800840318d"
+  },
+  "foley": {
+   "bytes": 8556531,
+   "sha256": "e5aaeb71843fa8871d20dd44423dc38a5fc9cdb10e15c2f8b2d72b38564dd475"
+  },
+  "hand_drums": {
+   "bytes": 6498764,
+   "sha256": "95e4a8303d2a6ef5ce68a844f757134848daef9a5425f66fb2b1e0b496619b83"
+  },
+  "hand_percussion": {
+   "bytes": 11553227,
+   "sha256": "0a617d6ff9ea81c0f17252edf80cc46a72990b02d73939be996f7c7548c4c38c"
+  },
+  "harmonics": {
+   "bytes": 576149,
+   "sha256": "3b608c74360f5cfec2d4003c02e78d37349598e6e2ef209b0fff871aa39954ff"
+  },
+  "harp": {
+   "bytes": 13992772,
+   "sha256": "0e4a98524989f912e799d9bb8fcae85571f0ffad1808d32cc3c4948915f31001"
+  },
+  "harp_techniques": {
+   "bytes": 3566621,
+   "sha256": "03e9136659d8469bbce2b175eb8216bd44b476dbc1351e3cdf4ee5452e3b7c18"
+  },
+  "horn": {
+   "bytes": 9217546,
+   "sha256": "27a10c2bb1bcfe6af3e78e3e30ed508f03baf0168af596a582ca18996efbb554"
+  },
+  "marimba": {
+   "bytes": 5374917,
+   "sha256": "ae5733fa500bd070553e02e62632f8b0371cff7adec136e04e0976bff8e20cef"
+  },
+  "marimba_techniques": {
+   "bytes": 17853511,
+   "sha256": "2746c6774a8ae54c6f638a03953ddb35e40ec7c094c5dbfddd313195963d1d21"
+  },
+  "oboe": {
+   "bytes": 9495821,
+   "sha256": "f76f625acf39d258ca3e656506dd664ec5f7677be205c105021a47ecb9341930"
+  },
+  "orchestral_cymbal": {
+   "bytes": 24359674,
+   "sha256": "19a5979af1cf08cd758d7d697731c48a51c1b95d24ab10ca86d3f8396b452be6"
+  },
+  "piano": {
+   "bytes": 31248269,
+   "sha256": "1d78f2e7052f52f4df6a024a1e8a48572ee029c96e513795a55b87bcd2d4ee44"
+  },
+  "piano_actions": {
+   "bytes": 4056936,
+   "sha256": "03e6524ebdc448dc2df1830153d24869517fc7d2297a13b3cf99e1fe59a0b36b"
+  },
+  "piano_sustain_0": {
+   "bytes": 23842418,
+   "sha256": "14b4cf94bfa345bdfcad38dc64c88fa0dda480838a53845c6b8e202e916c4433"
+  },
+  "piano_sustain_1": {
+   "bytes": 23307063,
+   "sha256": "b5173c768f2e1d046eac5253ea58af7b0226cfec1f1dbc61efe523841dc0bb56"
+  },
+  "piano_sustain_2": {
+   "bytes": 22854783,
+   "sha256": "7278ad6e072652e5ef7c9df872679fae216082580e743e5bf5a6c5489ebcbb03"
+  },
+  "pick_bass": {
+   "bytes": 2454436,
+   "sha256": "6baae3f4500553f398c90b1d15b4eb0011bafb119bc2147e64b66dadd2b9f21d"
+  },
+  "picking": {
+   "bytes": 17948846,
+   "sha256": "ec2cb9cd29954a512817dde608213650fa3eb1203e397e76e72bc84be600dfce"
+  },
+  "pizzicato": {
+   "bytes": 6464348,
+   "sha256": "9527e810654d44f768e9c0d0d1d6b5964f21e7ebd89ae71237125c15374c4993"
+  },
+  "spiccato": {
+   "bytes": 5210837,
+   "sha256": "46a3a4f0d075264fce4ed80de932bdf434956e89fd874b2191e26d080d9c84d9"
+  },
+  "string_techniques": {
+   "bytes": 36977437,
+   "sha256": "fc1081bc534f456b65e363a5230a49be694f8ce185f16f748dc8cc10bdda90b8"
+  },
+  "strings": {
+   "bytes": 19102759,
+   "sha256": "acae65d31db1acb86c0433e86481adbc29b7b5d863f7eb658e874c7f611d7257"
+  },
+  "timpani": {
+   "bytes": 5123935,
+   "sha256": "aecba2e89a397d725ca04c10dddece86d70fdb52b4d88ae009dbdd525ee90de5"
+  },
+  "timpani_techniques": {
+   "bytes": 18806270,
+   "sha256": "be46624b6d583392f183e0ca99d4d3b1c7f570648100428976e44431d1e00821"
+  },
+  "transitions": {
+   "bytes": 740335,
+   "sha256": "88faa47d31a17978271e487e318fb5db072d9fb7dfb1c1732f7f4e5b272cee3c"
+  },
+  "trombone": {
+   "bytes": 9115959,
+   "sha256": "8198ab07b135cdbdd85cb126e47dd9f85b8e4abf1c8bea0690081f614fbb9ff6"
+  },
+  "trumpet": {
+   "bytes": 10363602,
+   "sha256": "10551cae63a7103f074aa7e6bd04c1581b9d0c93a5cf9d9029dd2fb841680974"
+  },
+  "tuba": {
+   "bytes": 6573915,
+   "sha256": "81d9763e64bac062f26433fa2ef712ebbfd6fc8eba01915a9e95541293ff2ec8"
+  },
+  "vcsl_dan_tranh": {
+   "bytes": 15687733,
+   "sha256": "3f2590969845226ebeee32f359c49ecf58a0680609e7db3c45bb2c50c7e277e9"
+  },
+  "vcsl_english_harpsichord": {
+   "bytes": 20340154,
+   "sha256": "6a2f8844778324fd08f39fbd4cdb955da6f3179cf7f5b6463844d8beb4967ad2"
+  },
+  "vcsl_flemish_harpsichord": {
+   "bytes": 24794339,
+   "sha256": "6527e0eb47df21b11b7916779d4299f5fa57543a6bcd2a0eea28c49390d7bcc5"
+  },
+  "vcsl_folk_harp": {
+   "bytes": 25099236,
+   "sha256": "996814fb8abcdd7be1c1c354b31391a22cb7b0fc8e363a74be841a8007d3295e"
+  },
+  "vcsl_french_harpsichord": {
+   "bytes": 15190020,
+   "sha256": "475e49c5e3b066db4eb9709661379f1d564783d0cc3040c162fdaf10051964a1"
+  },
+  "vcsl_harmonicas": {
+   "bytes": 25614003,
+   "sha256": "3cf2cecefc00af138e5e5d2870931a130c241942642bf991c4a7559513743dc3"
+  },
+  "vcsl_idiophones": {
+   "bytes": 21396932,
+   "sha256": "f055cc599098520857015147575198ce3c053896c87c8fa66e06e2dfd0d8209e"
+  },
+  "vcsl_italian_harpsichord": {
+   "bytes": 16915420,
+   "sha256": "72758542dc9dc6f052c5d29b4850a135692cca38536c8c2335659347cc6297e3"
+  },
+  "vcsl_mbiras": {
+   "bytes": 18105755,
+   "sha256": "5cae36ac104e92a8240b1c88a7252738d25185144deac61ae9f88a84f785255c"
+  },
+  "vcsl_percussion": {
+   "bytes": 20601495,
+   "sha256": "5e023570036a37c240276999312a26fa48a95937182ff19b4c88d1ff3154a7cb"
+  },
+  "vcsl_recorders": {
+   "bytes": 32332726,
+   "sha256": "e3d14fe36fc11913178f397153ff3e1c377d970dc29ffd843584968f0b8996c0"
+  },
+  "vcsl_renaissance_organ": {
+   "bytes": 27718061,
+   "sha256": "6203e0bdfb8db8f6dc0bbd0373e46afc18d1109facd8ec5083d5b8e14158160a"
+  },
+  "vcsl_strumstick": {
+   "bytes": 17606779,
+   "sha256": "39da04da005e046b5e83492591815a7c21b1979dc9ba94a9b62714b3f9e3773e"
+  },
+  "vcsl_tenor_sax": {
+   "bytes": 24611286,
+   "sha256": "80fa7ec8f836a1ab7607e35318a76d7a44b49023bed713f4654f0d3c8afc927f"
+  },
+  "vcsl_tx81z_clavisynth": {
+   "bytes": 12176658,
+   "sha256": "976492570522bf935e05fcf25aef184d979b69a460a88badc48f15fbb5ec8ef8"
+  },
+  "vcsl_tx81z_fm_piano": {
+   "bytes": 24132278,
+   "sha256": "9430185cb7242d3a60f1281329934970c5c128b845e3317e12660f485b8007e4"
+  },
+  "vcsl_tx81z_piano_1": {
+   "bytes": 11803588,
+   "sha256": "e4f77616b4c928440ac90962496a2441130a6b80f69af9460f6e7429978e16ed"
+  },
+  "vcsl_vibraphone": {
+   "bytes": 23482687,
+   "sha256": "5a21e31b02063716ee8e77307b9beb51a8a42b156ba8ae8d1c943a77a2168d7c"
+  },
+  "vcsl_winds": {
+   "bytes": 19158118,
+   "sha256": "a3abc85589872eafa2ec2306a26200fac44924d07bc44ab6200f56ab72ef9b27"
+  },
+  "vcsl_yamaha_upright": {
+   "bytes": 30962097,
+   "sha256": "54e5634b132da69d3ed6812f4841bc337fea5155ec7912b9d694f8993a33ece7"
+  },
+  "vcsl_zithers": {
+   "bytes": 13639871,
+   "sha256": "1486fad6d2278180931d4ac73cd3ddbea3db032a2d40dcfbe4d4192fd821a8af"
+  },
+  "vocal": {
+   "bytes": 9332506,
+   "sha256": "5c4978fe04f9485400c25007d0382a84e49b45a84c057a552ac4ff3a7b793f3f"
+  },
+  "vsco_bells": {
+   "bytes": 19357950,
+   "sha256": "701814d8a10ab4b94e0eefd92cc91f1abf2be513c92a90a461ecadff3eed5104"
+  },
+  "vsco_cello_section": {
+   "bytes": 29229182,
+   "sha256": "efc02f9f45210255b9eadb90e59b60bc96f0d682ec2876c70169134a8a408ce9"
+  },
+  "vsco_pipe_organ": {
+   "bytes": 24691736,
+   "sha256": "c4329cdef8bb490dc56d6a43fac334a8409712fcb4588fcfa6e2a5582f037505"
+  },
+  "vsco_player_piano": {
+   "bytes": 26186550,
+   "sha256": "7b30cd13ff8a6b9f3f452262f3b27d859914051b433c16251b3b7f1a76a0c55f"
+  },
+  "vsco_rhythm": {
+   "bytes": 17733488,
+   "sha256": "22638c6da46866f35ae8316a5fcf724a896bdcafa1bcf8b376e0ec0740e923af"
+  },
+  "vsco_solo_contrabass": {
+   "bytes": 38207069,
+   "sha256": "b564fb604fc479c24a46799da272d94096d3258a9c3901714500e532675210c5"
+  },
+  "vsco_solo_violin": {
+   "bytes": 28035506,
+   "sha256": "a36d00814f0fde940dff5c5cca75615628228b2330b954ed1fc42ac1e39b3a36"
+  },
+  "vsco_upright_piano": {
+   "bytes": 27616271,
+   "sha256": "fd7b8d35f7fc5bf628f589857d3412e3f2fe36f3a8e119279a5ad99f27316854"
+  },
+  "vsco_viola_section": {
+   "bytes": 23811609,
+   "sha256": "daf470fdd3cfa133fcaecd8e5f9c0309d0f341fec95e33e99f5c2578726d3008"
+  },
+  "vsco_violin_section": {
+   "bytes": 21833610,
+   "sha256": "278ba90f0caa7216cba2baa2acdd54f0b8c12fef116e4bdd41ce40a7c605467d"
+  },
+  "vsco_winds": {
+   "bytes": 21645139,
+   "sha256": "16b9d433fbbb5bf0abc0fec43ade834d2bd20a92c35c7f5bef10938f6a9a7986"
+  },
+  "wind_endings": {
+   "bytes": 5921194,
+   "sha256": "4390dcaf58c5d44feed023d70bbe56964b661aaeba77a5f655434db606845419"
+  },
+  "wind_techniques": {
+   "bytes": 62640764,
+   "sha256": "f6d3fa26cddc1c8b8e965953503aa2c53582ffba439a107f49eff46450ca8553"
+  }
+ }
+}

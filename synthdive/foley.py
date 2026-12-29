@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .audio import RATE
+from .recordings import bank as bank_file
 
 BANK_RATE = 32000
 BANKS = Path(__file__).with_name("banks")
@@ -33,7 +34,7 @@ def clip(name):
         spectrum[1:] /= np.arange(1, len(spectrum))**NOISE[name]
         sound = np.fft.irfft(spectrum)
         return .25 * sound / sound.std()
-    with np.load(BANKS / "foley.npz") as bank:
+    with np.load(bank_file("foley")) as bank:
         return bank[name].astype(float) / 32768
 
 

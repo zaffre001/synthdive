@@ -10,6 +10,7 @@ from .daw import DAWS, brief, export_daw
 from .foley import catalog
 from . import bass, bowed, choir, dx7, fm, harp, licenses, marimba, piano, picking, vcsl, vocals, vsco, winds
 from . import orchestral_percussion as percussion
+from . import recordings
 from .electric import ARTICULATIONS, BEND_RANGES
 from .engine import LIBRARIES, VOICES
 from .frets import TUNING, TECHNIQUES
@@ -93,6 +94,10 @@ def main():
     skill = commands.add_parser("skill", help="Check or install an optional Codex skill")
     skill.add_argument("action", choices=("status", "install"))
     skill.add_argument("name", choices=NAMES)
+    banks = commands.add_parser("banks", help="Check or download the recorded banks that a PyPI install leaves out")
+    banks.add_argument("action", choices=("status", "install"))
+    banks.add_argument("names", nargs="*", help="Banks to install, as `banks status` names them")
+    banks.add_argument("--all", action="store_true", help="Install every missing bank")
     sample_commands(commands)
     daw = commands.add_parser("daw", help="Write a MIDI file, WAV stems and a reference mix for a DAW")
     daw.add_argument("score", help="JSON path or - for stdin")
@@ -101,6 +106,7 @@ def main():
     daw.add_argument("--no-stems", action="store_true", help="Write the MIDI file and the mix only")
     daw.add_argument("--cc0-only", action="store_true",
                      help="Refuse a score that uses recordings requiring attribution")
+    daw.add_argument("--fetch", action="store_true", help="Download the recorded banks this score needs")
     daw.add_argument("-o", "--output", required=True, type=Path, help="Folder to write")
     notation = commands.add_parser("engrave", help="Write a score as LilyPond notation, or a PDF with LilyPond")
     notation.add_argument("score", help="JSON path or - for stdin")
@@ -130,11 +136,16 @@ def main():
             p.add_argument("--bars", type=int, help="Override preset length (8 for the original clip)")
         p.add_argument("--cc0-only", action="store_true",
                        help="Refuse a score that uses recordings requiring attribution")
+        p.add_argument("--fetch", action="store_true", help="Download the recorded banks this render needs")
         p.add_argument("-o", "--output", required=True, type=Path)
     args = parser.parse_args()
+    recordings.FETCH = getattr(args, "fetch", False)
     try:
         if args.cmd == "skill":
             result = install_skill(args.action, args.name)
+        elif args.cmd == "banks":
+            result = (recordings.status() if args.action == "status" else
+                      recordings.install(args.names, args.all))
         elif args.cmd == "daw":
             score = json.loads(sys.stdin.read() if args.score == "-" else
                                Path(args.score).read_text(encoding="utf8"))

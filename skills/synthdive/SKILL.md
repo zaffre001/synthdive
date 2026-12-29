@@ -6,7 +6,7 @@ license: MIT
 
 # SynthDive
 
-SynthDive renders a score written as JSON into a WAV file. You write the notes, SynthDive plays them with its built-in instrument recordings and synthesized voices, and every command reports its result as one line of JSON. It runs locally and needs no account or API key. An install from PyPI downloads instrument recordings the first time a render needs them, and a clone of the repository needs no network at all.
+SynthDive renders a score written as JSON into a WAV file. You write the notes, SynthDive plays them with its built-in instrument recordings and synthesized voices, and every command reports its result as one line of JSON. It runs locally and needs no account or API key. An install from PyPI downloads instrument recordings when a render asks for them with `--fetch`, and a clone of the repository needs no network at all.
 
 ## 1. Find SynthDive
 
@@ -102,7 +102,7 @@ The real line has more fields than this, `path` is absolute, and `score` appears
 
 A render that fails exits with code 1 and prints a JSON error on standard error. A wrong argument exits with code 2 and prints the usage.
 
-If the error says that recordings are not installed, the copy came from PyPI. Run the same command again with `--fetch`. It downloads only the recordings that render needs into `~/.synthdive/banks`, or into the folder that the environment variable `SYNTHDIVE_BANKS` names, and prints the size of each on standard error. Tell the user what was downloaded. `synthdive banks install --all` downloads every recording, about 1.5 GB, so ask the user first.
+If the error says that recordings are not installed, the copy came from PyPI. Run the same command again with `--fetch`. Once you know the install is from PyPI, add `--fetch` to every `sfx`, `bgm`, `render` and `daw` command from the start. It downloads only the recordings that render needs, and nothing when they are already there. The recordings go into `~/.synthdive/banks`, or into the folder that the environment variable `SYNTHDIVE_BANKS` names, and the size of each download is printed on standard error. Tell the user what was downloaded. `synthdive banks install --all` downloads every recording, about 1.5 GB, so ask the user first.
 
 These numbers show that the file is well formed, not that it sounds right. You cannot listen to the result yourself. Where a guide asks for a listening check, record it as not done yet, tell the user what you did check, and ask them to listen.
 
@@ -110,7 +110,7 @@ These numbers show that the file is well formed, not that it sounds right. You c
 
 - Write the WAV files and the scores into the user's project, and not into `<root>`. Use the folder the user names. If they name none and the project has no rule of its own, use the layout that `<root>/docs/composition/feedback.md` recommends. That guide describes it for music. Give each sound effect a folder of its own beside the music folders. Keep one `audio-context.json` for the whole project in the folder that holds them, for example `music-context/audio-context.json` beside `music-context/coin-pickup/`.
 - Keep each score next to its WAV. The score is the project file, and it is what the next change starts from.
-- A draft is a render you make only to check something, such as one phrase before the arrangement. Render drafts into the same project folder, and not into a temporary folder. Before you finish, delete the drafts that are not a version in the records. Leave no file outside the user's project.
+- A draft is a render you make only to check something, such as one phrase before the arrangement. Render drafts into the same project folder, and not into a temporary folder. Before you finish, delete the drafts that are not a version in the records. Leave no file of your own outside the user's project. The recordings that `--fetch` downloads are not yours to move or delete: they belong to the install and stay where SynthDive puts them.
 - When a record asks for the engine version, read it with `git -C <root> describe --tags --always`. With an install from PyPI, use the `Version` line of `pip show synthdive`, run with the Python that sits next to `synthdive`.
 - Write the records in the language the user writes in.
 - When `attribution_required` is true, SynthDive writes a `.credits.txt` file next to the WAV. Tell the user that the audio must ship with that credit. `synthdive credits audio -o audio/CREDITS.txt` combines the credits of a folder into one file. Add `--cc0-only` to a render to refuse recordings that need credit.

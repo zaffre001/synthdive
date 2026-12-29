@@ -4,7 +4,7 @@
 
 SynthDive renders a score written as JSON into a WAV file. An agent writes the notes, SynthDive plays them with recorded instruments and synthesized voices, and every command reports its result as one line of JSON. It runs on your own machine and needs no account or API key.
 
-[Listen to the demos](https://zaffre001.github.io/synthdive/) · [Source](https://github.com/zaffre001/synthdive) · [Reference (Korean)](https://github.com/zaffre001/synthdive/blob/main/docs/reference.md)
+[Listen to the demos](https://zaffre001.github.io/synthdive/) · [Source](https://github.com/zaffre001/synthdive) · [Reference](https://github.com/zaffre001/synthdive/blob/main/docs/reference.en.md)
 
 ## Install
 
@@ -52,7 +52,7 @@ A score is plain JSON, so an agent can write and change it directly:
 
 ## With an agent
 
-The [SynthDive skill](https://github.com/zaffre001/synthdive/tree/main/skills/synthdive) tells an agent when to use SynthDive and how to check a render. The [composition guides](https://github.com/zaffre001/synthdive/tree/main/docs/composition) are in the repository.
+The [SynthDive skill](https://github.com/zaffre001/synthdive/tree/main/skills/synthdive) tells an agent when to use SynthDive and how to check a render. The [composition guides](https://github.com/zaffre001/synthdive/blob/main/docs/composition/README.en.md) are in the repository.
 
 ## License
 

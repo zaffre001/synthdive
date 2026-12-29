@@ -21,7 +21,7 @@ A meter, tempo or length set by the user and the game's synchronization conditio
 
 ### Three kinds of waiting, written for one piano
 
-The [first three loops](../../examples/window_seat/three.md) (in Korean) of Window Seat had different melodies and progressions, but all of them were in 6/8 at 80 BPM and 10 bars long. After [feedback](../../examples/window_seat/context.json) that the three still sounded alike, they were rewritten as follows. The meters and forms below are examples chosen for this scene.
+The [first three loops](../../examples/window_seat/three.en.md) of Window Seat had different melodies and progressions, but all of them were in 6/8 at 80 BPM and 10 bars long. After [feedback](../../examples/window_seat/context.json) that the three still sounded alike, they were rewritten as follows. The meters and forms below are examples chosen for this scene.
 
 | Piece | Meter · BPM · length | The beat you hear first | How one pass unfolds |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ The [first three loops](../../examples/window_seat/three.md) (in Korean) of Wind
 | Escapement | 5/8 · 100 · 27 seconds | High notes mark five eighths, grouped 3+2. | 18 bars. The grouping flips to 2+3 in bar 7 and the clock stops in bars 11–12. It starts moving again, then sheds notes at the end. |
 | Last Waltz | 3/4 · 135 · 32 seconds | Two light chords answer each low note. | A–B–A′ in 8+8+8 bars. The waltz accompaniment disappears in the minor middle section, and the first theme returns over a different bass. |
 
-Run `python3 -m examples.window_seat.forms` from the repository root and check the result against [the three pieces and their bar-by-bar chord charts](../../examples/window_seat/forms.md) (in Korean). The [source of the scores](../../examples/window_seat/forms.py) groups the notes of both hands by bar. SynthDive counts `bpm` and `length` in quarter notes, so 18 bars of 5/8 are `length = 18 × 2.5 = 45`.
+Run `python3 -m examples.window_seat.forms` from the repository root and check the result against [the three pieces and their bar-by-bar chord charts](../../examples/window_seat/forms.en.md). The [source of the scores](../../examples/window_seat/forms.py) groups the notes of both hands by bar. SynthDive counts `bpm` and `length` in quarter notes, so 18 bars of 5/8 are `length = 18 × 2.5 = 45`.
 
 **Listen in two rounds.** First hide the titles and tap along with the accents and rests of the first phrase. Then listen to each piece for more than one pass, and check how the transitions and loop boundaries differ and whether the mood of the same scene remains. If the first beats differ but the accompaniment thickens and the theme returns at the same place every time, empty that place in one of the pieces, or run straight on into the next phrase.
 

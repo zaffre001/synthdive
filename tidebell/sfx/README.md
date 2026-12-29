@@ -1,3 +1,5 @@
+[English](README.en.md) · **한국어**
+
 # 썰물의 종 · 효과음 1차 시안
 
 - 직접 눌러 보기: `output/Tidebell-SFX.html`

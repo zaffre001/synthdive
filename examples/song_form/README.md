@@ -1,3 +1,5 @@
+[English](README.en.md) · **한국어**
+
 # 전곡에서 첫 주제가 돌아오는 순간 듣기
 
 [시안과 편곡 기록](context.json) · [작곡 가이드](../../docs/composition/README.md#form) · [록 기타 조정과 음색 비교 재현](../../docs/composition/rock-guitar.md)

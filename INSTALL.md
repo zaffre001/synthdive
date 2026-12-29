@@ -106,7 +106,7 @@ To update this install, run `~/synthdive/.venv/bin/python -m pip install --upgra
 
 ## Using SynthDive after the install
 
-Before the first composing task, read `~/synthdive/AGENTS.md` and `~/synthdive/docs/composition/README.md`. They hold the rules and the order of work for writing scores. These guides are written in Korean.
+Before the first composing task, read `~/synthdive/AGENTS.md` and `~/synthdive/docs/composition/README.md`. They hold the rules and the order of work for writing scores. These guides are written in Korean. `~/synthdive/AGENTS.en.md` and `~/synthdive/docs/composition/README.en.md` are English editions with the same content.
 
 SynthDive can be used from any project folder. Run it by its full path and write the output into the project you are working on:
 
@@ -115,7 +115,7 @@ SynthDive can be used from any project folder. Run it by its full path and write
 ~/synthdive/.venv/bin/synthdive list
 ```
 
-`synthdive list` prints every voice, preset and articulation as JSON. The full manual is `~/synthdive/docs/reference.md`.
+`synthdive list` prints every voice, preset and articulation as JSON. The full manual is `~/synthdive/docs/reference.md`, in Korean, with an English edition in `~/synthdive/docs/reference.en.md`.
 
 If the user wants later sessions to find SynthDive without being told again, offer to add one line to their project's agent instructions file, such as `AGENTS.md` or `CLAUDE.md`, and add it only if they agree:
 

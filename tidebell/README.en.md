@@ -13,7 +13,7 @@ When the water goes out, stone paths appear between the islands. The village rin
 - `sfx/output/Tidebell-SFX.html`: play them yourself in a browser
 - `sfx/output/01-actions.wav`: all the effects in a row, 9.5 seconds
 - `sfx/output/02-in-game.wav`: mixed into the village and the regular battle, 32 seconds
-- [How to use them in a game](sfx/README.md) (in Korean)
+- [How to use them in a game](sfx/README.en.md)
 
 Menu move, select and cancel all start from the same wooden button. When an item is picked up, the village bell rings after the metal. An attack is the sound of a blade passing, and being hit is set apart by its weight at the moment of contact. Move, attack and hit come in three variations each, for a total of 12 files. The coin experiment below served as a reference when the item pickup was designed.
 

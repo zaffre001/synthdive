@@ -1,3 +1,5 @@
+[English](README.en.md) · **한국어**
+
 # OpenAI Sound로 악기 샘플 만들기
 
 [실험에서 배운 샘플 선별과 연주 요령](../../docs/composition/openai-sound.md)에서 칼림바의 강약별 측정값과 기타의 옥타브 오류를 확인할 수 있다.
